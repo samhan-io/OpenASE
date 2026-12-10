@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use openase::catalog;
+use openase::catalog::{self, Master};
 use openase::model::{Listed, Server};
 use openase::networks333::{
     API, CACHE_TTL, PAGE_SIZE, Page, PageCache, decode_entities, page_url, parse_page,
@@ -208,6 +208,20 @@ fn paged_masters_are_the_333networks_ones() {
         assert!(has_paged_master(catalog::game(id).unwrap()), "{id}");
     }
     assert!(!has_paged_master(catalog::game("q3").unwrap()));
+}
+
+#[test]
+fn allied_assault_family_uses_only_the_333networks_master() {
+    for id in ["mohaa", "mohaas", "mohaab"] {
+        let game = catalog::game(id).unwrap();
+        let [Master::Networks333 { gamename, api }] = game.masters.as_slice() else {
+            panic!("{id} must use 333networks as its only master");
+        };
+        assert_eq!(
+            page_url(api, gamename, 1),
+            format!("https://master.333networks.com/json/{id}?r=100&p=1&s=numplayers&o=d"),
+        );
+    }
 }
 
 #[test]

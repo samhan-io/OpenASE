@@ -1304,12 +1304,6 @@
       {
         "kind": "networks333",
         "gamename": "mohaa"
-      },
-      {
-        "kind": "gamespy",
-        "address": "master.openspy.net:28900",
-        "gamename": "mohaa",
-        "key": "M5Fdwc"
       }
     ],
     "game_type_key": "gametype",
@@ -1345,12 +1339,6 @@
       {
         "kind": "networks333",
         "gamename": "mohaas"
-      },
-      {
-        "kind": "gamespy",
-        "address": "master.openspy.net:28900",
-        "gamename": "mohaas",
-        "key": "h2P1c9"
       }
     ],
     "game_type_key": "gametype",
@@ -1379,12 +1367,6 @@
       {
         "kind": "networks333",
         "gamename": "mohaab"
-      },
-      {
-        "kind": "gamespy",
-        "address": "master.openspy.net:28900",
-        "gamename": "mohaab",
-        "key": "y32FDc"
       }
     ],
     "game_type_key": "gametype",
