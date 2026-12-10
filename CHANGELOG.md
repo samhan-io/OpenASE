@@ -3,7 +3,7 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/tsautier/OpenASE/releases).
 
-## Unreleased
+## 0.9.8 — 2026-12-10
 
 - Discover servers for Star Trek: Elite Force II and Descent 3. Descent 3 uses
   the community list used by its open-source client and queries the game ports
