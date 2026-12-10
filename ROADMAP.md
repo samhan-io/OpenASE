@@ -123,7 +123,8 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 - [x] No One Lives Forever, No One Lives Forever 2 (and demo)
 - [ ] Aliens vs. Predator 2 (and demo), Blood 2, Shogo, KISS: Psycho Circus
 - [x] Heretic 2, Gore, Drakan, Turok 2
-- [ ] Daikatana, Sin, Descent 3
+- [x] Daikatana and SiN (Maraakate's GameSpy master)
+- [ ] Descent 3
 - [x] Global Operations
 - [ ] Giants: Citizen Kabuto, Battlezone II, Codename Eagle, Codename: Outbreak
 - [x] Vietcong

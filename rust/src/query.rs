@@ -339,6 +339,10 @@ fn status_once(
                 ));
             }
             let mut server = gamespy::server_from_status(&game.id, host, port, pairs);
+            // Some games, including Bridge Commander, report the mode in a different rule.
+            if let Some(value) = server.rules.get(&game.game_type_key) {
+                server.game_type.clone_from(value);
+            }
             server.mod_name = String::new();
             Ok((server, rtt))
         }

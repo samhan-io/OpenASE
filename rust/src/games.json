@@ -130,7 +130,11 @@
       { "name": "PunkBuster", "key": "sv_punkbuster", "options": [ { "label": "On", "values": ["1"] }, { "label": "Off", "values": ["0"] } ] },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\ETLegacy", "value": "InstallPath", "exe": "etl.exe" },
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Activision\\Wolfenstein - Enemy Territory", "value": "InstallPath", "exe": "ET.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Wolfenstein Enemy Territory\\et.exe" }
+    ],
     "exe_names": ["ET.exe", "etl.exe", "etl_x64.exe", "etl", "etl.x86_64", "etl.aarch64", "et.x86"],
     "join": "[+set fs_game {mod} ][+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -273,7 +277,10 @@
       { "name": "Pure", "key": "sv_pure", "options": [ { "label": "Yes", "values": ["1"] }, { "label": "No", "values": ["0"] } ] },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1428935917", "value": "path", "exe": "GameData\\jk2mp.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Jedi Outcast\\GameData\\jk2mp.exe" }
+    ],
     "exe_names": ["jk2mvmp.exe", "jk2mvmp", "jk2mp.exe"],
     "join": "[+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -307,7 +314,10 @@
       { "name": "Pure", "key": "sv_pure", "options": [ { "label": "Yes", "values": ["1"] }, { "label": "No", "values": ["0"] } ] },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1428935726", "value": "path", "exe": "GameData\\jamp.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Jedi Academy\\GameData\\jamp.exe" }
+    ],
     "exe_names": ["openjk.x86_64.exe", "openjk.x86.exe", "openjk.x86_64", "openjk.i386", "openjk.arm64", "jamp.exe"],
     "join": "[+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -340,7 +350,9 @@
       { "name": "Pure", "key": "sv_pure", "options": [ { "label": "Yes", "values": ["1"] }, { "label": "No", "values": ["0"] } ] },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Return to Castle Wolfenstein\\WolfMP.exe" }
+    ],
     "exe_names": ["iowolfmp.x86_64.exe", "iowolfmp.x86.exe", "WolfMP.exe", "iowolfmp.x86_64", "iowolfmp.x86", "iowolfmp"],
     "join": "[+set fs_game {mod} ][+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -789,7 +801,11 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "DeathMatch", "name": "Deathmatch" },
+      { "value": "Team Game", "name": "Team Game" },
+      { "value": "RealCTF", "name": "RealCTF" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -826,7 +842,10 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "MTLDeathMatch", "name": "MTL Deathmatch" },
+      { "value": "MTLTeam", "name": "MTL Team" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -881,7 +900,10 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207660013", "value": "path", "exe": "System\\Rune.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Rune Classic\\System\\Rune.exe" }
+    ],
     "exe_names": [
       "Rune.exe",
       "rune.exe"
@@ -903,7 +925,10 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "giMPArena", "name": "Arena" },
+      { "value": "giMPBattle", "name": "Battle" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -911,7 +936,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1584652180", "value": "path", "exe": "System\\WoT.exe" }
+    ],
     "exe_names": [
       "WoT.exe",
       "wot.exe"
@@ -933,7 +960,9 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "arenaMode", "name": "Arena" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -941,7 +970,10 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207658792", "value": "path", "exe": "System\\MobileForces.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Mobile Forces\\System\\MobileForces.exe" }
+    ],
     "exe_names": [
       "MobileForces.exe",
       "mobileforces.exe"
@@ -962,7 +994,9 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Cooperative", "name": "Cooperative" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -970,11 +1004,14 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207658876", "value": "path", "exe": "Bin\\SeriousSam.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Serious Sam Classic The First Encounter\\Bin\\SeriousSam.exe" }
+    ],
     "exe_names": [
       "SeriousSam.exe"
     ],
-    "join": "+connect {address}"
+    "join": "+connect {address} +quickjoin[ +password \"{password}\"]"
   },
   {
     "id": "sstse",
@@ -996,7 +1033,12 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Cooperative", "name": "Cooperative" },
+      { "value": "Fragmatch", "name": "Fragmatch" },
+      { "value": "Scorematch", "name": "Scorematch" },
+      { "value": "Survival co-op", "name": "Survival Co-op" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1004,11 +1046,14 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207658877", "value": "path", "exe": "Bin\\SeriousSam.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Serious Sam Classic The Second Encounter\\Bin\\SeriousSam.exe" }
+    ],
     "exe_names": [
       "SeriousSam.exe"
     ],
-    "join": "+connect {address}"
+    "join": "+connect {address} +quickjoin[ +password \"{password}\"]"
   },
   {
     "id": "nolf",
@@ -1026,7 +1071,10 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "deathmatch", "name": "Deathmatch" },
+      { "value": "H.A.R.M. vs. UNITY", "name": "H.A.R.M. vs. UNITY" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1034,7 +1082,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Monolith Productions\\No One Lives Forever\\1.0", "value": "WorkingDirectory", "exe": "NOLF.exe" }
+    ],
     "exe_names": [
       "Nolf.exe",
       "nolf.exe"
@@ -1057,7 +1107,11 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "DeathMatch", "name": "Deathmatch" },
+      { "value": "DoomsDay", "name": "Doomsday" },
+      { "value": "Cooperative", "name": "Cooperative" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1065,7 +1119,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Monolith Productions\\No One Lives Forever 2\\1.0", "value": "InstallDir", "exe": "NOLF2.exe" }
+    ],
     "exe_names": [
       "NOLF2.exe",
       "nolf2.exe"
@@ -1092,7 +1148,9 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "deathmatch", "name": "Deathmatch" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1100,7 +1158,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Raven\\Heretic II", "value": "PATH", "exe": "Heretic2.exe" }
+    ],
     "exe_names": [
       "Heretic2.exe",
       "heretic2.exe"
@@ -1123,7 +1183,9 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "DM", "name": "Deathmatch" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1152,7 +1214,9 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Ground Match", "name": "Ground Match" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1160,7 +1224,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Psygnosis\\Drakan", "value": "Installation", "exe": "Drakan.exe" }
+    ],
     "exe_names": [
       "Drakan.exe",
       "drakan.exe"
@@ -1181,7 +1247,11 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Rok Match", "name": "Rok Match" },
+      { "value": "Team Arena", "name": "Team Arena" },
+      { "value": "Team Rok Match", "name": "Team Rok Match" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1216,7 +1286,9 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "globalops", "name": "Global Operations" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1247,7 +1319,10 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "COOP", "name": "Cooperative" },
+      { "value": "DM", "name": "Deathmatch" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1255,7 +1330,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Pterodon\\Vietcong", "value": "InstallDir", "exe": "vietcong.exe" }
+    ],
     "exe_names": [
       "vietcong.exe",
       "Vietcong.exe"
@@ -1277,8 +1354,11 @@
         "key": "Nm3aZ9"
       }
     ],
-    "game_type_key": "gametype",
-    "game_types": [],
+    "game_type_key": "mapname",
+    "game_types": [
+      { "value": "DM", "name": "Deathmatch" },
+      { "value": "SBA", "name": "Starbase Attack/Defend" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1286,7 +1366,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1478736295", "value": "path", "exe": "stbc.exe" }
+    ],
     "exe_names": [
       "stbc.exe",
       "STBC.exe"
@@ -1307,7 +1389,16 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Free-For-All", "name": "Free-for-All" },
+      { "value": "Team-Match", "name": "Team Deathmatch" },
+      { "value": "Round-Based-Match", "name": "Round-Based Match" },
+      { "value": "Objective-Match", "name": "Objective Match" },
+      { "value": "Freeze-Tag", "name": "Freeze Tag" },
+      { "value": "Freeze-Tag-Objective", "name": "Freeze Tag Objective" },
+      { "value": "Ticket-Match", "name": "Ticket Match" },
+      { "value": "Tag-Team", "name": "Tag Team" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1342,7 +1433,18 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Free-For-All", "name": "Free-for-All" },
+      { "value": "Team-Match", "name": "Team Deathmatch" },
+      { "value": "Round-Based-Match", "name": "Round-Based Match" },
+      { "value": "Objective-Match", "name": "Objective Match" },
+      { "value": "Freeze-Tag", "name": "Freeze Tag" },
+      { "value": "Capture-The-Flag", "name": "Capture the Flag" },
+      { "value": "Freeze-Tag-Demolition", "name": "Freeze Tag Demolition" },
+      { "value": "Freeze-Tag-Objective", "name": "Freeze Tag Objective" },
+      { "value": "Tug-of-War", "name": "Tug of War" },
+      { "value": "Liberation", "name": "Liberation" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1350,8 +1452,11 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207659126", "value": "path", "exe": "moh_spearhead.exe" }
+    ],
     "exe_names": [
+      "moh_spearhead.exe",
       "mohaas.exe"
     ],
     "join": "+connect {address}"
@@ -1370,7 +1475,17 @@
       }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Free-For-All", "name": "Free-for-All" },
+      { "value": "Team-Match", "name": "Team Deathmatch" },
+      { "value": "Round-Based-Match", "name": "Round-Based Match" },
+      { "value": "Objective-Match", "name": "Objective Match" },
+      { "value": "Freeze-Tag", "name": "Freeze Tag" },
+      { "value": "Freeze-Tag-CTF", "name": "Freeze Tag CTF" },
+      { "value": "Tug-of-War", "name": "Tug of War" },
+      { "value": "Liberation", "name": "Liberation" },
+      { "value": "Cooperative", "name": "Cooperative" }
+    ],
     "filters": [
       {
         "name": "Maps",
@@ -1378,8 +1493,11 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207659126", "value": "path", "exe": "moh_breakthrough.exe" }
+    ],
     "exe_names": [
+      "moh_breakthrough.exe",
       "mohaab.exe"
     ],
     "join": "+connect {address}"
@@ -1449,7 +1567,9 @@
       { "name": "Mods", "key": "*gamedir", "dynamic": true },
       { "name": "Maps", "key": "map", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_CURRENT_USER\\Software\\nQuake", "value": "Install_Dir", "exe": "ezquake.exe" }
+    ],
     "exe_names": ["ezquake-gl.exe", "ezquake.exe", "fteqw-gl.exe", "fteqw.exe", "ezquake-linux-x86_64", "ezquake-linux-aarch64", "ezquake", "ezquake-macos", "fteqw"],
     "join": "[+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -1508,6 +1628,44 @@
     ],
     "exe_names": ["kingpin.exe", "openkp.exe", "kingpin", "openkp"],
     "join": "[+set game {mod} ][+set name \"{name}\" ][+set password \"{password}\" ]+connect {address}"
+  },
+  {
+    "id": "daikatana",
+    "name": "Daikatana",
+    "short": "DK",
+    "color": "#76543c",
+    "protocol": "gamespy",
+    "default_port": 27982,
+    "masters": [
+      { "kind": "gamespy", "address": "master.maraakate.org:28900", "gamename": "daikatana", "key": "fl8aY7" }
+    ],
+    "game_type_key": "gametype",
+    "game_types": [
+      { "value": "DM", "name": "Deathmatch" },
+      { "value": "COOP", "name": "Co-op" },
+      { "value": "CTF", "name": "Capture the Flag" }
+    ],
+    "filters": [
+      { "name": "Maps", "key": "mapname", "dynamic": true }
+    ],
+    "exe_names": ["daikatana.exe", "daikatana"],
+    "join": "+connect {address}"
+  },
+  {
+    "id": "sin",
+    "name": "SiN",
+    "short": "SiN",
+    "color": "#6e563c",
+    "protocol": "gamespy",
+    "default_port": 22449,
+    "masters": [
+      { "kind": "gamespy", "address": "master.maraakate.org:28900", "gamename": "sin", "key": "Ij1uAB" }
+    ],
+    "filters": [
+      { "name": "Maps", "key": "mapname", "dynamic": true }
+    ],
+    "exe_names": ["sin.exe", "sin"],
+    "join": "+connect {address}"
   },
   {
     "id": "ut2004",
@@ -1592,7 +1750,10 @@
       { "kind": "mta", "url": "https://master.multitheftauto.com/ase/mta/" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "Gang War", "name": "Gang War" },
+      { "value": "RolePlay", "name": "Roleplay" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
@@ -1600,7 +1761,9 @@
       { "name": "Version", "key": "version", "dynamic": true },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Multi Theft Auto: San Andreas All\\1.6", "value": "Last Install Location", "exe": "Multi Theft Auto.exe" }
+    ],
     "exe_names": ["Multi Theft Auto.exe"],
     "join": "mtasa://{address}"
   },
@@ -1674,7 +1837,13 @@
       { "kind": "gamespy_sb", "address": "s1.master.hosthpc.com:28910", "gamename": "halor", "key": "e4Rd9J" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "CTF", "name": "Capture the Flag" },
+      { "value": "King", "name": "King of the Hill" },
+      { "value": "Slayer", "name": "Slayer" },
+      { "value": "Oddball", "name": "Oddball" },
+      { "value": "Race", "name": "Race" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
@@ -1698,7 +1867,13 @@
       { "kind": "gamespy_sb", "address": "s1.master.hosthpc.com:28910", "gamename": "halom", "key": "e4Rd9J" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "CTF", "name": "Capture the Flag" },
+      { "value": "King", "name": "King of the Hill" },
+      { "value": "Slayer", "name": "Slayer" },
+      { "value": "Oddball", "name": "Oddball" },
+      { "value": "Race", "name": "Race" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
@@ -1724,14 +1899,20 @@
       { "kind": "gamespy_sb", "address": "swat4.master.openspy.net:28910", "gamename": "swat4", "key": "tG3j8c" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "CO-OP", "name": "Cooperative" },
+      { "value": "Barricaded Suspects", "name": "Barricaded Suspects" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
       { "name": "Version", "key": "gamever", "dynamic": true},
       { "name": "Maps", "key": "mapname", "dynamic": true}
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1409964317", "value": "path", "exe": "Content\\System\\Swat4.exe" },
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1409964317", "value": "path", "exe": "ContentExpansion\\System\\Swat4X.exe" }
+    ],
     "exe_names": ["Swat4X.exe", "Swat4.exe"],
     "ping_request": "\\status\\",
     "join": "{address}[?Name={name}][?Password={password}]"
@@ -1748,7 +1929,12 @@
       { "kind": "gamespy_sb", "address": "tribesv.master.openspy.net:28910", "gamename": "tribesv", "key": "y3D28k" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "CTF", "name": "Capture the Flag" },
+      { "value": "Arena", "name": "Arena" },
+      { "value": "Rabbit", "name": "Rabbit" },
+      { "value": "Race", "name": "Race" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
@@ -1769,13 +1955,19 @@
       { "kind": "gamespy_sb", "address": "fear.master.openspy.net:28910", "gamename": "fear", "key": "n3V8cj" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "CaptureHold", "name": "Capture and Hold" },
+      { "value": "DeathMatch", "name": "Deathmatch" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
       { "name": "Maps", "key": "mapname", "dynamic": true}
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1423058413", "value": "path", "exe": "FEARMP.exe" },
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1423058413", "value": "path", "exe": "FEAR.exe" }
+    ],
     "exe_names": ["FEARMP.exe", "FEAR.exe"],
     "join": "+join {address}"
   },
@@ -1790,13 +1982,18 @@
       { "kind": "gamespy_sb", "address": "swbfrontpc.master.openspy.net:28910", "gamename": "swbfrontpc", "key": "y3Hd2d" }
     ],
     "game_type_key": "gametype",
-    "game_types": [],
+    "game_types": [
+      { "value": "metagamegcw", "name": "Galactic Conquest (Galactic Civil War)" }
+    ],
     "mod_key": "",
     "base_mod": "",
     "filters": [
       { "name": "Maps", "key": "mapname", "dynamic": true}
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1668107107", "value": "path", "exe": "GameData\\Battlefront.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Star Wars Battlefront (Classic 2004)\\GameData\\battlefront.exe" }
+    ],
     "exe_names": ["Battlefront.exe"],
     "join": "/win /connect {address}"
   },

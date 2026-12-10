@@ -1,6 +1,7 @@
 //! Offline tests for the catalog, GameSpy, A2S, Steam, launch and ping stats.
 
 use std::collections::{BTreeMap, HashMap};
+use std::net::UdpSocket;
 use std::time::Duration;
 
 use openase::a2s::{parse_info, parse_players, parse_rules, reassemble_goldsrc};
@@ -9,7 +10,7 @@ use openase::gamespy::{gsseckey, parse_kv, parse_master_list, server_from_status
 use openase::launch::{expand_template, join_args, split_args};
 use openase::model::Server;
 use openase::quake3::{OUT_OF_BAND_PREFIX, Quake3Player, Quake3Server, parse_getservers_response};
-use openase::query::{apply_ping_stats, from_quake3};
+use openase::query::{QueryOptions, apply_ping_stats, from_quake3, query_server};
 use openase::settings::{GameSettings, ServerRef, Settings};
 use openase::steam::parse_server_list;
 
@@ -69,6 +70,8 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "qw",
             "q2",
             "kingpin",
+            "daikatana",
+            "sin",
             "ut2004",
             "ut2003",
             "mta",
@@ -266,6 +269,38 @@ fn gamespy_status_builds_server_and_players() {
     assert!(!server.rules.contains_key("player_0"));
 }
 
+#[test]
+fn bridge_commander_reads_game_type_from_mapname() {
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    socket
+        .set_read_timeout(Some(Duration::from_secs(2)))
+        .unwrap();
+    let port = socket.local_addr().unwrap().port();
+    let responder = std::thread::spawn(move || {
+        let (_, client) = socket.recv_from(&mut [0; 128]).unwrap();
+        socket
+            .send_to(
+                br"\hostname\Bridge Commander\mapname\SBA\system\Vesuvi\final\",
+                client,
+            )
+            .unwrap();
+    });
+    let game = game("bcommander").unwrap();
+    let options = QueryOptions {
+        timeout: Duration::from_secs(2),
+        pings: 1,
+        retries: 0,
+    };
+    let server = query_server(game, "127.0.0.1", port, &options);
+    responder.join().unwrap();
+    assert!(server.online, "{:?}", server.error);
+    assert_eq!(server.game_type, "SBA");
+    assert_eq!(
+        game.game_type_name(&server.game_type),
+        "Starbase Attack/Defend"
+    );
+}
+
 // --- A2S ---
 
 #[test]
@@ -354,6 +389,29 @@ fn steam_server_list_json_is_parsed() {
 }
 
 // --- launch ---
+
+#[test]
+fn serious_sam_uses_quick_join_and_optional_password() {
+    for id in ["sstfe", "sstse"] {
+        let game = game(id).unwrap();
+        let server = Server::new(id, "127.0.0.1", 25600);
+        let settings = GameSettings::default();
+        assert_eq!(
+            join_args(game, &settings, &server, ""),
+            ["+connect", "127.0.0.1:25600", "+quickjoin"],
+        );
+        assert_eq!(
+            join_args(game, &settings, &server, "two words"),
+            [
+                "+connect",
+                "127.0.0.1:25600",
+                "+quickjoin",
+                "+password",
+                "two words"
+            ],
+        );
+    }
+}
 
 #[test]
 fn template_drops_groups_with_empty_values() {

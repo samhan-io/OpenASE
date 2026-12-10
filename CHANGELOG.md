@@ -3,6 +3,19 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/tsautier/OpenASE/releases).
 
+## 0.9.7 — 2026-12-10
+
+- Discover servers for Daikatana and SiN through Maraakate's GameSpy master.
+- Use `master.333networks.com` as the sole server list source for Medal of Honor:
+  Allied Assault, Spearhead, and Breakthrough. Auto-Search recognizes the original
+  Windows executables for the two expansions.
+- Show readable names for reported multiplayer modes across 25 games. Bridge
+  Commander now reads the mode from the rule its servers use.
+- Detect more Windows installations through the registry, including GOG, Steam,
+  and original installer entries.
+- Use the direct join option for Serious Sam: The First Encounter and The Second
+  Encounter, with support for server passwords.
+
 ## 0.9.6 — 2026-11-11
 
 A lighter client for the 17 games listed by 333networks, after feedback from its admins.
