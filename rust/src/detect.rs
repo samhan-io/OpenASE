@@ -9,10 +9,22 @@ use crate::catalog::Game;
 /// Return the first executable found through the game's registry entries.
 pub fn detect_from_registry(game: &Game) -> Option<PathBuf> {
     game.registry.iter().find_map(|entry| {
-        let folder = registry_value(&entry.key, &entry.value)?;
-        let candidate = PathBuf::from(folder.trim().trim_matches('"')).join(&entry.exe);
-        candidate.is_file().then_some(candidate)
+        let value = registry_value(&entry.key, &entry.value)?;
+        registered_executable(&value, &entry.exe)
     })
+}
+
+fn registered_executable(value: &str, relative_exe: &str) -> Option<PathBuf> {
+    let path = PathBuf::from(value.trim().trim_matches('"'));
+    if path.as_os_str().is_empty() {
+        return None;
+    }
+    let candidate = if relative_exe.is_empty() {
+        path
+    } else {
+        path.join(relative_exe)
+    };
+    candidate.is_file().then_some(candidate)
 }
 
 #[cfg(windows)]
@@ -165,5 +177,28 @@ fn names_match(a: &str, b: &str) -> bool {
         a.eq_ignore_ascii_case(b)
     } else {
         a == b
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::registered_executable;
+
+    #[test]
+    fn resolves_install_folder_and_quoted_executable() {
+        let folder = tempfile::tempdir().unwrap();
+        let game_dir = folder.path().join("Game Folder");
+        std::fs::create_dir(&game_dir).unwrap();
+        let exe = game_dir.join("Game.exe");
+        std::fs::File::create(&exe).unwrap();
+        let quoted_exe = format!(" \"{}\" ", exe.display());
+
+        assert_eq!(registered_executable(&quoted_exe, ""), Some(exe.clone()));
+        assert_eq!(
+            registered_executable(game_dir.to_str().unwrap(), "Game.exe"),
+            Some(exe)
+        );
+        assert_eq!(registered_executable(game_dir.to_str().unwrap(), ""), None);
+        assert_eq!(registered_executable("\"\"", "Game.exe"), None);
     }
 }

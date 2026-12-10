@@ -110,7 +110,7 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 - [x] Wolfenstein: Enemy Territory (and the ET test release)
 - [x] Jedi Knight II, Jedi Academy
 - [x] ST: Elite Force
-- [ ] Star Trek: Elite Force 2 (no master answers)
+- [x] Star Trek: Elite Force II (HaZardModding and SFU masters)
 - [x] Soldier of Fortune 2 (and SoF2 MP Test)
 - [x] Medal Of Honor (Allied Assault), Spearhead, Breakthrough (and demos)
 - [x] Unreal Tournament
@@ -124,7 +124,6 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 - [ ] Aliens vs. Predator 2 (and demo), Blood 2, Shogo, KISS: Psycho Circus
 - [x] Heretic 2, Gore, Drakan, Turok 2
 - [x] Daikatana and SiN (Maraakate's GameSpy master)
-- [ ] Descent 3
 - [x] Global Operations
 - [ ] Giants: Citizen Kabuto, Battlezone II, Codename Eagle, Codename: Outbreak
 - [x] Vietcong
@@ -140,6 +139,10 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 - [ ] Counter-Strike, Day of Defeat and Half-Life retail (non-Steam), Gunman Chronicles
 - [x] Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch
 - [ ] Other Source mods
+
+### Descent 3 native direct IP
+
+- [x] Descent 3 (the official client's direct-IP list and native UDP status)
 
 ### Quake 1 and 2 family (small variants of the Quake protocol)
 

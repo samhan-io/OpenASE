@@ -36,6 +36,8 @@ pub enum Protocol {
     Ravenshield,
     /// Red Storm binary status query (Ghost Recon, The Sum of All Fears).
     Ghostrecon,
+    /// Descent 3 native direct-IP UDP status query.
+    Descent3,
 }
 
 /// Where a game's server list comes from.
@@ -81,7 +83,7 @@ pub enum Master {
     },
     /// Starsiege: Tribes UDP master (port 28000).
     Tribes { address: String },
-    /// Plain-text HTTP list, one `ip:port` per line (TribesNext master).
+    /// Plain-text HTTP list, one `ip:port` per line (TribesNext, Descent 3).
     HttpList { url: String },
     /// id Tech 4 master (`getServers`); `version` is the protocol as
     /// `major.minor` (`1.0` for Doom 3, `2.0` for Quake 4).
@@ -139,9 +141,11 @@ pub struct FilterGroup {
 pub struct RegistryEntry {
     /// Full key path, starting with `HKEY_LOCAL_MACHINE` or `HKEY_CURRENT_USER`.
     pub key: String,
-    /// Value name holding the install folder.
+    /// Value name holding the install folder or the executable path.
     pub value: String,
-    /// Executable path relative to that folder.
+    /// Executable path relative to the install folder. Omit when the value
+    /// already holds the full executable path.
+    #[serde(default)]
     pub exe: String,
 }
 

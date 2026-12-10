@@ -9,8 +9,8 @@ use crate::catalog::{Game, Master, Protocol};
 use crate::model::{Listed, Player, Server, parse_count};
 use crate::quake3::{Quake3Client, Quake3Server, millis, parse_address};
 use crate::{
-    a2s, ase, doom3, gamespy, gamespy_sb, gamespy2, ghostrecon, location, networks333, quake2,
-    ravenshield, savage, steam, tribes, unreal2,
+    a2s, ase, descent3, doom3, gamespy, gamespy_sb, gamespy2, ghostrecon, location, networks333,
+    quake2, ravenshield, savage, steam, tribes, unreal2,
 };
 
 /// Network settings for queries (ASE's Options > Network).
@@ -354,6 +354,7 @@ fn status_once(
         Protocol::Savage => savage::status(&game.id, host, port, timeout),
         Protocol::Ravenshield => ravenshield::status(&game.id, host, port, timeout),
         Protocol::Ghostrecon => ghostrecon::status(&game.id, host, port, timeout),
+        Protocol::Descent3 => descent3::status(game, host, port, timeout),
         Protocol::Gamespy2 | Protocol::Gamespy3 => {
             let (response, rtt) = if game.protocol == Protocol::Gamespy2 {
                 gamespy2::query_v2(host, port, timeout)?
@@ -404,6 +405,7 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
         Protocol::Tribes2 => tribes::t2_ping(host, port, timeout),
         Protocol::Ravenshield => ravenshield::ping(host, port, timeout),
         Protocol::Ghostrecon => ghostrecon::ping(host, port, timeout),
+        Protocol::Descent3 => descent3::status(game, host, port, timeout).map(|(_, rtt)| rtt),
     }
 }
 

@@ -32,6 +32,7 @@ Everything lives in `rust/`. The library is in `rust/src`:
 | `query.rs` | Picks the right protocol, fetches master lists, measures Ping, Flux and PL. |
 | `quake3.rs` | Quake 3 family: master `getservers` and server `getstatus`. |
 | `gamespy.rs` | GameSpy master and status queries (Unreal Tournament 99). |
+| `descent3.rs` | Descent 3 status queries on the game port, using the native direct-IP packet. |
 | `tribes.rs`, `doom3.rs`, `savage.rs`, `ravenshield.rs`, `ghostrecon.rs` | Queries and master lists of Tribes and Tribes 2, DOOM 3 and Quake 4, Savage, Raven Shield, Ghost Recon and The Sum of All Fears. |
 | `i18n.rs` | English and French interface texts (`tr`, `fill`). |
 | `a2s.rs` | Valve A2S queries (Counter-Strike 1.6). |
@@ -124,7 +125,7 @@ Here is the Quake 3: Arena entry, shortened (open the file to see all of it):
 | `mod_key` | no | Server rule that holds the mod name (`gamename` for Quake 3, `folder` for CS 1.6). |
 | `base_mod` | no | Mod name of the unmodified game. It is not passed as `fs_game` when joining. |
 | `filters` | no | Checkbox groups in the filter tree. `"dynamic": true` builds the options from values seen on scanned servers. Otherwise list `options`, each with a `label` and the raw `values` it matches (Pure above, or VAC in `cs16`). |
-| `registry` | no | Windows registry places to find the install folder: the full `key`, the `value` name holding the folder, and `exe` relative to that folder. |
+| `registry` | no | Windows registry entries with the full `key`, the `value` name, and `exe` relative to the install folder. Omit `exe` when the value itself contains the full executable path. |
 | `exe_names` | no | Executable names to look for when searching disks (Auto-Search). Include Linux and macOS names. |
 | `query_port_offset` | no | Added to the join port to get the query port. Default `0`. Multi Theft Auto uses `123` and Raven Shield `1000`: the address in the list is the port players join on, the server is queried that much higher. |
 | `ping_request` | no | GameSpy (v1) request used for extra ping samples, `\info\` when empty. Some servers only answer `\status\` (SWAT 4 uses it). |

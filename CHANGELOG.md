@@ -3,6 +3,17 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/tsautier/OpenASE/releases).
 
+## Unreleased
+
+- Discover servers for Star Trek: Elite Force II and Descent 3. Descent 3 uses
+  the community list used by its open-source client and queries the game ports
+  directly for current status.
+- Auto-Search recognizes OpenArena installed through WinGet, legacy Urban Terror,
+  Gore, Global Operations, the original Turok 2 multiplayer client, and Tribes:
+  Vengeance. Registry values can also point straight to an executable.
+- Correct Join arguments for both No One Lives Forever games, Gore, Vietcong,
+  and Tribes: Vengeance.
+
 ## 0.9.7 — 2026-12-10
 
 - Discover servers for Daikatana and SiN through Maraakate's GameSpy master.

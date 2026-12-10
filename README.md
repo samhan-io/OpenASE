@@ -24,6 +24,7 @@ Yahoo program.
 | Star Wars Jedi Knight: Jedi Academy | Quake 3 | master.jkhub.org, master.jk2mv.org |
 | Return to Castle Wolfenstein | Quake 3 | wolfmaster.idsoftware.com |
 | Star Trek: Voyager Elite Force | Quake 3 | master.stvef.org, efmaster.tjps.eu |
+| Star Trek: Elite Force II | Quake 3 | master.hazardmodding.com, ef2master.sfu-server.de |
 | Soldier of Fortune II: Double Helix | Quake 3 | master.1fxmod.org |
 | DOOM 3 | Doom 3 | idnet.ua-corp.com |
 | Quake 4 | Doom 3 | q4master.idsoftware.com |
@@ -32,6 +33,7 @@ Yahoo program.
 | Kingpin | Quake 2 | master.kingpin.info, master4.kingpin.info |
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
+| Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
 | Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
@@ -50,7 +52,7 @@ Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE supports 72 games across 15 query protocols. "OpenSpy" means the OpenSpy master servers
+OpenASE supports 74 games across 16 query protocols. "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears have no master server left: their
 servers work through Add server and LAN broadcast. Rogue Spear, Urban Ops and

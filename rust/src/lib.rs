@@ -6,6 +6,7 @@ pub mod ase_filters;
 pub mod catalog;
 pub mod colors;
 pub mod countries;
+pub mod descent3;
 pub mod detect;
 pub mod doom3;
 pub mod gamespy;

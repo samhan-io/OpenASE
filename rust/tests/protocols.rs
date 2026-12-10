@@ -46,6 +46,7 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "hl2dm",
             "coduo",
             "ef",
+            "ef2",
             "sof2",
             "unreal",
             "deusex",
@@ -72,6 +73,7 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "kingpin",
             "daikatana",
             "sin",
+            "descent3",
             "ut2004",
             "ut2003",
             "mta",
@@ -389,6 +391,63 @@ fn steam_server_list_json_is_parsed() {
 }
 
 // --- launch ---
+
+#[test]
+fn legacy_clients_get_their_join_options_and_game_port() {
+    let settings = GameSettings {
+        player_name: "Player One".into(),
+        ..GameSettings::default()
+    };
+    let mut server = Server::new("", "127.0.0.1", 28001);
+    server.join_port = 28000;
+    for (id, expected) in [
+        (
+            "nolf",
+            &[
+                "+connect",
+                "127.0.0.1:28000",
+                "+NetPlayerName",
+                "Player One",
+            ][..],
+        ),
+        (
+            "nolf2",
+            &[
+                "-GOMULTIJOIN",
+                "1",
+                "+join",
+                "127.0.0.1:28000",
+                "+password",
+                "two words",
+            ],
+        ),
+        (
+            "gore",
+            &["--connect", "127.0.0.1:28000", "--password", "two words"],
+        ),
+        (
+            "vietcong",
+            &[
+                "-ip",
+                "127.0.0.1",
+                "-hostport",
+                "28000",
+                "-password",
+                "two words",
+            ],
+        ),
+        (
+            "tribesv",
+            &["127.0.0.1:28000?Name=Player One?JoinPassword=two words"],
+        ),
+    ] {
+        assert_eq!(
+            join_args(game(id).unwrap(), &settings, &server, "two words"),
+            expected,
+            "{id}"
+        );
+    }
+}
 
 #[test]
 fn serious_sam_uses_quick_join_and_optional_password() {

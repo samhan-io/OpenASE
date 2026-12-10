@@ -64,7 +64,9 @@
       { "name": "Version", "key": "g_modversion", "dynamic": true },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\ioUrbanTerror", "value": "InstallDir", "exe": "ioUrbanTerror.exe" }
+    ],
     "exe_names": ["Quake3-UrT.exe", "Quake3-UrT.x86_64.exe", "Quake3-UrT.x86_64", "Quake3-UrT.aarch64", "Quake3-UrT"],
     "join": "[+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -99,7 +101,10 @@
       { "name": "Mods", "key": "gamename", "dynamic": true },
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_CURRENT_USER\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OpenArena.OpenArena_Microsoft.Winget.Source_8wekyb3d8bbwe", "value": "InstallLocation", "exe": "openarena-0.8.8\\openarena.exe" },
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\OpenArena.OpenArena_Microsoft.Winget.Source_8wekyb3d8bbwe", "value": "InstallLocation", "exe": "openarena-0.8.8\\openarena.exe" }
+    ],
     "exe_names": ["openarena.exe", "openarena.x86_64.exe", "omp-x86_64.exe", "openarena.x86_64", "openarena.ub", "openarena"],
     "join": "[+set fs_game {mod} ][+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
@@ -746,6 +751,26 @@
     "join": "[+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
   {
+    "id": "ef2",
+    "name": "Star Trek: Elite Force II",
+    "short": "EF2",
+    "color": "#3565ad",
+    "protocol": "quake3",
+    "default_port": 29253,
+    "masters": [
+      { "kind": "quake3", "address": "master.hazardmodding.com:29250", "query": "getservers 66 empty full" },
+      { "kind": "quake3", "address": "ef2master.sfu-server.de:29250", "query": "getservers 66 empty full" }
+    ],
+    "filters": [
+      { "name": "Maps", "key": "mapname", "dynamic": true }
+    ],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Activision\\Elite Force II", "value": "InstallPath", "exe": "EF2.exe" }
+    ],
+    "exe_names": ["EF2.exe"],
+    "join": "+connect {address}"
+  },
+  {
     "id": "sof2",
     "name": "Soldier of Fortune II: Double Helix",
     "short": "SoF2",
@@ -1089,7 +1114,7 @@
       "Nolf.exe",
       "nolf.exe"
     ],
-    "join": "+join {address}"
+    "join": "+connect {address}[ +NetPlayerName \"{name}\"]"
   },
   {
     "id": "nolf2",
@@ -1126,7 +1151,7 @@
       "NOLF2.exe",
       "nolf2.exe"
     ],
-    "join": "+join {address}"
+    "join": "-GOMULTIJOIN 1 +join {address}[ +password \"{password}\"]"
   },
   {
     "id": "heretic2",
@@ -1193,12 +1218,14 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_CURRENT_USER\\Software\\4DRulers\\GoreUltimateSoldier", "value": "InstallPath", "exe": "Gore.exe" }
+    ],
     "exe_names": [
       "Gore.exe",
       "gore.exe"
     ],
-    "join": "+connect {address}"
+    "join": "--connect {address}[ --password \"{password}\"]"
   },
   {
     "id": "drakan",
@@ -1259,8 +1286,11 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\Turok2.exe", "value": "Path", "exe": "Turok2MP.exe" }
+    ],
     "exe_names": [
+      "Turok2MP.exe",
       "Turok2.exe",
       "turok2.exe"
     ],
@@ -1296,7 +1326,9 @@
         "dynamic": true
       }
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Crave\\Global Operations", "value": "Install Dir", "exe": "globalops.exe" }
+    ],
     "exe_names": [
       "GlobalOps.exe",
       "globalops.exe"
@@ -1337,7 +1369,7 @@
       "vietcong.exe",
       "Vietcong.exe"
     ],
-    "join": "+connect {address}"
+    "join": "-ip {ip} -hostport {port}[ -password \"{password}\"]"
   },
   {
     "id": "bcommander",
@@ -1668,6 +1700,22 @@
     "join": "+connect {address}"
   },
   {
+    "id": "descent3",
+    "name": "Descent 3",
+    "short": "DS3",
+    "color": "#805437",
+    "protocol": "descent3",
+    "default_port": 2092,
+    "masters": [
+      { "kind": "http_list", "url": "https://api.tsetsefly.de/?format=linebyline&template=simpleServerList&get=gameServerList&filter=gameName%5Bd3%5D%3Bnetwork%5Bdirectip%5D%3B&request=hp" }
+    ],
+    "filters": [
+      { "name": "Maps", "key": "mapname", "dynamic": true }
+    ],
+    "exe_names": ["Descent3.exe", "Descent3", "descent3"],
+    "join": "-directip {address}"
+  },
+  {
     "id": "ut2004",
     "name": "Unreal Tournament 2004",
     "short": "UT2K4",
@@ -1940,9 +1988,11 @@
     "filters": [
       { "name": "Maps", "key": "mapname", "dynamic": true}
     ],
-    "registry": [],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\VUGames\\Tribes Vengeance", "value": "ExePath" }
+    ],
     "exe_names": ["TV_CD_DVD.exe"],
-    "join": "{address}[?Name={name}][?Password={password}]"
+    "join": "\"{address}[?Name={name}][?JoinPassword={password}]\""
   },
   {
     "id": "fear",
