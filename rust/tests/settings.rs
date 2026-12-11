@@ -131,7 +131,7 @@ fn import_export_normalizes_the_toolbar() {
 }
 
 #[test]
-fn ase_filter_import_inherits_rules_and_survives_profile_export() {
+fn filter_file_import_inherits_rules_and_survives_profile_export() {
     use openase::model::Server;
     use openase::rules::{LegacyImport, import_legacy_filters};
 

@@ -1,4 +1,4 @@
-//! Parser for the original ASE `filters.txt` navigation tree.
+//! Parser and evaluator for text filter definitions.
 
 use std::collections::{BTreeMap, HashSet};
 use std::io;
@@ -33,7 +33,7 @@ pub const NON_GAME_ROOTS: [&str; 5] = [
     "Favorites",
 ];
 
-/// One top-level game entry parsed from ASE filters.
+/// One top-level game entry parsed from the filter file.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct GameDefinition {
     pub name: String,
@@ -59,7 +59,7 @@ fn is_skipped(line: &str) -> bool {
         || line.chars().next().is_some_and(|c| c.is_ascii_digit())
 }
 
-/// Return display paths from ASE `filters.txt` content, in first-seen order.
+/// Return display paths from `filters.txt` content, in first-seen order.
 pub fn parse_filter_paths_str(content: &str) -> Vec<String> {
     let mut paths = Vec::new();
     let mut seen = HashSet::new();
@@ -74,7 +74,7 @@ pub fn parse_filter_paths_str(content: &str) -> Vec<String> {
     paths
 }
 
-/// Return display paths from an ASE `filters.txt` file.
+/// Return display paths from a `filters.txt` file.
 pub fn parse_filter_paths(path: &Path) -> io::Result<Vec<String>> {
     Ok(parse_filter_paths_str(&read_latin1(path)?))
 }
@@ -119,7 +119,7 @@ pub fn parse_game_definitions_str(content: &str) -> BTreeMap<String, GameDefinit
     games
 }
 
-/// Parse top-level games and their filter subpaths from an ASE `filters.txt` file.
+/// Parse top-level games and their filter subpaths from a `filters.txt` file.
 pub fn parse_game_definitions(path: &Path) -> io::Result<BTreeMap<String, GameDefinition>> {
     Ok(parse_game_definitions_str(&read_latin1(path)?))
 }
@@ -137,14 +137,14 @@ pub fn find_filters_file(start: &Path) -> Option<PathBuf> {
     find_in_ancestors(start, "filters.txt")
 }
 
-/// One complete ASE filter block. An unsupported instruction invalidates the block.
+/// One complete filter block. An unsupported instruction invalidates the block.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LegacySection {
     pub path: String,
     pub program: Option<LegacyProgram>,
 }
 
-/// Numbered ASE instructions in execution order; jumps refer to source labels.
+/// Numbered filter instructions in execution order; jumps refer to source labels.
 #[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct LegacyProgram {
     instructions: Vec<Instruction>,
@@ -276,7 +276,7 @@ impl Condition {
     }
 }
 
-/// ASE patterns match the whole field; '*' matches a run, '?' one character.
+/// Wildcard patterns match the whole field; '*' matches a run, '?' one character.
 fn glob_matches(pattern: &str, value: &str, ignore_case: bool) -> bool {
     let equal = |a: char, b: char| a == b || (ignore_case && a.eq_ignore_ascii_case(&b));
     if !pattern.contains(['*', '?']) {
@@ -364,7 +364,7 @@ fn parse_instruction(line: &str) -> Option<Instruction> {
     })
 }
 
-/// Parse blank-line-separated ASE sections; metadata is never executed.
+/// Parse blank-line-separated filter sections; metadata is never executed.
 /// Source labels define execution order. Unsupported syntax skips the entire section.
 pub fn parse_legacy_sections(content: &str) -> Vec<LegacySection> {
     let mut sections = Vec::new();

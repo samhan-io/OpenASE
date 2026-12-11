@@ -99,7 +99,7 @@ Each game gets, in order:
 3. **Join and Auto-Search** (install folder detection, command line).
 
 Games are grouped by query protocol. `[x]` means OpenASE can query servers
-for the game. The **ASE catalog** holds the remaining entries whose protocols
+for the game. The **Legacy games** section contains entries whose protocols
 still need verification, including demos and older editions.
 
 ### Already supported protocols: Quake 3, GameSpy v1, Valve A2S

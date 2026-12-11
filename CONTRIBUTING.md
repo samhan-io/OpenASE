@@ -48,8 +48,8 @@ Everything lives in `rust/`. The library is in `rust/src`:
 | `countries.rs` | ISO country code to name table. |
 | `settings.rs` | User settings, favorites and friends, stored as JSON. |
 | `update.rs` | Update check against GitHub Releases. |
-| `ase_filters.rs` | Parser and evaluator for locally imported ASE filter rules. |
-| `ase_games.json` | Legacy catalog entries with factual metadata and, where verified, a query protocol. |
+| `ase_filters.rs` | Parser and evaluator for user-provided filter definitions. |
+| `legacy_games.json` | Legacy game metadata and verified query protocols. |
 | `gui/` | The egui interface (`mod.rs`, `dialogs.rs`, `extra.rs`, `icons.rs`). |
 
 Other folders: `rust/tests` (offline tests), `rust/examples` (command-line
@@ -196,8 +196,8 @@ shows up in the filter tree, and try a join if you have the game installed.
 Offline tests live in `rust/tests/protocols.rs`. When you add a game:
 
 - add its id to the list in `catalog_has_every_game_with_masters_and_join_template`
-  for `games.json` entries. The separate ASE catalog test checks the size and
-  compatibility defaults of `ase_games.json`;
+  for `games.json` entries. The legacy catalog test checks the size and
+  compatibility defaults of `legacy_games.json`;
 - if you added game types, add an assertion to `game_type_names_are_mapped`;
 - if you added or changed a protocol parser, add a test with a captured packet.
 

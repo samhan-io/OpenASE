@@ -84,7 +84,7 @@ pub struct CustomFilter {
     /// Row highlight color (`#rrggbb`) when used as a color filter.
     #[serde(default)]
     pub color: Option<String>,
-    /// Ordered ASE rules for this path and its parent filters.
+    /// Ordered filter rules for this path and its parent filters.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub legacy: Option<LegacyFilter>,
 }
@@ -116,8 +116,8 @@ pub struct LegacyImport {
     pub skipped: usize,
 }
 
-/// Add compatible ASE filters to the current profile. A catalog game replaces
-/// the original top-level game selection, and subfilters inherit their parents.
+/// Add compatible file filters to the current profile. A catalog game replaces
+/// the top-level game selection in the file, and subfilters inherit their parents.
 pub fn import_legacy_filters(content: &str, filters: &mut Vec<CustomFilter>) -> LegacyImport {
     let sections = parse_legacy_sections(content);
     let mut programs = HashMap::new();

@@ -123,7 +123,7 @@ fn catalog_has_every_game_with_masters_and_join_template() {
 }
 
 #[test]
-fn ase_catalog_preserves_editions_and_does_not_assume_query_support() {
+fn legacy_catalog_preserves_editions_and_does_not_assume_query_support() {
     use std::collections::HashSet;
 
     let imported: Vec<_> = games()
@@ -166,7 +166,7 @@ fn ase_catalog_preserves_editions_and_does_not_assume_query_support() {
 }
 
 #[test]
-fn imported_ase_protocols_query_the_game_port_plus_123() {
+fn legacy_games_using_the_ase_protocol_query_the_game_port_plus_123() {
     for (id, tag) in [
         ("ase-far-cry", "farcry"),
         ("ase-devastation", "devastation"),

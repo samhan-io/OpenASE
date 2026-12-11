@@ -1,17 +1,17 @@
-//! Built-in game catalog, loaded from `games.json` embedded in the binary.
+//! Built-in game catalog, embedded in the binary.
 
 use std::sync::LazyLock;
 
 use serde::Deserialize;
 
 const GAMES_JSON: &str = include_str!("games.json");
-const ASE_GAMES_JSON: &str = include_str!("ase_games.json");
+const LEGACY_GAMES_JSON: &str = include_str!("legacy_games.json");
 
 static CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
     let mut games: Vec<Game> = serde_json::from_str(GAMES_JSON).expect("games.json is valid");
-    let ase_games: Vec<Game> =
-        serde_json::from_str(ASE_GAMES_JSON).expect("ase_games.json is valid");
-    games.extend(ase_games);
+    let legacy_games: Vec<Game> =
+        serde_json::from_str(LEGACY_GAMES_JSON).expect("legacy_games.json is valid");
+    games.extend(legacy_games);
     games
 });
 

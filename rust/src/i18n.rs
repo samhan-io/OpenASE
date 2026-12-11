@@ -179,10 +179,11 @@ pub fn french(text: &str) -> Option<&'static str> {
         }
         "New filter..." => "Nouveau filtre…",
         "Edit filter..." => "Modifier le filtre…",
-        "Import ASE filters..." => "Importer des filtres ASE…",
-        "ASE filters" => "Filtres ASE",
-        "ASE modifiers" => "Modificateurs ASE",
-        "ASE catalog" => "Catalogue ASE",
+        "Import filters..." => "Importer des filtres…",
+        "Filter file" => "Fichier de filtres",
+        "Filter import" => "Import de filtres",
+        "Imported modifiers" => "Modificateurs importés",
+        "Legacy games" => "Jeux classiques",
         "Server queries are not available for {}." => {
             "La consultation des serveurs n’est pas disponible pour {}."
         }
@@ -190,11 +191,11 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Aucune liste automatique pour {}. Ajoutez un serveur par son adresse."
         }
         "Join is not available for {}." => "La connexion au jeu n’est pas disponible pour {}.",
-        "ASE filters added: {}. Already present: {}. Skipped: {}." => {
-            "Filtres ASE ajoutés : {}. Déjà présents : {}. Ignorés : {}."
+        "Filters added: {}. Already present: {}. Skipped: {}." => {
+            "Filtres ajoutés : {}. Déjà présents : {}. Ignorés : {}."
         }
-        "The imported ASE rules apply along with any conditions below." => {
-            "Les règles ASE importées s’appliquent en plus des conditions ci-dessous."
+        "The imported rules apply along with any conditions below." => {
+            "Les règles importées s’appliquent en plus des conditions ci-dessous."
         }
         "Make color filter..." => "Créer un filtre de couleur…",
         "Delete filter" => "Supprimer le filtre",

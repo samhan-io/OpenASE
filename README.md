@@ -6,8 +6,8 @@ OpenASE is an open-source game server browser in the spirit of The All-Seeing
 Eye: a filter tree on the left, the server list with Ping, Flux and PL on the
 right, and friends, players and server rules at the bottom.
 
-It is new code. It does not use, modify or ship anything from the original
-Yahoo program.
+OpenASE is independently written. It ships no code, executables or assets
+from the original Yahoo program.
 
 ![OpenASE](docs/screenshot.png)
 
@@ -57,14 +57,13 @@ Yahoo program.
 
 The development catalog has 180 entries, including demos and older editions.
 Entries whose server query protocol still needs verification appear under
-**ASE catalog**. The query options are described in the table above.
+**Legacy games**. The query options are described in the table above.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
-Ghost Recon and The Sum of All Fears have no master server left: their
-servers work through Add server and LAN broadcast. Rogue Spear, Urban Ops and
-Black Thorn are not in yet (no live server, undocumented protocol). Games from
-the original All-Seeing Eye that are not in the catalog yet are listed in
-[ROADMAP.md](ROADMAP.md).
+Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.
+Rogue Spear, Urban Ops and Black Thorn appear under **Legacy games** while
+their query protocols await verification. [ROADMAP.md](ROADMAP.md) tracks
+remaining multiplayer support.
 
 The Join command of many of the newer games has not been tested with the game
 installed, see [issue #1](https://github.com/tsautier/OpenASE/issues/1).
@@ -86,8 +85,8 @@ game types, filter groups, registry detection and the command line used to join.
   downloaded once a month (can be turned off in Options > General).
 - **My filters**: build rules such as `players greater than 4` or
   `map contains toujane`; tick *color filter* to highlight matching servers.
-  Use **Filter > Import ASE filters** to add compatible rules from your own
-  `filters.txt`. Imported filters are grouped by game. Filter paths with
+  Use **Filter > Import filters** to add compatible rules from a local text
+  file. Imported filters are grouped by game. Filter paths with
   unsupported rules are skipped, and existing filters are preserved.
 - **Favorites1 to 8**, **Special** lists (recently added, imported, joined)
   and **LAN servers** found by broadcast.

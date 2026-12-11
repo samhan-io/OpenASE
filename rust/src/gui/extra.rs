@@ -59,7 +59,7 @@ pub struct Extra {
     wizard: Option<Wizard>,
     add_friend: Option<AddFriend>,
     import_list: Option<ImportList>,
-    ase_import: Option<LegacyImport>,
+    filter_import: Option<LegacyImport>,
     filter_editor: Option<FilterEditor>,
     license: bool,
 }
@@ -69,7 +69,7 @@ impl Extra {
         self.wizard.is_some()
             || self.add_friend.is_some()
             || self.import_list.is_some()
-            || self.ase_import.is_some()
+            || self.filter_import.is_some()
             || self.filter_editor.is_some()
     }
 }
@@ -377,9 +377,9 @@ impl OpenAseApp {
             let game = self.nav.game().unwrap_or("").to_string();
             self.open_filter_editor(None, game, false);
         }
-        if ui.button(tr("Import ASE filters...")).clicked() {
+        if ui.button(tr("Import filters...")).clicked() {
             ui.close();
-            self.import_ase_filters();
+            self.import_filter_file();
         }
         if ui
             .add_enabled(current.is_some(), egui::Button::new(tr("Edit filter...")))
@@ -561,11 +561,11 @@ impl OpenAseApp {
         });
     }
 
-    fn import_ase_filters(&mut self) {
+    fn import_filter_file(&mut self) {
         let Some(path) = rfd::FileDialog::new()
-            .set_title(tr("Import ASE filters..."))
+            .set_title(tr("Import filters..."))
             .set_file_name("filters.txt")
-            .add_filter(tr("ASE filters"), &["txt"])
+            .add_filter(tr("Filter file"), &["txt"])
             .pick_file()
         else {
             return;
@@ -588,7 +588,7 @@ impl OpenAseApp {
             self.nav = Nav::Custom(start);
             self.mark_dirty();
         }
-        self.extra.ase_import = Some(report);
+        self.extra.filter_import = Some(report);
     }
 
     // ----- windows ---------------------------------------------------------------
@@ -597,7 +597,7 @@ impl OpenAseApp {
         self.wizard_window(ctx);
         self.add_friend_window(ctx);
         self.import_window(ctx);
-        self.ase_import_window(ctx);
+        self.filter_import_window(ctx);
         self.filter_editor_window(ctx);
         self.license_window(ctx);
         self.update_window(ctx);
@@ -851,14 +851,14 @@ impl OpenAseApp {
         }
     }
 
-    fn ase_import_window(&mut self, ctx: &egui::Context) {
-        let Some(report) = self.extra.ase_import.as_ref() else {
+    fn filter_import_window(&mut self, ctx: &egui::Context) {
+        let Some(report) = self.extra.filter_import.as_ref() else {
             return;
         };
         let mut close = false;
-        window("ASE filters").show(ctx, |ui| {
+        window("Filter import").show(ctx, |ui| {
             ui.label(fill(
-                tr("ASE filters added: {}. Already present: {}. Skipped: {}."),
+                tr("Filters added: {}. Already present: {}. Skipped: {}."),
                 &[&report.added, &report.duplicates, &report.skipped],
             ));
             super::dialogs::buttons_right(ui, |ui| {
@@ -866,7 +866,7 @@ impl OpenAseApp {
             });
         });
         if close {
-            self.extra.ase_import = None;
+            self.extra.filter_import = None;
         }
     }
 
@@ -900,7 +900,7 @@ impl OpenAseApp {
             ui.add_space(6.0);
             if editor.draft.legacy.is_some() {
                 ui.weak(tr(
-                    "The imported ASE rules apply along with any conditions below.",
+                    "The imported rules apply along with any conditions below.",
                 ));
             }
             ui.label(tr("Show servers where all of these are true:"));

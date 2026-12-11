@@ -1489,8 +1489,8 @@ impl OpenAseApp {
                 }
                 for (id, entries) in imported {
                     let path = format!("ase:{id}");
-                    let label =
-                        catalog::game(id).map_or_else(|| tr("ASE modifiers"), |game| &game.name);
+                    let label = catalog::game(id)
+                        .map_or_else(|| tr("Imported modifiers"), |game| &game.name);
                     row(ui, 1, Some(&path), TreeIcon::Folder, label, false);
                     if self.settings.open_nav.contains(&path) {
                         for (index, filter) in entries {
@@ -1511,16 +1511,16 @@ impl OpenAseApp {
             }
         }
 
-        let ase_catalog = "ASE catalog";
+        let legacy_catalog = "ASE catalog";
         row(
             ui,
             0,
-            Some(ase_catalog),
+            Some(legacy_catalog),
             TreeIcon::Folder,
-            tr(ase_catalog),
+            tr("Legacy games"),
             false,
         );
-        if self.settings.open_nav.contains(ase_catalog) {
+        if self.settings.open_nav.contains(legacy_catalog) {
             for game in catalog::games()
                 .iter()
                 .filter(|game| !game.supports_queries() && self.settings.game(&game.id).visible)
