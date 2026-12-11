@@ -18,6 +18,8 @@ pub struct GameSettings {
     pub player_name: String,
     pub config_file: String,
     pub program_location: String,
+    /// Optional arguments passed to the executable before the server join arguments.
+    pub extra_args: String,
     pub allow_invitations: bool,
     pub draw_player_names_with_game_font: bool,
 }
@@ -29,6 +31,7 @@ impl Default for GameSettings {
             player_name: String::new(),
             config_file: String::new(),
             program_location: String::new(),
+            extra_args: String::new(),
             allow_invitations: true,
             draw_player_names_with_game_font: true,
         }

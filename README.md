@@ -84,6 +84,8 @@ game types, filter groups, registry detection and the command line used to join.
   and **LAN servers** found by broadcast.
 - **Join** with a double-click or Enter, with the right mod, player name, config
   and password. Steam games fall back to `steam://connect`.
+  For a configured executable, set **Extra launch arguments** in Options > Games.
+  For example, `-basedir "C:\Quake Files"` is passed before the Join arguments.
 - **Friends** in groups Friends1 to 4, optionally per game, with a Friends pane,
   notices and sound. Each friend can have its own sound (default, none or a
   `.wav` file; `.wav` playback is Windows-only). **Friend name search** across

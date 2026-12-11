@@ -82,7 +82,7 @@ pub fn split_args(line: &str) -> Vec<String> {
     args
 }
 
-/// Arguments to join `server` with `game`'s template.
+/// Player-supplied launch arguments followed by the expanded server join template.
 pub fn join_args(
     game: &Game,
     settings: &GameSettings,
@@ -98,7 +98,9 @@ pub fn join_args(
         ("ip", server.host.clone()),
         ("port", server.join_port.to_string()),
     ]);
-    split_args(&expand_template(&game.join, &vars))
+    let mut args = split_args(&settings.extra_args);
+    args.extend(split_args(&expand_template(&game.join, &vars)));
+    args
 }
 
 /// What [`join`] did.

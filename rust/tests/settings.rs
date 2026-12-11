@@ -20,9 +20,13 @@ fn defaults_show_every_button_in_order() {
 
 #[test]
 fn old_settings_files_load_with_defaults() {
-    let settings: Settings =
-        serde_json::from_str(r#"{"friends":["Bob"],"wizard_done":true}"#).expect("old file loads");
+    let settings: Settings = serde_json::from_str(
+        r#"{"friends":["Bob"],"wizard_done":true,"games":{"qw":{"player_name":"Bob"}}}"#,
+    )
+    .expect("old file loads");
     assert_eq!(settings.friends, ["Bob"]);
+    assert_eq!(settings.game("qw").player_name, "Bob");
+    assert!(settings.game("qw").extra_args.is_empty());
     assert_eq!(settings.toolbar, ToolbarSettings::default());
     assert_eq!(settings.colors, ColorSettings::default());
     assert!(settings.friend_sounds.is_empty());
@@ -44,6 +48,8 @@ fn round_trip_keeps_every_new_field() {
     settings.toolbar.move_item(1, 1);
     settings.colors.list_bg = [10, 20, 30];
     settings.colors.quake_colors = false;
+    settings.games.entry("qw".into()).or_default().extra_args =
+        r#"-basedir "C:\Quake Files""#.into();
     settings
         .friend_sounds
         .insert("bob".into(), FriendSound::File("C:\\a\\b.wav".into()));
@@ -55,6 +61,8 @@ fn round_trip_keeps_every_new_field() {
     assert_eq!(back.toolbar, settings.toolbar);
     assert_eq!(back.colors, settings.colors);
     assert_eq!(back.friend_sounds, settings.friend_sounds);
+    assert_eq!(back.game("qw").extra_args, settings.game("qw").extra_args);
+    assert!(back.game("q3").extra_args.is_empty());
     assert_eq!(
         back.friend_sound("BOB"),
         FriendSound::File("C:\\a\\b.wav".into())

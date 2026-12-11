@@ -393,6 +393,32 @@ fn steam_server_list_json_is_parsed() {
 // --- launch ---
 
 #[test]
+fn quakeworld_extra_args_precede_join_arguments() {
+    let settings = GameSettings {
+        extra_args: r#"-basedir "C:\Quake Files" -game qw +set marker "{address}""#.into(),
+        player_name: "Player One".into(),
+        ..GameSettings::default()
+    };
+    let server = Server::new("qw", "127.0.0.1", 27500);
+    assert_eq!(
+        join_args(game("qw").unwrap(), &settings, &server, ""),
+        [
+            "-basedir",
+            r"C:\Quake Files",
+            "-game",
+            "qw",
+            "+set",
+            "marker",
+            "{address}",
+            "+name",
+            "Player One",
+            "+connect",
+            "127.0.0.1:27500",
+        ],
+    );
+}
+
+#[test]
 fn legacy_clients_get_their_join_options_and_game_port() {
     let settings = GameSettings {
         player_name: "Player One".into(),

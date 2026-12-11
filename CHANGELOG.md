@@ -3,6 +3,11 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/tsautier/OpenASE/releases).
 
+## Unreleased
+
+- Add per-game extra launch arguments in Options > Games. These are passed to
+  the configured executable before the standard Join arguments.
+
 ## 0.9.8 — 2026-12-10
 
 - Discover servers for Star Trek: Elite Force II and Descent 3. Descent 3 uses
