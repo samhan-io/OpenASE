@@ -33,6 +33,7 @@ Yahoo program.
 | Kingpin | Quake 2 | master.kingpin.info, master4.kingpin.info |
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
+| Command & Conquer: Renegade (unreleased) | GameSpy | renmaster.cncirc.net |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
 | Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
@@ -52,7 +53,7 @@ Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE supports 74 games across 16 query protocols. "OpenSpy" means the OpenSpy master servers
+The development catalog supports 75 games across 16 query protocols. "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears have no master server left: their
 servers work through Add server and LAN broadcast. Rogue Spear, Urban Ops and

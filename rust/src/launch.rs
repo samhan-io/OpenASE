@@ -118,6 +118,21 @@ pub fn join(
     server: &Server,
     password: &str,
 ) -> io::Result<Launched> {
+    // The Renegade master lists query endpoints. Only a status reply gives
+    // the game port, so a placeholder cannot be used to connect.
+    if game.id == "renegade"
+        && (!server.online
+            || crate::gamespy::is_other_w3d_game(server)
+            || server
+                .rules
+                .get("hostport")
+                .and_then(|value| value.parse::<u16>().ok())
+                .is_none_or(|port| port == 0))
+    {
+        return Err(io::Error::other(tr(
+            "Refresh this Renegade server to get its game port before joining.",
+        )));
+    }
     let program = settings.program_location.trim();
     if !program.is_empty() {
         let path = Path::new(program);

@@ -322,6 +322,12 @@ impl OpenAseApp {
 
     fn upsert(&mut self, mut server: Server) {
         let address = server.address();
+        if openase::gamespy::is_other_w3d_game(&server) {
+            if let Some(list) = self.store.get_mut(&server.game) {
+                list.retain(|entry| entry.address() != address);
+            }
+            return;
+        }
         if server.country.is_none() {
             // Keep the country the master list gave when GeoIP is off.
             server.country = self

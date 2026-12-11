@@ -174,6 +174,9 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Not full" => "Non pleins",
         "No password" => "Sans mot de passe",
         "Hide unresponsive servers" => "Masquer les serveurs sans réponse",
+        "Refresh this Renegade server to get its game port before joining." => {
+            "Actualisez ce serveur Renegade pour obtenir son port de jeu avant de le rejoindre."
+        }
         "New filter..." => "Nouveau filtre…",
         "Edit filter..." => "Modifier le filtre…",
         "Make color filter..." => "Créer un filtre de couleur…",

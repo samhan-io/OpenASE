@@ -99,6 +99,54 @@ pub fn master_list(
     Ok(parse_master_list(&data))
 }
 
+/// Decode six-byte IPv4/query-port entries returned by compact GameSpy masters.
+/// Require the final marker so truncated replies are not accepted as lists.
+pub fn parse_compact_master_list(data: &[u8]) -> io::Result<Vec<String>> {
+    let body = data.strip_suffix(b"\\final\\").ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::InvalidData,
+            "incomplete compact GameSpy list",
+        )
+    })?;
+    let (entries, remainder) = body.as_chunks::<6>();
+    if !remainder.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "invalid compact GameSpy list length",
+        ));
+    }
+    let mut seen = std::collections::HashSet::new();
+    let mut addresses = Vec::new();
+    for &[a, b, c, d, port_hi, port_lo] in entries {
+        let ip = std::net::Ipv4Addr::new(a, b, c, d);
+        let port = u16::from_be_bytes([port_hi, port_lo]);
+        if !ip.is_unspecified() && port != 0 {
+            let address = format!("{ip}:{port}");
+            if seen.insert(address.clone()) {
+                addresses.push(address);
+            }
+        }
+    }
+    Ok(addresses)
+}
+
+/// Download a compact master list. Returned ports are GameSpy query ports.
+pub fn master_list_compact(
+    address: &str,
+    gamename: &str,
+    key: &str,
+    timeout: Duration,
+) -> io::Result<Vec<String>> {
+    let data = master_request(
+        address,
+        gamename,
+        key,
+        &format!("\\list\\cmp\\gamename\\{gamename}\\final\\"),
+        timeout,
+    )?;
+    parse_compact_master_list(&data)
+}
+
 /// Connect, answer the `\secure\` challenge for `gamename`, send `request`
 /// and read the answer until `\final\` or until the master closes.
 fn master_request(
@@ -186,6 +234,15 @@ pub fn query(
     Ok((pairs, rtt.unwrap_or_default()))
 }
 
+/// A standalone W3D game can advertise on the same master as Renegade.
+pub fn is_other_w3d_game(server: &Server) -> bool {
+    server.game == "renegade"
+        && server.rules.get("w3dhubgame").is_some_and(|game| {
+            let game = game.trim();
+            !game.is_empty() && !game.eq_ignore_ascii_case("ren")
+        })
+}
+
 /// Build a normalized server from a `\status\` answer.
 pub fn server_from_status(
     game: &str,
@@ -200,14 +257,24 @@ pub fn server_from_status(
         }
     }
 
+    // Some games use sparse player IDs and start at one rather than zero.
+    let mut indices: Vec<usize> = rules
+        .keys()
+        .filter_map(|key| {
+            key.strip_prefix("player_")
+                .or_else(|| key.strip_prefix("playername_"))
+                .and_then(|index| index.parse().ok())
+        })
+        .collect();
+    indices.sort_unstable();
+    indices.dedup();
     let mut players = Vec::new();
-    for index in 0.. {
-        // Battlefield 1942 sends `playername_N` and `score_N` instead.
+    for index in indices {
         let Some(name) = rules
             .get(&format!("player_{index}"))
             .or_else(|| rules.get(&format!("playername_{index}")))
         else {
-            break;
+            continue;
         };
         players.push(Player {
             name: name.clone(),
@@ -250,7 +317,7 @@ pub fn server_from_status(
     server.max_players = parse_count(rules.get("maxplayers"));
     server.password = rules
         .get("password")
-        .is_some_and(|value| value.eq_ignore_ascii_case("true"));
+        .is_some_and(|value| value == "1" || value.eq_ignore_ascii_case("true"));
     server.join_port = parse_count(rules.get("hostport"))
         .and_then(|port| u16::try_from(port).ok())
         .unwrap_or(port.saturating_sub(1));

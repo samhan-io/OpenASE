@@ -80,7 +80,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .collect()
     });
 
-    for server in servers {
+    for server in servers
+        .into_iter()
+        .filter(|server| !openase::gamespy::is_other_w3d_game(server))
+    {
         if server.online {
             println!(
                 "{:<22} ping {:>4} ±{:<3} PL {:>3}%  {:>2}/{:<2} {:<18} {:<14} {}",

@@ -31,6 +31,9 @@ const SAVAGE_PORTS: [u16; 2] = [11235, 11236];
 const RAVENSHIELD_PORTS: [u16; 3] = [8777, 8778, 8779];
 /// Ghost Recon and Sum of All Fears status ports (game port + 2).
 const GHOSTRECON_PORTS: [u16; 2] = [2348, 2349];
+/// The Descent 3 LAN client broadcasts MP_GET_GAME_INFO to DEFAULT_GAME_PORT.
+/// <https://github.com/DescentDevelopers/Descent3/blob/f5ba8c2379dbf955a4d1578a4988e2253221af5e/netcon/lanclient/lanclient.cpp#L470>
+const DESCENT3_PORT: u16 = 2092;
 
 /// A server that answered on the local network, with the catalog game it
 /// most likely runs.
@@ -145,7 +148,14 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
             SocketAddrV4::new(broadcast, port),
         );
     }
+    let _ = socket.send_to(
+        crate::descent3::STATUS_REQUEST,
+        SocketAddrV4::new(broadcast, DESCENT3_PORT),
+    );
+    collect_replies(&socket, wait)
+}
 
+fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServer>> {
     let deadline = Instant::now() + wait;
     let mut seen = HashSet::new();
     let mut found = Vec::new();
@@ -161,10 +171,11 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         };
         let packet = &buffer[..size];
         let mut address = from.to_string();
-        if !seen.insert(address.clone()) {
-            continue;
-        }
-        let game = if let Some(game) = guess_doom3_game(packet) {
+        let game = if packet.starts_with(&[1, 31]) {
+            crate::descent3::parse_status("descent3", &from.ip().to_string(), from.port(), packet)
+                .ok()
+                .map(|_| "descent3")
+        } else if let Some(game) = guess_doom3_game(packet) {
             Some(game)
         } else if crate::savage::is_answer(packet) {
             Some("savage")
@@ -228,7 +239,9 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         } else {
             None
         };
-        if let Some(game) = game {
+        if let Some(game) = game
+            && seen.insert(from)
+        {
             found.push(LanServer {
                 game: game.to_string(),
                 address,
@@ -236,4 +249,33 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         }
     }
     Ok(found)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn descent3_replies_use_the_sender_address_and_ignore_invalid_or_duplicate_packets() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let server = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let destination = client.local_addr().unwrap();
+        // A complete MP_GAME_INFO with four empty strings and zeroed numeric fields.
+        let mut reply = vec![1, 31, 0, 0];
+        reply.extend_from_slice(&[0; 16]);
+        reply.extend_from_slice(&[1, 0, 1, 0, 1, 0, 1, 0]);
+        reply.extend_from_slice(&[0; 16]);
+        reply[2] = (reply.len() - 1) as u8;
+        server.send_to(&reply[..20], destination).unwrap();
+        server.send_to(&reply, destination).unwrap();
+        server.send_to(&reply, destination).unwrap();
+        let found = collect_replies(&client, Duration::from_millis(100)).unwrap();
+        assert_eq!(
+            found,
+            [LanServer {
+                game: String::from("descent3"),
+                address: server.local_addr().unwrap().to_string(),
+            }]
+        );
+    }
 }

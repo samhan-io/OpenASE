@@ -2048,6 +2048,26 @@
     "join": "/win /connect {address}"
   },
   {
+    "id": "renegade",
+    "name": "Command & Conquer: Renegade",
+    "short": "REN",
+    "color": "#967648",
+    "protocol": "gamespy",
+    "default_port": 25300,
+    "masters": [
+      { "kind": "gamespy_compact", "address": "renmaster.cncirc.net:28900", "gamename": "ccrenegade", "key": "tY1S8q" }
+    ],
+    "filters": [
+      { "name": "Maps", "key": "mapname", "dynamic": true }
+    ],
+    "registry": [
+      { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Westwood\\Renegade", "value": "InstallPath", "exe": "Game.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Command & Conquer Renegade\\Game.exe" }
+    ],
+    "exe_names": ["Renegade.exe"],
+    "join": "+multi +connect {address}[ +netplayername \"{name}\"][ +password \"{password}\"]"
+  },
+  {
     "id": "tribes",
     "name": "Starsiege: Tribes",
     "short": "T1",

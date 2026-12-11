@@ -52,6 +52,12 @@ pub enum Master {
         gamename: String,
         key: String,
     },
+    /// GameSpy TCP master returning binary IPv4 addresses and query ports.
+    GamespyCompact {
+        address: String,
+        gamename: String,
+        key: String,
+    },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
     SteamWeb { filter: String },
     /// Quake 2 family master; `query` is the raw request, usually `query`.
@@ -99,6 +105,7 @@ impl Master {
         match self {
             Master::Quake3 { address, .. }
             | Master::Gamespy { address, .. }
+            | Master::GamespyCompact { address, .. }
             | Master::Quake2 { address, .. }
             | Master::Doom3 { address, .. }
             | Master::Quakeworld { address } => address.clone(),

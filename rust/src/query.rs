@@ -69,6 +69,11 @@ pub fn fetch_master(
             gamename,
             key,
         } => gamespy::master_list(address, gamename, key, timeout * 3),
+        Master::GamespyCompact {
+            address,
+            gamename,
+            key,
+        } => gamespy::master_list_compact(address, gamename, key, timeout * 3),
         Master::SteamWeb { filter } => steam::server_list(steam_key, filter, limit, timeout * 5),
         Master::Quake2 { address, query } => quake2::master_list(
             address,

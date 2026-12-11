@@ -7,6 +7,9 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 - Add per-game extra launch arguments in Options > Games. These are passed to
   the configured executable before the standard Join arguments.
+- Discover Command & Conquer: Renegade servers through the Tiberian Technologies
+  GameSpy master and use each server's advertised game port when joining.
+- Discover Descent 3 servers on the local network.
 
 ## 0.9.8 — 2026-12-10
 

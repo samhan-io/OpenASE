@@ -20,7 +20,7 @@ pub struct Server {
     pub host: String,
     /// Port used for queries.
     pub port: u16,
-    /// Port players connect to (differs from `port` for Unreal).
+    /// Port players connect to (may differ from the query port).
     pub join_port: u16,
     /// The server answered a query; `name`, `players`, `ping`... are live.
     pub online: bool,

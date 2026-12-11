@@ -129,7 +129,8 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 - [x] Vietcong
 - [ ] Operation Flashpoint, Operation Flashpoint: Resistance
 - [x] ST: Bridge Commander
-- [ ] Renegade (and demo), Terminus, Laser Arena
+- [x] Command & Conquer: Renegade (Tiberian Technologies GameSpy master)
+- [ ] Renegade demo, Terminus, Laser Arena
 - [ ] IL-2 Sturmovik, IL-2 Sturmovik: Forgotten Battles, Red Ace Squadron
 - [ ] Baldur's Gate, Baldur's Gate 2, Baldur's Gate 2: Throne of Bhaal
 - [ ] Deer Hunter 3, 4 and 5, Trophy Hunter 3, Wild Wings
@@ -142,7 +143,7 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 
 ### Descent 3 native direct IP
 
-- [x] Descent 3 (the official client's direct-IP list and native UDP status)
+- [x] Descent 3 (the official client's direct-IP list, native UDP status and LAN discovery)
 
 ### Quake 1 and 2 family (small variants of the Quake protocol)
 
@@ -208,10 +209,13 @@ discovery and launching with a direct IP.
 
 - [ ] Steam server list checked with a real API key (code is unit-tested only)
 - [ ] Join commands of many newer games tested with the games installed ([issue #1](https://github.com/tsautier/OpenASE/issues/1))
+  - [x] Quake II on Windows with Yamagi Quake II 8.70a and the official demo data.
+    OpenASE launched the client and joined a password-protected local server.
 
 ## v1.0 — Polished release
 
-- [ ] Signed Windows installer and update check
+- [x] Update check against GitHub Releases
+- [ ] Signed Windows installer
 - [ ] Flatpak on Flathub
 - [x] English and French interface
 - [x] User guide on the website, custom domain (https://openase.org)
