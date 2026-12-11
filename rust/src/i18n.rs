@@ -179,6 +179,23 @@ pub fn french(text: &str) -> Option<&'static str> {
         }
         "New filter..." => "Nouveau filtre…",
         "Edit filter..." => "Modifier le filtre…",
+        "Import ASE filters..." => "Importer des filtres ASE…",
+        "ASE filters" => "Filtres ASE",
+        "ASE modifiers" => "Modificateurs ASE",
+        "ASE catalog" => "Catalogue ASE",
+        "Server queries are not available for {}." => {
+            "La consultation des serveurs n’est pas disponible pour {}."
+        }
+        "{} has no automatic server list. Add a server by address." => {
+            "Aucune liste automatique pour {}. Ajoutez un serveur par son adresse."
+        }
+        "Join is not available for {}." => "La connexion au jeu n’est pas disponible pour {}.",
+        "ASE filters added: {}. Already present: {}. Skipped: {}." => {
+            "Filtres ASE ajoutés : {}. Déjà présents : {}. Ignorés : {}."
+        }
+        "The imported ASE rules apply along with any conditions below." => {
+            "Les règles ASE importées s’appliquent en plus des conditions ci-dessous."
+        }
         "Make color filter..." => "Créer un filtre de couleur…",
         "Delete filter" => "Supprimer le filtre",
         "Configure games..." => "Configurer les jeux…",

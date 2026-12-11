@@ -254,6 +254,9 @@ const THROTTLE_PAUSE: Duration = Duration::from_millis(1100);
 
 /// Query one server: full status, then extra pings for ping/flux/loss.
 pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) -> Server {
+    if !game.supports_queries() {
+        return Server::offline(&game.id, host, port, "server query protocol not verified");
+    }
     // `port` is the address port; some games answer queries on an offset port.
     let query_port = port.saturating_add(game.query_port_offset);
     let mut samples: Vec<Duration> = Vec::new();
@@ -324,6 +327,7 @@ fn status_once(
     timeout: Duration,
 ) -> io::Result<(Server, Duration)> {
     match game.protocol {
+        Protocol::Unverified => Err(io::ErrorKind::Unsupported.into()),
         Protocol::Quake3 => {
             let raw = Quake3Client::new(timeout).status(host, port);
             if !raw.online {
@@ -381,6 +385,7 @@ fn status_once(
 
 fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Result<Duration> {
     match game.protocol {
+        Protocol::Unverified => Err(io::ErrorKind::Unsupported.into()),
         Protocol::Quake3 => {
             let raw = Quake3Client::new(timeout).info(host, port);
             match (raw.online, raw.ping_ms) {

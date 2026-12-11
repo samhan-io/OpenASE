@@ -5,13 +5,22 @@ use std::sync::LazyLock;
 use serde::Deserialize;
 
 const GAMES_JSON: &str = include_str!("games.json");
+const ASE_GAMES_JSON: &str = include_str!("ase_games.json");
 
-static CATALOG: LazyLock<Vec<Game>> =
-    LazyLock::new(|| serde_json::from_str(GAMES_JSON).expect("games.json is valid"));
+static CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
+    let mut games: Vec<Game> = serde_json::from_str(GAMES_JSON).expect("games.json is valid");
+    let ase_games: Vec<Game> =
+        serde_json::from_str(ASE_GAMES_JSON).expect("ase_games.json is valid");
+    games.extend(ase_games);
+    games
+});
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Protocol {
+    /// Catalog entry whose server query protocol has not been verified.
+    #[default]
+    Unverified,
     Quake3,
     Gamespy,
     A2s,
@@ -161,11 +170,14 @@ pub struct Game {
     pub id: String,
     pub name: String,
     pub short: String,
+    #[serde(default)]
     pub color: String,
+    #[serde(default)]
     pub protocol: Protocol,
     pub default_port: u16,
     #[serde(default)]
     pub steam_appid: Option<u32>,
+    #[serde(default)]
     pub masters: Vec<Master>,
     #[serde(default)]
     pub game_type_key: String,
@@ -181,6 +193,7 @@ pub struct Game {
     pub registry: Vec<RegistryEntry>,
     #[serde(default)]
     pub exe_names: Vec<String>,
+    #[serde(default)]
     pub join: String,
     /// Added to the host port to reach the query port (123 for ASE in Multi
     /// Theft Auto). Server addresses then hold the host port players join.
@@ -199,6 +212,10 @@ pub struct Game {
 }
 
 impl Game {
+    pub fn supports_queries(&self) -> bool {
+        self.protocol != Protocol::Unverified
+    }
+
     /// Display name for a raw game type value.
     pub fn game_type_name(&self, value: &str) -> String {
         self.game_types

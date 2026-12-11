@@ -8,7 +8,7 @@ use eframe::egui::{self, Align2, Color32, Key, RichText, vec2};
 
 use openase::catalog;
 use openase::i18n::{fill, group_name, noop, tr};
-use openase::rules::{BUILTIN_KEYS, CustomFilter, Op, Rule};
+use openase::rules::{BUILTIN_KEYS, CustomFilter, LegacyImport, Op, Rule, import_legacy_filters};
 use openase::settings::{FAVORITE_GROUPS, FRIEND_GROUPS, ServerRef, Settings, parse_address_list};
 use openase::update;
 
@@ -59,6 +59,7 @@ pub struct Extra {
     wizard: Option<Wizard>,
     add_friend: Option<AddFriend>,
     import_list: Option<ImportList>,
+    ase_import: Option<LegacyImport>,
     filter_editor: Option<FilterEditor>,
     license: bool,
 }
@@ -68,6 +69,7 @@ impl Extra {
         self.wizard.is_some()
             || self.add_friend.is_some()
             || self.import_list.is_some()
+            || self.ase_import.is_some()
             || self.filter_editor.is_some()
     }
 }
@@ -375,6 +377,10 @@ impl OpenAseApp {
             let game = self.nav.game().unwrap_or("").to_string();
             self.open_filter_editor(None, game, false);
         }
+        if ui.button(tr("Import ASE filters...")).clicked() {
+            ui.close();
+            self.import_ase_filters();
+        }
         if ui
             .add_enabled(current.is_some(), egui::Button::new(tr("Edit filter...")))
             .clicked()
@@ -540,6 +546,7 @@ impl OpenAseApp {
                     value: "0".to_string(),
                 }],
                 color: None,
+                legacy: None,
             });
         let rgb = draft
             .color
@@ -554,12 +561,43 @@ impl OpenAseApp {
         });
     }
 
+    fn import_ase_filters(&mut self) {
+        let Some(path) = rfd::FileDialog::new()
+            .set_title(tr("Import ASE filters..."))
+            .set_file_name("filters.txt")
+            .add_filter(tr("ASE filters"), &["txt"])
+            .pick_file()
+        else {
+            return;
+        };
+        let content = match openase::ase_filters::read_latin1(&path) {
+            Ok(content) => content,
+            Err(error) => {
+                self.dialogs.error =
+                    Some(fill(tr("Cannot read {}: {}"), &[&path.display(), &error]));
+                return;
+            }
+        };
+        let start = self.settings.custom_filters.len();
+        let report = import_legacy_filters(&content, &mut self.settings.custom_filters);
+        if let Some(filter) = self.settings.custom_filters.get(start) {
+            self.settings.open_nav.insert("My filters".into());
+            self.settings
+                .open_nav
+                .insert(format!("ase:{}", filter.game));
+            self.nav = Nav::Custom(start);
+            self.mark_dirty();
+        }
+        self.extra.ase_import = Some(report);
+    }
+
     // ----- windows ---------------------------------------------------------------
 
     pub(super) fn show_extra(&mut self, ctx: &egui::Context) {
         self.wizard_window(ctx);
         self.add_friend_window(ctx);
         self.import_window(ctx);
+        self.ase_import_window(ctx);
         self.filter_editor_window(ctx);
         self.license_window(ctx);
         self.update_window(ctx);
@@ -758,6 +796,15 @@ impl OpenAseApp {
             });
         });
         if ok {
+            if let Some(game) = catalog::game(&import.game).filter(|game| !game.supports_queries())
+            {
+                self.dialogs.error = Some(fill(
+                    tr("Server queries are not available for {}."),
+                    &[&game.name],
+                ));
+                self.extra.import_list = Some(import);
+                return;
+            }
             match std::fs::read(&import.path) {
                 Ok(bytes) => {
                     let text = String::from_utf8_lossy(&bytes);
@@ -804,6 +851,25 @@ impl OpenAseApp {
         }
     }
 
+    fn ase_import_window(&mut self, ctx: &egui::Context) {
+        let Some(report) = self.extra.ase_import.as_ref() else {
+            return;
+        };
+        let mut close = false;
+        window("ASE filters").show(ctx, |ui| {
+            ui.label(fill(
+                tr("ASE filters added: {}. Already present: {}. Skipped: {}."),
+                &[&report.added, &report.duplicates, &report.skipped],
+            ));
+            super::dialogs::buttons_right(ui, |ui| {
+                close = ui.button(tr("Close")).clicked();
+            });
+        });
+        if close {
+            self.extra.ase_import = None;
+        }
+    }
+
     fn filter_editor_window(&mut self, ctx: &egui::Context) {
         let Some(mut editor) = self.extra.filter_editor.take() else {
             return;
@@ -826,10 +892,17 @@ impl OpenAseApp {
                     ui.add(egui::TextEdit::singleline(&mut editor.draft.name).desired_width(230.0));
                     ui.end_row();
                     ui.label(tr("Game"));
-                    game_combo(ui, "filter-game", &mut editor.draft.game, true);
+                    ui.add_enabled_ui(editor.draft.legacy.is_none(), |ui| {
+                        game_combo(ui, "filter-game", &mut editor.draft.game, true);
+                    });
                     ui.end_row();
                 });
             ui.add_space(6.0);
+            if editor.draft.legacy.is_some() {
+                ui.weak(tr(
+                    "The imported ASE rules apply along with any conditions below.",
+                ));
+            }
             ui.label(tr("Show servers where all of these are true:"));
             for (index, rule) in editor.draft.rules.iter_mut().enumerate() {
                 ui.horizontal(|ui| {

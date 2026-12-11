@@ -5,7 +5,7 @@ mod dialogs;
 mod extra;
 mod icons;
 
-use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
@@ -513,6 +513,38 @@ impl OpenAseApp {
         let Some(game) = catalog::game(game_id) else {
             return;
         };
+        if !game.supports_queries() {
+            self.status = fill(
+                tr("Server queries are not available for {}."),
+                &[&game.name],
+            );
+            return;
+        }
+        if game.masters.is_empty() {
+            let keys: BTreeSet<_> = self
+                .store
+                .get(game_id)
+                .into_iter()
+                .flatten()
+                .map(ServerKey::of)
+                .chain(
+                    self.settings
+                        .favorites
+                        .iter()
+                        .filter(|server| server.game == game_id)
+                        .map(ServerKey::from_ref),
+                )
+                .collect();
+            if keys.is_empty() {
+                self.status = fill(
+                    tr("{} has no automatic server list. Add a server by address."),
+                    &[&game.name],
+                );
+            } else {
+                self.scan_list(ctx, keys.into_iter().collect(), noop("servers"));
+            }
+            return;
+        }
         let (generation, stop, done) = self.start_scan(fill(tr("Scanning {}"), &[&game.name]));
         self.status = fill(tr("Querying {} master servers..."), &[&game.name]);
         let tx = self.tx.clone();
@@ -877,7 +909,9 @@ impl OpenAseApp {
         self.settings
             .custom_filters
             .iter()
-            .filter(|filter| filter.color.is_some() && !filter.rules.is_empty())
+            .filter(|filter| {
+                filter.color.is_some() && (!filter.rules.is_empty() || filter.legacy.is_some())
+            })
             .find(|filter| filter.matches(server))
             .and_then(|filter| parse_hex(filter.color.as_deref()?))
             .map(|[r, g, b]| Color32::from_rgb(r, g, b))
@@ -1037,6 +1071,12 @@ impl OpenAseApp {
         address: &str,
     ) -> Result<(), String> {
         let game = catalog::game(game_id).ok_or_else(|| tr("Unknown game").to_string())?;
+        if !game.supports_queries() {
+            return Err(fill(
+                tr("Server queries are not available for {}."),
+                &[&game.name],
+            ));
+        }
         let (host, port) =
             parse_address(address.trim(), game.default_port).map_err(|error| error.to_string())?;
         // Players share the game port of Unreal engine servers: switch to the
@@ -1422,21 +1462,85 @@ impl OpenAseApp {
                 false,
             );
             if self.settings.open_nav.contains("My filters") {
+                let mut imported = BTreeMap::<&str, Vec<_>>::new();
+                let filter_label = |filter: &openase::rules::CustomFilter| match &filter.color {
+                    Some(_) => fill(tr("{} (color)"), &[&filter.name]),
+                    None => filter.name.clone(),
+                };
                 for (index, filter) in self.settings.custom_filters.iter().enumerate() {
-                    let label = match &filter.color {
-                        Some(_) => fill(tr("{} (color)"), &[&filter.name]),
-                        None => filter.name.clone(),
-                    };
+                    if filter.legacy.is_some() {
+                        imported
+                            .entry(&filter.game)
+                            .or_default()
+                            .push((index, filter));
+                        continue;
+                    }
                     let nav = Nav::Custom(index);
-                    if row(ui, 1, None, TreeIcon::Folder, &label, self.nav == nav) {
+                    if row(
+                        ui,
+                        1,
+                        None,
+                        TreeIcon::Folder,
+                        &filter_label(filter),
+                        self.nav == nav,
+                    ) {
                         new_nav = Some(nav);
+                    }
+                }
+                for (id, entries) in imported {
+                    let path = format!("ase:{id}");
+                    let label =
+                        catalog::game(id).map_or_else(|| tr("ASE modifiers"), |game| &game.name);
+                    row(ui, 1, Some(&path), TreeIcon::Folder, label, false);
+                    if self.settings.open_nav.contains(&path) {
+                        for (index, filter) in entries {
+                            let nav = Nav::Custom(index);
+                            if row(
+                                ui,
+                                2,
+                                None,
+                                TreeIcon::Folder,
+                                &filter_label(filter),
+                                self.nav == nav,
+                            ) {
+                                new_nav = Some(nav);
+                            }
+                        }
                     }
                 }
             }
         }
 
+        let ase_catalog = "ASE catalog";
+        row(
+            ui,
+            0,
+            Some(ase_catalog),
+            TreeIcon::Folder,
+            tr(ase_catalog),
+            false,
+        );
+        if self.settings.open_nav.contains(ase_catalog) {
+            for game in catalog::games()
+                .iter()
+                .filter(|game| !game.supports_queries() && self.settings.game(&game.id).visible)
+            {
+                let nav = Nav::Game(game.id.clone());
+                if row(
+                    ui,
+                    1,
+                    None,
+                    TreeIcon::Game(game),
+                    &game.name,
+                    self.nav == nav,
+                ) {
+                    new_nav = Some(nav);
+                }
+            }
+        }
+
         for game in catalog::games() {
-            if !self.settings.game(&game.id).visible {
+            if !game.supports_queries() || !self.settings.game(&game.id).visible {
                 continue;
             }
             let path = game.id.clone();
@@ -1711,12 +1815,21 @@ impl OpenAseApp {
 
         if rows.is_empty() && self.scan.is_none() && more.is_none() {
             self.on_screen.clear();
+            let game = self.nav.game().and_then(catalog::game);
+            let message = match game {
+                Some(game) if !game.supports_queries() => fill(
+                    tr("Server queries are not available for {}."),
+                    &[&game.name],
+                ),
+                Some(game) if game.masters.is_empty() => fill(
+                    tr("{} has no automatic server list. Add a server by address."),
+                    &[&game.name],
+                ),
+                _ => tr("<- select a game and click Refresh, or add a server").to_string(),
+            };
             ui.add_space(30.0);
             ui.vertical_centered(|ui| {
-                ui.label(
-                    RichText::new(tr("<- select a game and click Refresh, or add a server"))
-                        .color(Color32::from_gray(0x70)),
-                );
+                ui.label(RichText::new(message).color(Color32::from_gray(0x70)));
             });
             return;
         }

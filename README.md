@@ -35,6 +35,8 @@ Yahoo program.
 | Daikatana, SiN | GameSpy | master.maraakate.org |
 | Command & Conquer: Renegade (unreleased) | GameSpy | renmaster.cncirc.net |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
+| Aliens vs. Predator 2, America's Army 2.8.5, KISS: Psycho Circus | GameSpy | Add server by query address |
+| Devastation, Far Cry | ASE | Add server by game address |
 | Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
@@ -53,7 +55,10 @@ Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-The development catalog supports 75 games across 16 query protocols. "OpenSpy" means the OpenSpy master servers
+The development catalog has 180 entries, including demos and older editions.
+Entries whose server query protocol still needs verification appear under
+**ASE catalog**. The query options are described in the table above.
+"OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears have no master server left: their
 servers work through Add server and LAN broadcast. Rogue Spear, Urban Ops and
@@ -81,6 +86,9 @@ game types, filter groups, registry detection and the command line used to join.
   downloaded once a month (can be turned off in Options > General).
 - **My filters**: build rules such as `players greater than 4` or
   `map contains toujane`; tick *color filter* to highlight matching servers.
+  Use **Filter > Import ASE filters** to add compatible rules from your own
+  `filters.txt`. Imported filters are grouped by game. Filter paths with
+  unsupported rules are skipped, and existing filters are preserved.
 - **Favorites1 to 8**, **Special** lists (recently added, imported, joined)
   and **LAN servers** found by broadcast.
 - **Join** with a double-click or Enter, with the right mod, player name, config

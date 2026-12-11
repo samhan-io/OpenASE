@@ -131,6 +131,77 @@ fn import_export_normalizes_the_toolbar() {
 }
 
 #[test]
+fn ase_filter_import_inherits_rules_and_survives_profile_export() {
+    use openase::model::Server;
+    use openase::rules::{LegacyImport, import_legacy_filters};
+
+    let text = r#"
+QuakeWorld
+JoinTemplate: never imported
+1 if servertype != "QW" remove
+
+QuakeWorld\Sample group
+1 if game ~!= "sample*" remove
+
+QuakeWorld\Sample group\Small servers
+1 if maxclients > "4" remove
+
+QuakeWorld\Ambiguous group
+1 if game != "first" remove
+
+QuakeWorld\Ambiguous group
+2 if game != "second" remove
+
+QuakeWorld\Ambiguous group\Unsupported child
+1 if map != "dm1" remove
+
+Unknown game\Unsupported
+1 if map != "dm1" remove
+"#;
+    let mut settings: Settings =
+        serde_json::from_str(r#"{"custom_filters":[{"name":"Existing filter","game":"q2"}]}"#)
+            .unwrap();
+    let report = import_legacy_filters(text, &mut settings.custom_filters);
+    assert_eq!(
+        report,
+        LegacyImport {
+            added: 2,
+            skipped: 4,
+            duplicates: 0
+        }
+    );
+    assert_eq!(settings.custom_filters[0].name, "Existing filter");
+    settings.custom_filters[2].name = "Renamed filter".into();
+    let report = import_legacy_filters(text, &mut settings.custom_filters);
+    assert_eq!(
+        report,
+        LegacyImport {
+            added: 0,
+            skipped: 4,
+            duplicates: 2
+        }
+    );
+
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("profile.json");
+    settings.export_to(&path).unwrap();
+    let imported = Settings::import_from(&path).unwrap();
+    assert_eq!(imported.custom_filters, settings.custom_filters);
+    let filter = &imported.custom_filters[2];
+    let mut server = Server::new("qw", "192.0.2.1", 27500);
+    server.online = true;
+    server.mod_name = "Sample mod".into();
+    assert!(!filter.matches(&server)); // No reported capacity yet.
+    server.max_players = Some(4);
+    assert!(filter.matches(&server));
+    server.mod_name = "different mod".into();
+    assert!(!filter.matches(&server));
+    server.mod_name = "Sample mod".into();
+    server.game = "q2".into();
+    assert!(!filter.matches(&server));
+}
+
+#[test]
 fn replace_server_moves_every_list_and_the_group() {
     let old = ServerRef {
         game: "ut99".into(),

@@ -1,7 +1,11 @@
 //! User-defined filter rules, in the spirit of ASE's `if KEY OP "VALUE"` lines.
 
+use std::collections::{HashMap, HashSet};
+
 use serde::{Deserialize, Serialize};
 
+use crate::ase_filters::{LegacyProgram, parse_legacy_sections};
+use crate::catalog;
 use crate::countries::country_name;
 use crate::model::Server;
 
@@ -80,13 +84,160 @@ pub struct CustomFilter {
     /// Row highlight color (`#rrggbb`) when used as a color filter.
     #[serde(default)]
     pub color: Option<String>,
+    /// Ordered ASE rules for this path and its parent filters.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub legacy: Option<LegacyFilter>,
 }
 
 impl CustomFilter {
     pub fn matches(&self, server: &Server) -> bool {
         (self.game.is_empty() || self.game == server.game)
+            && self.legacy.as_ref().is_none_or(|legacy| {
+                server.has_info()
+                    && legacy
+                        .programs
+                        .iter()
+                        .all(|program| program.matches(server))
+            })
             && self.rules.iter().all(|rule| rule.matches(server))
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LegacyFilter {
+    path: String,
+    programs: Vec<LegacyProgram>,
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct LegacyImport {
+    pub added: usize,
+    pub duplicates: usize,
+    pub skipped: usize,
+}
+
+/// Add compatible ASE filters to the current profile. A catalog game replaces
+/// the original top-level game selection, and subfilters inherit their parents.
+pub fn import_legacy_filters(content: &str, filters: &mut Vec<CustomFilter>) -> LegacyImport {
+    let sections = parse_legacy_sections(content);
+    let mut programs = HashMap::new();
+    for section in &sections {
+        programs
+            .entry(section.path.as_str())
+            .and_modify(|program| *program = None)
+            .or_insert(section.program.as_ref());
+    }
+    let mut existing: HashSet<_> = filters
+        .iter()
+        .filter_map(|filter| {
+            let legacy = filter.legacy.as_ref()?;
+            Some((filter.game.clone(), legacy.path.clone()))
+        })
+        .collect();
+    let mut report = LegacyImport::default();
+    for section in &sections {
+        let Some((root, name)) = section.path.split_once('\\') else {
+            continue;
+        };
+        let Some(Some(program)) = programs.get(section.path.as_str()) else {
+            report.skipped += 1;
+            continue;
+        };
+        if program.is_empty() {
+            continue;
+        }
+        let Some(game) = legacy_game_id(root) else {
+            report.skipped += 1;
+            continue;
+        };
+        let mut inherited = vec![(*program).clone()];
+        let mut path = section.path.as_str();
+        let mut compatible = true;
+        while let Some((parent, _)) = path.rsplit_once('\\') {
+            if parent == root {
+                break;
+            }
+            match programs.get(parent) {
+                Some(Some(program)) if !program.is_empty() => inherited.push((*program).clone()),
+                Some(None) => {
+                    compatible = false;
+                    break;
+                }
+                _ => {}
+            }
+            path = parent;
+        }
+        if !compatible {
+            report.skipped += 1;
+            continue;
+        }
+        if !existing.insert((game.to_string(), section.path.clone())) {
+            report.duplicates += 1;
+            continue;
+        }
+        inherited.reverse();
+        filters.push(CustomFilter {
+            name: name.replace('\\', " / "),
+            game: game.to_string(),
+            rules: Vec::new(),
+            color: None,
+            legacy: Some(LegacyFilter {
+                path: section.path.clone(),
+                programs: inherited,
+            }),
+        });
+        report.added += 1;
+    }
+    report
+}
+
+fn legacy_game_id(root: &str) -> Option<&'static str> {
+    let normalize = |name: &str| {
+        name.chars()
+            .filter(char::is_ascii_alphanumeric)
+            .map(|c| c.to_ascii_lowercase())
+            .collect::<String>()
+    };
+    let root = normalize(root);
+    let id = match root.as_str() {
+        "modifiers" => "",
+        "halflife" => "ase-half-life", // The original retail edition.
+        "halflifesteam" => "hl",
+        "counterstrikesteam" => "cs16",
+        "conditionzerosteam" => "cz",
+        "teamfortressclassicsteam" => "tfc",
+        "dayofdefeatsteam" => "dod",
+        "opposingforcesteam" => "opfor",
+        "deathmatchclassicsteam" => "dmc",
+        "ricochetsteam" => "ricochet",
+        "jediacademy" => "jka",
+        "jediknightii" => "jk2",
+        "steliteforce" => "ef",
+        "startrekeliteforce2" => "ef2",
+        "stbridgecommander" => "bcommander",
+        "soldieroffortune2" => "sof2",
+        "medalofhonor" => "mohaa",
+        "medalofhonorspearhead" => "mohaas",
+        "medalofhonorbreakthrough" => "mohaab",
+        "serioussam" => "sstfe",
+        "heretic2" => "heretic2",
+        "drakan" => "drakan",
+        "turok2" => "turok2",
+        "halo" => "halo",
+        "tribes" => "tribes",
+        "savage" => "savage",
+        "ravenshield" => "ravenshield",
+        "sumofallfears" => "soaf",
+        "sumofallfearsdemo" => "soafd",
+        "renegade" => "renegade",
+        _ => {
+            return catalog::games()
+                .iter()
+                .find(|game| normalize(&game.name) == root)
+                .map(|game| game.id.as_str());
+        }
+    };
+    Some(id)
 }
 
 impl Rule {

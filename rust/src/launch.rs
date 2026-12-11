@@ -118,6 +118,12 @@ pub fn join(
     server: &Server,
     password: &str,
 ) -> io::Result<Launched> {
+    if game.join.is_empty() {
+        return Err(io::Error::other(fill(
+            tr("Join is not available for {}."),
+            &[&game.name],
+        )));
+    }
     // The Renegade master lists query endpoints. Only a status reply gives
     // the game port, so a placeholder cannot be used to connect.
     if game.id == "renegade"

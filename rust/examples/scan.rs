@@ -20,6 +20,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let limit: usize = args.next().map_or(Ok(8), |raw| raw.parse())?;
     let game = game(&id).ok_or_else(|| format!("unknown game {id}; try `list`"))?;
+    if !game.supports_queries() {
+        return Err(format!("server queries are not available for {}", game.name).into());
+    }
+    if game.masters.is_empty() {
+        println!(
+            "{} has no automatic server list; use the query example with an address",
+            game.name
+        );
+        return Ok(());
+    }
     let options = QueryOptions::default();
     let steam_key = std::env::var("STEAM_API_KEY").unwrap_or_default();
 

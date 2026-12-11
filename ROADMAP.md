@@ -98,8 +98,9 @@ Each game gets, in order:
    a community revival (333networks, OpenSpy, BF2Hub, dpmaster...) or Steam.
 3. **Join and Auto-Search** (install folder detection, command line).
 
-Games are grouped by query protocol: one protocol unlocks a whole group.
-`[x]` means the game is in OpenASE today.
+Games are grouped by query protocol. `[x]` means OpenASE can query servers
+for the game. The **ASE catalog** holds the remaining entries whose protocols
+still need verification, including demos and older editions.
 
 ### Already supported protocols: Quake 3, GameSpy v1, Valve A2S
 
@@ -121,7 +122,9 @@ Games are grouped by query protocol: one protocol unlocks a whole group.
 - [ ] Nerf ArenaBlast
 - [x] Serious Sam, Serious Sam: The Second Encounter (and demo)
 - [x] No One Lives Forever, No One Lives Forever 2 (and demo)
-- [ ] Aliens vs. Predator 2 (and demo), Blood 2, Shogo, KISS: Psycho Circus
+- [x] Aliens vs. Predator 2 (GameSpy queries by address)
+- [x] KISS: Psycho Circus (GameSpy queries by address)
+- [ ] Aliens vs. Predator 2 demo, Blood 2, Shogo
 - [x] Heretic 2, Gore, Drakan, Turok 2
 - [x] Daikatana and SiN (Maraakate's GameSpy master)
 - [x] Global Operations
@@ -170,7 +173,8 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] GTA3:MTA
 - [x] Battlefield 1942 (GameSpy v1 via OpenSpy), Battlefield Vietnam (GameSpy v2)
 - [ ] Battlefield 1942 demos, Battlefield Vietnam ASE SDK test
-- [ ] Far Cry, Painkiller, Chrome, Devastation, Chaser (and demo)
+- [x] Far Cry and Devastation (ASE queries by address)
+- [ ] Painkiller, Chrome, Chaser (and demo)
 - [ ] Soldat, Scorched3D, IGI2 (and demo), Purge Jihad (and demo)
 - [ ] Splinter Cell: Pandora Tomorrow, Chaos Theory Coop and Versus
 - [ ] Xpand Rally (and demo), Cross Racing Championship 2005 (and demo), Scrapland (and demo)
@@ -183,7 +187,8 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] Medal of Honor: Pacific Assault (and demo)
 - [x] SWAT 4, Tribes: Vengeance (and demo), FEAR (and demo)
 - [x] Halo (and Custom Edition), Star Wars: Battlefront
-- [ ] America's Army, Neverwinter Nights (no servers on OpenSpy)
+- [x] America's Army 2.8.5 (GameSpy queries by address)
+- [ ] Neverwinter Nights (no servers on OpenSpy)
 
 ### Their own protocols
 

@@ -10,6 +10,10 @@ All notable changes to OpenASE. Downloads for every version are on the
 - Discover Command & Conquer: Renegade servers through the Tiberian Technologies
   GameSpy master and use each server's advertised game port when joining.
 - Discover Descent 3 servers on the local network.
+- Import compatible All-Seeing Eye `filters.txt` rules into My filters.
+- Add 105 legacy catalog entries, including demos and older editions. Enable
+  queries by address for Aliens vs. Predator 2, America's Army 2.8.5,
+  Devastation, Far Cry and KISS: Psycho Circus.
 
 ## 0.9.8 — 2026-12-10
 

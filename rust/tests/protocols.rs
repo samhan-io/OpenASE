@@ -18,7 +18,8 @@ use openase::steam::parse_server_list;
 
 #[test]
 fn catalog_has_every_game_with_masters_and_join_template() {
-    let ids: Vec<&str> = games().iter().map(|game| game.id.as_str()).collect();
+    let active = games().iter().filter(|game| !game.id.starts_with("ase-"));
+    let ids: Vec<&str> = active.clone().map(|game| game.id.as_str()).collect();
     assert_eq!(
         ids,
         [
@@ -99,7 +100,7 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "soafd"
         ]
     );
-    for game in games() {
+    for game in active {
         // No master lists the Red Storm titles any more: Add server and LAN only.
         let no_master = ["ghostrecon", "ghostrecond", "soaf", "soafd"];
         assert_eq!(
@@ -118,6 +119,90 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "{} color",
             game.id
         );
+    }
+}
+
+#[test]
+fn ase_catalog_preserves_editions_and_does_not_assume_query_support() {
+    use std::collections::HashSet;
+
+    let imported: Vec<_> = games()
+        .iter()
+        .filter(|game| game.id.starts_with("ase-"))
+        .collect();
+    let all_ids: HashSet<_> = games().iter().map(|game| game.id.as_str()).collect();
+    assert_eq!(all_ids.len(), games().len());
+    assert_eq!(imported.len(), 105);
+    assert!(imported.iter().all(|game| game.default_port > 0));
+    let retail = game("ase-half-life").unwrap();
+    assert_eq!(retail.name, "Half-Life (retail)");
+    assert_eq!(game("hl").unwrap().steam_appid, Some(70));
+    assert_ne!(
+        game("ase-multi-theft-auto").unwrap().id,
+        game("mta").unwrap().id
+    );
+    assert!(game("ase-aliens-vs-predator-2-demo").is_some());
+
+    for entry in imported.iter().filter(|game| !game.supports_queries()) {
+        assert!(entry.masters.is_empty());
+        assert!(entry.join.is_empty());
+    }
+    let result = query_server(
+        retail,
+        "not-a-real-server.invalid",
+        27015,
+        &QueryOptions::default(),
+    );
+    assert!(!result.online);
+    assert_eq!(
+        result.error.as_deref(),
+        Some("server query protocol not verified")
+    );
+
+    let avp2 = game("ase-aliens-vs-predator-2").unwrap();
+    assert_eq!(avp2.protocol, Protocol::Gamespy);
+    assert_eq!(avp2.default_port, 27888);
+    assert!(avp2.masters.is_empty());
+}
+
+#[test]
+fn imported_ase_protocols_query_the_game_port_plus_123() {
+    for (id, tag) in [
+        ("ase-far-cry", "farcry"),
+        ("ase-devastation", "devastation"),
+    ] {
+        let definition = game(id).unwrap();
+        let listener = UdpSocket::bind("127.0.0.1:0").unwrap();
+        listener
+            .set_read_timeout(Some(Duration::from_secs(2)))
+            .unwrap();
+        let query_port = listener.local_addr().unwrap().port();
+        let game_port = query_port - 123;
+        let server = std::thread::spawn(move || {
+            let mut request = [0; 32];
+            let (size, addr) = listener.recv_from(&mut request).unwrap();
+            assert_eq!(&request[..size], b"s");
+            let mut reply = b"EYE1".to_vec();
+            let port = game_port.to_string();
+            for value in [
+                tag, &port, "Local", "DM", "testmap", "1", "0", "0", "16", "",
+            ] {
+                reply.push(u8::try_from(value.len() + 1).unwrap());
+                reply.extend_from_slice(value.as_bytes());
+            }
+            listener.send_to(&reply, addr).unwrap();
+        });
+        let options = QueryOptions {
+            timeout: Duration::from_secs(2),
+            pings: 1,
+            retries: 0,
+        };
+        let reply = query_server(definition, "127.0.0.1", game_port, &options);
+        server.join().unwrap();
+        assert!(reply.online);
+        assert_eq!(reply.game, id);
+        assert_eq!(reply.name, "Local");
+        assert_eq!(reply.join_port, game_port);
     }
 }
 
@@ -687,6 +772,7 @@ fn custom_filter_rules_match_numbers_text_and_rules() {
             rule("map", Op::Contains, "toujane"),
         ],
         color: Some("#ffe0a0".into()),
+        legacy: None,
     };
     assert!(filter.matches(&server));
     assert!(
