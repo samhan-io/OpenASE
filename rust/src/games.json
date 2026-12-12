@@ -1813,7 +1813,7 @@
       { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Multi Theft Auto: San Andreas All\\1.6", "value": "Last Install Location", "exe": "Multi Theft Auto.exe" }
     ],
     "exe_names": ["Multi Theft Auto.exe"],
-    "join": "mtasa://{address}"
+    "join": "mtasa://[:{password}@]{address}"
   },
   {
     "id": "bf2",
@@ -2019,7 +2019,7 @@
       { "key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1423058413", "value": "path", "exe": "FEAR.exe" }
     ],
     "exe_names": ["FEARMP.exe", "FEAR.exe"],
-    "join": "+join {address}"
+    "join": "+join {address}[ +password \"{password}\"]"
   },
   {
     "id": "swbf",

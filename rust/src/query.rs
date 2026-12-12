@@ -82,6 +82,12 @@ pub fn fetch_master(
                 total: None,
             });
         }
+        Master::Giants { url } => {
+            return Ok(MasterList {
+                servers: crate::giants::master_list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::SteamWeb { filter } => steam::server_list(steam_key, filter, limit, timeout * 5),
         Master::Quake2 { address, query } => quake2::master_list(
             address,
@@ -290,7 +296,9 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
         return server;
     }
     // `port` is the address port; some games answer queries on an offset port.
-    let query_port = port.saturating_add(game.query_port_offset);
+    let Some(query_port) = port.checked_add(game.query_port_offset) else {
+        return Server::offline(&game.id, host, port, "query port out of range");
+    };
     let mut samples: Vec<Duration> = Vec::new();
     let mut attempts = 0u32;
     let mut status = None;
@@ -380,11 +388,26 @@ fn status_once(
                 ));
             }
             let mut server = gamespy::server_from_status(&game.id, host, port, pairs);
+            // PowerServer lists Resistance and Cold War Assault (opflashr).
+            // Reject other games that happen to answer on the adjacent port.
+            if game.id == "ase-operation-flashpoint-resistance"
+                && !server
+                    .rules
+                    .get("gamename")
+                    .is_some_and(|id| id.eq_ignore_ascii_case("opflashr"))
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "expected opflashr status",
+                ));
+            }
             // Some games, including Bridge Commander, report the mode in a different rule.
             if let Some(value) = server.rules.get(&game.game_type_key) {
                 server.game_type.clone_from(value);
             }
-            server.mod_name = String::new();
+            if let Some(value) = server.rules.get(&game.mod_key) {
+                server.mod_name.clone_from(value);
+            }
             Ok((server, rtt))
         }
         Protocol::A2s => a2s::status(&game.id, host, port, timeout),
@@ -396,6 +419,7 @@ fn status_once(
         Protocol::Ravenshield => ravenshield::status(&game.id, host, port, timeout),
         Protocol::Ghostrecon => ghostrecon::status(&game.id, host, port, timeout),
         Protocol::Descent3 => descent3::status(game, host, port, timeout),
+        Protocol::Giants => crate::giants::status(game, host, port, timeout),
         Protocol::Gamespy2 | Protocol::Gamespy3 => {
             let (response, rtt) = if game.protocol == Protocol::Gamespy2 {
                 gamespy2::query_v2(host, port, timeout)?
@@ -448,6 +472,7 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
         Protocol::Ravenshield => ravenshield::ping(host, port, timeout),
         Protocol::Ghostrecon => ghostrecon::ping(host, port, timeout),
         Protocol::Descent3 => descent3::status(game, host, port, timeout).map(|(_, rtt)| rtt),
+        Protocol::Giants => crate::giants::status(game, host, port, timeout).map(|(_, rtt)| rtt),
     }
 }
 

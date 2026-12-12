@@ -35,6 +35,8 @@ from the original Yahoo program.
 | Daikatana, SiN | GameSpy | master.maraakate.org |
 | Command & Conquer: Renegade | GameSpy | renmaster.cncirc.net |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
+| Giants: Citizen Kabuto 1.5 (unreleased support) | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
+| Operation Flashpoint: Resistance (unreleased support) | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
 | KISS: Psycho Circus | GameSpy | Add server by query address |

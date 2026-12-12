@@ -128,9 +128,11 @@ still need verification, including demos and older editions.
 - [x] Heretic 2, Gore, Drakan, Turok 2
 - [x] Daikatana and SiN (Maraakate's GameSpy master)
 - [x] Global Operations
-- [ ] Giants: Citizen Kabuto, Battlezone II, Codename Eagle, Codename: Outbreak
+- [x] Giants: Citizen Kabuto 1.5 (community directory and DirectPlay 8)
+- [ ] Battlezone II, Codename Eagle, Codename: Outbreak
 - [x] Vietcong
-- [ ] Operation Flashpoint, Operation Flashpoint: Resistance
+- [x] Operation Flashpoint: Resistance (community list and GameSpy queries)
+- [ ] Operation Flashpoint (original edition)
 - [x] ST: Bridge Commander
 - [x] Command & Conquer: Renegade (Tiberian Technologies GameSpy master)
 - [ ] Renegade demo, Terminus, Laser Arena
@@ -221,6 +223,14 @@ discovery and launching with a direct IP.
   - [x] Allied Assault, Spearhead and Breakthrough on Windows with OpenMoHAA
     v0.82.1 and the multiplayer demos. OpenASE used each server's advertised
     game port for open and password-protected sessions.
+  - [x] QuakeWorld on Windows with [ezQuake 3.6.6 and MVDSV](https://github.com/nQuake/distfiles/tree/befcaca47d665045271d7d27886d3f8e66eb5411).
+    OpenASE launched the client with extra arguments and joined open and
+    password-protected local sessions. The vanilla client still needs testing.
+  - [ ] Test these documented launch arguments with installed clients:
+    [Giants](https://giantswd.org/index.php?file=60),
+    [Resistance](https://github.com/Poweruser/OFPMonitor/blob/d68960e17134785a4e8b00932c2a30527e9d2066/Unit2.cpp#L110-L125),
+    [F.E.A.R.](https://github.com/jsj2008/lithtech/blob/0eab18289bed72879eddb648d3311075b108cf46/FEAR/ClientShellDLL/InterfaceMgr.cpp#L1495-L1506)
+    and [Multi Theft Auto](https://github.com/multitheftauto/mtasa-blue/blob/c68c079a951994ef12bd9a5cbed20f010805a15a/Client/core/CCore.cpp#L1729-L1878).
 
 ## v1.0 — Polished release
 

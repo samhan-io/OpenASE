@@ -47,6 +47,8 @@ pub enum Protocol {
     Ghostrecon,
     /// Descent 3 native direct-IP UDP status query.
     Descent3,
+    /// Giants 1.5 DirectPlay 8 host enumeration on the game port.
+    Giants,
 }
 
 /// Where a game's server list comes from.
@@ -71,6 +73,8 @@ pub enum Master {
     Avp2 { address: String },
     /// AAO285 public server directory with server details.
     Army { url: String },
+    /// Giants community directory with session previews.
+    Giants { url: String },
     /// Far Cry game addresses published by JoinGameServers.
     FarCry { url: String },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
@@ -131,7 +135,10 @@ impl Master {
             Master::GamespySb { address, .. } => address.clone(),
             Master::Networks333 { .. } => "333networks".to_string(),
             Master::Tribes { address } => address.clone(),
-            Master::HttpList { url } | Master::Army { url } | Master::FarCry { url } => url.clone(),
+            Master::HttpList { url }
+            | Master::Army { url }
+            | Master::FarCry { url }
+            | Master::Giants { url } => url.clone(),
         }
     }
 }

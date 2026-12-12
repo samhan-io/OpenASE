@@ -3,6 +3,14 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/tsautier/OpenASE/releases).
 
+## Unreleased
+
+- Discover Giants: Citizen Kabuto 1.5 servers through the community directory
+  and refresh their status over DirectPlay 8.
+- Discover Operation Flashpoint: Resistance servers through OFP is not dead.
+  Query the adjacent GameSpy port and join on the listed game port.
+- Pass optional passwords to F.E.A.R. and Multi Theft Auto: San Andreas.
+
 ## 0.9.9 — 2026-12-12
 
 - Add per-game extra launch arguments in Options > Games. These are passed to

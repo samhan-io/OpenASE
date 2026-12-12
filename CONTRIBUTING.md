@@ -33,6 +33,7 @@ Everything lives in `rust/`. The library is in `rust/src`:
 | `quake3.rs` | Quake 3 family: master `getservers` and server `getstatus`. |
 | `gamespy.rs` | GameSpy master and status queries (Unreal Tournament 99). |
 | `descent3.rs` | Descent 3 status queries on the game port, using the native direct-IP packet. |
+| `giants.rs` | Giants 1.5 directory previews and DirectPlay 8 host enumeration. |
 | `tribes.rs`, `doom3.rs`, `savage.rs`, `ravenshield.rs`, `ghostrecon.rs` | Queries and master lists of Tribes and Tribes 2, DOOM 3 and Quake 4, Savage, Raven Shield, Ghost Recon and The Sum of All Fears. |
 | `i18n.rs` | English and French interface texts (`tr`, `fill`). |
 | `a2s.rs` | Valve A2S queries (Counter-Strike 1.6). |
@@ -154,6 +155,8 @@ flag style: `{address}[?Name={name}][?Password={password}]`.
 | `ase` | Multi Theft Auto | `mta` | `url` (HTTP master list, `https://master.multitheftauto.com/ase/mta/`) |
 | `tribes` | Starsiege: Tribes | `tribes` | `address` (UDP master, `t1m1.tribes1.co:28000`) |
 | `tribes2` | Tribes 2 | `http_list` | `url` (plain text, one `ip:port` per line, `http://master.tribesnext.com/list`) |
+| `giants` | Giants: Citizen Kabuto 1.5 | `giants` | `url` (community JSON directory) |
+| `gamespy` | Operation Flashpoint: Resistance | `http_list` | `url` (game addresses), game setting `query_port_offset` of 1 |
 | `doom3` | DOOM 3, Quake 4 | `doom3` | `address` (`q4master.idsoftware.com:27650`), `version` (`1.0` for DOOM 3, `2.0` for Quake 4) |
 | `savage` | Savage: The Battle for Newerth | `savage_drx` | `url` (JSON list, `https://savagedrx.com/api/server/online`) |
 | `ravenshield` | Rainbow Six 3: Raven Shield | `csv` | `url` (CSV list with `ip` and `port` columns, `http://api.openrvs.org/servers`) |

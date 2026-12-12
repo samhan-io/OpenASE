@@ -639,6 +639,80 @@ fn legacy_clients_get_their_join_options_and_game_port() {
 }
 
 #[test]
+fn resistance_queries_the_next_port_but_joins_the_listed_game_port() {
+    let game = game("ase-operation-flashpoint-resistance").unwrap();
+    assert!(matches!(game.masters.as_slice(), [Master::HttpList { url }]
+        if url == "https://master.ofpisnotdead.com/servers.txt"));
+    let options = QueryOptions {
+        timeout: Duration::from_secs(2),
+        pings: 1,
+        retries: 0,
+    };
+    assert!(!query_server(game, "127.0.0.1", u16::MAX, &options).online);
+    for tag in ["opflashr", "other"] {
+        let listener = UdpSocket::bind("127.0.0.1:0").unwrap();
+        listener.set_read_timeout(Some(options.timeout)).unwrap();
+        let port = listener.local_addr().unwrap().port() - 1;
+        let fixture = std::thread::spawn(move || {
+            let mut buf = [0; 32];
+            let (len, peer) = listener.recv_from(&mut buf).unwrap();
+            assert_eq!(&buf[..len], b"\\status\\");
+            let status =
+                format!("\\gamename\\{tag}\\hostport\\{port}\\mod\\RES\\password\\1\\final\\");
+            listener.send_to(status.as_bytes(), peer).unwrap();
+        });
+        let server = query_server(game, "127.0.0.1", port, &options);
+        fixture.join().unwrap();
+        assert_eq!(server.online, tag == "opflashr");
+        if server.online {
+            assert_eq!((server.port, server.join_port), (port, port));
+            assert_eq!(server.mod_name, "RES");
+            assert!(server.password);
+            let settings = GameSettings {
+                player_name: "Player One".into(),
+                ..Default::default()
+            };
+            assert_eq!(
+                join_args(game, &settings, &server, "two words"),
+                [
+                    "-connect=127.0.0.1",
+                    &format!("-port={port}"),
+                    "-name=Player One",
+                    "-password=two words"
+                ]
+            );
+        }
+    }
+}
+
+#[test]
+fn joins_use_the_game_port_and_omit_empty_options() {
+    let settings = GameSettings::default();
+    let mut server = Server::new("", "192.0.2.1", 2303);
+    server.join_port = 2302;
+    let args = |id, password| join_args(game(id).unwrap(), &settings, &server, password);
+    assert_eq!(
+        args("ase-operation-flashpoint-resistance", ""),
+        ["-connect=192.0.2.1", "-port=2302"]
+    );
+    assert_eq!(
+        args("ase-giants-citizen-kabuto", ""),
+        ["-join", "192.0.2.1", "-port", "2302"]
+    );
+    assert_eq!(args("fear", ""), ["+join", "192.0.2.1:2302"]);
+    assert_eq!(
+        args("fear", "two words"),
+        ["+join", "192.0.2.1:2302", "+password", "two words"]
+    );
+    assert_eq!(args("mta", ""), ["mtasa://192.0.2.1:2302"]);
+    assert_eq!(args("mta", "secret"), ["mtasa://:secret@192.0.2.1:2302"]);
+    assert_eq!(
+        args("qw", "secret"),
+        ["+password", "secret", "+connect", "192.0.2.1:2302"]
+    );
+}
+
+#[test]
 fn medal_of_honor_sets_optional_password_before_the_connect_command() {
     let settings = GameSettings::default();
     for id in ["mohaa", "mohaas", "mohaab"] {
