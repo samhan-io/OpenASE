@@ -5,7 +5,7 @@ use std::io;
 use std::path::Path;
 use std::process::Command;
 
-use crate::catalog::Game;
+use crate::catalog::{Game, Protocol};
 use crate::i18n::{fill, tr};
 use crate::model::Server;
 use crate::settings::GameSettings;
@@ -82,7 +82,7 @@ pub fn split_args(line: &str) -> Vec<String> {
     args
 }
 
-/// Player-supplied launch arguments followed by the expanded server join template.
+/// Combine player-supplied options with the game's server join arguments.
 pub fn join_args(
     game: &Game,
     settings: &GameSettings,
@@ -98,7 +98,7 @@ pub fn join_args(
         ("ip", server.host.clone()),
         ("port", server.join_port.to_string()),
     ]);
-    let mut args = split_args(&settings.extra_args);
+    let extra = split_args(&settings.extra_args);
     // Resolve optional groups first, but split only the template. Quotes and
     // spaces in a password or player name must never change argument boundaries.
     let placeholders = vars
@@ -107,12 +107,16 @@ pub fn join_args(
         .map(|(&key, _)| (key, format!("{{{key}}}")))
         .collect();
     let template = expand_template(&game.join, &placeholders);
-    args.extend(
-        split_args(&template)
-            .iter()
-            .map(|arg| substitute(arg, &vars).0),
-    );
-    args
+    let join = split_args(&template)
+        .into_iter()
+        .map(|arg| substitute(&arg, &vars).0);
+    // UT2003 and UT2004 only read a travel URL in the first position.
+    // With a switch first, both clients silently play the intro instead.
+    if game.protocol == Protocol::Unreal2 {
+        join.chain(extra).collect()
+    } else {
+        extra.into_iter().chain(join).collect()
+    }
 }
 
 /// What [`join`] did.

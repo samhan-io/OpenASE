@@ -9,8 +9,23 @@ const LEGACY_GAMES_JSON: &str = include_str!("legacy_games.json");
 
 static CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
     let mut games: Vec<Game> = serde_json::from_str(GAMES_JSON).expect("games.json is valid");
-    let legacy_games: Vec<Game> =
+    let mut legacy_games: Vec<Game> =
         serde_json::from_str(LEGACY_GAMES_JSON).expect("legacy_games.json is valid");
+    // The demos share mode identifiers and filters with the full games,
+    // but their client paths and compatible server addresses are separate.
+    for (demo, retail) in [
+        ("ase-unreal-tournament-2003-demo", "ut2003"),
+        ("ase-unreal-tournament-2004-demo", "ut2004"),
+    ] {
+        let source = games.iter().find(|g| g.id == retail).expect("UT game");
+        let target = legacy_games
+            .iter_mut()
+            .find(|g| g.id == demo)
+            .expect("UT demo");
+        target.game_types.clone_from(&source.game_types);
+        target.game_type_key.clone_from(&source.game_type_key);
+        target.filters.clone_from(&source.filters);
+    }
     games.extend(legacy_games);
     games
 });
@@ -75,6 +90,8 @@ pub enum Master {
     Army { url: String },
     /// Giants community directory with session previews.
     Giants { url: String },
+    /// NetworkDLS Shogo server directory with game addresses and map previews.
+    Shogo { url: String },
     /// Far Cry game addresses published by JoinGameServers.
     FarCry { url: String },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
@@ -138,6 +155,7 @@ impl Master {
             Master::HttpList { url }
             | Master::Army { url }
             | Master::FarCry { url }
+            | Master::Shogo { url }
             | Master::Giants { url } => url.clone(),
         }
     }

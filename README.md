@@ -42,6 +42,9 @@ from the original Yahoo program.
 | KISS: Psycho Circus | GameSpy | Add server by query address |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
+| Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
+| Shogo | GameSpy | [ShogoServers](https://www.shogoservers.com/), Add server |
+| Unreal Tournament 2003 and 2004 demos | Unreal Engine 2 | Add a compatible demo server by address |
 | Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
@@ -101,6 +104,8 @@ game types, filter groups, registry detection and the command line used to join.
   when the server does not advertise password protection.
   For a configured executable, set **Extra launch arguments** in Options > Games.
   For example, `-basedir "C:\Quake Files"` is passed before the Join arguments.
+  UT2003 and UT2004 require the address first, so their extra options follow it.
+  For each demo, select the executable in the demo's own System folder.
 - **Friends** in groups Friends1 to 4, optionally per game, with a Friends pane,
   notices and sound. Each friend can have its own sound (default, none or a
   `.wav` file; `.wav` playback is Windows-only). **Friend name search** across

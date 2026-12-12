@@ -88,6 +88,12 @@ pub fn fetch_master(
                 total: None,
             });
         }
+        Master::Shogo { url } => {
+            return Ok(MasterList {
+                servers: crate::lithtech::shogo_master_list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::SteamWeb { filter } => steam::server_list(steam_key, filter, limit, timeout * 5),
         Master::Quake2 { address, query } => quake2::master_list(
             address,
@@ -296,7 +302,7 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
         return server;
     }
     // `port` is the address port; some games answer queries on an offset port.
-    let Some(query_port) = port.checked_add(game.query_port_offset) else {
+    let Some(mut query_port) = port.checked_add(game.query_port_offset) else {
         return Server::offline(&game.id, host, port, "query port out of range");
     };
     let mut samples: Vec<Duration> = Vec::new();
@@ -314,6 +320,19 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
             }
             Err(error) => last_error = error.to_string(),
         }
+    }
+    // Alternate LithTech status ports describe the original game endpoint.
+    // Only trust the alternate when its advertised host port matches.
+    if status.is_none()
+        && let Some(alternate) = crate::lithtech::alternate_port(&game.id, port)
+        && let Ok((mut server, rtt)) = status_once(game, host, alternate, options.timeout)
+        && server.join_port == port
+    {
+        query_port = alternate;
+        server.port = port;
+        samples.push(rtt);
+        attempts = 1;
+        status = Some(server);
     }
     let Some(mut server) = status else {
         return Server::offline(&game.id, host, port, last_error);

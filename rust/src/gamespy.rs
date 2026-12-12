@@ -320,9 +320,19 @@ pub fn server_from_status(
         .is_some_and(|value| value == "1" || value.eq_ignore_ascii_case("true"));
     server.join_port = parse_count(rules.get("hostport"))
         .and_then(|port| u16::try_from(port).ok())
-        .unwrap_or(port.saturating_sub(1));
+        .filter(|&port| port != 0)
+        .unwrap_or_else(|| fallback_join_port(game, port));
     server.location = crate::location::server_location(&rules);
     server.players = players;
     server.rules = rules;
     server
+}
+
+/// These games accept game addresses directly. Do not silently subtract one
+/// from the supplied port when a status reply omits the host port.
+pub(crate) fn fallback_join_port(game: &str, port: u16) -> u16 {
+    match game {
+        "ase-shogo" | "ase-blood-2" | "ase-battlezone-ii" | "shogo" | "blood2" | "bz2" => port,
+        _ => port.saturating_sub(1),
+    }
 }

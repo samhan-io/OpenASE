@@ -5,6 +5,12 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Show Shogo server names, maps and player counts from ShogoServers.
+- Look up classic Battlezone II and Blood 2 servers on 333networks.
+  Shogo and Blood 2 can also query their dedicated GameSpy ports.
+- Add direct server queries and joining for the UT2003 and UT2004 demos.
+  Put the server address before launch switches and recognize UT2003's
+  password flag.
 - Discover Giants: Citizen Kabuto 1.5 servers through the community directory
   and refresh their status over DirectPlay 8.
 - Discover Operation Flashpoint: Resistance servers through OFP is not dead.

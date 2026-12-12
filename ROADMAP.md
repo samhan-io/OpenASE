@@ -124,12 +124,17 @@ still need verification, including demos and older editions.
 - [x] No One Lives Forever, No One Lives Forever 2 (and demo)
 - [x] Aliens vs. Predator 2 (AVPUNKNOWN server list and GameSpy queries)
 - [x] KISS: Psycho Circus (GameSpy queries by address)
-- [ ] Aliens vs. Predator 2 demo, Blood 2, Shogo
+- [ ] Aliens vs. Predator 2 demo
+- [x] Shogo server previews from [ShogoServers](https://www.shogoservers.com/)
+- [ ] Confirm direct queries and joining on live Shogo and Blood 2 servers.
+  The [Blood 2 list](https://master.333networks.com/s/blood2) was empty on 2026-12-12.
 - [x] Heretic 2, Gore, Drakan, Turok 2
 - [x] Daikatana and SiN (Maraakate's GameSpy master)
 - [x] Global Operations
 - [x] Giants: Citizen Kabuto 1.5 (community directory and DirectPlay 8)
-- [ ] Battlezone II, Codename Eagle, Codename: Outbreak
+- [ ] Verify classic Battlezone II with a live server. The
+  [333networks list](https://master.333networks.com/s/bz2) was empty on 2026-12-12.
+- [ ] Codename Eagle, Codename: Outbreak
 - [x] Vietcong
 - [x] Operation Flashpoint: Resistance (community list and GameSpy queries)
 - [ ] Operation Flashpoint (original edition)
@@ -225,7 +230,11 @@ discovery and launching with a direct IP.
     game port for open and password-protected sessions.
   - [x] QuakeWorld on Windows with [ezQuake 3.6.6 and MVDSV](https://github.com/nQuake/distfiles/tree/befcaca47d665045271d7d27886d3f8e66eb5411).
     OpenASE launched the client with extra arguments and joined open and
-    password-protected local sessions. The vanilla client still needs testing.
+    password-protected local sessions. [Vanilla QuakeWorld confirmed by TPort777](https://github.com/samhan-io/OpenASE/issues/6#issuecomment-7656940058).
+  - [x] Windows multiplayer demos of UT2003 (2206, DM-Antalus) and UT2004
+    (3334, DM-Rankin). Both clients joined local servers with and without
+    a password and with extra launch switches.
+  - [ ] Repeat the join tests with retail UT2003 and UT2004.
   - [ ] Test these documented launch arguments with installed clients:
     [Giants](https://giantswd.org/index.php?file=60),
     [Resistance](https://github.com/Poweruser/OFPMonitor/blob/d68960e17134785a4e8b00932c2a30527e9d2066/Unit2.cpp#L110-L125),

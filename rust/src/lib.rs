@@ -21,6 +21,7 @@ mod giants;
 pub mod i18n;
 pub mod lan;
 pub mod launch;
+mod lithtech;
 pub mod location;
 pub mod model;
 pub mod networks333;

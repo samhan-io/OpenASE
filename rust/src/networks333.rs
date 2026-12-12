@@ -190,7 +190,7 @@ pub fn preview(entry: &Value) -> Option<Server> {
     server.join_port = number(entry, "hostport")
         .and_then(|port| u16::try_from(port).ok())
         .filter(|&port| port != 0)
-        .unwrap_or(port.saturating_sub(1));
+        .unwrap_or_else(|| crate::gamespy::fallback_join_port(&text("gamename"), port));
     let country = text("country").to_ascii_uppercase();
     if country.len() == 2 && country.chars().all(|c| c.is_ascii_alphabetic()) {
         server.country = Some(country);

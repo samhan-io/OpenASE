@@ -639,6 +639,75 @@ fn legacy_clients_get_their_join_options_and_game_port() {
 }
 
 #[test]
+fn classic_gamespy_clients_use_advertised_or_supplied_ports() {
+    for (id, tag, command) in [
+        ("ase-battlezone-ii", "bz2", "+connect"),
+        ("ase-blood-2", "blood2", "+Connect"),
+        ("ase-shogo", "shogo", "+Connect"),
+    ] {
+        let definition = game(id).unwrap();
+        assert_eq!(definition.protocol, Protocol::Gamespy);
+        match definition.masters.as_slice() {
+            [Master::Shogo { url }] if tag == "shogo" => {
+                assert_eq!(url, "https://www.shogoservers.com/")
+            }
+            [Master::Networks333 { gamename, .. }] => assert_eq!(gamename, tag),
+            _ => panic!("missing directory for {id}"),
+        }
+        let mut server = server_from_status(id, "192.0.2.1", 27888, vec![]);
+        assert_eq!(server.join_port, 27888);
+        server = server_from_status(id, "192.0.2.1", 27888, parse_kv("\\hostport\\17771"));
+        assert_eq!(
+            join_args(definition, &GameSettings::default(), &server, ""),
+            [command, "192.0.2.1:17771"]
+        );
+        let row = serde_json::json!({"ip":"192.0.2.1", "queryport":17771, "gamename":tag});
+        assert_eq!(
+            openase::networks333::preview(&row).unwrap().join_port,
+            17771
+        );
+    }
+}
+
+#[test]
+fn lithtech_fallback_uses_only_the_matching_game_port() {
+    for (id, offset, matches) in [
+        ("ase-blood-2", 166, true),
+        ("ase-shogo", 149, true),
+        ("ase-shogo", 149, false),
+    ] {
+        let (game_socket, query_socket) = (0..100)
+            .find_map(|_| {
+                let socket = UdpSocket::bind("127.0.0.1:0").ok()?;
+                let port = socket.local_addr().ok()?.port().checked_add(offset)?;
+                Some((socket, UdpSocket::bind(("127.0.0.1", port)).ok()?))
+            })
+            .unwrap();
+        let port = game_socket.local_addr().unwrap().port();
+        let fixture = std::thread::spawn(move || {
+            query_socket
+                .set_read_timeout(Some(Duration::from_secs(3)))
+                .unwrap();
+            let mut buf = [0; 32];
+            let (len, peer) = query_socket.recv_from(&mut buf).unwrap();
+            assert_eq!(&buf[..len], b"\\status\\");
+            let hostport = if matches { port } else { port + 1 };
+            let reply = format!("\\hostname\\Test\\hostport\\{hostport}\\final\\");
+            query_socket.send_to(reply.as_bytes(), peer).unwrap();
+        });
+        let options = QueryOptions {
+            timeout: Duration::from_millis(300),
+            pings: 1,
+            retries: 0,
+        };
+        let server = query_server(game(id).unwrap(), "127.0.0.1", port, &options);
+        fixture.join().unwrap();
+        assert_eq!(server.online, matches);
+        assert_eq!((server.port, server.join_port), (port, port));
+    }
+}
+
+#[test]
 fn resistance_queries_the_next_port_but_joins_the_listed_game_port() {
     let game = game("ase-operation-flashpoint-resistance").unwrap();
     assert!(matches!(game.masters.as_slice(), [Master::HttpList { url }]
@@ -1045,6 +1114,8 @@ fn unreal_engine_games_query_the_game_port_plus_one() {
         "mobileforces",
         "ut2004",
         "ut2003",
+        "ase-unreal-tournament-2003-demo",
+        "ase-unreal-tournament-2004-demo",
         "swat4",
         "tribesv",
     ];

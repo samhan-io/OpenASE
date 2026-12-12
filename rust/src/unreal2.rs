@@ -258,10 +258,11 @@ pub fn server_from_packets(
             players.extend(list);
         }
     }
-    let password = rules
-        .get("GamePassword")
-        .is_some_and(|value| value.eq_ignore_ascii_case("true"))
-        || (info.version == UT2004_VERSION && info.flags & 1 != 0);
+    // UT2003 demo 2206 returns "password", UT2004 demo 3334 "GamePassword".
+    let password = rules.iter().any(|(key, value)| {
+        (key.eq_ignore_ascii_case("password") || key.eq_ignore_ascii_case("GamePassword"))
+            && value.eq_ignore_ascii_case("true")
+    }) || (info.version == UT2004_VERSION && info.flags & 1 != 0);
     rules.insert("gametype".into(), info.game_type.clone());
     if !info.skill.is_empty() {
         rules.insert("botskill".into(), info.skill.clone());

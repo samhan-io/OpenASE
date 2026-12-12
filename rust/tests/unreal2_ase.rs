@@ -114,6 +114,46 @@ fn unreal2_master_record_and_hello() {
 }
 
 #[test]
+fn demo_password_rules_and_travel_urls_survive_extra_switches() {
+    let settings = GameSettings {
+        player_name: "OpenASE".into(),
+        extra_args: "-windowed -nosound".into(),
+        ..GameSettings::default()
+    };
+    for (demo, retail, info, rules) in [
+        (
+            "ase-unreal-tournament-2003-demo",
+            "ut2003",
+            UT2003_INFO,
+            &b"y\0\0\0\x01\x09password\0\x05true\0"[..],
+        ),
+        (
+            "ase-unreal-tournament-2004-demo",
+            "ut2004",
+            UT2004_INFO,
+            UT2004_RULES,
+        ),
+    ] {
+        let definition = game(demo).unwrap();
+        assert_eq!(definition.protocol, Protocol::Unreal2);
+        assert_eq!(definition.game_port_query_offset, 1);
+        assert_eq!(definition.game_type_name("xDeathMatch"), "Deathmatch");
+        assert!(definition.masters.is_empty());
+        let server =
+            server_from_packets(demo, "127.0.0.1", 7778, &[info.to_vec(), rules.to_vec()]).unwrap();
+        assert!(server.password);
+        for id in [demo, retail] {
+            let args = join_args(game(id).unwrap(), &settings, &server, "pw");
+            assert_eq!(
+                args[0],
+                format!("{}?Name=OpenASE?Password=pw", server.join_address())
+            );
+            assert_eq!(&args[1..], ["-windowed", "-nosound"]);
+        }
+    }
+}
+
+#[test]
 fn unreal2_join_uses_game_port() {
     let mut server = Server::new("ut2004", "5.6.7.8", 7778);
     server.join_port = 7777;
