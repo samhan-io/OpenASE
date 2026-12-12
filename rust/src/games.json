@@ -1614,7 +1614,9 @@
     "default_port": 27910,
     "masters": [
       { "kind": "quake2", "address": "master.quakeservers.net:27900", "query": "query" },
-      { "kind": "quake2", "address": "master.itbacon.com:27900", "query": "query" }
+      { "kind": "quake2", "address": "master.itbacon.com:27900", "query": "query" },
+      { "kind": "quake2", "address": "master.telefragged.com:27900", "query": "query" },
+      { "kind": "http_list", "url": "https://q2servers.com/?raw=1" }
     ],
     "game_type_key": "deathmatch",
     "game_types": [

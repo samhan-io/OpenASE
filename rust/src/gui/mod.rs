@@ -23,12 +23,14 @@ use openase::countries::country_name;
 use openase::detect;
 use openase::geoip::{self, GeoIp};
 use openase::i18n::{self, fill, group_name, noop, tr};
+use openase::masters;
 use openase::model::{Listed, Server};
 use openase::networks333::{self, PAGE_SIZE};
 use openase::quake3::parse_address;
 use openase::query::{fetch_all_masters, fetch_more, query_server};
 use openase::settings::{
-    ColorSettings, FAVORITE_GROUPS, FRIEND_GROUPS, FriendSound, Rgb, ServerRef, Settings,
+    ColorSettings, FAVORITE_GROUPS, FRIEND_GROUPS, FriendSound, GameSettings, Rgb, ServerRef,
+    Settings,
 };
 
 use dialogs::Dialogs;
@@ -147,7 +149,7 @@ pub enum Msg {
         /// Listed servers; those with a preview are not queried by the scan.
         servers: Vec<Listed>,
         errors: Vec<String>,
-        /// Servers the paged masters (333networks) list in all.
+        /// Size of the largest paginated master list.
         paged_total: Option<usize>,
     },
     /// Next page of a game's 333networks list ("Load more").
@@ -164,7 +166,7 @@ pub enum Msg {
     ScanDone {
         generation: u64,
     },
-    Single(Server),
+    Single(Server, Option<Vec<String>>),
     SearchProgress(String),
     SearchFound(String),
     SearchDone,
@@ -180,6 +182,7 @@ pub enum Msg {
 
 struct Scan {
     generation: u64,
+    games: BTreeSet<String>,
     stop: Arc<AtomicBool>,
     done: Arc<AtomicUsize>,
     total: usize,
@@ -192,15 +195,17 @@ struct Paging {
     generation: u64,
     /// Pages loaded so far.
     pages: usize,
-    /// Rows added from the pages.
-    listed: usize,
-    /// Servers listed in all.
+    /// Size of the largest list, used to determine the last page.
     total: usize,
 }
 
 impl Paging {
     fn has_more(&self) -> bool {
         self.pages * PAGE_SIZE < self.total
+    }
+
+    fn estimated_total(&self, shown: usize) -> usize {
+        shown.saturating_add(self.total.saturating_sub(self.pages * PAGE_SIZE))
     }
 }
 
@@ -242,7 +247,7 @@ pub struct OpenAseApp {
     /// Paging state of games listed by 333networks.
     paging: HashMap<String, Paging>,
     /// Game whose next page is being downloaded (one request at a time).
-    more_in_flight: Option<String>,
+    more_in_flight: Option<(String, u64)>,
     /// Rows drawn in the server list on the last frame.
     on_screen: Vec<ServerKey>,
     /// Scroll offset of the server list on the last frame.
@@ -256,7 +261,6 @@ pub struct OpenAseApp {
 impl OpenAseApp {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         setup_style(&cc.egui_ctx);
-        let (tx, rx) = channel();
         let mut settings = Settings::load();
         i18n::set_language(settings.language);
         apply_palette(&cc.egui_ctx, &settings.colors);
@@ -270,6 +274,11 @@ impl OpenAseApp {
                 entry.program_location = path.display().to_string();
             }
         }
+        Self::from_settings(settings)
+    }
+
+    fn from_settings(mut settings: Settings) -> Self {
+        let (tx, rx) = channel();
         if settings.open_nav.is_empty() {
             settings
                 .open_nav
@@ -495,13 +504,76 @@ impl OpenAseApp {
         }
     }
 
-    fn start_scan(&mut self, label: String) -> (u64, Arc<AtomicBool>, Arc<AtomicUsize>) {
+    /// Settings are edited on a draft. Only invalidate results once the user
+    /// accepts the draft or imports a profile. Preserve explicit addresses.
+    fn invalidate_changed_masters(&mut self, previous: &BTreeMap<String, GameSettings>) {
+        for game in catalog::games() {
+            let id = &game.id;
+            let before = previous.get(id).and_then(|s| s.master_servers.as_ref());
+            let after = self
+                .settings
+                .games
+                .get(id)
+                .and_then(|s| s.master_servers.as_ref());
+            if before == after {
+                continue;
+            }
+            if self
+                .scan
+                .as_ref()
+                .is_some_and(|scan| scan.games.contains(id))
+            {
+                self.stop_scan();
+                self.scan = None;
+                self.status = tr("Scan stopped").to_string();
+            }
+            self.paging.remove(id);
+            if self
+                .more_in_flight
+                .as_ref()
+                .is_some_and(|(active, _)| active == id)
+            {
+                self.more_in_flight = None;
+            }
+            let saved: BTreeSet<_> = self
+                .settings
+                .favorites
+                .iter()
+                .chain(&self.settings.recent)
+                .chain(&self.settings.recently_added)
+                .chain(&self.settings.recently_imported)
+                .filter(|s| s.game == *id)
+                .map(ServerKey::from_ref)
+                .chain(self.lan_servers.iter().filter(|s| s.game == *id).cloned())
+                .collect();
+            if let Some(rows) = self.store.get_mut(id) {
+                rows.retain(|row| saved.contains(&ServerKey::of(row)));
+            }
+            if self
+                .selected
+                .as_ref()
+                .is_some_and(|key| key.game == *id && !saved.contains(key))
+            {
+                self.selected = None;
+            }
+            self.on_screen.retain(|key| key.game != *id);
+            self.friend_seen
+                .retain(|_, key| key.game != *id || saved.contains(key));
+        }
+    }
+
+    fn start_scan(
+        &mut self,
+        label: String,
+        games: BTreeSet<String>,
+    ) -> (u64, Arc<AtomicBool>, Arc<AtomicUsize>) {
         self.stop_scan();
         self.generation += 1;
         let stop = Arc::new(AtomicBool::new(false));
         let done = Arc::new(AtomicUsize::new(0));
         self.scan = Some(Scan {
             generation: self.generation,
+            games,
             stop: stop.clone(),
             done: done.clone(),
             total: 0,
@@ -521,6 +593,7 @@ impl OpenAseApp {
             );
             return;
         }
+        let game = Arc::new(masters::configured_game(game, &self.settings.game(game_id)));
         if game.masters.is_empty() {
             let keys: BTreeSet<_> = self
                 .store
@@ -546,7 +619,10 @@ impl OpenAseApp {
             }
             return;
         }
-        let (generation, stop, done) = self.start_scan(fill(tr("Scanning {}"), &[&game.name]));
+        let (generation, stop, done) = self.start_scan(
+            fill(tr("Scanning {}"), &[&game.name]),
+            BTreeSet::from([game.id.clone()]),
+        );
         self.status = fill(tr("Querying {} master servers..."), &[&game.name]);
         let tx = self.tx.clone();
         let ctx = ctx.clone();
@@ -554,7 +630,8 @@ impl OpenAseApp {
         let steam_key = self.settings.steam_api_key.clone();
         std::thread::spawn(move || {
             let options = network.query_options();
-            let mut list = fetch_all_masters(game, options.timeout, &steam_key, network.scan_limit);
+            let mut list =
+                fetch_all_masters(&game, options.timeout, &steam_key, network.scan_limit);
             list.servers.truncate(network.scan_limit.max(1));
             // Servers listed with their details (333networks) are shown as
             // listed and queried only on demand; the others are queried now.
@@ -562,7 +639,7 @@ impl OpenAseApp {
                 .servers
                 .iter()
                 .filter(|entry| entry.preview.is_none())
-                .map(|entry| (game.id.clone(), entry.address.clone()))
+                .map(|entry| (Arc::clone(&game), entry.address.clone()))
                 .collect();
             let _ = tx.send(Msg::MasterList {
                 generation,
@@ -589,13 +666,14 @@ impl OpenAseApp {
             return;
         };
         let (generation, page) = (paging.generation, paging.pages + 1);
-        self.more_in_flight = Some(game_id.to_string());
+        let game = masters::configured_game(game, &self.settings.game(game_id));
+        self.more_in_flight = Some((game_id.to_string(), generation));
         self.status = tr("Loading more servers...").to_string();
         let tx = self.tx.clone();
         let ctx = ctx.clone();
         let timeout = self.settings.network.query_options().timeout;
         std::thread::spawn(move || {
-            let result = fetch_more(game, page, timeout).map_err(|error| error.to_string());
+            let result = fetch_more(&game, page, timeout).map_err(|error| error.to_string());
             let _ = tx.send(Msg::MorePage {
                 generation,
                 game: game.id.clone(),
@@ -625,7 +703,21 @@ impl OpenAseApp {
         for key in &keys {
             self.ensure_placeholder(key);
         }
-        let (generation, stop, done) = self.start_scan(fill(tr("Refreshing {}"), &[&tr(what)]));
+        // A list can mix games. Share one snapshot per game, including for
+        // row queries that use a directory to refresh the server details.
+        let ids: BTreeSet<_> = keys.iter().map(|key| key.game.clone()).collect();
+        let games: HashMap<_, _> = ids
+            .iter()
+            .filter_map(|id| {
+                let game = catalog::game(id)?;
+                Some((
+                    id.clone(),
+                    Arc::new(masters::configured_game(game, &self.settings.game(id))),
+                ))
+            })
+            .collect();
+        let (generation, stop, done) =
+            self.start_scan(fill(tr("Refreshing {}"), &[&tr(what)]), ids);
         if let Some(scan) = &mut self.scan {
             scan.total = keys.len();
         }
@@ -635,7 +727,7 @@ impl OpenAseApp {
         std::thread::spawn(move || {
             let targets = keys
                 .into_iter()
-                .map(|key| (key.game, key.address))
+                .filter_map(|key| Some((Arc::clone(games.get(&key.game)?), key.address)))
                 .collect();
             run_queries(targets, &network, &tx, &ctx, generation, &stop, &done);
         });
@@ -650,11 +742,16 @@ impl OpenAseApp {
             return;
         };
         self.single_in_flight = true;
+        let settings = self.settings.game(&key.game);
+        let game = masters::configured_game(game, &settings);
         let tx = self.tx.clone();
         let ctx = ctx.clone();
         let options = self.settings.network.query_options();
         std::thread::spawn(move || {
-            let _ = tx.send(Msg::Single(query_server(game, &host, port, &options)));
+            let _ = tx.send(Msg::Single(
+                query_server(&game, &host, port, &options),
+                settings.master_servers,
+            ));
             ctx.request_repaint();
         });
     }
@@ -677,13 +774,11 @@ impl OpenAseApp {
                         .map(|server| (server.address(), server))
                         .collect();
                     let definition = catalog::game(&game);
-                    let mut listed = 0;
                     let mut queried = 0;
                     for entry in servers {
                         let existing = old.remove(&entry.address);
                         if let Some(mut server) = entry.preview {
                             // Fresh details from the list replace older ones.
-                            listed += 1;
                             annotate(self.geoip.as_deref(), &mut server);
                             list.push(server);
                         } else if let Some(existing) = existing {
@@ -708,7 +803,6 @@ impl OpenAseApp {
                                 Paging {
                                     generation,
                                     pages: 1,
-                                    listed,
                                     total,
                                 },
                             );
@@ -742,9 +836,10 @@ impl OpenAseApp {
                     page,
                     result,
                 } => {
-                    if self.more_in_flight.as_deref() == Some(game.as_str()) {
-                        self.more_in_flight = None;
+                    if self.more_in_flight.as_ref() != Some(&(game.clone(), generation)) {
+                        continue;
                     }
+                    self.more_in_flight = None;
                     match result {
                         Ok(more) => {
                             let Some(paging) = self
@@ -769,7 +864,6 @@ impl OpenAseApp {
                                     added += 1;
                                 }
                             }
-                            paging.listed += added;
                             self.status = fill(tr("{} more servers loaded"), &[&added]);
                         }
                         Err(error) => {
@@ -789,8 +883,11 @@ impl OpenAseApp {
                         tr("Scan complete").to_string()
                     };
                 }
-                Msg::Single(server) => {
+                Msg::Single(server, sources) => {
                     self.single_in_flight = false;
+                    if self.settings.game(&server.game).master_servers != sources {
+                        continue;
+                    }
                     self.status = if server.has_info() {
                         fill(tr("Refreshed {}"), &[&strip_quake_colors(&server.name)])
                     } else {
@@ -1818,7 +1915,7 @@ impl OpenAseApp {
             .map(|game| {
                 let paging = &self.paging[game];
                 let shown = self.store.get(game).map_or(0, Vec::len);
-                let total = paging.total + shown.saturating_sub(paging.listed);
+                let total = paging.estimated_total(shown);
                 let loading = self.more_in_flight.is_some();
                 (game.to_string(), shown, total, loading)
             });
@@ -1833,10 +1930,19 @@ impl OpenAseApp {
                     tr("Server queries are not available for {}."),
                     &[&game.name],
                 ),
-                Some(game) if game.masters.is_empty() => fill(
-                    tr("{} has no automatic server list. Add a server by address."),
-                    &[&game.name],
-                ),
+                Some(game)
+                    if self
+                        .settings
+                        .games
+                        .get(&game.id)
+                        .and_then(|s| s.master_servers.as_ref())
+                        .map_or_else(|| game.masters.is_empty(), Vec::is_empty) =>
+                {
+                    fill(
+                        tr("{} has no automatic server list. Add a server by address."),
+                        &[&game.name],
+                    )
+                }
                 _ => tr("<- select a game and click Refresh, or add a server").to_string(),
             };
             ui.add_space(30.0);
@@ -2303,7 +2409,7 @@ impl OpenAseApp {
                         tr("{} of {} servers, {}/{} players total, {} visible"),
                         &[
                             &total,
-                            &(paging.total + total.saturating_sub(paging.listed)),
+                            &paging.estimated_total(total),
                             &players,
                             &slots,
                             &rows.len(),
@@ -2456,7 +2562,7 @@ impl eframe::App for OpenAseApp {
 // ----- workers ---------------------------------------------------------------
 
 fn run_queries(
-    targets: Vec<(String, String)>,
+    targets: Vec<(Arc<Game>, String)>,
     network: &openase::settings::NetworkSettings,
     tx: &Sender<Msg>,
     ctx: &egui::Context,
@@ -2473,14 +2579,11 @@ fn run_queries(
                     if stop.load(Ordering::Relaxed) {
                         break;
                     }
-                    let Some((game_id, address)) = queue.lock().unwrap().pop_front() else {
+                    let Some((game, address)) = queue.lock().unwrap().pop_front() else {
                         break;
                     };
-                    let Some(game) = catalog::game(&game_id) else {
-                        continue;
-                    };
                     if let Ok((host, port)) = parse_address(&address, game.default_port) {
-                        let server = query_server(game, &host, port, &options);
+                        let server = query_server(&game, &host, port, &options);
                         let _ = tx.send(Msg::Server { generation, server });
                     }
                     done.fetch_add(1, Ordering::Relaxed);
@@ -3000,4 +3103,134 @@ fn country_code(server: &Server) -> &str {
 
 fn country_label(code: &str) -> String {
     country_name(code).map_or_else(|| tr("Unknown").to_string(), str::to_string)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn refresh_shows_a_quake2_server_from_a_custom_master() {
+        let master = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+        let server = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+        let timeout = Duration::from_secs(5);
+        master.set_read_timeout(Some(timeout)).unwrap();
+        server.set_read_timeout(Some(timeout)).unwrap();
+        let mut settings = Settings {
+            last_game: "q2".into(),
+            ..Settings::default()
+        };
+        settings.network.pings = 1;
+        settings.network.parallel_queries = 1;
+        let q2 = settings.games.entry("q2".into()).or_default();
+        q2.master_servers = Some(vec![master.local_addr().unwrap().to_string()]);
+        let ctx = egui::Context::default();
+        let mut app = OpenAseApp::from_settings(settings);
+        app.refresh(&ctx);
+
+        let mut packet = [0; 128];
+        let (size, from) = master.recv_from(&mut packet).unwrap();
+        assert_eq!(&packet[..size], b"query\n");
+        let mut reply = b"\xff\xff\xff\xffservers \x7f\x00\x00\x01".to_vec();
+        reply.extend(server.local_addr().unwrap().port().to_be_bytes());
+        master.send_to(&reply, from).unwrap();
+        let (size, from) = server.recv_from(&mut packet).unwrap();
+        assert_eq!(&packet[..size], b"\xff\xff\xff\xffstatus\n");
+        server
+            .send_to(
+                b"\xff\xff\xff\xffprint\n\\hostname\\Local Q2\\mapname\\q2dm1\n",
+                from,
+            )
+            .unwrap();
+
+        let deadline = Instant::now() + timeout;
+        while app.scan.is_some() && Instant::now() < deadline {
+            app.drain_messages(&ctx);
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        assert!(app.scan.is_none());
+        let rows = app.visible_rows();
+        assert_eq!(rows.len(), 1);
+        assert!(rows[0].online);
+        assert_eq!(rows[0].name, "Local Q2");
+    }
+
+    #[test]
+    fn changing_sources_discards_stale_results_but_keeps_saved_servers() {
+        let ctx = egui::Context::default();
+        let mut app = OpenAseApp::from_settings(Settings::default());
+        let saved = Server::new("ut99", "127.0.0.1", 7778);
+        let old = Server::new("ut99", "127.0.0.1", 7788);
+        let other = Server::new("q2", "127.0.0.1", 27910);
+        app.settings.favorites.push(ServerKey::of(&saved).to_ref());
+        app.selected = Some(ServerKey::of(&old));
+        app.upsert(saved);
+        app.upsert(old.clone());
+        app.upsert(other);
+        let (generation, stop, _) = app.start_scan("UT".into(), BTreeSet::from(["ut99".into()]));
+        app.paging.insert(
+            "ut99".into(),
+            Paging {
+                generation,
+                pages: 1,
+                total: 130,
+            },
+        );
+        app.more_in_flight = Some(("ut99".into(), generation));
+
+        let previous = app.settings.games.clone();
+        app.settings
+            .games
+            .entry("q2".into())
+            .or_default()
+            .player_name = "Player".into();
+        app.invalidate_changed_masters(&previous);
+        assert!(app.scan.is_some());
+        assert_eq!(app.store["ut99"].len(), 2);
+
+        app.settings
+            .games
+            .entry("ut99".into())
+            .or_default()
+            .master_servers = Some(vec![]);
+        app.invalidate_changed_masters(&previous);
+        assert!(stop.load(Ordering::Relaxed));
+        assert!(app.scan.is_none() && app.selected.is_none());
+        assert!(app.paging.is_empty() && app.more_in_flight.is_none());
+
+        // A worker might already have sent these messages when Options closed.
+        app.tx
+            .send(Msg::Server {
+                generation,
+                server: old.clone(),
+            })
+            .unwrap();
+        app.tx.send(Msg::Single(old, None)).unwrap();
+        app.tx
+            .send(Msg::MorePage {
+                generation,
+                game: "ut99".into(),
+                page: 2,
+                result: Err("obsolete response".into()),
+            })
+            .unwrap();
+        app.drain_messages(&ctx);
+        assert!(!app.status.contains("obsolete response"));
+        assert_eq!(app.store["ut99"].len(), 1);
+        assert_eq!(app.store["ut99"][0].port, 7778);
+        assert_eq!(app.store["q2"].len(), 1);
+    }
+
+    #[test]
+    fn an_empty_master_list_skips_discovery_on_refresh() {
+        let mut app = OpenAseApp::from_settings(Settings::default());
+        app.settings
+            .games
+            .entry("q2".into())
+            .or_default()
+            .master_servers = Some(vec![]);
+        app.scan_game(&egui::Context::default(), "q2");
+        assert!(app.scan.is_none());
+        assert_eq!(app.generation, 0);
+    }
 }

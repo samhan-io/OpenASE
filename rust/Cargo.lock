@@ -2444,6 +2444,7 @@ dependencies = [
  "serde_json",
  "tempfile",
  "ureq",
+ "url",
  "winreg",
  "winresource",
 ]

@@ -86,12 +86,10 @@ struct Snapshot {
 /// A selection or a group of favorites can refresh several rows at once.
 /// Share one short-lived snapshot rather than fetching the feed per row.
 pub(crate) fn master_list(url: &str, timeout: Duration) -> io::Result<Vec<Listed>> {
-    static CACHE: Mutex<Option<Snapshot>> = Mutex::new(None);
+    static CACHE: Mutex<Vec<Snapshot>> = Mutex::new(Vec::new());
     let mut cache = CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(snapshot) = cache.as_ref()
-        && snapshot.url == url
-        && snapshot.fetched.elapsed() < Duration::from_secs(10)
-    {
+    cache.retain(|snapshot| snapshot.fetched.elapsed() < Duration::from_secs(10));
+    if let Some(snapshot) = cache.iter().find(|snapshot| snapshot.url == url) {
         return Ok(snapshot.servers.clone());
     }
     let agent: ureq::Agent = ureq::Agent::config_builder()
@@ -108,7 +106,7 @@ pub(crate) fn master_list(url: &str, timeout: Duration) -> io::Result<Vec<Listed
         .read_to_string()
         .map_err(io::Error::other)?;
     let servers = parse(&body)?;
-    *cache = Some(Snapshot {
+    cache.push(Snapshot {
         url: url.into(),
         fetched: Instant::now(),
         servers: servers.clone(),

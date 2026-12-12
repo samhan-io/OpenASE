@@ -142,8 +142,8 @@ pub struct GameList {
     pub servers: Vec<Listed>,
     /// One message per master that failed.
     pub errors: Vec<String>,
-    /// Servers the paged masters (333networks) list in all, when the game
-    /// has one; `servers` then holds their first page only.
+    /// Largest paginated list. Each "Load more" advances every source by
+    /// one page, so adding mirror totals would request pages past the end.
     pub paged_total: Option<usize>,
 }
 
@@ -187,7 +187,7 @@ pub fn fetch_all_masters(
         match result {
             Ok(list) => {
                 if let Some(total) = list.total {
-                    *paged_total.get_or_insert(0) += total;
+                    paged_total = Some(total.max(paged_total.unwrap_or_default()));
                 }
                 lists.push(list.servers);
             }
@@ -203,7 +203,7 @@ pub fn fetch_all_masters(
 
 /// Fetch page `page` (from 2 on: the first comes with [`fetch_all_masters`])
 /// of the game's 333networks lists. Returns the listed servers (with
-/// details, for game `game`) and the total the masters list.
+/// details, for game `game`) and the size of the largest list.
 pub fn fetch_more(game: &Game, page: usize, timeout: Duration) -> io::Result<networks333::Page> {
     let mut servers = Vec::new();
     let mut total = 0;
@@ -213,7 +213,7 @@ pub fn fetch_more(game: &Game, page: usize, timeout: Duration) -> io::Result<net
             match networks333::fetch_page(api, gamename, page, timeout * 10) {
                 Ok(page) => {
                     servers.extend(page.servers);
-                    total += page.total;
+                    total = total.max(page.total);
                 }
                 Err(failure) => error = Some(failure),
             }
@@ -280,23 +280,26 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
     // AAO285 lists native game ports, which do not speak GameSpy. Keep the
     // standard query path for manually added GameSpy addresses.
     if port != game.default_port
+        && game.id == "ase-america-s-army"
         && crate::army::public_host(host)
-        && let [Master::Army { url }] = game.masters.as_slice()
     {
-        let result = crate::army::master_list(url, options.timeout * 10);
-        let error = match result {
-            Ok(entries) => {
-                if let Some(server) = entries
-                    .into_iter()
-                    .filter_map(|row| row.preview)
-                    .find(|server| server.host == host && server.port == port)
-                {
-                    return server;
+        let mut error = "server missing from AAO285".to_owned();
+        for master in &game.masters {
+            if let Master::Army { url } = master {
+                match crate::army::master_list(url, options.timeout * 10) {
+                    Ok(entries) => {
+                        if let Some(server) = entries
+                            .into_iter()
+                            .filter_map(|row| row.preview)
+                            .find(|server| server.host == host && server.port == port)
+                        {
+                            return server;
+                        }
+                    }
+                    Err(failure) => error = failure.to_string(),
                 }
-                "server missing from AAO285".to_owned()
             }
-            Err(error) => error.to_string(),
-        };
+        }
         let mut server = Server::offline(&game.id, host, port, error);
         server.packet_loss = None;
         return server;

@@ -158,7 +158,7 @@ still need verification, including demos and older editions.
 ### Quake 1 and 2 family (small variants of the Quake protocol)
 
 - [x] QuakeWorld
-- [x] Quake 2
+- [x] Quake 2, including Telefragged and the [Q2Servers list](https://q2servers.com/?raw=1)
 - [ ] QFusion (no servers left on dpmaster)
 - [x] Kingpin
 - [x] Soldier of Fortune (GameSpy v1: 333networks, errorist.eu, OpenSpy)

@@ -29,7 +29,7 @@ from the original Yahoo program.
 | DOOM 3 | Doom 3 | idnet.ua-corp.com |
 | Quake 4 | Doom 3 | q4master.idsoftware.com |
 | QuakeWorld | QuakeWorld | master.quakeservers.net, qwmaster.fodquake.net, master.quakeworld.nu |
-| Quake 2 | Quake 2 | master.quakeservers.net, master.itbacon.com |
+| Quake 2 | Quake 2 | master.quakeservers.net, master.itbacon.com, master.telefragged.com, [Q2Servers](https://q2servers.com/?raw=1) |
 | Kingpin | Quake 2 | master.kingpin.info, master4.kingpin.info |
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
@@ -124,6 +124,25 @@ game types, filter groups, registry detection and the command line used to join.
 - Server names sent as UTF-8 or Windows-1251 (Cyrillic) display correctly.
 - Shortcuts: F5 refresh, Enter join, Ctrl+E show selected, Ctrl+D clear
   modifiers, Ctrl+Q collapse all, F1 manual.
+
+### Choosing master servers
+
+Open **Options > Games**, select a game and click **Master servers**. Add a
+source, or select an existing one and click **Remove**. Click **OK**, then
+press **F5** in the game's server list. **Cancel** discards your edits.
+
+- Use `host:port` for games with a native master, for example
+  `master.telefragged.com:27900` for Quake 2. OpenASE uses the game's own
+  master protocol and combines duplicate server addresses.
+- The editor shows the expected HTTP or HTTPS format. Quake 2 accepts a
+  plain text list with one `host:port` per line, such as the
+  [list published by Q2Servers](https://q2servers.com/?raw=1). Games using
+  333networks take an API base URL such as `https://master.333networks.com/json/`.
+  Other web directories must match the game's built-in format.
+- Each game can have up to 32 sources. An empty list turns off automatic
+  discovery. You can still add servers by address and refresh favorites.
+- A custom list is saved with the profile. **Restore defaults** makes that
+  game follow the catalog again, including changes in future versions.
 
 ## Download
 

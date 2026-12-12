@@ -13,7 +13,10 @@ use openase::catalog;
 use openase::colors::strip_quake_colors;
 use openase::detect;
 use openase::i18n::{self, Language, fill, noop, tr};
-use openase::settings::{ColorSettings, FriendSound, NetworkSettings, Settings, ToolbarSettings};
+use openase::masters;
+use openase::settings::{
+    ColorSettings, FriendSound, GameSettings, NetworkSettings, Settings, ToolbarSettings,
+};
 
 use super::{Msg, Nav, OpenAseApp, ServerKey, play_sound, rgb};
 
@@ -72,6 +75,15 @@ pub struct OptionsDraft {
     tab: usize,
     settings: Settings,
     selected_game: Option<String>,
+    master_editor: Option<MasterEditor>,
+}
+
+/// Transient controls for the selected game. The list itself lives in the Options draft.
+#[derive(Default)]
+struct MasterEditor {
+    address: String,
+    selected: Option<String>,
+    error: Option<&'static str>,
 }
 
 pub struct SearchState {
@@ -140,6 +152,7 @@ impl Dialogs {
             tab: 0,
             settings: settings.clone(),
             selected_game: None,
+            master_editor: None,
         });
     }
 
@@ -595,12 +608,13 @@ impl OpenAseApp {
             let new = draft.settings;
             self.settings.toolbar = new.toolbar;
             self.settings.colors = new.colors;
-            self.settings.games = new.games;
             self.settings.steam_api_key = new.steam_api_key;
             self.settings.network = new.network;
             self.settings.events = new.events;
             self.settings.geoip_disabled = new.geoip_disabled;
             self.settings.language = new.language;
+            let previous = std::mem::replace(&mut self.settings.games, new.games);
+            self.invalidate_changed_masters(&previous);
             self.mark_dirty();
             if self
                 .nav
@@ -955,8 +969,10 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
                                     if ui
                                         .selectable_label(selected, format!("    {}", game.name))
                                         .clicked()
+                                        && !selected
                                     {
                                         draft.selected_game = Some(game.id.clone());
+                                        draft.master_editor = None;
                                     }
                                 }
                             }
@@ -965,12 +981,23 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
         });
         ui.add_space(8.0);
         ui.allocate_ui_with_layout(vec2(320.0, 320.0), top_down, |ui| {
-            let Some(id) = draft.selected_game.clone() else {
+            let Some(game) = draft.selected_game.as_deref().and_then(catalog::game) else {
                 ui.label(tr("Select a game on the left."));
                 return;
             };
-            let entry = draft.settings.games.entry(id.clone()).or_default();
+            let entry = draft.settings.games.entry(game.id.clone()).or_default();
+            if let Some(editor) = &mut draft.master_editor {
+                if ui.button(tr("Back to game settings")).clicked() {
+                    draft.master_editor = None;
+                } else {
+                    master_servers_editor(ui, game, entry, editor);
+                }
+                return;
+            }
             ui.checkbox(&mut entry.visible, tr("Visible in filter list"));
+            if game.supports_queries() && ui.button(tr("Master servers...")).clicked() {
+                draft.master_editor = Some(MasterEditor::default());
+            }
             ui.add_space(4.0);
             ui.label(tr("Player name"));
             ui.add(egui::TextEdit::singleline(&mut entry.player_name).desired_width(300.0));
@@ -1004,7 +1031,7 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
             ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
                 ui.add_space(14.0);
                 if ui.button(tr("Auto-Search")).clicked() {
-                    search = Some(id.clone());
+                    search = Some(game.id.clone());
                 }
             });
             ui.label(tr("Extra launch arguments"));
@@ -1024,4 +1051,103 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
         });
     });
     search
+}
+
+fn master_servers_editor(
+    ui: &mut egui::Ui,
+    game: &catalog::Game,
+    settings: &mut GameSettings,
+    editor: &mut MasterEditor,
+) {
+    ui.heading(fill(tr("Master servers for {}"), &[&game.name]));
+    let mut endpoints = masters::endpoints(game, settings);
+    ui.label(if settings.master_servers.is_some() {
+        tr("Custom list")
+    } else {
+        tr("Default list")
+    });
+
+    // Keep the address list inside the Games pane even with many long URLs.
+    egui::Frame::group(ui.style()).show(ui, |ui| {
+        egui::ScrollArea::vertical()
+            .id_salt(("master-servers", &game.id))
+            .max_height(88.0)
+            .min_scrolled_height(88.0)
+            .auto_shrink(false)
+            .show(ui, |ui| {
+                if endpoints.is_empty() {
+                    ui.label(tr("No master servers. Automatic discovery is disabled."));
+                }
+                for endpoint in &endpoints {
+                    let label = if endpoint == "Steam Web API" {
+                        tr("Steam Web API")
+                    } else {
+                        endpoint.as_str()
+                    };
+                    let selected = editor.selected.as_ref() == Some(endpoint);
+                    let row = egui::Button::selectable(selected, label)
+                        .min_size(vec2(ui.available_width(), 0.0))
+                        .truncate();
+                    if ui.add(row).on_hover_text(label).clicked() {
+                        editor.selected = Some(endpoint.clone());
+                    }
+                }
+            });
+    });
+    ui.horizontal_wrapped(|ui| {
+        if ui
+            .add_enabled(editor.selected.is_some(), egui::Button::new(tr("Remove")))
+            .clicked()
+            && let Some(selected) = editor.selected.take()
+        {
+            endpoints.retain(|endpoint| endpoint != &selected);
+            settings.master_servers = Some(endpoints);
+            editor.error = None;
+        }
+        if ui
+            .add_enabled(
+                settings.master_servers.is_some(),
+                egui::Button::new(tr("Restore defaults")),
+            )
+            .clicked()
+        {
+            settings.master_servers = None;
+            editor.selected = None;
+            editor.error = None;
+        }
+    });
+
+    let url = tr(masters::url_hint(game));
+    let label = ui.label(if masters::accepts_address(game) {
+        fill(tr("host:port or {}"), &[&url])
+    } else {
+        url.to_string()
+    });
+    ui.horizontal(|ui| {
+        let input = ui
+            .add(egui::TextEdit::singleline(&mut editor.address).desired_width(230.0))
+            .labelled_by(label.id);
+        if input.changed() {
+            editor.error = None;
+        }
+        let can_add = !editor.address.trim().is_empty();
+        let enter = input.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
+        if ui
+            .add_enabled(can_add, egui::Button::new(tr("Add")))
+            .clicked()
+            || can_add && enter
+        {
+            editor.error = masters::add(game, settings, &editor.address).err();
+            if editor.error.is_none() {
+                editor.address.clear();
+            }
+            input.request_focus();
+        }
+    });
+    if let Some(error) = editor.error {
+        ui.colored_label(ui.visuals().error_fg_color, tr(error));
+    }
+    ui.label(tr(
+        "Click OK to save. Press F5 to refresh the game's server list.",
+    ));
 }

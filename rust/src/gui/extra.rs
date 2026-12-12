@@ -272,7 +272,8 @@ impl OpenAseApp {
                 match Settings::import_from(&path) {
                     Ok(mut settings) => {
                         settings.wizard_done = true;
-                        self.settings = settings;
+                        let previous = std::mem::replace(&mut self.settings, settings);
+                        self.invalidate_changed_masters(&previous.games);
                         self.mark_dirty();
                         self.status = fill(tr("Profile imported from {}"), &[&path.display()]);
                     }

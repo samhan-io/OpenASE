@@ -20,6 +20,10 @@ pub struct GameSettings {
     pub program_location: String,
     /// Optional arguments passed to the executable before the server join arguments.
     pub extra_args: String,
+    /// None follows the catalog, including future updates. An explicit empty
+    /// list disables automatic discovery without removing saved addresses.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub master_servers: Option<Vec<String>>,
     pub allow_invitations: bool,
     pub draw_player_names_with_game_font: bool,
 }
@@ -32,6 +36,7 @@ impl Default for GameSettings {
             config_file: String::new(),
             program_location: String::new(),
             extra_args: String::new(),
+            master_servers: None,
             allow_invitations: true,
             draw_player_names_with_game_font: true,
         }
@@ -341,6 +346,13 @@ impl Settings {
 
     fn normalized(mut self) -> Self {
         self.toolbar.normalize();
+        for (id, settings) in &mut self.games {
+            if settings.master_servers.is_some()
+                && let Some(game) = crate::catalog::game(id)
+            {
+                settings.master_servers = Some(crate::masters::endpoints(game, settings));
+            }
+        }
         self
     }
 

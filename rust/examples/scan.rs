@@ -2,7 +2,7 @@
 //!
 //! Usage: cargo run --example scan -- <game-id> [limit]
 //!        cargo run --example scan -- list
-//! Set STEAM_API_KEY for Steam games (cs16).
+//! Uses the profile's per-game master selection. Set STEAM_API_KEY for Steam games (cs16).
 
 use openase::catalog::{game, games};
 use openase::colors::strip_quake_colors;
@@ -20,6 +20,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let limit: usize = args.next().map_or(Ok(8), |raw| raw.parse())?;
     let game = game(&id).ok_or_else(|| format!("unknown game {id}; try `list`"))?;
+    let game =
+        &openase::masters::configured_game(game, &openase::settings::Settings::load().game(&id));
     if !game.supports_queries() {
         return Err(format!("server queries are not available for {}", game.name).into());
     }
@@ -39,7 +41,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     match list.paged_total {
         Some(total) => println!(
-            "{}: {} servers listed ({} in all on 333networks)",
+            "{}: {} servers listed ({} on the largest 333networks list)",
             game.name,
             list.servers.len(),
             total

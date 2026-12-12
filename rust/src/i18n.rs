@@ -428,6 +428,35 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Not installed" => "Non installés",
         "Select a game on the left." => "Sélectionnez un jeu à gauche.",
         "Visible in filter list" => "Visible dans la liste des filtres",
+        "Master servers..." => "Serveurs maîtres…",
+        "Back to game settings" => "Retour aux paramètres du jeu",
+        "Master servers for {}" => "Serveurs maîtres de {}",
+        "Default list" => "Liste par défaut",
+        "Custom list" => "Liste personnalisée",
+        "No master servers. Automatic discovery is disabled." => {
+            "Aucun serveur maître. La découverte automatique est désactivée."
+        }
+        "Steam Web API" => "API Web Steam",
+        "host:port or {}" => "hôte:port ou {}",
+        "333networks API base URL" => "URL de base de l’API 333networks",
+        "Compatible directory URL" => "URL d’un annuaire compatible",
+        "Plain text URL (one host:port per line)" => {
+            "URL d’une liste en texte brut (un hôte:port par ligne)"
+        }
+        "Use a valid host:port or HTTP(S) URL." => {
+            "Saisissez une adresse hôte:port ou une URL HTTP(S) valide."
+        }
+        "Use a valid HTTP(S) URL." => "Saisissez une URL HTTP(S) valide.",
+        "This master is already in the list." => "Ce serveur maître figure déjà dans la liste.",
+        "The master list is full (32 entries)." => {
+            "La liste des serveurs maîtres est pleine (32 entrées)."
+        }
+        "Use a 333networks API base URL without a query string." => {
+            "Saisissez l’URL de base de l’API 333networks sans paramètres de requête."
+        }
+        "Click OK to save. Press F5 to refresh the game's server list." => {
+            "Cliquez sur OK pour enregistrer. Appuyez sur F5 pour actualiser la liste des serveurs du jeu."
+        }
         "Config file" => "Fichier de configuration",
         "Browse" => "Parcourir",
         "Browse..." => "Parcourir…",

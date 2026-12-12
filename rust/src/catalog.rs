@@ -139,24 +139,35 @@ pub enum Master {
 impl Master {
     pub fn label(&self) -> String {
         match self {
+            Master::Networks333 { api, .. } if api.is_empty() => "333networks".to_string(),
+            _ => self.endpoint().to_owned(),
+        }
+    }
+
+    /// Stable profile identifier, independent of translated display text.
+    pub(crate) fn endpoint(&self) -> &str {
+        match self {
             Master::Quake3 { address, .. }
             | Master::Gamespy { address, .. }
             | Master::GamespyCompact { address, .. }
             | Master::Avp2 { address }
             | Master::Quake2 { address, .. }
             | Master::Doom3 { address, .. }
-            | Master::Quakeworld { address } => address.clone(),
-            Master::SteamWeb { .. } => "Steam Web API".to_string(),
-            Master::Unreal2 { address, .. } => address.clone(),
-            Master::Mta { url } | Master::SavageDrx { url } | Master::Csv { url } => url.clone(),
-            Master::GamespySb { address, .. } => address.clone(),
-            Master::Networks333 { .. } => "333networks".to_string(),
-            Master::Tribes { address } => address.clone(),
-            Master::HttpList { url }
+            | Master::Quakeworld { address }
+            | Master::Unreal2 { address, .. }
+            | Master::GamespySb { address, .. }
+            | Master::Tribes { address } => address,
+            Master::SteamWeb { .. } => "Steam Web API",
+            Master::Networks333 { api, .. } if api.is_empty() => crate::networks333::API,
+            Master::Networks333 { api, .. } => api,
+            Master::Mta { url }
+            | Master::SavageDrx { url }
+            | Master::Csv { url }
+            | Master::HttpList { url }
             | Master::Army { url }
             | Master::FarCry { url }
             | Master::Shogo { url }
-            | Master::Giants { url } => url.clone(),
+            | Master::Giants { url } => url,
         }
     }
 }

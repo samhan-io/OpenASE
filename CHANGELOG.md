@@ -5,6 +5,9 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Choose master servers per game in Options > Games. Add or remove sources,
+  disable automatic discovery or restore the catalog defaults.
+- Expand Quake 2 discovery with Telefragged and the Q2Servers text list.
 - Show Shogo server names, maps and player counts from ShogoServers.
 - Look up classic Battlezone II and Blood 2 servers on 333networks.
   Shogo and Blood 2 can also query their dedicated GameSpy ports.

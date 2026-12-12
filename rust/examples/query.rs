@@ -13,6 +13,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("usage: query <game-id> <host:port>".into());
     };
     let game = game(&id).ok_or_else(|| format!("unknown game {id}"))?;
+    let game =
+        &openase::masters::configured_game(game, &openase::settings::Settings::load().game(&id));
     let (host, port) = parse_address(&address, game.default_port)?;
     // Like Add server: a game port of an Unreal engine server becomes its query port.
     let options = QueryOptions::default();
