@@ -1,7 +1,8 @@
 //! Offline tests for the catalog, GameSpy, A2S, Steam, launch and ping stats.
 
 use std::collections::{BTreeMap, HashMap};
-use std::net::UdpSocket;
+use std::io::{Read, Write};
+use std::net::{TcpListener, UdpSocket};
 use std::time::Duration;
 
 use openase::a2s::{parse_info, parse_players, parse_rules, reassemble_goldsrc};
@@ -10,7 +11,7 @@ use openase::gamespy::{gsseckey, parse_kv, parse_master_list, server_from_status
 use openase::launch::{expand_template, join_args, split_args};
 use openase::model::Server;
 use openase::quake3::{OUT_OF_BAND_PREFIX, Quake3Player, Quake3Server, parse_getservers_response};
-use openase::query::{QueryOptions, apply_ping_stats, from_quake3, query_server};
+use openase::query::{QueryOptions, apply_ping_stats, fetch_master, from_quake3, query_server};
 use openase::settings::{GameSettings, ServerRef, Settings};
 use openase::steam::parse_server_list;
 
@@ -162,7 +163,41 @@ fn legacy_catalog_preserves_editions_and_does_not_assume_query_support() {
     let avp2 = game("ase-aliens-vs-predator-2").unwrap();
     assert_eq!(avp2.protocol, Protocol::Gamespy);
     assert_eq!(avp2.default_port, 27888);
-    assert!(avp2.masters.is_empty());
+    assert!(matches!(
+        avp2.masters.as_slice(),
+        [Master::Avp2 { address }] if address == "master.avp2msp.com:28900"
+    ));
+}
+
+#[test]
+fn avp2_master_lists_endpoints_before_the_connection_closes() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = listener.local_addr().unwrap().to_string();
+    let fixture = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        stream
+            .set_read_timeout(Some(Duration::from_secs(5)))
+            .unwrap();
+        stream
+            .write_all(b"100\x01Ayl Master Server Version 1.0\x02")
+            .unwrap();
+        let mut request = [0; 3];
+        stream.read_exact(&mut request).unwrap();
+        assert_eq!(&request, b"001");
+        stream.write_all(b"101\x012\x01192.0.2.1:27888\n").unwrap();
+        stream.write_all(b"192.0.2.2:15106\n\x02").unwrap();
+        assert_eq!(stream.read(&mut request).unwrap(), 0);
+    });
+
+    let list = fetch_master(&Master::Avp2 { address }, Duration::from_secs(1), "", 100).unwrap();
+    assert_eq!(
+        list.servers
+            .iter()
+            .map(|server| server.address.as_str())
+            .collect::<Vec<_>>(),
+        ["192.0.2.1:27888", "192.0.2.2:15106"]
+    );
+    fixture.join().unwrap();
 }
 
 #[test]
@@ -557,6 +592,29 @@ fn legacy_clients_get_their_join_options_and_game_port() {
             join_args(game(id).unwrap(), &settings, &server, "two words"),
             expected,
             "{id}"
+        );
+    }
+}
+
+#[test]
+fn medal_of_honor_sets_optional_password_before_the_connect_command() {
+    let settings = GameSettings::default();
+    for id in ["mohaa", "mohaas", "mohaab"] {
+        let definition = game(id).unwrap();
+        let mut server = Server::new(id, "127.0.0.1", 12300);
+        server.join_port = 12203;
+        assert_eq!(
+            join_args(definition, &settings, &server, ""),
+            ["+connect", "127.0.0.1:12203"]
+        );
+        assert_eq!(
+            join_args(definition, &settings, &server, "two words"),
+            ["+password", "two words", "+connect", "127.0.0.1:12203"]
+        );
+        let literal = "one\" two {address}";
+        assert_eq!(
+            join_args(definition, &settings, &server, literal),
+            ["+password", literal, "+connect", "127.0.0.1:12203"]
         );
     }
 }

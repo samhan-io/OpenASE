@@ -3,6 +3,7 @@
 pub mod a2s;
 pub mod ase;
 pub mod ase_filters;
+mod avp2;
 pub mod catalog;
 pub mod colors;
 pub mod countries;

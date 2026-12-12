@@ -122,7 +122,7 @@ still need verification, including demos and older editions.
 - [ ] Nerf ArenaBlast
 - [x] Serious Sam, Serious Sam: The Second Encounter (and demo)
 - [x] No One Lives Forever, No One Lives Forever 2 (and demo)
-- [x] Aliens vs. Predator 2 (GameSpy queries by address)
+- [x] Aliens vs. Predator 2 (AVPUNKNOWN server list and GameSpy queries)
 - [x] KISS: Psycho Circus (GameSpy queries by address)
 - [ ] Aliens vs. Predator 2 demo, Blood 2, Shogo
 - [x] Heretic 2, Gore, Drakan, Turok 2
@@ -216,6 +216,9 @@ discovery and launching with a direct IP.
 - [ ] Join commands of many newer games tested with the games installed ([issue #1](https://github.com/tsautier/OpenASE/issues/1))
   - [x] Quake II on Windows with Yamagi Quake II 8.70a and the official demo data.
     OpenASE launched the client and joined a password-protected local server.
+  - [x] Allied Assault, Spearhead and Breakthrough on Windows with OpenMoHAA
+    v0.82.1 and the multiplayer demos. OpenASE used each server's advertised
+    game port for open and password-protected sessions.
 
 ## v1.0 — Polished release
 

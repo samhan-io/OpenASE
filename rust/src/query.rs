@@ -9,8 +9,8 @@ use crate::catalog::{Game, Master, Protocol};
 use crate::model::{Listed, Player, Server, parse_count};
 use crate::quake3::{Quake3Client, Quake3Server, millis, parse_address};
 use crate::{
-    a2s, ase, descent3, doom3, gamespy, gamespy_sb, gamespy2, ghostrecon, location, networks333,
-    quake2, ravenshield, savage, steam, tribes, unreal2,
+    a2s, ase, avp2, descent3, doom3, gamespy, gamespy_sb, gamespy2, ghostrecon, location,
+    networks333, quake2, ravenshield, savage, steam, tribes, unreal2,
 };
 
 /// Network settings for queries (ASE's Options > Network).
@@ -74,6 +74,7 @@ pub fn fetch_master(
             gamename,
             key,
         } => gamespy::master_list_compact(address, gamename, key, timeout * 3),
+        Master::Avp2 { address } => avp2::master_list(address, timeout * 3),
         Master::SteamWeb { filter } => steam::server_list(steam_key, filter, limit, timeout * 5),
         Master::Quake2 { address, query } => quake2::master_list(
             address,

@@ -35,7 +35,8 @@ from the original Yahoo program.
 | Daikatana, SiN | GameSpy | master.maraakate.org |
 | Command & Conquer: Renegade (unreleased) | GameSpy | renmaster.cncirc.net |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
-| Aliens vs. Predator 2, America's Army 2.8.5, KISS: Psycho Circus | GameSpy | Add server by query address |
+| Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
+| America's Army 2.8.5, KISS: Psycho Circus | GameSpy | Add server by query address |
 | Devastation, Far Cry | ASE | Add server by game address |
 | Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
@@ -92,6 +93,8 @@ game types, filter groups, registry detection and the command line used to join.
   and **LAN servers** found by broadcast.
 - **Join** with a double-click or Enter, with the right mod, player name, config
   and password. Steam games fall back to `steam://connect`.
+  For games that accept passwords on the command line, use **Join with password**
+  when the server does not advertise password protection.
   For a configured executable, set **Extra launch arguments** in Options > Games.
   For example, `-basedir "C:\Quake Files"` is passed before the Join arguments.
 - **Friends** in groups Friends1 to 4, optionally per game, with a Friends pane,

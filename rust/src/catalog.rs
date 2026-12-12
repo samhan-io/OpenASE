@@ -67,6 +67,8 @@ pub enum Master {
         gamename: String,
         key: String,
     },
+    /// AVPUNKNOWN community master (TCP 28900, `001` server list).
+    Avp2 { address: String },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
     SteamWeb { filter: String },
     /// Quake 2 family master; `query` is the raw request, usually `query`.
@@ -115,6 +117,7 @@ impl Master {
             Master::Quake3 { address, .. }
             | Master::Gamespy { address, .. }
             | Master::GamespyCompact { address, .. }
+            | Master::Avp2 { address }
             | Master::Quake2 { address, .. }
             | Master::Doom3 { address, .. }
             | Master::Quakeworld { address } => address.clone(),

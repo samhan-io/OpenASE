@@ -12,8 +12,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 - Discover Descent 3 servers on the local network.
 - Import compatible filter definitions from a local text file into My filters.
 - Add 105 legacy catalog entries, including demos and older editions. Enable
-  queries by address for Aliens vs. Predator 2, America's Army 2.8.5,
-  Devastation, Far Cry and KISS: Psycho Circus.
+  queries by address for America's Army 2.8.5, Devastation, Far Cry and
+  KISS: Psycho Circus.
+- Discover Aliens vs. Predator 2 servers through the AVPUNKNOWN master list.
+- Pass passwords when joining Allied Assault, Spearhead and Breakthrough. Add
+  a manual password prompt for servers that do not advertise password protection.
 
 ## 0.9.8 — 2026-12-10
 

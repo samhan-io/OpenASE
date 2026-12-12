@@ -178,6 +178,7 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Actualisez ce serveur Renegade pour obtenir son port de jeu avant de le rejoindre."
         }
         "New filter..." => "Nouveau filtre…",
+        "Join with password..." => "Rejoindre avec un mot de passe…",
         "Edit filter..." => "Modifier le filtre…",
         "Import filters..." => "Importer des filtres…",
         "Filter file" => "Fichier de filtres",

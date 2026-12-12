@@ -208,6 +208,7 @@ impl Paging {
 enum Action {
     Select(ServerKey),
     Join(ServerKey),
+    JoinWithPassword(ServerKey),
     ToggleFavorite(ServerKey),
     Refresh(ServerKey),
     LoadMore(String),
@@ -1042,6 +1043,10 @@ impl OpenAseApp {
                 self.selected = Some(key.clone());
                 self.join(&key);
             }
+            Action::JoinWithPassword(key) => {
+                self.selected = Some(key.clone());
+                self.dialogs.password = Some((key, String::new()));
+            }
             Action::LoadMore(game) => self.load_more(ctx, &game),
             Action::ToggleFavorite(key) => {
                 self.settings.toggle_favorite(key.to_ref());
@@ -1154,6 +1159,13 @@ impl OpenAseApp {
                     if let Some(key) = &selected {
                         self.join(key);
                     }
+                    ui.close();
+                }
+                if let Some(key) = &selected
+                    && catalog::game(&key.game).is_some_and(|game| game.join.contains("{password}"))
+                    && ui.button(tr("Join with password...")).clicked()
+                {
+                    self.apply(ui.ctx(), Action::JoinWithPassword(key.clone()));
                     ui.close();
                 }
                 if ui
@@ -2018,6 +2030,12 @@ impl OpenAseApp {
                     response.context_menu(|ui| {
                         if ui.button(tr("Join")).clicked() {
                             actions.push(Action::Join(key.clone()));
+                            ui.close();
+                        }
+                        if game.is_some_and(|game| game.join.contains("{password}"))
+                            && ui.button(tr("Join with password...")).clicked()
+                        {
+                            actions.push(Action::JoinWithPassword(key.clone()));
                             ui.close();
                         }
                         if ui.button(tr("Refresh")).clicked() {

@@ -99,7 +99,19 @@ pub fn join_args(
         ("port", server.join_port.to_string()),
     ]);
     let mut args = split_args(&settings.extra_args);
-    args.extend(split_args(&expand_template(&game.join, &vars)));
+    // Resolve optional groups first, but split only the template. Quotes and
+    // spaces in a password or player name must never change argument boundaries.
+    let placeholders = vars
+        .iter()
+        .filter(|(_, value)| !value.is_empty())
+        .map(|(&key, _)| (key, format!("{{{key}}}")))
+        .collect();
+    let template = expand_template(&game.join, &placeholders);
+    args.extend(
+        split_args(&template)
+            .iter()
+            .map(|arg| substitute(arg, &vars).0),
+    );
     args
 }
 

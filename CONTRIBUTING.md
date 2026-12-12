@@ -49,7 +49,7 @@ Everything lives in `rust/`. The library is in `rust/src`:
 | `settings.rs` | User settings, favorites and friends, stored as JSON. |
 | `update.rs` | Update check against GitHub Releases. |
 | `ase_filters.rs` | Parser and evaluator for user-provided filter definitions. |
-| `legacy_games.json` | Legacy game metadata and verified query protocols. |
+| `legacy_games.json` | Legacy game metadata and verified discovery and query protocols. |
 | `gui/` | The egui interface (`mod.rs`, `dialogs.rs`, `extra.rs`, `icons.rs`). |
 
 Other folders: `rust/tests` (offline tests), `rust/examples` (command-line

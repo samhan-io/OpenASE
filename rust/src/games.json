@@ -1449,7 +1449,7 @@
       "mohaa.exe",
       "MOHAA.exe"
     ],
-    "join": "+connect {address}"
+    "join": "[+password \"{password}\" ]+connect {address}"
   },
   {
     "id": "mohaas",
@@ -1491,7 +1491,7 @@
       "moh_spearhead.exe",
       "mohaas.exe"
     ],
-    "join": "+connect {address}"
+    "join": "[+password \"{password}\" ]+connect {address}"
   },
   {
     "id": "mohaab",
@@ -1532,7 +1532,7 @@
       "moh_breakthrough.exe",
       "mohaab.exe"
     ],
-    "join": "+connect {address}"
+    "join": "[+password \"{password}\" ]+connect {address}"
   },
   {
     "id": "bf1942",
