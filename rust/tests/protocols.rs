@@ -201,6 +201,48 @@ fn avp2_master_lists_endpoints_before_the_connection_closes() {
 }
 
 #[test]
+fn army_refresh_uses_the_listed_game_port_and_reuses_the_snapshot() {
+    use std::io::{BufRead, BufReader};
+    let mut definition = game("ase-america-s-army").unwrap().clone();
+    let [Master::Army { url }] = definition.masters.as_mut_slice() else {
+        panic!("missing AAO285 server list");
+    };
+    assert_eq!(url, "https://play.aao285.gg/api/servers");
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    *url = format!("http://{}/servers", listener.local_addr().unwrap());
+    let fixture = std::thread::spawn(move || {
+        let (mut stream, _) = listener.accept().unwrap();
+        stream
+            .set_read_timeout(Some(Duration::from_secs(3)))
+            .unwrap();
+        let mut lines = BufReader::new(&stream).lines();
+        assert_eq!(lines.next().unwrap().unwrap(), "GET /servers HTTP/1.1");
+        for line in lines {
+            if line.unwrap().is_empty() {
+                break;
+            }
+        }
+        let body = r#"{"servers":[{"name":"Coop","nativeAddress":"play.aao285.gg:1728","publicPort":1728,"status":"online"}]}"#;
+        write!(
+            stream,
+            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+            body.len()
+        )
+        .unwrap();
+    });
+    let options = QueryOptions::default();
+    let list = fetch_master(&definition.masters[0], options.timeout, "", 100).unwrap();
+    fixture.join().unwrap();
+    assert_eq!(list.servers[0].address, "play.aao285.gg:1728");
+    let server = query_server(&definition, "play.aao285.gg", 1728, &options);
+    assert!(server.listed && server.ping.is_none());
+    assert_eq!(server.name, "Coop");
+    let absent = query_server(&definition, "play.aao285.gg", 1716, &options);
+    assert!(!absent.has_info());
+    assert_eq!(absent.packet_loss, None);
+}
+
+#[test]
 fn legacy_games_using_the_ase_protocol_query_the_game_port_plus_123() {
     for (id, tag) in [
         ("ase-far-cry", "farcry"),

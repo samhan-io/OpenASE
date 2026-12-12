@@ -75,6 +75,13 @@ pub fn fetch_master(
             key,
         } => gamespy::master_list_compact(address, gamename, key, timeout * 3),
         Master::Avp2 { address } => avp2::master_list(address, timeout * 3),
+        Master::FarCry { url } => crate::farcry::master_list(url, timeout * 10),
+        Master::Army { url } => {
+            return Ok(MasterList {
+                servers: crate::army::master_list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::SteamWeb { filter } => steam::server_list(steam_key, filter, limit, timeout * 5),
         Master::Quake2 { address, query } => quake2::master_list(
             address,
@@ -257,6 +264,30 @@ const THROTTLE_PAUSE: Duration = Duration::from_millis(1100);
 pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) -> Server {
     if !game.supports_queries() {
         return Server::offline(&game.id, host, port, "server query protocol not verified");
+    }
+    // AAO285 lists native game ports, which do not speak GameSpy. Keep the
+    // standard query path for manually added GameSpy addresses.
+    if port != game.default_port
+        && crate::army::public_host(host)
+        && let [Master::Army { url }] = game.masters.as_slice()
+    {
+        let result = crate::army::master_list(url, options.timeout * 10);
+        let error = match result {
+            Ok(entries) => {
+                if let Some(server) = entries
+                    .into_iter()
+                    .filter_map(|row| row.preview)
+                    .find(|server| server.host == host && server.port == port)
+                {
+                    return server;
+                }
+                "server missing from AAO285".to_owned()
+            }
+            Err(error) => error.to_string(),
+        };
+        let mut server = Server::offline(&game.id, host, port, error);
+        server.packet_loss = None;
+        return server;
     }
     // `port` is the address port; some games answer queries on an offset port.
     let query_port = port.saturating_add(game.query_port_offset);

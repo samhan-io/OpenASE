@@ -1,6 +1,7 @@
 //! OpenASE: an open-source game server browser inspired by The All-Seeing Eye.
 
 pub mod a2s;
+mod army;
 pub mod ase;
 pub mod ase_filters;
 mod avp2;
@@ -10,6 +11,7 @@ pub mod countries;
 pub mod descent3;
 pub mod detect;
 pub mod doom3;
+mod farcry;
 pub mod gamespy;
 pub mod gamespy2;
 pub mod gamespy_sb;

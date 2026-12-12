@@ -139,7 +139,11 @@ pub fn server_from_reply(game: &str, host: &str, port: u16, reply: AseReply) -> 
 
     let mut server = Server::new(game, host, port);
     server.online = true;
-    server.name = reply.name;
+    server.name = if game == "ase-far-cry" {
+        crate::farcry::display_name(&reply.name)
+    } else {
+        reply.name
+    };
     server.map = reply.map;
     server.game_type = reply.game_type;
     server.num_players = reply.num_players.max(reply.players.len());

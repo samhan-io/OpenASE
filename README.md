@@ -33,11 +33,13 @@ from the original Yahoo program.
 | Kingpin | Quake 2 | master.kingpin.info, master4.kingpin.info |
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
-| Command & Conquer: Renegade (unreleased) | GameSpy | renmaster.cncirc.net |
+| Command & Conquer: Renegade | GameSpy | renmaster.cncirc.net |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
-| America's Army 2.8.5, KISS: Psycho Circus | GameSpy | Add server by query address |
-| Devastation, Far Cry | ASE | Add server by game address |
+| America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
+| KISS: Psycho Circus | GameSpy | Add server by query address |
+| Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
+| Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |

@@ -3,7 +3,7 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/tsautier/OpenASE/releases).
 
-## Unreleased
+## 0.9.9 — 2026-12-12
 
 - Add per-game extra launch arguments in Options > Games. These are passed to
   the configured executable before the standard Join arguments.
@@ -15,6 +15,10 @@ All notable changes to OpenASE. Downloads for every version are on the
   queries by address for America's Army 2.8.5, Devastation, Far Cry and
   KISS: Psycho Circus.
 - Discover Aliens vs. Predator 2 servers through the AVPUNKNOWN master list.
+- Find Far Cry servers on JoinGameServers and on the local network.
+- Show America's Army 2.8.5 servers from AAO285.gg with map and player counts.
+  Directory entries have no measured ping.
+- Discover Devastation servers on the local network and merge duplicate replies.
 - Pass passwords when joining Allied Assault, Spearhead and Breakthrough. Add
   a manual password prompt for servers that do not advertise password protection.
 

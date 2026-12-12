@@ -9,8 +9,12 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing tag to build, e.g. v0.6.0"
+        description: "Release tag, e.g. v0.9.9"
         required: true
+      preview:
+        description: "Build the selected commit before tagging, without publishing"
+        type: boolean
+        default: false
       publish:
         description: "Publish the packages to the GitHub release (untick to only test the builds)"
         type: boolean
@@ -21,6 +25,8 @@ permissions:
 
 env:
   TAG: ${{ inputs.tag || github.ref_name }}
+  # A preview uses the immutable dispatch SHA even if the branch moves.
+  BUILD_REF: ${{ inputs.preview && github.sha || inputs.tag || github.ref_name }}
 
 jobs:
   windows:
@@ -28,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.BUILD_REF }}
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -75,7 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.BUILD_REF }}
       - name: Install GUI libraries
         run: |
           sudo apt-get update
@@ -144,7 +150,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.BUILD_REF }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-darwin, x86_64-apple-darwin
@@ -205,7 +211,7 @@ jobs:
   publish:
     needs: [windows, linux, macos]
     # Tag pushes have no inputs (and null == false in expressions), so test the event.
-    if: ${{ github.event_name == 'push' || inputs.publish }}
+    if: ${{ github.event_name == 'push' || (inputs.publish && !inputs.preview) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

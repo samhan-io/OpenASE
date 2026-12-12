@@ -173,7 +173,9 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] GTA3:MTA
 - [x] Battlefield 1942 (GameSpy v1 via OpenSpy), Battlefield Vietnam (GameSpy v2)
 - [ ] Battlefield 1942 demos, Battlefield Vietnam ASE SDK test
-- [x] Far Cry and Devastation (ASE queries by address)
+- [x] Far Cry (JoinGameServers, LAN and direct queries)
+- [x] Devastation (LAN beacon and direct queries)
+- [ ] Find a public Devastation directory with live entries
 - [ ] Painkiller, Chrome, Chaser (and demo)
 - [ ] Soldat, Scorched3D, IGI2 (and demo), Purge Jihad (and demo)
 - [ ] Splinter Cell: Pandora Tomorrow, Chaos Theory Coop and Versus
@@ -187,7 +189,7 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] Medal of Honor: Pacific Assault (and demo)
 - [x] SWAT 4, Tribes: Vengeance (and demo), FEAR (and demo)
 - [x] Halo (and Custom Edition), Star Wars: Battlefront
-- [x] America's Army 2.8.5 (GameSpy queries by address)
+- [x] America's Army 2.8.5 (AAO285.gg directory and GameSpy queries by address)
 - [ ] Neverwinter Nights (no servers on OpenSpy)
 
 ### Their own protocols

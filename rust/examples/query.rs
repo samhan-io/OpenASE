@@ -21,7 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("game port {port} -> query port {query_port}");
     }
     let server = query_server(game, &host, query_port, &options);
-    if !server.online {
+    if !server.has_info() {
         return Err(format!("offline: {}", server.error.unwrap_or_default()).into());
     }
     println!("{}", strip_quake_colors(&server.name));
@@ -35,13 +35,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         server.bots,
         server.password
     );
-    println!(
-        "ping {} ms  flux ±{}  loss {}%  join {}",
-        server.ping.unwrap_or(0),
-        server.flux.unwrap_or(0),
-        server.packet_loss.unwrap_or(0),
-        server.join_address()
-    );
+    if server.listed {
+        println!("listed without ping  join {}", server.join_address());
+    } else {
+        println!(
+            "ping {} ms  flux ±{}  loss {}%  join {}",
+            server.ping.unwrap_or(0),
+            server.flux.unwrap_or(0),
+            server.packet_loss.unwrap_or(0),
+            server.join_address()
+        );
+    }
     for player in server.players.iter().take(8) {
         println!(
             "  {:<28} score {:>4}  ping {:>4}  time {:>5}s",

@@ -346,8 +346,8 @@ impl OpenAseApp {
         {
             // No answer from a server the list described: keep its details
             // and show the loss instead of an empty "no response" row.
-            Some(existing) if !server.online && existing.listed => {
-                existing.packet_loss = Some(100);
+            Some(existing) if !server.has_info() && existing.listed => {
+                existing.packet_loss = server.packet_loss;
                 existing.error = server.error;
             }
             Some(existing) => *existing = server,
@@ -791,7 +791,7 @@ impl OpenAseApp {
                 }
                 Msg::Single(server) => {
                     self.single_in_flight = false;
-                    self.status = if server.online {
+                    self.status = if server.has_info() {
                         fill(tr("Refreshed {}"), &[&strip_quake_colors(&server.name)])
                     } else {
                         fill(tr("{} did not answer"), &[&server.address()])

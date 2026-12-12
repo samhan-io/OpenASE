@@ -69,6 +69,10 @@ pub enum Master {
     },
     /// AVPUNKNOWN community master (TCP 28900, `001` server list).
     Avp2 { address: String },
+    /// AAO285 public server directory with server details.
+    Army { url: String },
+    /// Far Cry game addresses published by JoinGameServers.
+    FarCry { url: String },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
     SteamWeb { filter: String },
     /// Quake 2 family master; `query` is the raw request, usually `query`.
@@ -127,7 +131,7 @@ impl Master {
             Master::GamespySb { address, .. } => address.clone(),
             Master::Networks333 { .. } => "333networks".to_string(),
             Master::Tribes { address } => address.clone(),
-            Master::HttpList { url } => url.clone(),
+            Master::HttpList { url } | Master::Army { url } | Master::FarCry { url } => url.clone(),
         }
     }
 }

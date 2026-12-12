@@ -17,8 +17,9 @@ const QUAKEWORLD_PORTS: [u16; 2] = [27500, 27501];
 const UNREAL2_PORTS: [u16; 3] = [7778, 7788, 7798];
 /// id Tech 4 default ports (Doom 3, Quake 4).
 const DOOM3_PORTS: [u16; 2] = [27666, 28004];
-/// ASE ports (Multi Theft Auto: game port + 123).
-const ASE_PORTS: [u16; 2] = [22126, 22127];
+/// Game port + 123 for Multi Theft Auto, Far Cry and Devastation.
+const ASE_PORTS: [u16; 4] = [22126, 22127, 49124, 7900];
+const DEVASTATION_BEACON: u16 = 8777;
 /// Starsiege: Tribes and Tribes 2 game ports.
 const TRIBES_PORTS: [u16; 3] = [28001, 28002, 28003];
 const TRIBES2_PORTS: [u16; 3] = [28000, 28001, 28002];
@@ -81,6 +82,18 @@ pub fn guess_doom3_game(packet: &[u8]) -> Option<&'static str> {
     })
 }
 
+/// The Devastation beacon announces the GameSpy port (game port + 10).
+/// <https://lancommander.app/GameServers/Devastation/>
+fn devastation_port(packet: &[u8]) -> Option<u16> {
+    let text = std::str::from_utf8(packet).ok()?.trim_end_matches('\0');
+    let mut fields = text.split_ascii_whitespace();
+    if !fields.next()?.eq_ignore_ascii_case("devastation") {
+        return None;
+    }
+    let port = fields.next()?.parse::<u16>().ok()?.checked_sub(10)?;
+    (fields.next().is_none() && port != 0 && port.checked_add(123).is_some()).then_some(port)
+}
+
 /// Broadcast queries and collect the servers that answer within `wait`.
 pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     let socket = UdpSocket::bind("0.0.0.0:0")?;
@@ -121,6 +134,10 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     for port in ASE_PORTS {
         let _ = socket.send_to(b"s", SocketAddrV4::new(broadcast, port));
     }
+    let _ = socket.send_to(
+        b"REPORTQUERY",
+        SocketAddrV4::new(broadcast, DEVASTATION_BEACON),
+    );
     let tribes = crate::tribes::t1_status_request(TRIBES_LAN_KEY);
     for port in TRIBES_PORTS {
         let _ = socket.send_to(&tribes, SocketAddrV4::new(broadcast, port));
@@ -175,6 +192,9 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             crate::descent3::parse_status("descent3", &from.ip().to_string(), from.port(), packet)
                 .ok()
                 .map(|_| "descent3")
+        } else if let Some(port) = devastation_port(packet) {
+            address = format!("{}:{}", from.ip(), port);
+            Some("ase-devastation")
         } else if let Some(game) = guess_doom3_game(packet) {
             Some(game)
         } else if crate::savage::is_answer(packet) {
@@ -201,7 +221,12 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             })
         } else if let Ok(reply) = crate::ase::parse_reply(packet) {
             // Addresses of ASE games hold the game port, not the query port.
-            crate::catalog::game(&reply.game)
+            let id = match reply.game.to_ascii_lowercase().as_str() {
+                "farcry" => "ase-far-cry",
+                "devastation" => "ase-devastation",
+                _ => &reply.game,
+            };
+            crate::catalog::game(id)
                 .filter(|game| game.protocol == crate::catalog::Protocol::Ase)
                 .filter(|_| reply.port != 0)
                 .map(|game| {
@@ -240,7 +265,8 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             None
         };
         if let Some(game) = game
-            && seen.insert(from)
+            // A beacon and a status reply may describe the same game port.
+            && seen.insert((game, address.clone()))
         {
             found.push(LanServer {
                 game: game.to_string(),
@@ -254,6 +280,44 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lan_matches_game_tags_and_merges_devastation_beacons() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = client.local_addr().unwrap();
+        let beacon = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let status = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for invalid in [
+            "devastation 10",
+            "devastation 9",
+            "devastation 7787 extra",
+            "other 7787",
+        ] {
+            assert_eq!(devastation_port(invalid.as_bytes()), None);
+        }
+        beacon.send_to(b"devastation 7787\0", target).unwrap();
+        beacon.send_to(b"devastation 7797", target).unwrap();
+        for (tag, port) in [("devastation", "7777"), ("farcry", "49001")] {
+            let mut reply = b"EYE1".to_vec();
+            for value in [tag, port, "Server", "DM", "map", "1", "0", "0", "16", ""] {
+                reply.push((value.len() + 1) as u8);
+                reply.extend_from_slice(value.as_bytes());
+            }
+            status.send_to(&reply, target).unwrap();
+        }
+        let found = collect_replies(&client, Duration::from_millis(100)).unwrap();
+        assert_eq!(found.len(), 3);
+        for (id, port) in [
+            ("ase-devastation", 7777),
+            ("ase-devastation", 7787),
+            ("ase-far-cry", 49001),
+        ] {
+            assert!(found.contains(&LanServer {
+                game: id.into(),
+                address: format!("127.0.0.1:{port}"),
+            }));
+        }
+    }
 
     #[test]
     fn descent3_replies_use_the_sender_address_and_ignore_invalid_or_duplicate_packets() {
