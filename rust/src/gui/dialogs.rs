@@ -1037,7 +1037,7 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
             ui.label(tr("Extra launch arguments"));
             ui.add(egui::TextEdit::singleline(&mut entry.extra_args).desired_width(300.0))
                 .on_hover_text(tr(
-                    "With a configured executable, these arguments precede the standard Join arguments. Use double quotes around values containing spaces.",
+                    "These arguments apply to the configured executable. Use double quotes around values containing spaces.",
                 ));
             ui.add_space(4.0);
             ui.checkbox(

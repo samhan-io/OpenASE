@@ -3,6 +3,17 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
+## Unreleased
+
+- Discover Codename Eagle servers through CEServers and query their fixed
+  GameSpy port while keeping the public game address for Join.
+- List IL-2 Sturmovik: Forgotten Battles / 1946 servers from JoinGameServers.
+  Check the reported game version before connecting.
+- Query Neverwinter Nights servers by address and show the reported module,
+  player counts and build when available.
+- Let Multi Theft Auto handle authentication when its startup URI would
+  truncate or misread a password.
+
 ## 0.9.10 — 2026-12-13
 
 - Choose master servers per game in **Options > Games > Master servers**.

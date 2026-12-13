@@ -332,6 +332,8 @@ pub fn server_from_status(
 /// from the supplied port when a status reply omits the host port.
 pub(crate) fn fallback_join_port(game: &str, port: u16) -> u16 {
     match game {
+        "ase-codename-eagle" | "cneagle" => 24711,
+        "ase-il-2-sturmovik-forgotten-battles" | "il2sturmovikfb" => port,
         "ase-shogo" | "ase-blood-2" | "ase-battlezone-ii" | "shogo" | "blood2" | "bz2" => port,
         _ => port.saturating_sub(1),
     }

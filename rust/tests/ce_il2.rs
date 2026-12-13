@@ -1,0 +1,214 @@
+//! Loopback integration tests for the Codename Eagle and IL-2 directories and status queries.
+
+use std::io::{self, BufRead, BufReader, Write};
+use std::net::{TcpListener, UdpSocket};
+use std::thread;
+use std::time::{Duration, Instant};
+
+use openase::catalog::{Game, Master, game};
+use openase::model::Server;
+use openase::query::{QueryOptions, fetch_master, query_server};
+
+const LOOPBACK: &str = "127.0.0.1";
+const CE: &str = "ase-codename-eagle";
+const IL2: &str = "ase-il-2-sturmovik-forgotten-battles";
+const FIXTURE_TIMEOUT: Duration = Duration::from_secs(5);
+
+#[test]
+fn codename_eagle_directory_keeps_unique_game_endpoints() {
+    assert!(matches!(
+        game(CE).unwrap().masters.as_slice(),
+        [Master::CodenameEagle { .. }]
+    ));
+    let html = r#"
+        <a href="cneagle://192.0.2.1:24711">Default port</a>
+        <a href="cneagle://192.0.2.1:24811">Custom port</a>
+        <a href="cneagle://192.0.2.1:24711">Duplicate</a>
+        <a href="cneagle://127.0.0.1:24711">Local</a>
+        <a href="cneagle://192.0.2.2:0">Invalid port</a>
+        <a href="https://192.0.2.3:24711">Unrelated link</a>
+    "#;
+    assert_eq!(
+        directory_addresses(html, |url| Master::CodenameEagle { url }),
+        ["192.0.2.1:24711", "192.0.2.1:24811"]
+    );
+}
+
+#[test]
+fn il2_directory_keeps_unique_copy_button_endpoints() {
+    assert!(matches!(
+        game(IL2).unwrap().masters.as_slice(),
+        [Master::Il2 { .. }]
+    ));
+    let html = r#"
+        <button class="server-row__btn server-row__btn-copy" data-copy="192.0.2.4:21000">Copy</button>
+        <button class="server-row__btn-copy" data-copy="192.0.2.4:21001">Copy</button>
+        <button class="server-row__btn-copy" data-copy="192.0.2.4:21000">Duplicate</button>
+        <button class="server-row__btn-copy" data-copy="10.0.0.1:21000">Private</button>
+        <button class="server-row__btn-copy" data-copy="192.0.2.5:65536">Invalid port</button>
+        <button class="other" data-copy="192.0.2.6:21000">Unrelated button</button>
+    "#;
+    assert_eq!(
+        directory_addresses(html, |url| Master::Il2 { url }),
+        ["192.0.2.4:21000", "192.0.2.4:21001"]
+    );
+}
+
+#[test]
+fn codename_eagle_queries_the_fixed_port_and_keeps_the_game_endpoint() {
+    let mut ce = game(CE).unwrap().clone();
+    assert_eq!(ce.fixed_query_port, Some(4711));
+
+    // Reserve separate ports so the test exercises the catalog's fixed-port
+    // routing without taking ownership of UDP port 4711 on the test machine.
+    let game_socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let game_port = game_socket.local_addr().unwrap().port();
+    let query_socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let query_port = query_socket.local_addr().unwrap().port();
+    let advertised_socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let advertised_port = advertised_socket.local_addr().unwrap().port();
+    ce.fixed_query_port = Some(query_port);
+    let response =
+        format!(r"\gamename\cneagle\hostname\Eagle server\hostport\{advertised_port}\final\");
+
+    let server = status_reply(&ce, game_port, &query_socket, &response);
+    assert!(server.online, "{:?}", server.error);
+    assert_eq!(server.name, "Eagle server");
+    assert_eq!(server.address(), format!("{LOOPBACK}:{game_port}"));
+    assert_eq!(server.join_port, game_port);
+
+    let server = status_reply(&ce, game_port, &query_socket, r"\gamename\cneagle\final\");
+    assert!(server.online, "{:?}", server.error);
+    assert_eq!(server.join_address(), format!("{LOOPBACK}:{game_port}"));
+
+    // A manually entered query endpoint still uses the advertised game port
+    // for joining.
+    let server = status_reply(&ce, query_port, &query_socket, &response);
+    assert!(server.online, "{:?}", server.error);
+    assert_eq!(server.address(), format!("{LOOPBACK}:{query_port}"));
+    assert_eq!(
+        server.join_address(),
+        format!("{LOOPBACK}:{advertised_port}")
+    );
+
+    let server = status_reply(
+        &ce,
+        game_port,
+        &query_socket,
+        r"\gamename\il2sturmovikfb\final\",
+    );
+    assert!(!server.online);
+    assert_eq!(server.error.as_deref(), Some("expected cneagle status"));
+}
+
+#[test]
+fn il2_uses_the_advertised_join_port_and_game_version() {
+    let il2 = game(IL2).unwrap();
+    let query_socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let query_port = query_socket.local_addr().unwrap().port();
+    let game_socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let game_port = game_socket.local_addr().unwrap().port();
+    let response = format!(
+        r"\gamename\IL2STURMOVIKFB\hostname\IL-2 server\hostport\{game_port}\gamever\4.15.1m\final\"
+    );
+
+    let server = status_reply(il2, query_port, &query_socket, &response);
+    assert!(server.online, "{:?}", server.error);
+    assert_eq!(server.name, "IL-2 server");
+    assert_eq!(server.port, query_port);
+    assert_eq!(server.join_port, game_port);
+    assert_eq!(server.rule("gamever"), Some("4.15.1m"));
+    assert_eq!(server.mod_name, "4.15.1m");
+
+    let server = status_reply(
+        il2,
+        query_port,
+        &query_socket,
+        r"\gamename\il2sturmovikfb\final\",
+    );
+    assert!(server.online, "{:?}", server.error);
+    assert_eq!(server.join_port, query_port);
+
+    let server = status_reply(il2, query_port, &query_socket, r"\gamename\cneagle\final\");
+    assert!(!server.online);
+    assert_eq!(
+        server.error.as_deref(),
+        Some("expected il2sturmovikfb status")
+    );
+}
+
+fn directory_addresses(html: &str, master: impl FnOnce(String) -> Master) -> Vec<String> {
+    let listener = TcpListener::bind((LOOPBACK, 0)).unwrap();
+    listener.set_nonblocking(true).unwrap();
+    let url = format!("http://{}/servers", listener.local_addr().unwrap());
+
+    thread::scope(|scope| {
+        let fixture = scope.spawn(|| {
+            let deadline = Instant::now() + FIXTURE_TIMEOUT;
+            let mut stream = loop {
+                match listener.accept() {
+                    Ok((stream, _)) => break stream,
+                    Err(error)
+                        if error.kind() == io::ErrorKind::WouldBlock && Instant::now() < deadline =>
+                    {
+                        thread::sleep(Duration::from_millis(5));
+                    }
+                    Err(error) => panic!("No HTTP connection to the directory fixture: {error}"),
+                }
+            };
+            // Some platforms inherit nonblocking mode from the listener.
+            stream.set_nonblocking(false).unwrap();
+            stream.set_read_timeout(Some(FIXTURE_TIMEOUT)).unwrap();
+            stream.set_write_timeout(Some(FIXTURE_TIMEOUT)).unwrap();
+            let mut request = BufReader::new(&mut stream);
+            let mut line = String::new();
+            request.read_line(&mut line).unwrap();
+            assert!(line.starts_with("GET /servers HTTP/1."), "{line:?}");
+            loop {
+                line.clear();
+                assert_ne!(request.read_line(&mut line).unwrap(), 0);
+                if line == "\r\n" {
+                    break;
+                }
+            }
+            write!(
+                stream,
+                "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{html}",
+                html.len()
+            )
+            .unwrap();
+        });
+        let list = fetch_master(&master(url), Duration::from_millis(300), "", 100).unwrap();
+        fixture.join().unwrap();
+        assert_eq!(list.total, None);
+        list.servers
+            .into_iter()
+            .map(|entry| {
+                assert!(entry.preview.is_none());
+                entry.address
+            })
+            .collect()
+    })
+}
+
+fn status_reply(game: &Game, address_port: u16, socket: &UdpSocket, reply: &str) -> Server {
+    socket.set_read_timeout(Some(FIXTURE_TIMEOUT)).unwrap();
+    socket.set_write_timeout(Some(FIXTURE_TIMEOUT)).unwrap();
+    thread::scope(|scope| {
+        let fixture = scope.spawn(|| {
+            let mut buffer = [0; 128];
+            let (size, peer) = socket.recv_from(&mut buffer).unwrap();
+            assert!(peer.ip().is_loopback());
+            assert_eq!(&buffer[..size], b"\\status\\");
+            socket.send_to(reply.as_bytes(), peer).unwrap();
+        });
+        let options = QueryOptions {
+            timeout: Duration::from_secs(2),
+            pings: 1,
+            retries: 0,
+        };
+        let server = query_server(game, LOOPBACK, address_port, &options);
+        fixture.join().unwrap();
+        server
+    })
+}

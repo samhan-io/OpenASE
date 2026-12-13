@@ -75,7 +75,9 @@ pub fn fetch_master(
             key,
         } => gamespy::master_list_compact(address, gamename, key, timeout * 3),
         Master::Avp2 { address } => avp2::master_list(address, timeout * 3),
-        Master::FarCry { url } => crate::farcry::master_list(url, timeout * 10),
+        Master::FarCry { .. } | Master::Il2 { .. } | Master::CodenameEagle { .. } => {
+            crate::directories::master_list(master, timeout * 10)
+        }
         Master::Army { url } => {
             return Ok(MasterList {
                 servers: crate::army::master_list(url, timeout * 10)?,
@@ -305,7 +307,10 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
         return server;
     }
     // `port` is the address port; some games answer queries on an offset port.
-    let Some(mut query_port) = port.checked_add(game.query_port_offset) else {
+    let Some(mut query_port) = game
+        .fixed_query_port
+        .or_else(|| port.checked_add(game.query_port_offset))
+    else {
         return Server::offline(&game.id, host, port, "query port out of range");
     };
     let mut samples: Vec<Duration> = Vec::new();
@@ -356,7 +361,14 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
         }
     }
 
-    if game.query_port_offset != 0 {
+    if game.fixed_query_port.is_some() {
+        // A public game address can use a forwarded port. Preserve it for
+        // Join unless the user supplied the fixed query socket itself.
+        server.port = port;
+        if port != query_port {
+            server.join_port = port;
+        }
+    } else if game.query_port_offset != 0 {
         server.port = port;
         server.join_port = port;
     }
@@ -410,17 +422,15 @@ fn status_once(
                 ));
             }
             let mut server = gamespy::server_from_status(&game.id, host, port, pairs);
-            // PowerServer lists Resistance and Cold War Assault (opflashr).
-            // Reject other games that happen to answer on the adjacent port.
-            if game.id == "ase-operation-flashpoint-resistance"
+            if !game.gamespy_name.is_empty()
                 && !server
                     .rules
                     .get("gamename")
-                    .is_some_and(|id| id.eq_ignore_ascii_case("opflashr"))
+                    .is_some_and(|id| id.eq_ignore_ascii_case(&game.gamespy_name))
             {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,
-                    "expected opflashr status",
+                    format!("expected {} status", game.gamespy_name),
                 ));
             }
             // Some games, including Bridge Commander, report the mode in a different rule.
@@ -442,6 +452,7 @@ fn status_once(
         Protocol::Ghostrecon => ghostrecon::status(&game.id, host, port, timeout),
         Protocol::Descent3 => descent3::status(game, host, port, timeout),
         Protocol::Giants => crate::giants::status(game, host, port, timeout),
+        Protocol::Nwn => crate::nwn::status(game, host, port, timeout),
         Protocol::Gamespy2 | Protocol::Gamespy3 => {
             let (response, rtt) = if game.protocol == Protocol::Gamespy2 {
                 gamespy2::query_v2(host, port, timeout)?
@@ -495,6 +506,7 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
         Protocol::Ghostrecon => ghostrecon::ping(host, port, timeout),
         Protocol::Descent3 => descent3::status(game, host, port, timeout).map(|(_, rtt)| rtt),
         Protocol::Giants => crate::giants::status(game, host, port, timeout).map(|(_, rtt)| rtt),
+        Protocol::Nwn => crate::nwn::ping(game, host, port, timeout),
     }
 }
 

@@ -463,8 +463,8 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Select config file" => "Choisir le fichier de configuration",
         "Program location" => "Emplacement du programme",
         "Extra launch arguments" => "Arguments de lancement supplémentaires",
-        "With a configured executable, these arguments precede the standard Join arguments. Use double quotes around values containing spaces." => {
-            "Si un exécutable est configuré, ces arguments précèdent ceux de la commande Rejoindre. Entourez de guillemets doubles les valeurs contenant des espaces."
+        "These arguments apply to the configured executable. Use double quotes around values containing spaces." => {
+            "Ces arguments s’appliquent à l’exécutable configuré. Entourez de guillemets doubles les valeurs contenant des espaces."
         }
         "Select game executable" => "Choisir l’exécutable du jeu",
         "Executable" => "Exécutable",

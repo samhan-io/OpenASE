@@ -89,6 +89,17 @@ pub fn join_args(
     server: &Server,
     password: &str,
 ) -> Vec<String> {
+    // MTA reads the raw Windows command line and expects a bare mtasa:// URI.
+    // Spaces and tabs cause the argument to be quoted, and embedded quotes
+    // reach the URI parser with an added backslash. CCore.cpp also copies at
+    // most 63 bytes into szPassword. Leave authentication to the client if
+    // passing the value on the command line would change it.
+    let password =
+        if game.id == "mta" && (password.len() > 63 || password.contains([' ', '\t', '"'])) {
+            ""
+        } else {
+            password
+        };
     let vars = HashMap::from([
         ("address", server.join_address()),
         ("name", settings.player_name.clone()),
@@ -110,9 +121,9 @@ pub fn join_args(
     let join = split_args(&template)
         .into_iter()
         .map(|arg| substitute(&arg, &vars).0);
-    // UT2003 and UT2004 only read a travel URL in the first position.
-    // With a switch first, both clients silently play the intro instead.
-    if game.protocol == Protocol::Unreal2 {
+    // UT2003 and UT2004 expect a travel URL first. IL-2's documented
+    // client command also starts with the game endpoint before switches.
+    if game.protocol == Protocol::Unreal2 || game.id == "ase-il-2-sturmovik-forgotten-battles" {
         join.chain(extra).collect()
     } else {
         extra.into_iter().chain(join).collect()

@@ -64,6 +64,8 @@ pub enum Protocol {
     Descent3,
     /// Giants 1.5 DirectPlay 8 host enumeration on the game port.
     Giants,
+    /// Neverwinter Nights native server information on the game port.
+    Nwn,
 }
 
 /// Where a game's server list comes from.
@@ -94,6 +96,10 @@ pub enum Master {
     Shogo { url: String },
     /// Far Cry game addresses published by JoinGameServers.
     FarCry { url: String },
+    /// IL-2 Forgotten Battles / 1946 endpoints published by JoinGameServers.
+    Il2 { url: String },
+    /// Game endpoints from the Codename Eagle community master.
+    CodenameEagle { url: String },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
     SteamWeb { filter: String },
     /// Quake 2 family master; `query` is the raw request, usually `query`.
@@ -166,6 +172,8 @@ impl Master {
             | Master::HttpList { url }
             | Master::Army { url }
             | Master::FarCry { url }
+            | Master::Il2 { url }
+            | Master::CodenameEagle { url }
             | Master::Shogo { url }
             | Master::Giants { url } => url,
         }
@@ -242,6 +250,13 @@ pub struct Game {
     /// Theft Auto). Server addresses then hold the host port players join.
     #[serde(default)]
     pub query_port_offset: u16,
+    /// A fixed status socket independent of the advertised game port.
+    #[serde(default)]
+    pub fixed_query_port: Option<u16>,
+    /// Required GameSpy gamename for directories that can contain other
+    /// games or editions. Leave empty for games that omit this field.
+    #[serde(default)]
+    pub gamespy_name: String,
     /// Unreal engine games answer queries on the game port + this offset (1),
     /// and server addresses hold that query port. Players share the game
     /// port, so an address typed by hand is checked with

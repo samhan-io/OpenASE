@@ -1,0 +1,125 @@
+use openase::catalog::game;
+use openase::launch::join_args;
+use openase::model::Server;
+use openase::settings::GameSettings;
+
+#[test]
+fn mta_lets_the_game_prompt_for_passwords_that_break_its_startup_uri() {
+    let game = game("mta").unwrap();
+    let settings = GameSettings {
+        extra_args: "-window".into(),
+        ..GameSettings::default()
+    };
+    let mut server = Server::new("mta", "192.0.2.1", 22126);
+    server.join_port = 22003;
+
+    for password in ["two words", "tab\there", "embedded\"quote"] {
+        assert_eq!(
+            join_args(game, &settings, &server, password),
+            ["-window", "mtasa://192.0.2.1:22003"]
+        );
+    }
+}
+
+#[test]
+fn mta_keeps_supported_passwords_verbatim_in_the_startup_uri() {
+    let game = game("mta").unwrap();
+    let server = Server::new("mta", "192.0.2.1", 22003);
+    let settings = GameSettings::default();
+
+    assert_eq!(
+        join_args(game, &settings, &server, "literal:@%20"),
+        ["mtasa://:literal:@%20@192.0.2.1:22003"]
+    );
+}
+
+#[test]
+fn mta_never_sends_a_truncated_password() {
+    let mta = game("mta").unwrap();
+    let server = Server::new("mta", "192.0.2.1", 22003);
+    let args = |password: &str| join_args(mta, &GameSettings::default(), &server, password);
+    let limit = "x".repeat(63);
+    assert_eq!(args(&limit), [format!("mtasa://:{limit}@192.0.2.1:22003")]);
+    for too_long in ["x".repeat(64), "é".repeat(32)] {
+        assert_eq!(args(&too_long), ["mtasa://192.0.2.1:22003"]);
+    }
+}
+
+#[test]
+fn documented_startup_options_use_the_game_port() {
+    // See the client command-line references in ROADMAP.md. Use a distinct
+    // query port and a multi-word value to catch accidental argument splits.
+    let settings = GameSettings {
+        player_name: "Player One".into(),
+        ..GameSettings::default()
+    };
+    for (id, expected) in [
+        (
+            "sstfe",
+            &[
+                "+connect",
+                "192.0.2.1:25600",
+                "+quickjoin",
+                "+password",
+                "two words",
+            ][..],
+        ),
+        (
+            "sstse",
+            &[
+                "+connect",
+                "192.0.2.1:25600",
+                "+quickjoin",
+                "+password",
+                "two words",
+            ],
+        ),
+        (
+            "halo",
+            &["-connect", "192.0.2.1:25600", "-password", "two words"],
+        ),
+        (
+            "haloce",
+            &["-connect", "192.0.2.1:25600", "-password", "two words"],
+        ),
+        (
+            "ase-neverwinter-nights",
+            &["+connect", "192.0.2.1:25600", "+password", "two words"],
+        ),
+        ("ase-codename-eagle", &["+connect", "192.0.2.1:25600"]),
+        (
+            "ase-il-2-sturmovik-forgotten-battles",
+            &["192.0.2.1:25600", "-name", "Player One"],
+        ),
+    ] {
+        let mut server = Server::new(id, "192.0.2.1", 25601);
+        server.join_port = 25600;
+        let game = game(id).unwrap();
+        assert_eq!(
+            join_args(game, &settings, &server, "two words"),
+            expected,
+            "{id}"
+        );
+        let open = join_args(game, &GameSettings::default(), &server, "");
+        assert!(
+            !open
+                .iter()
+                .any(|arg| matches!(arg.as_str(), "+password" | "-password" | "-name"))
+        );
+    }
+}
+
+#[test]
+fn il2_sends_the_endpoint_before_switches() {
+    let il2 = game("ase-il-2-sturmovik-forgotten-battles").unwrap();
+    let settings = GameSettings {
+        player_name: "Pilot".into(),
+        extra_args: "-window".into(),
+        ..GameSettings::default()
+    };
+    let server = Server::new(&il2.id, "192.0.2.1", 21000);
+    assert_eq!(
+        join_args(il2, &settings, &server, ""),
+        ["192.0.2.1:21000", "-name", "Pilot", "-window"]
+    );
+}

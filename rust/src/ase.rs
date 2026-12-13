@@ -130,6 +130,26 @@ pub fn parse_reply(data: &[u8]) -> io::Result<AseReply> {
     Ok(reply)
 }
 
+/// Far Cry prefixes colored text with a dollar sign and a single digit.
+fn far_cry_display_name(name: &str) -> String {
+    let mut chars = name.chars().peekable();
+    let mut text = String::new();
+    while let Some(c) = chars.next() {
+        if c != '$' || chars.next_if(char::is_ascii_digit).is_none() {
+            text.push(c);
+        }
+    }
+    text
+}
+
+#[test]
+fn strips_color_digits_only() {
+    assert_eq!(
+        far_cry_display_name("$4FWL $8Official $31.33 $EU"),
+        "FWL Official 1.33 $EU"
+    );
+}
+
 /// Build a normalized server from an ASE answer. `port` is the queried port.
 pub fn server_from_reply(game: &str, host: &str, port: u16, reply: AseReply) -> Server {
     let mut rules: BTreeMap<String, String> = reply.rules.into_iter().collect();
@@ -140,7 +160,7 @@ pub fn server_from_reply(game: &str, host: &str, port: u16, reply: AseReply) -> 
     let mut server = Server::new(game, host, port);
     server.online = true;
     server.name = if game == "ase-far-cry" {
-        crate::farcry::display_name(&reply.name)
+        far_cry_display_name(&reply.name)
     } else {
         reply.name
     };

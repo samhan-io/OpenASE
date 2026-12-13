@@ -48,6 +48,8 @@ fn web(game: &Game, url: String) -> Master {
             Master::Giants { .. } => Master::Giants { url },
             Master::Shogo { .. } => Master::Shogo { url },
             Master::FarCry { .. } => Master::FarCry { url },
+            Master::Il2 { .. } => Master::Il2 { url },
+            Master::CodenameEagle { .. } => Master::CodenameEagle { url },
             Master::Csv { .. } => Master::Csv { url },
             Master::SavageDrx { .. } => Master::SavageDrx { url },
             Master::Mta { .. } => Master::Mta { url },
@@ -65,7 +67,7 @@ pub fn url_hint(game: &Game) -> &'static str {
     }
 }
 
-fn valid_host(host: &str) -> bool {
+pub(crate) fn valid_host(host: &str) -> bool {
     if host.bytes().all(|b| b.is_ascii_digit() || b == b'.') {
         return host.parse::<Ipv4Addr>().is_ok();
     }

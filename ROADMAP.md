@@ -134,14 +134,20 @@ still need verification, including demos and older editions.
 - [x] Giants: Citizen Kabuto 1.5 (community directory and DirectPlay 8)
 - [ ] Verify classic Battlezone II with a live server. The
   [333networks list](https://master.333networks.com/s/bz2) was empty on 2026-12-12.
-- [ ] Codename Eagle, Codename: Outbreak
+- [x] Codename Eagle. Both [CEServers](https://ceservers.net/) entries answered
+  on 2026-12-13. The [hosting guide](https://codenameeagle.net/hosting/)
+  distinguishes the fixed query port 4711 from the game port, normally 24711.
+- [ ] Codename: Outbreak
 - [x] Vietcong
 - [x] Operation Flashpoint: Resistance (community list and GameSpy queries)
 - [ ] Operation Flashpoint (original edition)
 - [x] ST: Bridge Commander
 - [x] Command & Conquer: Renegade (Tiberian Technologies GameSpy master)
 - [ ] Renegade demo, Terminus, Laser Arena
-- [ ] IL-2 Sturmovik, IL-2 Sturmovik: Forgotten Battles, Red Ace Squadron
+- [x] IL-2 Sturmovik: Forgotten Battles / 1946. On 2026-12-13, 12 of 15
+  [listed servers](https://joingameservers.com/il2-sturmovik-server) answered
+  with `il2sturmovikfb`. Check the version and mods on each server.
+- [ ] Original IL-2 Sturmovik and Red Ace Squadron
 - [ ] Baldur's Gate, Baldur's Gate 2, Baldur's Gate 2: Throne of Bhaal
 - [ ] Deer Hunter 3, 4 and 5, Trophy Hunter 3, Wild Wings
 - [ ] Rally Masters, RalliSport Challenge
@@ -197,10 +203,14 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [x] SWAT 4, Tribes: Vengeance (and demo), FEAR (and demo)
 - [x] Halo (and Custom Edition), Star Wars: Battlefront
 - [x] America's Army 2.8.5 (AAO285.gg directory and GameSpy queries by address)
-- [ ] Neverwinter Nights (no servers on OpenSpy)
 
 ### Their own protocols
 
+- [x] Neverwinter Nights by address, using the [NWN1 server info protocol](https://github.com/SkywingvL/nwn2dev-public/blob/b3bd8afd9a9f6c5e29b62654ff72257701240d14/NWNMasterServer/NWMasterServer.cs#L1018-L1088).
+  Two [Sinfar endpoints](https://wiki.sinfar.net/index.php/Getting_Started_-_Diamond_Edition)
+  answered on 2026-12-13. Both reported build 8186. A reply alone does not
+  establish compatibility with an unmodified Diamond 1.69 client.
+- [ ] Find a public directory that distinguishes NWN 1.69 and Enhanced Edition.
 - [x] Tribes, Tribes 2
 - [x] Savage (the demo is not added)
 - [ ] Razor Unit (and demo)
@@ -234,6 +244,18 @@ discovery and launching with a direct IP.
   - [x] Windows multiplayer demos of UT2003 (2206, DM-Antalus) and UT2004
     (3334, DM-Rankin). Both clients joined local servers with and without
     a password and with extra launch switches.
+  - [x] Check the arguments received by a Windows test executable for 11 launches
+    on 2026-12-13. This covers the two Serious Sam games, Halo and Halo CE,
+    NOLF and NOLF2, MTA, Codename Eagle, IL-2 and Neverwinter Nights.
+    See [argument tests](rust/tests/join_commands.rs) and [protocol tests](rust/tests/protocols.rs).
+  - [ ] Verify actual connections using installed clients. Command references
+    include [Serious Sam](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/SeriousSam/CmdLine.cpp#L112-L133),
+    [Halo](https://www.reclaimers.net/h1/engine/arguments/),
+    [NOLF](https://github.com/nolffan/nolfsrc/blob/d3b376031b34c6fea50fac3efaa779805da17709/src/game/ClientShellDLL/GameClientShell.cpp#L1253-L1267),
+    [NOLF2](https://github.com/jsj2008/lithtech/blob/0eab18289bed72879eddb648d3311075b108cf46/NOLF2/ClientShellDLL/ClientShellShared/InterfaceMgr.cpp#L1322-L1362),
+    [Codename Eagle](https://codenameeagle.net/command-line/),
+    [IL-2](https://www.avsim.su/wiki/il-2-shturmovik-faq/) and
+    [Neverwinter Nights](https://wiki.nwnarelith.com/Connecting).
   - [ ] Repeat the join tests with retail UT2003 and UT2004.
   - [ ] Test these documented launch arguments with installed clients:
     [Giants](https://giantswd.org/index.php?file=60),
