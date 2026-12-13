@@ -34,9 +34,9 @@ from the original Yahoo program.
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
 | Command & Conquer: Renegade | GameSpy | renmaster.cncirc.net |
-| Descent 3 | Descent 3 direct IP | api.tsetsefly.de |
-| Giants: Citizen Kabuto 1.5 (unreleased support) | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
-| Operation Flashpoint: Resistance (unreleased support) | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
+| Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
+| Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
+| Operation Flashpoint: Resistance | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
 | KISS: Psycho Circus | GameSpy | Add server by query address |
@@ -45,8 +45,10 @@ from the original Yahoo program.
 | Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
 | Shogo | GameSpy | [ShogoServers](https://www.shogoservers.com/), Add server |
 | Unreal Tournament 2003 and 2004 demos | Unreal Engine 2 | Add a compatible demo server by address |
-| Unreal Tournament 2004, Unreal Tournament 2003 | Unreal Engine 2 | 333networks, OpenSpy |
-| Unreal Tournament (99), Unreal, Rune | GameSpy | 333networks, OpenSpy |
+| Unreal Tournament 2004 | Unreal Engine 2 | 333networks, OpenSpy |
+| Unreal Tournament 2003 | Unreal Engine 2 | OpenSpy |
+| Unreal Tournament (99) | GameSpy | 333networks |
+| Unreal, Rune | GameSpy | 333networks, OpenSpy |
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
 | Serious Sam: The First / Second Encounter, Heretic II, Global Operations | GameSpy | 333networks, OpenSpy |
 | No One Lives Forever 1 and 2, Gore, Vietcong, Star Trek: Bridge Commander, Battlefield 1942 | GameSpy | OpenSpy |
@@ -63,9 +65,9 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-The development catalog has 180 entries, including demos and older editions.
-Entries whose server query protocol still needs verification appear under
-**Legacy games**. The query options are described in the table above.
+The catalog has 180 entries, including demos and older editions. OpenASE can
+query servers for 87 of those entries. Entries whose server query protocol
+still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.
@@ -74,7 +76,7 @@ their query protocols await verification. [ROADMAP.md](ROADMAP.md) tracks
 remaining multiplayer support.
 
 The Join command of many of the newer games has not been tested with the game
-installed, see [issue #1](https://github.com/tsautier/OpenASE/issues/1).
+installed, see [issue #1](https://github.com/samhan-io/OpenASE/issues/1).
 
 Missing a game? See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-game): most
 games are a single entry in the catalog.
@@ -146,13 +148,17 @@ press **F5** in the game's server list. **Cancel** discards your edits.
 
 ## Download
 
-Every [GitHub release](https://github.com/tsautier/OpenASE/releases/latest) ships three packages:
+Download [OpenASE v0.9.10](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.10)
+for Windows, Linux or macOS. The release page includes installation packages,
+release notes and the checksums in `SHA256SUMS.txt`.
 
 | System | Package | How to run |
 | --- | --- | --- |
-| Windows 10/11 (x64) | `OpenASE-<version>-windows-x64.zip` | Unzip, run `OpenASE.exe`. |
-| Linux (x64) | `OpenASE-<version>-linux-x86_64.AppImage` or `OpenASE-<version>-linux-x64.tar.gz` | AppImage: `chmod +x` it and run it, on any distribution. Archive: extract, run `./openase`; an `openase.desktop` file and icon are included. |
-| macOS 11+ (Apple Silicon and Intel) | `OpenASE-<version>-macos-universal.zip` | Unzip, move `OpenASE.app` to Applications. The app is not notarized: the first time, right-click it and choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/OpenASE.app`. |
+| Windows 10/11 (x64) | `OpenASE-<tag>-windows-x64-setup.exe` or `OpenASE-<tag>-windows-x64.zip` | Run the installer, or unzip the portable package and run `OpenASE.exe`. |
+| Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
+| macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
+
+The tag in each filename includes the leading `v`, for example `v0.9.10`.
 
 The games themselves still need to run on your system: native Linux and macOS
 builds exist for ioquake3, Urban Terror, OpenArena, ET: Legacy, Jedi Outcast

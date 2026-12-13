@@ -5,8 +5,8 @@ use std::time::Duration;
 
 use serde::Deserialize;
 
-pub const RELEASES_API: &str = "https://api.github.com/repos/tsautier/OpenASE/releases/latest";
-pub const RELEASES_PAGE: &str = "https://github.com/tsautier/OpenASE/releases/latest";
+pub const RELEASES_API: &str = "https://api.github.com/repos/samhan-io/OpenASE/releases/latest";
+pub const RELEASES_PAGE: &str = "https://github.com/samhan-io/OpenASE/releases/latest";
 
 #[derive(Deserialize)]
 struct Release {

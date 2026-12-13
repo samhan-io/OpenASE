@@ -16,7 +16,7 @@ use super::{Msg, Nav, OpenAseApp, ServerKey};
 
 pub const SITE: &str = "https://openase.org/";
 pub const MANUAL: &str = "https://openase.org/#manual";
-pub const MESSAGE_BOARD: &str = "https://github.com/tsautier/OpenASE/issues";
+pub const MESSAGE_BOARD: &str = "https://github.com/samhan-io/OpenASE/issues";
 const LICENSE_TEXT: &str = include_str!("../../../LICENSE");
 
 /// Connection presets offered by the setup wizard: (label, parallel queries, timeout ms).

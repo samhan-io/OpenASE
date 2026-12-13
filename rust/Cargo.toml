@@ -1,12 +1,12 @@
 [package]
 name = "openase"
-version = "0.9.9"
+version = "0.9.10"
 authors = ["Thomas Sautier"]
 edition = "2024"
 rust-version = "1.88"
 description = "Open-source game server browser inspired by The All-Seeing Eye"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/tsautier/OpenASE"
+repository = "https://github.com/samhan-io/OpenASE"
 
 [dependencies]
 eframe = { version = "0.37.0", features = ["persistence"] }

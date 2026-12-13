@@ -1,13 +1,15 @@
 # Changelog
 
 All notable changes to OpenASE. Downloads for every version are on the
-[releases page](https://github.com/tsautier/OpenASE/releases).
+[releases page](https://github.com/samhan-io/OpenASE/releases).
 
-## Unreleased
+## 0.9.10 — 2026-12-13
 
-- Choose master servers per game in Options > Games. Add or remove sources,
-  disable automatic discovery or restore the catalog defaults.
-- Expand Quake 2 discovery with Telefragged and the Q2Servers text list.
+- Choose master servers per game in **Options > Games > Master servers**.
+  Add or remove sources, disable automatic discovery or restore the defaults.
+  Click **OK**, then press **F5** in the game's server list to refresh.
+- Expand Quake II discovery with Telefragged and the [Q2Servers text list](https://q2servers.com/?raw=1).
+  OpenASE merges duplicate addresses across sources.
 - Show Shogo server names, maps and player counts from ShogoServers.
 - Look up classic Battlezone II and Blood 2 servers on 333networks.
   Shogo and Blood 2 can also query their dedicated GameSpy ports.
