@@ -73,6 +73,42 @@ impl Reader<'_> {
     }
 }
 
+/// Some editions share a protocol identifier. Apply the same version
+/// checks to manual queries and LAN replies. CRC 2005 allows both clients.
+pub(crate) fn matches_edition(game: &crate::catalog::Game, tag: &str, version: &str) -> bool {
+    if !game.ase_name.eq_ignore_ascii_case(tag) {
+        return false;
+    }
+    let version = version.trim();
+    match game.id.as_str() {
+        "ase-igi2" | "ase-igi2-demo" => {
+            let Some((major, minor)) = version.split_once('.') else {
+                return false;
+            };
+            let Ok(major) = major.parse::<u32>() else {
+                return false;
+            };
+            let Some(digit) = minor.as_bytes().first().filter(|d| d.is_ascii_digit()) else {
+                return false;
+            };
+            if game.id == "ase-igi2" {
+                major >= 1
+            } else {
+                major == 0 && *digit >= b'4'
+            }
+        }
+        "ase-purge-jihad" | "ase-purge-demo" => {
+            !version.is_empty() && (version.ends_with(['d', 'D']) == (game.id == "ase-purge-demo"))
+        }
+        "ase-xpand-rally" | "ase-xpand-rally-demo" => {
+            !version.is_empty()
+                && (version.eq_ignore_ascii_case("0.9.0.0en")
+                    == (game.id == "ase-xpand-rally-demo"))
+        }
+        _ => true,
+    }
+}
+
 /// Parse an `EYE1` answer.
 pub fn parse_reply(data: &[u8]) -> io::Result<AseReply> {
     let rest = data
@@ -203,6 +239,9 @@ pub fn status(
 ) -> io::Result<(Server, Duration)> {
     let (data, rtt) = exchange(host, port, timeout)?;
     let reply = parse_reply(&data)?;
+    if matches!(game, "ase-purge-jihad" | "ase-purge-demo") && reply.port == 0 {
+        return Err(invalid("missing Purge game port"));
+    }
     Ok((server_from_reply(game, host, port, reply), rtt))
 }
 

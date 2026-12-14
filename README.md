@@ -39,6 +39,9 @@ from the original Yahoo program.
 | IL-2 Sturmovik: Forgotten Battles / 1946 (unreleased) | GameSpy | [JoinGameServers](https://joingameservers.com/il2-sturmovik-server), check the server version before joining |
 | Neverwinter Nights: Enhanced Edition (unreleased) | NWN1 | [Beamdog](https://nwn.beamdog.net/), Add server by game address |
 | Neverwinter Nights (unreleased) | NWN1 | Add server by game address, default port 5121 |
+| IL-2 Sturmovik (original), Renegade demo, Terminus (unreleased) | GameSpy | LAN or query address. Renegade demo and Terminus require a reported game port. |
+| IGI2, Xpand Rally, Scrapland, Cross Racing Championship 2005 and their demos (unreleased) | ASE | LAN or game address. Xpand Rally launches by IP only. |
+| Purge Jihad and Purge demo (unreleased) | ASE | LAN or query address (27777). Join uses the advertised game port. |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
 | Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
 | Operation Flashpoint (classic, unreleased) | GameSpy | LAN or Add server by game address (default 2234) |
@@ -79,7 +82,7 @@ from the original Yahoo program.
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
 The development catalog has 181 entries, including demos and older editions. The development
-build supports direct queries for 108 entries and lobby listings for Soldat. The v0.9.10 download supports 87 entries. Entries whose server query protocol
+build supports direct queries for 121 entries and lobby listings for Soldat. The v0.9.10 download supports 87 entries. Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.

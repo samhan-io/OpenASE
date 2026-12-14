@@ -138,6 +138,49 @@ fn il2_uses_the_advertised_join_port_and_game_version() {
 }
 
 #[test]
+fn classic_gamespy_clients_use_the_correct_edition_and_game_port() {
+    let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let query = socket.local_addr().unwrap().port();
+    let settings = openase::settings::GameSettings::default();
+    for (id, tag, other, port) in [
+        (
+            "ase-il-2-sturmovik",
+            "il2sturmovik",
+            "il2sturmovikfb",
+            query,
+        ),
+        ("ase-renegade-demo", "ccrenegadedemo", "ccrenegade", 4848),
+        ("ase-terminus", "terminus", "ccrenegadedemo", 12287),
+    ] {
+        let g = game(id).unwrap();
+        assert!(!status_reply(g, query, &socket, &format!(r"\gamename\{other}\final\")).online);
+        let mut server = status_reply(g, query, &socket, &format!(r"\gamename\{tag}\final\"));
+        if id != "ase-il-2-sturmovik" {
+            assert_eq!(
+                openase::launch::join(g, &settings, &server, "")
+                    .unwrap_err()
+                    .kind(),
+                io::ErrorKind::Other
+            );
+            server = status_reply(
+                g,
+                query,
+                &socket,
+                &format!(r"\gamename\{tag}\hostport\{port}\final\"),
+            );
+        }
+        assert!(server.online);
+        let addr = format!("{LOOPBACK}:{port}");
+        let args = openase::launch::join_args(g, &settings, &server, "");
+        if id == "ase-il-2-sturmovik" {
+            assert_eq!(args, [addr]);
+        } else {
+            assert_eq!(args, ["+connect", addr.as_str()]);
+        }
+    }
+}
+
+#[test]
 fn laser_arena_joins_only_on_the_reported_game_port() {
     let game = game("ase-laser-arena").unwrap();
     let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();

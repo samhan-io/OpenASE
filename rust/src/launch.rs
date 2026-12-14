@@ -126,7 +126,10 @@ pub fn join_args(
     if game.protocol == Protocol::Unreal2
         || matches!(
             game.id.as_str(),
-            "ase-il-2-sturmovik-forgotten-battles" | "swat4" | "ase-nerf-arenablast"
+            "ase-il-2-sturmovik"
+                | "ase-il-2-sturmovik-forgotten-battles"
+                | "swat4"
+                | "ase-nerf-arenablast"
         )
     {
         join.chain(extra).collect()
@@ -156,11 +159,23 @@ pub fn join(
             &[&game.name],
         )));
     }
+    // Purge advertises its playable port in the EYE1 header.
+    if matches!(game.id.as_str(), "ase-purge-jihad" | "ase-purge-demo")
+        && (!server.online || server.join_port == 0)
+    {
+        return Err(io::Error::other(tr(
+            "Refresh this server to get its game port before joining.",
+        )));
+    }
     // These games use a separate query endpoint. Only a status reply
     // gives the game port, so a placeholder cannot be used to connect.
     if matches!(
         game.id.as_str(),
-        "renegade" | "ase-codename-outbreak" | "ase-laser-arena"
+        "renegade"
+            | "ase-renegade-demo"
+            | "ase-terminus"
+            | "ase-codename-outbreak"
+            | "ase-laser-arena"
     ) && (!server.online
         || crate::gamespy::is_other_w3d_game(server)
         || server

@@ -5,6 +5,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Add direct and LAN queries for original IL-2 Sturmovik, Renegade demo,
+  Terminus, IGI2, Purge Jihad, Xpand Rally, Scrapland and Cross Racing
+  Championship 2005, including demos of the last five games. Match editions
+  by game identifier or version and show compatible CRC hosts to both clients.
+
 - Show Soldat lobby entries without a ping. Add LAN and direct queries for
   Chaser, the Chaser demo, Chrome, Painkiller and Scorched3D.
 - Add direct queries for Laser Arena and the Aliens vs. Predator 2 demo.

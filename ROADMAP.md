@@ -135,6 +135,9 @@ still need verification, including demos and older editions.
 - [x] Daikatana and SiN (Maraakate's GameSpy master)
 - [x] Global Operations
 - [x] Giants: Citizen Kabuto 1.5 (community directory and DirectPlay 8)
+  - Public checks on 2026-12-14 with the OpenASE scan example. Elite Force II
+    returned 6 direct replies from 6 entries, Daikatana 14 from 14 and
+    Descent 3 15 from 23. Giants listed one server without a measured ping.
 - [ ] Verify classic Battlezone II with a live server. The
   [333networks list](https://master.333networks.com/s/bz2) was empty on 2026-12-12.
 - [x] Codename Eagle. Both [CEServers](https://ceservers.net/) entries answered
@@ -153,12 +156,13 @@ still need verification, including demos and older editions.
 - [ ] Verify a live classic server and client. Keep the Resistance directory separate.
 - [x] ST: Bridge Commander
 - [x] Command & Conquer: Renegade (Tiberian Technologies GameSpy master)
-- [ ] Renegade demo, Terminus
+- [x] Renegade demo and Terminus (GameSpy query address, advertised game port required for Join)
 - [x] Laser Arena (direct GameSpy query, join using hostport)
 - [x] IL-2 Sturmovik: Forgotten Battles / 1946. On 2026-12-13, 12 of 15
   [listed servers](https://joingameservers.com/il2-sturmovik-server) answered
   with `il2sturmovikfb`. Check the version and mods on each server.
-- [ ] Original IL-2 Sturmovik and Red Ace Squadron
+- [x] Original IL-2 Sturmovik (direct GameSpy and LAN, separate from Forgotten Battles)
+- [ ] Red Ace Squadron
 - [ ] Baldur's Gate, Baldur's Gate 2, Baldur's Gate 2: Throne of Bhaal
 - [ ] Deer Hunter 3, 4 and 5, Trophy Hunter 3, Wild Wings
 - [ ] Rally Masters, RalliSport Challenge
@@ -217,9 +221,11 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [x] Painkiller, Chrome, Chaser (and demo), Scorched3D (direct and LAN queries)
 - [x] Soldat (public lobby)
 - [ ] Verify live client connections for these games and Laser Arena
-- [ ] IGI2 (and demo), Purge Jihad (and demo)
+- [x] IGI2 and demo, Purge Jihad and Purge demo (LAN and direct, version checks)
 - [ ] Splinter Cell: Pandora Tomorrow, Chaos Theory Coop and Versus
-- [ ] Xpand Rally (and demo), Cross Racing Championship 2005 (and demo), Scrapland (and demo)
+- [x] Xpand Rally, Cross Racing Championship 2005 and Scrapland, including demos (LAN and direct)
+- [ ] Verify these clients in game. CRC 2005 accepts both editions on the same hosts.
+  Xpand Rally only takes an IP address on its join command.
 - [ ] Sacred Underworld, Soldiers: Heroes of WWII, Universal Combat, Battlecruiser Millennium Gold
 - [ ] Novawar, New World Order, DzWords, SDK test
 
@@ -292,10 +298,14 @@ discovery and launching with a direct IP.
   - [x] On 2026-12-14 a Windows argument recorder received the expected game
     addresses for Enhanced Edition, KISS and Outbreak. Multi-word player names
     and passwords stayed intact where supported.
-  - [ ] On 2026-12-14 the original Allied Assault client received the local
-    address but exited before server admission. The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
+  - [x] Original Allied Assault 1.2.1.280 on Windows, 2026-12-14. OpenASE
+    queried 12389 and launched MOHAA.exe on 12289. The protected OpenMoHAA
+    server logged CS_ACTIVE on mohdm6 and rejected a wrong password.
+    The isolated test copy needed the installed sound drivers and Mss32.dll
+    for the client to stay open after joining.
+  - [ ] The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
     launched through LithTech. No UDP packet reached the loopback listener
-    within 25 seconds. Confirm both connections in game.
+    within 25 seconds on either attempt. Confirm a connection in game.
   - [ ] Verify actual connections using installed clients. Command references
     include [Serious Sam](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/SeriousSam/CmdLine.cpp#L112-L133),
     [Halo](https://www.reclaimers.net/h1/engine/arguments/),

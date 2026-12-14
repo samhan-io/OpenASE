@@ -475,9 +475,11 @@ fn status_once(
         Protocol::Ase => {
             let (server, rtt) = ase::status(&game.id, host, port, timeout)?;
             if !game.ase_name.is_empty()
-                && !server
-                    .rule("game")
-                    .is_some_and(|tag| tag.eq_ignore_ascii_case(&game.ase_name))
+                && !ase::matches_edition(
+                    game,
+                    server.rule("game").unwrap_or_default(),
+                    server.rule("version").unwrap_or_default(),
+                )
             {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,

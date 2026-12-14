@@ -9,7 +9,9 @@ use crate::quake3::{OUT_OF_BAND_PREFIX, latin1, parse_info_response};
 
 /// Ports probed for each protocol family.
 const QUAKE3_PORTS: [u16; 8] = [27960, 27961, 27962, 27963, 28960, 28961, 28962, 28963];
-const GAMESPY_PORTS: [u16; 7] = [2235, 2303, 7778, 7788, 7798, 28910, 28911];
+const GAMESPY_PORTS: [u16; 10] = [
+    21000, 25300, 12286, 2235, 2303, 7778, 7788, 7798, 28910, 28911,
+];
 const A2S_PORTS: [u16; 4] = [27015, 27016, 27017, 27018];
 const QUAKE2_PORTS: [u16; 3] = [27910, 31510, 31511];
 const QUAKEWORLD_PORTS: [u16; 2] = [27500, 27501];
@@ -18,7 +20,7 @@ const UNREAL2_PORTS: [u16; 3] = [7778, 7788, 7798];
 /// id Tech 4 default ports (Doom 3, Quake 4).
 const DOOM3_PORTS: [u16; 2] = [27666, 28004];
 /// Game port + 123 for Multi Theft Auto, Far Cry and Devastation.
-const ASE_PORTS: [u16; 8] = [22126, 22127, 49124, 7900, 3123, 2300, 3578, 27393];
+const ASE_PORTS: [u16; 4] = [22126, 22127, 49124, 7900];
 const DEVASTATION_BEACON: u16 = 8777;
 /// Starsiege: Tribes and Tribes 2 game ports.
 const TRIBES_PORTS: [u16; 3] = [28001, 28002, 28003];
@@ -138,7 +140,17 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
             SocketAddrV4::new(broadcast, port),
         );
     }
-    for port in ASE_PORTS {
+    // Shared editions need just one probe per query socket.
+    let mut ports = HashSet::from(ASE_PORTS);
+    for game in crate::catalog::games()
+        .iter()
+        .filter(|g| !g.ase_name.is_empty())
+    {
+        if let Some(port) = game.default_port.checked_add(game.query_port_offset) {
+            ports.insert(port);
+        }
+    }
+    for port in ports {
         let _ = socket.send_to(b"s", SocketAddrV4::new(broadcast, port));
     }
     let _ = socket.send_to(
@@ -236,24 +248,39 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                 _ => Some("ut2003"),
             }
         } else if let Ok(reply) = crate::ase::parse_reply(packet) {
-            // Addresses of ASE games hold the game port, not the query port.
-            let id = match reply.game.to_ascii_lowercase().as_str() {
+            if reply.port == 0 {
+                continue;
+            }
+            // CRC 2005 hosts accept both editions. Keep one row per compatible
+            // client. Purge needs the query socket for subsequent refreshes.
+            let tag = reply.game.to_ascii_lowercase();
+            let legacy_id = match tag.as_str() {
                 "farcry" => "ase-far-cry",
                 "devastation" => "ase-devastation",
-                _ => crate::catalog::games()
-                    .iter()
-                    .find(|g| {
-                        !g.ase_name.is_empty() && g.ase_name.eq_ignore_ascii_case(&reply.game)
-                    })
-                    .map_or(reply.game.as_str(), |g| g.id.as_str()),
+                _ => &reply.game,
             };
-            crate::catalog::game(id)
-                .filter(|game| game.protocol == crate::catalog::Protocol::Ase)
-                .filter(|_| reply.port != 0)
-                .map(|game| {
-                    address = format!("{}:{}", from.ip(), reply.port);
-                    game.id.as_str()
-                })
+            for game in crate::catalog::games().iter().filter(|g| {
+                g.protocol == crate::catalog::Protocol::Ase
+                    && if g.ase_name.is_empty() {
+                        g.id == legacy_id
+                    } else {
+                        crate::ase::matches_edition(g, &tag, &reply.version)
+                    }
+            }) {
+                let port = if matches!(game.id.as_str(), "ase-purge-jihad" | "ase-purge-demo") {
+                    from.port()
+                } else {
+                    reply.port
+                };
+                let address = format!("{}:{}", from.ip(), port);
+                if seen.insert((game.id.as_str(), address.clone())) {
+                    found.push(LanServer {
+                        game: game.id.clone(),
+                        address,
+                    });
+                }
+            }
+            continue;
         } else if crate::tribes::is_t1_status(packet, Some(TRIBES_LAN_KEY)) {
             Some("tribes")
         } else if crate::tribes::is_t2_answer(
@@ -286,7 +313,11 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                     })
                 }
                 "sofretail" => Some("sof"),
-                _ if matches!(from.port(), 2235 | 2303) => None,
+                "il2sturmovik" => Some("ase-il-2-sturmovik"),
+                "il2sturmovikfb" => Some("ase-il-2-sturmovik-forgotten-battles"),
+                "ccrenegadedemo" => Some("ase-renegade-demo"),
+                "terminus" => Some("ase-terminus"),
+                _ if matches!(from.port(), 21000 | 25300 | 12286 | 2235 | 2303) => None,
                 _ => Some("ut99"),
             }
         } else if packet.starts_with(b"\xff\xff\xff\xffprint\n") {
@@ -352,6 +383,50 @@ mod tests {
         ] {
             assert!(found.contains(&LanServer {
                 game: game.into(),
+                address: format!("127.0.0.1:{port}")
+            }));
+        }
+    }
+
+    #[test]
+    fn lan_distinguishes_versions_and_keeps_compatible_clients() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for (tag, version) in [
+            ("igi2", "0.9"),
+            ("xpandrally", "0.9.0.0en"),
+            ("purge", "1.2d"),
+            ("crc2005", "1"),
+            ("crc2005", "1"),
+            ("igi2", ""),
+        ] {
+            let mut packet = b"EYE1".to_vec();
+            for v in [
+                tag, "23000", "Host", "mode", "map", version, "0", "0", "16", "",
+            ] {
+                packet.push((v.len() + 1) as u8);
+                packet.extend_from_slice(v.as_bytes());
+            }
+            sender
+                .send_to(&packet, client.local_addr().unwrap())
+                .unwrap();
+        }
+        let rows = collect_replies(&client, Duration::from_millis(100)).unwrap();
+        assert_eq!(rows.len(), 5, "{rows:?}");
+        for id in [
+            "ase-igi2-demo",
+            "ase-xpand-rally-demo",
+            "ase-purge-demo",
+            "ase-cross-racing-championship-2005",
+            "ase-cross-racing-championship-2005-demo",
+        ] {
+            let port = if id == "ase-purge-demo" {
+                sender.local_addr().unwrap().port()
+            } else {
+                23000
+            };
+            assert!(rows.contains(&LanServer {
+                game: id.into(),
                 address: format!("127.0.0.1:{port}")
             }));
         }
