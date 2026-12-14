@@ -1630,8 +1630,7 @@ impl OpenAseApp {
             false,
         );
         if self.settings.open_nav.contains(legacy_catalog) {
-            for game in catalog::games()
-                .iter()
+            for game in catalog::games_by_name()
                 .filter(|game| !game.supports_queries() && self.settings.game(&game.id).visible)
             {
                 let nav = Nav::Game(game.id.clone());
@@ -1648,7 +1647,7 @@ impl OpenAseApp {
             }
         }
 
-        for game in catalog::games() {
+        for game in catalog::games_by_name() {
             if !game.supports_queries() || !self.settings.game(&game.id).visible {
                 continue;
             }

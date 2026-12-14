@@ -5,6 +5,9 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Sort games A–Z by name in the sidebar, game pickers, setup wizard and
+  command-line list. Keep the existing groups and default game.
+
 - Browse WON2 servers for retail Half-Life, Counter-Strike, Day of Defeat
   and Gunman Chronicles. Keep their queries and launch settings separate
   from the Steam editions.

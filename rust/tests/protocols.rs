@@ -18,6 +18,22 @@ use openase::steam::parse_server_list;
 // --- catalog ---
 
 #[test]
+fn display_order_is_alphabetical_without_changing_the_default_game() {
+    let rows: Vec<_> = openase::catalog::games_by_name().collect();
+    assert_eq!(games()[0].id, "q3");
+    assert_eq!(rows.len(), games().len());
+    assert!(
+        rows.windows(2)
+            .all(|pair| pair[0].name.to_lowercase() <= pair[1].name.to_lowercase())
+    );
+    assert!(
+        games()
+            .iter()
+            .all(|entry| rows.iter().any(|row| std::ptr::eq(*row, entry)))
+    );
+}
+
+#[test]
 fn catalog_has_every_game_with_masters_and_join_template() {
     let active = games().iter().filter(|game| !game.id.starts_with("ase-"));
     let ids: Vec<&str> = active.clone().map(|game| game.id.as_str()).collect();

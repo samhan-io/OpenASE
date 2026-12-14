@@ -311,9 +311,20 @@ impl Game {
     }
 }
 
-/// All built-in games, in display order.
+/// Catalog order determines defaults and the first match for shared mods.
 pub fn games() -> &'static [Game] {
     &CATALOG
+}
+
+/// Display order for game pickers and lists. Cache the references so the
+/// immediate-mode UI doesn't allocate and sort the catalog on every frame.
+pub fn games_by_name() -> impl Iterator<Item = &'static Game> {
+    static SORTED: LazyLock<Vec<&Game>> = LazyLock::new(|| {
+        let mut entries: Vec<_> = games().iter().collect();
+        entries.sort_by_cached_key(|game| game.name.to_lowercase());
+        entries
+    });
+    SORTED.iter().copied()
 }
 
 pub fn game(id: &str) -> Option<&'static Game> {

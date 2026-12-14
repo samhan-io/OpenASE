@@ -104,7 +104,7 @@ fn game_combo(ui: &mut egui::Ui, id: &str, game: &mut String, allow_any: bool) {
             if allow_any {
                 ui.selectable_value(game, String::new(), tr("Any game"));
             }
-            for entry in catalog::games() {
+            for entry in catalog::games_by_name() {
                 ui.selectable_value(game, entry.id.clone(), &entry.name);
             }
         });
@@ -512,8 +512,7 @@ impl OpenAseApp {
     }
 
     fn open_wizard(&mut self) {
-        let visible = catalog::games()
-            .iter()
+        let visible = catalog::games_by_name()
             .map(|game| (game.id.clone(), self.settings.game(&game.id).visible))
             .collect();
         let player_name = self

@@ -288,7 +288,7 @@ impl OpenAseApp {
                         .width(240.0)
                         .selected_text(catalog::game(&game).map_or("", |g| g.name.as_str()))
                         .show_ui(ui, |ui| {
-                            for entry in catalog::games() {
+                            for entry in catalog::games_by_name() {
                                 ui.selectable_value(&mut game, entry.id.clone(), &entry.name);
                             }
                         });
@@ -957,7 +957,7 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
                                 [(tr("Installed games"), true), (tr("Not installed"), false)]
                             {
                                 ui.strong(heading);
-                                for game in catalog::games() {
+                                for game in catalog::games_by_name() {
                                     let settings = draft.settings.game(&game.id);
                                     let is_installed = !settings.program_location.is_empty()
                                         && Path::new(&settings.program_location).is_file();
