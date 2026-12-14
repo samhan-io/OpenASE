@@ -72,6 +72,7 @@ impl<'a> Reader<'a> {
 /// Fields of an `A2S_INFO` answer (both the `I` and old GoldSrc `m` formats).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Info {
+    pub protocol: Option<u8>,
     pub name: String,
     pub map: String,
     pub folder: String,
@@ -88,6 +89,10 @@ pub struct Info {
 
 /// Parse an `A2S_INFO` body (starting at the type byte).
 pub fn parse_info(body: &[u8]) -> io::Result<Info> {
+    parse_info_mode(body, false)
+}
+
+fn parse_info_mode(body: &[u8], won: bool) -> io::Result<Info> {
     let mut r = Reader::new(body);
     match r.u8()? {
         b'I' => {
@@ -110,7 +115,7 @@ pub fn parse_info(body: &[u8]) -> io::Result<Info> {
             info.version = r.string().unwrap_or_default();
             Ok(info)
         }
-        b'm' => {
+        b'm' | b'C' if won || body[0] == b'm' => {
             let _address = r.string()?;
             let mut info = Info {
                 name: r.string()?,
@@ -121,18 +126,31 @@ pub fn parse_info(body: &[u8]) -> io::Result<Info> {
             };
             info.players = r.u8()?;
             info.max_players = r.u8()?;
-            let _protocol = r.u8()?;
+            if body[0] == b'C' {
+                info.protocol = r.u8().ok();
+                return Ok(info);
+            }
+            info.protocol = Some(r.u8()?);
             info.server_type = r.u8()? as char;
             info.environment = r.u8()? as char;
             info.password = r.u8()? != 0;
             if r.u8()? == 1 {
                 r.string()?;
                 r.string()?;
-                r.u8()?;
+                // WON permits a mod detail string where Steam uses a zero byte.
+                if won {
+                    r.string()?;
+                } else {
+                    r.u8()?;
+                }
                 r.i32()?;
                 r.i32()?;
                 r.u8()?;
                 r.u8()?;
+            }
+            // Earlier retail builds predate the final security and bot bytes.
+            if won && r.done() {
+                return Ok(info);
             }
             info.vac = r.u8()? != 0;
             info.bots = r.u8().unwrap_or(0);
@@ -308,13 +326,99 @@ pub fn status(
     let connection = Connection::open(host, port, timeout)?;
     let (body, rtt) = connection.request(b"Im", info_request)?;
     let info = parse_info(&body)?;
+    build_status(game, host, port, info, rtt, |kind| {
+        connection.request(
+            &[kind],
+            challenge_request(if kind == b'D' { b'U' } else { b'V' }),
+        )
+    })
+}
 
-    let players = connection
-        .request(b"D", challenge_request(b'U'))
+// Retail GoldSrc uses NUL-terminated command names, without Steam challenges.
+// QStat, qstat.h lines 602-611 and qstat.c deal_with_halflife_packet:
+// https://github.com/rocketsciencegg/qstat/tree/84a2cac622afb6205dfae51a56110ca54e20890a
+fn won_request(
+    connection: &Connection,
+    expected: &[u8],
+    command: &[u8],
+) -> io::Result<(Vec<u8>, Duration)> {
+    let started = Instant::now();
+    connection
+        .socket
+        .send(&[&HEADER[..], command, &[0]].concat())?;
+    let body = connection.receive()?;
+    if !body.first().is_some_and(|kind| expected.contains(kind)) {
+        return Err(invalid("unexpected WON response"));
+    }
+    Ok((body, started.elapsed()))
+}
+
+fn won_info(connection: &Connection) -> io::Result<(Info, Duration)> {
+    let (body, rtt) = match won_request(connection, b"mC", b"details") {
+        Err(err)
+            if matches!(
+                err.kind(),
+                io::ErrorKind::TimedOut | io::ErrorKind::WouldBlock
+            ) =>
+        {
+            won_request(connection, b"mC", b"info")?
+        }
+        result => result?,
+    };
+    let info = parse_info_mode(&body, true)?;
+    // The retail clients targeted here use pre-Steam protocols through 46.
+    if info.protocol.is_some_and(|version| version >= 47) {
+        return Err(invalid("incompatible retail GoldSrc protocol"));
+    }
+    Ok((info, rtt))
+}
+
+/// Measure retail GoldSrc latency with a validated server response.
+pub fn won_ping(host: &str, port: u16, timeout: Duration) -> io::Result<Duration> {
+    won_info(&Connection::open(host, port, timeout)?).map(|(_, rtt)| rtt)
+}
+
+/// Query pre-Steam retail servers independently of the modern A2S transport.
+pub fn won_status(
+    game: &str,
+    host: &str,
+    port: u16,
+    timeout: Duration,
+) -> io::Result<(Server, Duration)> {
+    let connection = Connection::open(host, port, timeout)?;
+    let (info, rtt) = won_info(&connection)?;
+    // Match the master's requested directory even for manually added servers.
+    let folder = match game {
+        "ase-half-life" => "valve",
+        "ase-counter-strike-retail" => "cstrike",
+        "ase-day-of-defeat-retail" => "dod",
+        "ase-gunman-chronicles" => "rewolf",
+        _ => return Err(invalid("unknown retail GoldSrc game")),
+    };
+    if !info.folder.eq_ignore_ascii_case(folder) {
+        return Err(invalid("wrong retail GoldSrc game directory"));
+    }
+    build_status(game, host, port, info, rtt, |kind| {
+        won_request(
+            &connection,
+            &[kind],
+            if kind == b'D' { b"players" } else { b"rules" },
+        )
+    })
+}
+
+fn build_status(
+    game: &str,
+    host: &str,
+    port: u16,
+    info: Info,
+    rtt: Duration,
+    request: impl Fn(u8) -> io::Result<(Vec<u8>, Duration)>,
+) -> io::Result<(Server, Duration)> {
+    let players = request(b'D')
         .and_then(|(body, _)| parse_players(&body))
         .unwrap_or_default();
-    let mut rules: BTreeMap<String, String> = connection
-        .request(b"E", challenge_request(b'V'))
+    let mut rules: BTreeMap<String, String> = request(b'E')
         .and_then(|(body, _)| parse_rules(&body))
         .map(|rules| rules.into_iter().collect())
         .unwrap_or_default();
@@ -328,7 +432,12 @@ pub fn status(
         "password".into(),
         if info.password { "1" } else { "0" }.into(),
     );
-    rules.insert("os".into(), info.environment.to_string());
+    if info.environment != char::default() {
+        rules.insert("os".into(), info.environment.to_string());
+    }
+    if let Some(protocol) = info.protocol {
+        rules.insert("protocol".into(), protocol.to_string());
+    }
     if !info.version.is_empty() {
         rules.insert("version".into(), info.version.clone());
     }

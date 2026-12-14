@@ -150,7 +150,7 @@ fn legacy_catalog_preserves_editions_and_does_not_assume_query_support() {
         assert!(entry.join.is_empty());
     }
     let result = query_server(
-        retail,
+        game("ase-age-of-empires-ii").unwrap(),
         "not-a-real-server.invalid",
         27015,
         &QueryOptions::default(),
@@ -1121,6 +1121,7 @@ fn launch_mod_skips_base_mod_and_display_strings() {
 fn games_querying_the_game_port_plus_one() {
     let expected = [
         "ase-kiss-psycho-circus",
+        "ase-nerf-arenablast",
         "ase-unreal-2-xmp",
         "ase-unreal-2-xmp-demo",
         "ut99",

@@ -16,6 +16,7 @@ fn native(game: &Game, target: &str) -> impl Iterator<Item = Master> {
         let address = match &mut master {
             Master::Quake3 { address, .. }
             | Master::Quake2 { address, .. }
+            | Master::Won { address, .. }
             | Master::Quakeworld { address }
             | Master::Doom3 { address, .. }
             | Master::Tribes { address }

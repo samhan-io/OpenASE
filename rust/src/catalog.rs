@@ -39,6 +39,8 @@ pub enum Protocol {
     Quake3,
     Gamespy,
     A2s,
+    /// Original GoldSrc retail clients and the WON2 community network.
+    Won,
     Quake2,
     #[serde(rename = "quakeworld")]
     QuakeWorld,
@@ -106,6 +108,8 @@ pub enum Master {
     SteamWeb { filter: String },
     /// Quake 2 family master; `query` is the raw request, usually `query`.
     Quake2 { address: String, query: String },
+    /// WON2 list filtered by the server game directory.
+    Won { address: String, folder: String },
     /// QuakeWorld master (`c` request).
     Quakeworld { address: String },
     /// Unreal Engine 2 binary master (TCP); `client` and `version` identify
@@ -161,6 +165,7 @@ impl Master {
             | Master::Avp2 { address }
             | Master::Quake2 { address, .. }
             | Master::Doom3 { address, .. }
+            | Master::Won { address, .. }
             | Master::Quakeworld { address }
             | Master::Unreal2 { address, .. }
             | Master::GamespySb { address, .. }

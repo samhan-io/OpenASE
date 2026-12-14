@@ -414,7 +414,14 @@
     <div class="wrap">
       <p class="eyebrow">Pick your poison</p>
       <h2>Find your <em>game.</em></h2>
-      <p class="sub">Find servers through community masters, web directories, Steam and your LAN. Some games and demos support adding servers by address. See the <a href="https://github.com/samhan-io/OpenASE#supported-games">supported games list</a> for details.</p>
+      <p class="sub">Find servers through community masters, web directories, Steam and your LAN. See the <a href="https://github.com/samhan-io/OpenASE/tree/v0.9.10#supported-games">0.9.10 game list</a> for the current download.</p>
+      <details id="development">
+        <summary>In development · 101 games and editions with server queries</summary>
+        <p>The development build can query 101 of 181 catalog entries. These changes are unreleased. The 0.9.10 download supports queries for 87 entries.</p>
+        <p>WON2 brings server lists to the retail editions of Half-Life, Counter-Strike, Day of Defeat and Gunman Chronicles. Choose the matching retail client. These lists work without a Steam API key.</p>
+        <p>Other additions include Unreal II XMP and its demo, QFusion, classic Operation Flashpoint, Nerf ArenaBlast, Codename Eagle, Codename: Outbreak, IL-2 Forgotten Battles / 1946 and both editions of Neverwinter Nights. Some games require a server address.</p>
+        <p><a href="https://github.com/samhan-io/OpenASE#supported-games">Development game list</a> · <a href="https://github.com/samhan-io/OpenASE/blob/main/CHANGELOG.md#unreleased">All upcoming changes</a></p>
+      </details>
       <h3 class="fam">Quake 3 engine</h3>
       <div class="games">
         <div class="game reveal" style="--c:#c8321e"><span class="badge">Q3</span><h3>Quake III Arena</h3><p>quake3arena · excessiveplus · dpmaster</p></div>
@@ -648,7 +655,7 @@
           <ul>
             <li><b>Ping</b> average round-trip, <b>Flux</b> its variation, <b>PL</b> lost packets.</li>
             <li>Filter &gt; New filter builds rules like <code>players greater than 4</code>. Tick “color filter” to highlight matches everywhere.</li>
-            <li>The Half-Life and Source game lists (Counter-Strike, Team Fortress Classic, Day of Defeat, Half-Life 2: Deathmatch and more) need your free <a href="https://steamcommunity.com/dev/apikey">Steam Web API key</a> in Options &gt; General.</li>
+            <li>For the Steam editions of Half-Life and Source games, enter your free <a href="https://steamcommunity.com/dev/apikey">Steam Web API key</a> in Options &gt; General to retrieve server lists.</li>
             <li>Options &gt; General &gt; Language switches between English and French; "System" follows your OS.</li>
             <li>Options &gt; Toolbar (or right-click the toolbar) chooses the toolbar buttons. Options &gt; Colors sets the list background, alternating rows, selection and text, and turns Quake color codes on or off.</li>
             <li>Ghost Recon and The Sum of All Fears have no master server left: add their servers with Add server, or find them on your LAN.</li>
@@ -687,7 +694,7 @@
       <h2>Questions <em>&amp; answers.</em></h2>
       <details class="reveal"><summary>Is this the original All-Seeing Eye?</summary><p>OpenASE is independently written and inspired by the original. It ships no code, executables or assets from the Yahoo program and is not affiliated with Yahoo or the original authors.</p></details>
       <details class="reveal"><summary>Is it free? Any ads, accounts or tracking?</summary><p>Free software under the GPL-3.0. No ads, no account. OpenASE talks to game master servers and game servers, downloads the DB-IP country database once a month (can be turned off) and checks GitHub for a new release (can be turned off). That's it.</p></details>
-      <details class="reveal"><summary>Why do the Half-Life and Source games need a Steam key?</summary><p>Valve shut down the old UDP master for the Half-Life games, and the Source games (Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch) never used it. The server list now comes from the Steam Web API, which needs a free personal key. Servers you add by hand work without one.</p></details>
+      <details class="reveal"><summary>When do I need a Steam Web API key?</summary><p>OpenASE uses a free personal key to fetch server lists from Steam. You can add servers by address without a key. The <a href="#development">development build</a> also supports the separate WON2 network for pre-Steam retail games.</p></details>
       <details class="reveal"><summary>Linux? macOS?</summary><p>Yes. The Linux packages are for x64. The macOS package runs on Apple Silicon and Intel and requires macOS 11 or later. If macOS blocks the first launch because the app lacks notarization, see <a href="https://support.apple.com/en-us/102445">Apple's instructions</a>. Your games still need to run on your system. ioquake3, Urban Terror, OpenArena, ET: Legacy, UT99 (OldUnreal) and CS 1.6 have native versions. Call of Duty needs Windows or Wine / Proton.</p></details>
       <details class="reveal"><summary>My game is missing.</summary><p>Games live in one JSON file. If yours speaks the Quake 3, GameSpy or Valve query protocol and still has a live master, it is often a few lines. Open an issue on GitHub.</p></details>
     </div>

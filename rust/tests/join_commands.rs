@@ -4,6 +4,26 @@ use openase::model::Server;
 use openase::settings::GameSettings;
 
 #[test]
+fn swat4_travel_url_precedes_extra_flags() {
+    // https://induktio.net/wiki/Command_line_parameters
+    let settings = GameSettings {
+        player_name: "Player".into(),
+        extra_args: "-log -windowed".into(),
+        ..GameSettings::default()
+    };
+    let mut server = Server::new("swat4", "192.0.2.1", 10481);
+    server.join_port = 10480;
+    assert_eq!(
+        join_args(game("swat4").unwrap(), &settings, &server, "secret"),
+        [
+            "192.0.2.1:10480?Name=Player?Password=secret",
+            "-log",
+            "-windowed"
+        ]
+    );
+}
+
+#[test]
 fn xmp_uses_a_single_travel_url_before_client_switches() {
     for id in ["ase-unreal-2-xmp", "ase-unreal-2-xmp-demo"] {
         let game = game(id).unwrap();

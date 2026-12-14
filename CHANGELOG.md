@@ -5,6 +5,12 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Browse WON2 servers for retail Half-Life, Counter-Strike, Day of Defeat
+  and Gunman Chronicles. Keep their queries and launch settings separate
+  from the Steam editions.
+- Add Nerf ArenaBlast through 333networks or by game or query address.
+- Pass the server address before extra command-line flags when joining SWAT 4.
+
 - Discover Unreal II XMP and demo servers on the LAN, query them by address
   and join with the matching client. Show XMP players even when IDs are zero.
 - Query historical QFusion servers by address and on the LAN. Ask dpmaster

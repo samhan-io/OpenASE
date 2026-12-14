@@ -60,6 +60,9 @@ pub fn fetch_master(
     limit: usize,
 ) -> io::Result<MasterList> {
     let addresses = match master {
+        Master::Won { address, folder } => {
+            crate::won::master_list(address, folder, timeout * 3, limit)
+        }
         Master::Quake3 { address, query } => {
             let (host, port) = parse_address(address, 27950)?;
             Quake3Client::new(timeout * 3).master_query(&host, port, query)
@@ -448,6 +451,7 @@ fn status_once(
             }
             Ok((server, rtt))
         }
+        Protocol::Won => a2s::won_status(&game.id, host, port, timeout),
         Protocol::A2s => a2s::status(&game.id, host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::status(game, host, port, timeout),
         Protocol::Doom3 => doom3::status(game, host, port, timeout),
@@ -498,6 +502,7 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
             };
             gamespy::query(host, port, request, timeout).map(|(_, rtt)| rtt)
         }
+        Protocol::Won => a2s::won_ping(host, port, timeout),
         Protocol::A2s => a2s::ping(host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::ping(game, host, port, timeout),
         Protocol::Doom3 => doom3::ping(game, host, port, timeout),

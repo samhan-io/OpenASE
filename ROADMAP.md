@@ -118,7 +118,9 @@ still need verification, including demos and older editions.
 - [x] Unreal
 - [x] Tactical Ops (its servers are listed under Unreal Tournament)
 - [x] Deus Ex, Rune, Wheel of Time, Mobile Forces
-- [ ] Nerf ArenaBlast
+- [x] Nerf ArenaBlast through [333networks](https://master.333networks.com/json/nerfarena)
+  or by address. The directory returned zero entries on 2026-12-14.
+- [ ] Confirm a live Nerf ArenaBlast server and client.
 - [x] Serious Sam, Serious Sam: The Second Encounter (and demo)
 - [x] No One Lives Forever, No One Lives Forever 2 (and demo)
 - [x] Aliens vs. Predator 2 (AVPUNKNOWN server list and GameSpy queries)
@@ -161,7 +163,11 @@ still need verification, including demos and older editions.
 - [ ] Rally Masters, RalliSport Challenge
 - [x] Counter-Strike, Team Fortress Classic, Day of Defeat (Steam)
 - [x] Half-Life, Condition Zero, Opposing Force, Deathmatch Classic, Ricochet (Steam)
-- [ ] Counter-Strike, Day of Defeat and Half-Life retail (non-Steam), Gunman Chronicles
+- [x] [WON2](https://v5.steamlessproject.nl/index.php?page=jumpstart_players) for retail
+  Half-Life, Counter-Strike, Day of Defeat and Gunman Chronicles. On 2026-12-14
+  OpenASE listed 18, 62, 1 and 0 addresses respectively. Direct status replies
+  came back from 1 of 3, 2 of 3 and 1 of 1 sampled servers for the first three games.
+- [ ] Confirm retail client joins and find a live Gunman Chronicles server.
 - [x] Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch
 - [ ] Other Source mods
 
@@ -254,6 +260,11 @@ discovery and launching with a direct IP.
 
 - [ ] Steam server list checked with a real API key (code is unit-tested only)
 - [ ] Join commands of many newer games tested with the games installed ([issue #1](https://github.com/tsautier/OpenASE/issues/1))
+  - [x] Keep extra flags after the server URL as required by
+    [SWAT 4](https://induktio.net/wiki/Command_line_parameters).
+    On 2026-12-14 three sampled servers answered direct queries.
+  - [x] A Windows argument recorder checked SWAT 4, Nerf ArenaBlast and
+    the four WON2 games on 2026-12-14. In-game connections remain unverified.
   - [x] Quake II on Windows with Yamagi Quake II 8.70a and the official demo data.
     OpenASE launched the client and joined a password-protected local server.
   - [x] Allied Assault, Spearhead and Breakthrough on Windows with OpenMoHAA

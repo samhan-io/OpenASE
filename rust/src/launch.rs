@@ -121,9 +121,14 @@ pub fn join_args(
     let join = split_args(&template)
         .into_iter()
         .map(|arg| substitute(&arg, &vars).0);
-    // UT2003 and UT2004 expect a travel URL first. IL-2's documented
+    // UE2 clients and Nerf expect a travel URL first. IL-2's documented
     // client command also starts with the game endpoint before switches.
-    if game.protocol == Protocol::Unreal2 || game.id == "ase-il-2-sturmovik-forgotten-battles" {
+    if game.protocol == Protocol::Unreal2
+        || matches!(
+            game.id.as_str(),
+            "ase-il-2-sturmovik-forgotten-battles" | "swat4" | "ase-nerf-arenablast"
+        )
+    {
         join.chain(extra).collect()
     } else {
         extra.into_iter().chain(join).collect()

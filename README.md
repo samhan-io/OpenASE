@@ -70,11 +70,13 @@ from the original Yahoo program.
 | Savage: The Battle for Newerth | Savage | Savage DRX server list |
 | Rainbow Six 3: Raven Shield | Raven Shield | OpenRVS server list |
 | Ghost Recon (+ demo), The Sum of All Fears (+ demo) | Ghost Recon | none: Add server and LAN only |
+| Half-Life, Counter-Strike, Day of Defeat (retail) and Gunman Chronicles (unreleased) | WON | [WON2](https://v5.steamlessproject.nl/index.php?page=jumpstart_players), Add server |
+| Nerf ArenaBlast (unreleased) | GameSpy | [333networks](https://333networks.com/instructions/nerfarena), Add server by game or query address |
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
 The development catalog has 181 entries, including demos and older editions. The development
-build can query 96 entries, up from 87 in v0.9.10. Entries whose server query protocol
+build can query 101 entries, up from 87 in v0.9.10. Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
@@ -202,12 +204,16 @@ Settings are stored in `%APPDATA%\OpenASE\settings.json` on Windows
 
 ### Steam games
 
-This covers every Half-Life and Source game in the catalog: Counter-Strike 1.6,
+The Steam editions include Counter-Strike 1.6,
 Team Fortress Classic, Day of Defeat, Half-Life, Condition Zero, Opposing
 Force, Deathmatch Classic, Ricochet, Counter-Strike: Source, Day of Defeat:
 Source and Half-Life 2: Deathmatch. Valve's old UDP master no longer answers,
 so the list comes from the Steam Web API. Get a free key at https://steamcommunity.com/dev/apikey and paste it in
 Options > General. Servers added by hand work without a key.
+
+For pre-Steam games, select the retail entry and point it to the matching
+client. The development build queries WON2 directly without a Steam key.
+Joining a WON2 server may require a [compatible client patch](https://v5.steamlessproject.nl/index.php?page=jumpstart_players).
 
 ## References
 
