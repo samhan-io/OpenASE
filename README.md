@@ -34,15 +34,17 @@ from the original Yahoo program.
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
 | Command & Conquer: Renegade | GameSpy | renmaster.cncirc.net |
+| Codename: Outbreak (unreleased) | GameSpy | Add server by query address. Join requires a reply with the game port. |
 | Codename Eagle (unreleased) | GameSpy | [CEServers](https://ceservers.net/), Add server by game address |
 | IL-2 Sturmovik: Forgotten Battles / 1946 (unreleased) | GameSpy | [JoinGameServers](https://joingameservers.com/il2-sturmovik-server), check the server version before joining |
+| Neverwinter Nights: Enhanced Edition (unreleased) | NWN1 | [Beamdog](https://nwn.beamdog.net/), Add server by game address |
 | Neverwinter Nights (unreleased) | NWN1 | Add server by game address, default port 5121 |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
 | Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
 | Operation Flashpoint: Resistance | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
-| KISS: Psycho Circus | GameSpy | Add server by query address |
+| KISS: Psycho Circus | GameSpy | Add server by query address. Game addresses and Join added in development. |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
@@ -68,8 +70,8 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-The catalog has 180 entries, including demos and older editions. The development
-build can query 90 entries, up from 87 in v0.9.10. Entries whose server query protocol
+The development catalog has 181 entries, including demos and older editions. The development
+build can query 92 entries, up from 87 in v0.9.10. Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.

@@ -45,6 +45,7 @@ fn web(game: &Game, url: String) -> Master {
                 api: url,
             },
             Master::Army { .. } => Master::Army { url },
+            Master::Beamdog { .. } => Master::Beamdog { url },
             Master::Giants { .. } => Master::Giants { url },
             Master::Shogo { .. } => Master::Shogo { url },
             Master::FarCry { .. } => Master::FarCry { url },

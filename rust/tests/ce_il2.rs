@@ -1,4 +1,4 @@
-//! Loopback integration tests for the Codename Eagle and IL-2 directories and status queries.
+//! Loopback integration tests for GameSpy directories and status queries.
 
 use std::io::{self, BufRead, BufReader, Write};
 use std::net::{TcpListener, UdpSocket};
@@ -135,6 +135,70 @@ fn il2_uses_the_advertised_join_port_and_game_version() {
         server.error.as_deref(),
         Some("expected il2sturmovikfb status")
     );
+}
+
+#[test]
+fn outbreak_requires_a_verified_host_port_before_launch() {
+    let game = game("ase-codename-outbreak").unwrap();
+    let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let port = socket.local_addr().unwrap().port();
+    let settings = openase::settings::GameSettings::default();
+    for reply in [
+        r"\gamename\cnoutbreak\final\",
+        r"\gamename\cnoutbreak\hostport\0\final\",
+        r"\gamename\kiss\hostport\15011\final\",
+    ] {
+        let server = status_reply(game, port, &socket, reply);
+        assert_eq!(
+            openase::launch::join(game, &settings, &server, "")
+                .unwrap_err()
+                .kind(),
+            io::ErrorKind::Other
+        );
+    }
+    let server = status_reply(
+        game,
+        port,
+        &socket,
+        r"\gamename\cnoutbreak\hostport\15011\final\",
+    );
+    assert!(server.online);
+    assert_eq!(server.join_port, 15011);
+    assert_eq!(
+        openase::launch::join(game, &settings, &server, "")
+            .unwrap_err()
+            .kind(),
+        io::ErrorKind::NotFound
+    );
+}
+
+#[test]
+fn kiss_resolves_a_game_address_and_checks_the_reply() {
+    let game = game("ase-kiss-psycho-circus").unwrap();
+    let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    socket.set_read_timeout(Some(FIXTURE_TIMEOUT)).unwrap();
+    let query = socket.local_addr().unwrap().port();
+    let port = query - 1;
+    thread::scope(|scope| {
+        scope.spawn(|| {
+            let mut buf = [0; 128];
+            let (_, peer) = socket.recv_from(&mut buf).unwrap();
+            socket
+                .send_to(
+                    format!(r"\gamename\kiss\hostport\{port}\final\").as_bytes(),
+                    peer,
+                )
+                .unwrap();
+        });
+        assert_eq!(
+            openase::query::resolve_query_port(game, LOOPBACK, port, FIXTURE_TIMEOUT),
+            query
+        );
+    });
+    let server = status_reply(game, query, &socket, r"\gamename\kiss\final\");
+    assert!(server.online);
+    assert_eq!(server.join_port, port);
+    assert!(!status_reply(game, query, &socket, r"\gamename\cnoutbreak\final\").online);
 }
 
 fn directory_addresses(html: &str, master: impl FnOnce(String) -> Master) -> Vec<String> {

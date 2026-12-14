@@ -7,7 +7,81 @@ use std::io;
 use std::net::UdpSocket;
 use std::time::{Duration, Instant};
 
-use crate::{catalog::Game, model::Server, text::decode};
+use crate::{
+    catalog::Game,
+    model::{Listed, Server},
+    text::decode,
+};
+
+/// Beamdog's public Enhanced Edition feed (2026-12-14).
+/// A directory preview does not imply a successful direct UDP query.
+#[derive(serde::Deserialize)]
+struct Session {
+    host: std::net::Ipv4Addr,
+    port: u16,
+    session_name: String,
+    module_name: String,
+    current_players: usize,
+    max_players: usize,
+    passworded: bool,
+    build: String,
+    game_type: u16,
+}
+
+fn directory(body: &str) -> io::Result<Vec<Listed>> {
+    let rows: Vec<serde_json::Value> = serde_json::from_str(body)?;
+    let mut seen = std::collections::HashSet::new();
+    let mut servers = Vec::new();
+    for row in rows {
+        let Ok(session) = serde_json::from_value::<Session>(row) else {
+            continue;
+        };
+        let ip = session.host;
+        if session.port == 0
+            || ip.octets()[0] == 0
+            || ip.is_private()
+            || ip.is_loopback()
+            || ip.is_link_local()
+            || ip.is_multicast()
+            || ip.octets()[0] >= 240
+            || matches!(ip.octets(), [100, 64..=127, _, _])
+            || !seen.insert((ip, session.port))
+        {
+            continue;
+        }
+        let mut server = Server::new("nwnee", &ip.to_string(), session.port);
+        server.listed = true;
+        server.name = session.session_name;
+        server.map = session.module_name;
+        server.password = session.passworded;
+        server.num_players = session.current_players;
+        server.max_players = Some(session.max_players);
+        server.game_type = session.game_type.to_string();
+        server.rules.insert("build".into(), session.build);
+        servers.push(Listed {
+            address: server.address(),
+            preview: Some(server),
+        });
+    }
+    Ok(servers)
+}
+
+pub(crate) fn master_list(url: &str, timeout: Duration) -> io::Result<Vec<Listed>> {
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(timeout))
+        .build()
+        .into();
+    let body = agent
+        .get(url)
+        .call()
+        .map_err(io::Error::other)?
+        .body_mut()
+        .with_config()
+        .limit(4 * 1024 * 1024)
+        .read_to_string()
+        .map_err(io::Error::other)?;
+    directory(&body)
+}
 
 fn short_string(bytes: &[u8]) -> Option<String> {
     let (&len, data) = bytes.split_first()?;
@@ -140,6 +214,47 @@ fn query(mut server: Server, timeout: Duration, details: bool) -> io::Result<(Se
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn beamdog_lists_unique_public_sessions_for_enhanced_edition_only() {
+        let session = serde_json::json!({
+            "host":"192.0.2.1", "port":5121, "session_name":"World",
+            "module_name":"Test", "current_players":3, "max_players":64,
+            "passworded":true, "build":"8193", "game_type":9
+        });
+        let mut rows = vec![session.clone(), session.clone(), serde_json::Value::Null];
+        for (host, port) in [
+            ("192.0.2.1", 5122),
+            ("10.0.0.1", 5121),
+            ("localhost", 5121),
+            ("127.0.0.1", 5121),
+            ("192.0.2.2", 0),
+            ("192.0.2.2", 65536),
+        ] {
+            let mut row = session.clone();
+            row["host"] = host.into();
+            row["port"] = port.into();
+            rows.push(row);
+        }
+        let list = directory(&serde_json::to_string(&rows).unwrap()).unwrap();
+        assert_eq!(list.len(), 2);
+        assert_eq!(list[1].address, "192.0.2.1:5122");
+        let s = list[0].preview.as_ref().unwrap();
+        assert_eq!(s.game, "nwnee");
+        assert!(s.listed && !s.online && s.password && s.ping.is_none());
+        assert_eq!(s.name, "World");
+        assert_eq!(s.map, "Test");
+        assert_eq!(s.rules["build"], "8193");
+        assert_eq!((s.num_players, s.max_players), (3, Some(64)));
+        assert_eq!(s.join_address(), "192.0.2.1:5121");
+        assert!(directory("{}").is_err());
+        assert!(
+            crate::catalog::game("ase-neverwinter-nights")
+                .unwrap()
+                .masters
+                .is_empty()
+        );
+    }
 
     const INFO: &[u8] = b"BNXR\x01\x14\xfd\x01\x01\x28\x05\x60\0\x01\0\0\0\0\x03\x04Test";
     const DESC: &[u8] = b"BNDR\x01\x14\0\0\0\0\0\0\0\0\x04\0\0\x008186\x07\0";

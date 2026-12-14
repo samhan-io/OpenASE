@@ -2363,5 +2363,16 @@
     "registry": [],
     "exe_names": ["SOAFDemo.exe"],
     "join": "-client {ip} {port}[ -password \"{password}\"]"
+  },
+  {
+    "id": "nwnee",
+    "name": "Neverwinter Nights: Enhanced Edition",
+    "short": "NWNEE",
+    "color": "#557799",
+    "protocol": "nwn",
+    "default_port": 5121,
+    "masters": [{ "kind": "beamdog", "url": "https://api.nwn.beamdog.net/v1/servers" }],
+    "exe_names": ["nwmain.exe"],
+    "join": "+connect {address}[ +password \"{password}\"]"
   }
 ]

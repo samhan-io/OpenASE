@@ -123,7 +123,9 @@ still need verification, including demos and older editions.
 - [x] Serious Sam, Serious Sam: The Second Encounter (and demo)
 - [x] No One Lives Forever, No One Lives Forever 2 (and demo)
 - [x] Aliens vs. Predator 2 (AVPUNKNOWN server list and GameSpy queries)
-- [x] KISS: Psycho Circus (GameSpy queries by address)
+- [x] KISS: Psycho Circus by address. [LANCommander](https://lancommander.app/GameServers/KissPsychoCircus/)
+  documents game port 42972 and GameSpy port 42973. OpenASE checks the
+  adjacent port before accepting a game address.
 - [ ] Aliens vs. Predator 2 demo
 - [x] Shogo server previews from [ShogoServers](https://www.shogoservers.com/)
 - [ ] Confirm direct queries and joining on live Shogo and Blood 2 servers.
@@ -137,7 +139,11 @@ still need verification, including demos and older editions.
 - [x] Codename Eagle. Both [CEServers](https://ceservers.net/) entries answered
   on 2026-12-13. The [hosting guide](https://codenameeagle.net/hosting/)
   distinguishes the fixed query port 4711 from the game port, normally 24711.
-- [ ] Codename: Outbreak
+- [x] Codename: Outbreak by GameSpy query address. Join requires a valid
+  hostport in the reply. [Direct connection reports](https://www.gog.com/forum/venom_codename_outbreak/online_multiplayer)
+  differ between installations.
+- [ ] Find public servers and confirm in-game connections for Outbreak and KISS.
+  Both protocols have been tested with local simulated replies.
 - [x] Vietcong
 - [x] Operation Flashpoint: Resistance (community list and GameSpy queries)
 - [ ] Operation Flashpoint (original edition)
@@ -210,7 +216,10 @@ These games answered ASE's own query, so OpenASE can speak it too.
   Two [Sinfar endpoints](https://wiki.sinfar.net/index.php/Getting_Started_-_Diamond_Edition)
   answered on 2026-12-13. Both reported build 8186. A reply alone does not
   establish compatibility with an unmodified Diamond 1.69 client.
-- [ ] Find a public directory that distinguishes NWN 1.69 and Enhanced Edition.
+- [x] Neverwinter Nights: Enhanced Edition via the [Beamdog directory](https://api.nwn.beamdog.net/v1/servers).
+  On 2026-12-14 OpenASE listed 321 endpoints. Three of the first four
+  answered direct UDP queries. Joining with the game client remains unverified.
+- [ ] Find an active public directory for classic NWN 1.69.
 - [x] Tribes, Tribes 2
 - [x] Savage (the demo is not added)
 - [ ] Razor Unit (and demo)
@@ -248,6 +257,9 @@ discovery and launching with a direct IP.
     on 2026-12-13. This covers the two Serious Sam games, Halo and Halo CE,
     NOLF and NOLF2, MTA, Codename Eagle, IL-2 and Neverwinter Nights.
     See [argument tests](rust/tests/join_commands.rs) and [protocol tests](rust/tests/protocols.rs).
+  - [x] On 2026-12-14 a Windows argument recorder received the expected game
+    addresses for Enhanced Edition, KISS and Outbreak. Multi-word player names
+    and passwords stayed intact where supported.
   - [ ] Verify actual connections using installed clients. Command references
     include [Serious Sam](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/SeriousSam/CmdLine.cpp#L112-L133),
     [Halo](https://www.reclaimers.net/h1/engine/arguments/),

@@ -86,6 +86,25 @@ fn documented_startup_options_use_the_game_port() {
             "ase-neverwinter-nights",
             &["+connect", "192.0.2.1:25600", "+password", "two words"],
         ),
+        (
+            "nwnee",
+            &["+connect", "192.0.2.1:25600", "+password", "two words"],
+        ),
+        (
+            "ase-kiss-psycho-circus",
+            &[
+                "+connect",
+                "192.0.2.1:25600",
+                "+name",
+                "Player One",
+                "+password",
+                "two words",
+            ],
+        ),
+        (
+            "ase-codename-outbreak",
+            &["+connect", "192.0.2.1:25600", "+name", "Player One"],
+        ),
         ("ase-codename-eagle", &["+connect", "192.0.2.1:25600"]),
         (
             "ase-il-2-sturmovik-forgotten-battles",

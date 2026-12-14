@@ -151,19 +151,19 @@ pub fn join(
             &[&game.name],
         )));
     }
-    // The Renegade master lists query endpoints. Only a status reply gives
-    // the game port, so a placeholder cannot be used to connect.
-    if game.id == "renegade"
+    // These games use a separate query endpoint. Only a status reply
+    // gives the game port, so a placeholder cannot be used to connect.
+    if matches!(game.id.as_str(), "renegade" | "ase-codename-outbreak")
         && (!server.online
             || crate::gamespy::is_other_w3d_game(server)
             || server
                 .rules
                 .get("hostport")
-                .and_then(|value| value.parse::<u16>().ok())
-                .is_none_or(|port| port == 0))
+                .and_then(|value| value.trim().parse::<u16>().ok())
+                .is_none_or(|port| port == 0 || port != server.join_port))
     {
         return Err(io::Error::other(tr(
-            "Refresh this Renegade server to get its game port before joining.",
+            "Refresh this server to get its game port before joining.",
         )));
     }
     let program = settings.program_location.trim();

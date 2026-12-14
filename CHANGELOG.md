@@ -5,6 +5,13 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Browse Beamdog's Neverwinter Nights: Enhanced Edition sessions separately
+  from classic Neverwinter Nights. Select the matching client for each edition.
+- Add KISS: Psycho Circus servers by game port and launch the game with
+  optional player name and password.
+- Query Codename: Outbreak by GameSpy address. Join uses the game port
+  reported by the server and stays unavailable until that port is known.
+
 - Discover Codename Eagle servers through CEServers and query their fixed
   GameSpy port while keeping the public game address for Join.
 - List IL-2 Sturmovik: Forgotten Battles / 1946 servers from JoinGameServers.

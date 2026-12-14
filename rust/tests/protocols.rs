@@ -98,7 +98,8 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "ghostrecon",
             "ghostrecond",
             "soaf",
-            "soafd"
+            "soafd",
+            "nwnee"
         ]
     );
     for game in active {
@@ -1106,8 +1107,9 @@ fn launch_mod_skips_base_mod_and_display_strings() {
 }
 
 #[test]
-fn unreal_engine_games_query_the_game_port_plus_one() {
+fn games_querying_the_game_port_plus_one() {
     let expected = [
+        "ase-kiss-psycho-circus",
         "ut99",
         "unreal",
         "deusex",

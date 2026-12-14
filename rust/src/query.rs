@@ -78,6 +78,12 @@ pub fn fetch_master(
         Master::FarCry { .. } | Master::Il2 { .. } | Master::CodenameEagle { .. } => {
             crate::directories::master_list(master, timeout * 10)
         }
+        Master::Beamdog { url } => {
+            return Ok(MasterList {
+                servers: crate::nwn::master_list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::Army { url } => {
             return Ok(MasterList {
                 servers: crate::army::master_list(url, timeout * 10)?,
