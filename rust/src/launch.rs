@@ -169,20 +169,14 @@ pub fn join(
     }
     // These games use a separate query endpoint. Only a status reply
     // gives the game port, so a placeholder cannot be used to connect.
-    if matches!(
-        game.id.as_str(),
-        "renegade"
-            | "ase-renegade-demo"
-            | "ase-terminus"
-            | "ase-codename-outbreak"
-            | "ase-laser-arena"
-    ) && (!server.online
-        || crate::gamespy::is_other_w3d_game(server)
-        || server
-            .rules
-            .get("hostport")
-            .and_then(|value| value.trim().parse::<u16>().ok())
-            .is_none_or(|port| port == 0 || port != server.join_port))
+    if game.require_hostport
+        && (!server.online
+            || crate::gamespy::is_other_w3d_game(server)
+            || server
+                .rules
+                .get("hostport")
+                .and_then(|value| value.trim().parse::<u16>().ok())
+                .is_none_or(|port| port == 0 || port != server.join_port))
     {
         return Err(io::Error::other(tr(
             "Refresh this server to get its game port before joining.",

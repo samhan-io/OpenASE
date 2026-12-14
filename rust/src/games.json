@@ -2051,6 +2051,7 @@
   },
   {
     "id": "renegade",
+    "require_hostport": true,
     "name": "Command & Conquer: Renegade",
     "short": "REN",
     "color": "#967648",

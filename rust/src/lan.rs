@@ -9,9 +9,8 @@ use crate::quake3::{OUT_OF_BAND_PREFIX, latin1, parse_info_response};
 
 /// Ports probed for each protocol family.
 const QUAKE3_PORTS: [u16; 8] = [27960, 27961, 27962, 27963, 28960, 28961, 28962, 28963];
-const GAMESPY_PORTS: [u16; 10] = [
-    21000, 25300, 12286, 2235, 2303, 7778, 7788, 7798, 28910, 28911,
-];
+const UT_PORTS: [u16; 3] = [7778, 7788, 7798];
+const SOF_PORTS: [u16; 2] = [28910, 28911];
 const A2S_PORTS: [u16; 4] = [27015, 27016, 27017, 27018];
 const QUAKE2_PORTS: [u16; 3] = [27910, 31510, 31511];
 const QUAKEWORLD_PORTS: [u16; 2] = [27500, 27501];
@@ -107,7 +106,22 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     for port in QUAKE3_PORTS {
         let _ = socket.send_to(&getinfo, SocketAddrV4::new(broadcast, port));
     }
-    for port in GAMESPY_PORTS {
+    // Editions often share the same socket. Probe it once and let the
+    // gamename in the reply select the client.
+    let mut gamespy_ports = HashSet::from(UT_PORTS);
+    gamespy_ports.extend(SOF_PORTS);
+    for game in crate::catalog::games()
+        .iter()
+        .filter(|g| !g.gamespy_name.is_empty())
+    {
+        if let Some(port) = game
+            .fixed_query_port
+            .or_else(|| game.default_port.checked_add(game.query_port_offset))
+        {
+            gamespy_ports.insert(port);
+        }
+    }
+    for port in gamespy_ports {
         let _ = socket.send_to(b"\\status\\", SocketAddrV4::new(broadcast, port));
     }
     let mut a2s = vec![0xff; 4];
@@ -302,23 +316,26 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                 .find(|(k, _)| k.eq_ignore_ascii_case("gamename"))
                 .map(|(_, v)| v.to_ascii_lowercase())
                 .unwrap_or_default();
-            match tag.as_str() {
-                "opflash" | "opflashr" if from.port() > 1 => {
-                    // Flashpoint rows store the game port, unlike UT99.
-                    address = format!("{}:{}", from.ip(), from.port() - 1);
-                    Some(if tag == "opflash" {
-                        "ase-operation-flashpoint"
-                    } else {
-                        "ase-operation-flashpoint-resistance"
-                    })
-                }
-                "sofretail" => Some("sof"),
-                "il2sturmovik" => Some("ase-il-2-sturmovik"),
-                "il2sturmovikfb" => Some("ase-il-2-sturmovik-forgotten-battles"),
-                "ccrenegadedemo" => Some("ase-renegade-demo"),
-                "terminus" => Some("ase-terminus"),
-                _ if matches!(from.port(), 21000 | 25300 | 12286 | 2235 | 2303) => None,
-                _ => Some("ut99"),
+            if tag == "sofretail" {
+                Some("sof")
+            } else if let Some(game) = crate::catalog::games()
+                .iter()
+                .find(|g| g.matches_gamespy_name(&tag))
+            {
+                // Flashpoint rows store the game port, unlike UT99.
+                let Some(port) = from
+                    .port()
+                    .checked_sub(game.query_port_offset)
+                    .filter(|p| *p != 0)
+                else {
+                    continue;
+                };
+                address = format!("{}:{}", from.ip(), port);
+                Some(game.id.as_str())
+            } else if UT_PORTS.contains(&from.port()) || tag == "ut" {
+                Some("ut99")
+            } else {
+                None
             }
         } else if packet.starts_with(b"\xff\xff\xff\xffprint\n") {
             Some(if (31500..32000).contains(&from.port()) {
@@ -351,6 +368,43 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn gamespy_lan_uses_the_same_edition_checks_as_manual_queries() {
+        let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = socket.local_addr().unwrap();
+        for tag in [
+            "bgate",
+            "bgate2",
+            "bg2bhaal",
+            "RalliSportChallenge",
+            "rallisportchallenge",
+            "dh4",
+            "dh5",
+            "bogus",
+            "",
+        ] {
+            sender
+                .send_to(format!(r"\gamename\{tag}\final\").as_bytes(), target)
+                .unwrap();
+        }
+        let rows = collect_replies(&socket, Duration::from_millis(100)).unwrap();
+        assert_eq!(rows.len(), 6, "{rows:?}");
+        for id in [
+            "ase-baldur-s-gate",
+            "ase-baldur-s-gate-2",
+            "ase-baldur-s-gate-2-throne-of-bhaal",
+            "ase-rallisport-challenge",
+            "ase-deer-hunter-4",
+            "ase-deer-hunter-5",
+        ] {
+            assert!(rows.contains(&LanServer {
+                game: id.into(),
+                address: sender.local_addr().unwrap().to_string()
+            }));
+        }
+    }
 
     #[test]
     fn lan_separates_flashpoint_editions_and_xmp_from_ut() {

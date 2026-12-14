@@ -451,7 +451,7 @@ fn status_once(
                 && !server
                     .rules
                     .get("gamename")
-                    .is_some_and(|id| id.eq_ignore_ascii_case(&game.gamespy_name))
+                    .is_some_and(|id| game.matches_gamespy_name(id))
             {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,

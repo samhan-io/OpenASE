@@ -181,6 +181,86 @@ fn classic_gamespy_clients_use_the_correct_edition_and_game_port() {
 }
 
 #[test]
+fn shared_gamespy_ports_require_the_right_game_and_an_advertised_join_port() {
+    let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let port = socket.local_addr().unwrap().port();
+    let settings = openase::settings::GameSettings {
+        player_name: "Test Player".into(),
+        ..Default::default()
+    };
+    for (id, tag, other) in [
+        ("ase-baldur-s-gate", "bgate", "bgate2"),
+        ("ase-baldur-s-gate-2", "bgate2", "bg2bhaal"),
+        ("ase-baldur-s-gate-2-throne-of-bhaal", "bg2bhaal", "bgate"),
+        ("ase-deer-hunter-3", "dh3", "dh4"),
+        ("ase-deer-hunter-4", "DH4", "DH5"),
+        ("ase-deer-hunter-5", "dh5", "dh3"),
+        ("ase-trophy-hunter-3", "rmth3", "dh3"),
+        ("ase-wild-wings", "wildwings", "rmth3"),
+        ("ase-rally-masters", "rally", "rally2"),
+        (
+            "ase-rallisport-challenge",
+            "rAlliSportChallenge",
+            "OtherRallisport",
+        ),
+        ("ase-red-ace-squadron", "ras", "rally"),
+    ] {
+        let g = game(id).unwrap();
+        assert!(
+            !status_reply(
+                g,
+                port,
+                &socket,
+                &format!(r"\gamename\{other}\hostport\5123\final\")
+            )
+            .online,
+            "{id}"
+        );
+        let server = status_reply(
+            g,
+            port,
+            &socket,
+            &format!(r"\gamename\{tag}\hostport\5123\final\"),
+        );
+        assert!(server.online, "{id}");
+        let args = openase::launch::join_args(g, &settings, &server, "two words");
+        if tag == "ras" {
+            assert_eq!(args, ["-client", LOOPBACK]);
+            continue;
+        }
+        assert_eq!(
+            openase::launch::join(g, &settings, &server, "")
+                .unwrap_err()
+                .kind(),
+            io::ErrorKind::NotFound
+        );
+        let mut expected = vec!["+connect", "127.0.0.1:5123"];
+        if id != "ase-rallisport-challenge" {
+            expected.extend(["+name", "Test Player"]);
+        }
+        if !id.starts_with("ase-baldur") {
+            expected.extend(["+password", "two words"]);
+        }
+        assert_eq!(args, expected, "{id}");
+        for suffix in ["", r"\hostport\0", r"\hostport\65536"] {
+            let missing = status_reply(
+                g,
+                port,
+                &socket,
+                &format!(r"\gamename\{tag}{suffix}\final\"),
+            );
+            assert!(missing.online);
+            assert_eq!(
+                openase::launch::join(g, &settings, &missing, "")
+                    .unwrap_err()
+                    .kind(),
+                io::ErrorKind::Other
+            );
+        }
+    }
+}
+
+#[test]
 fn laser_arena_joins_only_on_the_reported_game_port() {
     let game = game("ase-laser-arena").unwrap();
     let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();

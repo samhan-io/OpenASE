@@ -162,10 +162,14 @@ still need verification, including demos and older editions.
   [listed servers](https://joingameservers.com/il2-sturmovik-server) answered
   with `il2sturmovikfb`. Check the version and mods on each server.
 - [x] Original IL-2 Sturmovik (direct GameSpy and LAN, separate from Forgotten Battles)
-- [ ] Red Ace Squadron
-- [ ] Baldur's Gate, Baldur's Gate 2, Baldur's Gate 2: Throne of Bhaal
-- [ ] Deer Hunter 3, 4 and 5, Trophy Hunter 3, Wild Wings
-- [ ] Rally Masters, RalliSport Challenge
+- [x] Red Ace Squadron (GameSpy query address and LAN)
+- [x] Baldur's Gate, Baldur's Gate 2, Baldur's Gate 2: Throne of Bhaal (GameSpy query address and LAN)
+- [x] Deer Hunter 3, 4 and 5, Trophy Hunter 3, Wild Wings (GameSpy query address and LAN)
+- [x] Rally Masters, RalliSport Challenge (GameSpy query address and LAN)
+- [ ] Confirm live servers and client connections for the four groups above.
+  The [333networks API](https://333networks.com/json) returned no entries
+  for dh3, dh4, dh5 or ras on 2026-12-14. The rally response contained
+  unrelated games, so it is not used as a Rally Masters directory.
 - [x] Counter-Strike, Team Fortress Classic, Day of Defeat (Steam)
 - [x] Half-Life, Condition Zero, Opposing Force, Deathmatch Classic, Ricochet (Steam)
 - [x] [WON2](https://v5.steamlessproject.nl/index.php?page=jumpstart_players) for retail
@@ -226,8 +230,13 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [x] Xpand Rally, Cross Racing Championship 2005 and Scrapland, including demos (LAN and direct)
 - [ ] Verify these clients in game. CRC 2005 accepts both editions on the same hosts.
   Xpand Rally only takes an IP address on its join command.
-- [ ] Sacred Underworld, Soldiers: Heroes of WWII, Universal Combat, Battlecruiser Millennium Gold
-- [ ] Novawar, New World Order, DzWords, SDK test
+- [x] [Universal Combat](https://3000ad.com/uc-changelog/),
+  [Battlecruiser Millennium Gold](https://3000ad.com/bcmg-changelog/) and
+  [New World Order](https://www.gameswelt.de/new-world-order/news/erweiterte-taktische-moeglichkeiten-durch-das-update-71426)
+  (LAN and direct queries, [loopback tests](rust/tests/extra_ase.rs))
+- [ ] Verify public servers and client connections for these three games.
+- [ ] Sacred Underworld, Soldiers: Heroes of WWII
+- [ ] Novawar, DzWords, SDK test
 
 ### GameSpy v2 and v3 (OpenSpy, BF2Hub revivals)
 
@@ -303,6 +312,10 @@ discovery and launching with a direct IP.
     server logged CS_ACTIVE on mohdm6 and rejected a wrong password.
     The isolated test copy needed the installed sound drivers and Mss32.dll
     for the client to stay open after joining.
+  - [x] Original Spearhead and Breakthrough clients on Windows, 2026-12-14.
+    OpenASE queried 12579 and 12591, then launched the clients on 12479 and
+    12491 respectively. Client and server logs confirmed entry on mohdm6
+    with password-protected OpenMoHAA servers configured for each expansion.
   - [ ] The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
     launched through LithTech. No UDP packet reached the loopback listener
     within 25 seconds on either attempt. Confirm a connection in game.

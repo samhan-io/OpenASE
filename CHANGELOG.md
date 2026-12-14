@@ -5,6 +5,13 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Add direct and LAN queries for Baldur's Gate, Baldur's Gate 2, Throne of
+  Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Red Ace Squadron,
+  Rally Masters, RalliSport Challenge, Universal Combat, Battlecruiser
+  Millennium Gold and New World Order.
+- Use the catalog to discover GameSpy games on LAN. Query shared ports
+  once and identify the game from its reply before offering a client.
+
 - Add direct and LAN queries for original IL-2 Sturmovik, Renegade demo,
   Terminus, IGI2, Purge Jihad, Xpand Rally, Scrapland and Cross Racing
   Championship 2005, including demos of the last five games. Match editions

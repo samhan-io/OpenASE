@@ -270,6 +270,9 @@ pub struct Game {
     /// games or editions. Leave empty for games that omit this field.
     #[serde(default)]
     pub gamespy_name: String,
+    /// Never infer the playable port from a GameSpy query socket.
+    #[serde(default)]
+    pub require_hostport: bool,
     /// Expected EYE1 game tag, including distinct tags for demo editions.
     #[serde(default)]
     pub ase_name: String,
@@ -286,6 +289,18 @@ pub struct Game {
 }
 
 impl Game {
+    /// RalliSport variants share a prefix. All other identifiers match exactly.
+    /// A missing identifier must never classify an unrelated LAN response.
+    pub(crate) fn matches_gamespy_name(&self, name: &str) -> bool {
+        if let Some(prefix) = self.gamespy_name.strip_suffix('*') {
+            return !prefix.is_empty()
+                && name
+                    .get(..prefix.len())
+                    .is_some_and(|s| s.eq_ignore_ascii_case(prefix));
+        }
+        !name.is_empty() && self.gamespy_name.eq_ignore_ascii_case(name)
+    }
+
     pub fn supports_queries(&self) -> bool {
         self.protocol != Protocol::Unverified
     }
