@@ -41,6 +41,8 @@ from the original Yahoo program.
 | Neverwinter Nights (unreleased) | NWN1 | Add server by game address, default port 5121 |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
 | Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
+| Operation Flashpoint (classic, unreleased) | GameSpy | LAN or Add server by game address (default 2234) |
+| QFusion (historical releases, unreleased) | Quake 2 status and QFusion getinfo | LAN, Add server (27910 or 27911), dpmaster for protocols 42 and 43 |
 | Operation Flashpoint: Resistance | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
@@ -49,6 +51,7 @@ from the original Yahoo program.
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
 | Shogo | GameSpy | [ShogoServers](https://www.shogoservers.com/), Add server |
+| Unreal II XMP and its demo (unreleased) | Unreal Engine 2 | LAN or Add server by game or query address. Select the matching edition. |
 | Unreal Tournament 2003 and 2004 demos | Unreal Engine 2 | Add a compatible demo server by address |
 | Unreal Tournament 2004 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament 2003 | Unreal Engine 2 | OpenSpy |
@@ -71,7 +74,7 @@ from the original Yahoo program.
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
 The development catalog has 181 entries, including demos and older editions. The development
-build can query 92 entries, up from 87 in v0.9.10. Entries whose server query protocol
+build can query 96 entries, up from 87 in v0.9.10. Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.

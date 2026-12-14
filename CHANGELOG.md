@@ -5,6 +5,13 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Discover Unreal II XMP and demo servers on the LAN, query them by address
+  and join with the matching client. Show XMP players even when IDs are zero.
+- Query historical QFusion servers by address and on the LAN. Ask dpmaster
+  for protocols 42 and 43.
+- Discover classic Operation Flashpoint and Resistance separately on the LAN.
+  Add classic servers by game address and launch OperationFlashpoint.exe.
+
 - Browse Beamdog's Neverwinter Nights: Enhanced Edition sessions separately
   from classic Neverwinter Nights. Select the matching client for each edition.
 - Add KISS: Psycho Circus servers by game port and launch the game with

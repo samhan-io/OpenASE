@@ -117,7 +117,6 @@ still need verification, including demos and older editions.
 - [x] Unreal Tournament
 - [x] Unreal
 - [x] Tactical Ops (its servers are listed under Unreal Tournament)
-- [ ] Unreal 2 XMP (and demo)
 - [x] Deus Ex, Rune, Wheel of Time, Mobile Forces
 - [ ] Nerf ArenaBlast
 - [x] Serious Sam, Serious Sam: The Second Encounter (and demo)
@@ -146,7 +145,10 @@ still need verification, including demos and older editions.
   Both protocols have been tested with local simulated replies.
 - [x] Vietcong
 - [x] Operation Flashpoint: Resistance (community list and GameSpy queries)
-- [ ] Operation Flashpoint (original edition)
+- [x] Original Operation Flashpoint by address and LAN. Use the
+  [classic game port](https://community.bistudio.com/wiki/Operation_Flashpoint%3A_FAQ%3A_MultiPlayer)
+  (2234 by default) and query the next port for an opflash reply.
+- [ ] Verify a live classic server and client. Keep the Resistance directory separate.
 - [x] ST: Bridge Commander
 - [x] Command & Conquer: Renegade (Tiberian Technologies GameSpy master)
 - [ ] Renegade demo, Terminus, Laser Arena
@@ -171,7 +173,13 @@ still need verification, including demos and older editions.
 
 - [x] QuakeWorld
 - [x] Quake 2, including Telefragged and the [Q2Servers list](https://q2servers.com/?raw=1)
-- [ ] QFusion (no servers left on dpmaster)
+- [x] Historical QFusion by address and LAN. Support the
+  [early status format](https://github.com/Warfork/qfusion_old/blob/a4a2ba47/server/sv_main.c)
+  and [later getinfo replies](https://github.com/Warfork/qfusion_old/blob/d2fa7fcf/server/sv_main.c).
+  On 2026-12-14 dpmaster.deathmask.net returned empty lists for both
+  [named QFusion requests](https://github.com/Warfork/qfusion_old/blob/d2fa7fcf/client/cl_main.c)
+  (protocols 42 and 43).
+- [ ] Confirm a historical QFusion connection with a live server and client.
 - [x] Kingpin
 - [x] Soldier of Fortune (GameSpy v1: 333networks, errorist.eu, OpenSpy)
 
@@ -181,6 +189,10 @@ still need verification, including demos and older editions.
 
 ### Unreal Engine 2
 
+- [x] Unreal II XMP and demo by address and LAN. The server answers on
+  [game port + 1](https://wiki.unrealadmin.org/Setting_Up_A_Server_%28XMP%29).
+  Match XMPGameDemo separately and decode the extra player properties.
+- [ ] Find a live XMP directory and confirm joining with the full client.
 - [x] Unreal Tournament 2003 (and demo)
 - [x] Unreal Tournament 2004 (demo and old versions included)
 
@@ -250,6 +262,12 @@ discovery and launching with a direct IP.
   - [x] QuakeWorld on Windows with [ezQuake 3.6.6 and MVDSV](https://github.com/nQuake/distfiles/tree/befcaca47d665045271d7d27886d3f8e66eb5411).
     OpenASE launched the client with extra arguments and joined open and
     password-protected local sessions. [Vanilla QuakeWorld confirmed by TPort777](https://github.com/samhan-io/OpenASE/issues/6#issuecomment-7656940058).
+  - [x] [Unreal II XMP multiplayer demo](https://www.frag-net.com/game_unreal2.html)
+    build 1001 on Windows, 2026-12-14. OpenASE queried UDP 49778 and launched
+    U2XMP.exe on 127.0.0.1:49777. The XMP-Garden server logged a successful
+    join and OpenASE displayed the player. See [captured replies](rust/tests/xmp.rs).
+  - [x] A Windows argument recorder checked full XMP, historical QFusion
+    and classic Operation Flashpoint on 2026-12-14.
   - [x] Windows multiplayer demos of UT2003 (2206, DM-Antalus) and UT2004
     (3334, DM-Rankin). Both clients joined local servers with and without
     a password and with extra launch switches.

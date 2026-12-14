@@ -1,11 +1,11 @@
-//! Unreal Engine 2 support: Unreal Tournament 2003 and 2004.
+//! Unreal Engine 2 support: Unreal Tournament 2003/2004 and Unreal II XMP.
 //!
 //! Servers answer a binary UDP query on the game port + 1. A request is
 //! `80 00 00 00` followed by a type byte (0 server info, 1 rules, 2 players).
-//! Answers start with a 4-byte little-endian protocol number (128 for UT2004,
-//! 121 for UT2003) and the type byte. Integers are 32-bit little-endian and
-//! strings carry an Unreal compact-index length (negative for UTF-16) that
-//! includes the trailing NUL. Text may contain `1B r g b` color codes.
+//! Answers start with a 4-byte little-endian protocol number and the type
+//! byte. Integers are 32-bit little-endian. Strings carry an Unreal compact
+//! index length (negative for UTF-16) that includes the trailing NUL.
+//! Text may contain `1B r g b` color codes.
 //!
 //! Server lists come from Epic's binary master protocol (TCP 28902), now run
 //! by community masters such as 333networks and OpenSpy. Every packet has a
@@ -21,6 +21,12 @@ use crate::model::{Player, Server};
 
 /// Protocol number in UT2004 answers (UT2003 uses 121).
 pub const UT2004_VERSION: u8 = 0x80;
+
+/// Protocol number in Unreal II XMP answers.
+pub const XMP_VERSION: u8 = 0x7e;
+
+const XMP_GAME: &str = "ase-unreal-2-xmp";
+const XMP_DEMO: &str = "ase-unreal-2-xmp-demo";
 
 fn invalid(message: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.to_string())
@@ -145,7 +151,7 @@ impl<'a> Reader<'a> {
 /// Fields of a server info (type 0) answer.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Info {
-    /// Protocol number from the header (128 UT2004, 121 UT2003).
+    /// Protocol number from the header (128 UT2004, 126 XMP, 121 UT2003).
     pub version: u8,
     pub game_port: u32,
     pub query_port: u32,
@@ -190,6 +196,15 @@ pub fn parse_info(packet: &[u8]) -> io::Result<Info> {
     Ok(info)
 }
 
+fn info_matches_game(info: &Info, game: &str) -> bool {
+    let demo = info.game_type.eq_ignore_ascii_case("XMPGameDemo");
+    match game {
+        XMP_GAME => info.version == XMP_VERSION && !demo,
+        XMP_DEMO => info.version == XMP_VERSION && demo,
+        _ => info.version != XMP_VERSION,
+    }
+}
+
 /// Parse a rules answer into key/value pairs (keys may repeat, like `Mutator`).
 pub fn parse_rules(packet: &[u8]) -> io::Result<Vec<(String, String)>> {
     let mut r = body(packet, 1)?;
@@ -209,25 +224,46 @@ pub fn parse_rules(packet: &[u8]) -> io::Result<Vec<(String, String)>> {
 /// are skipped.
 pub fn parse_players(packet: &[u8]) -> io::Result<Vec<Player>> {
     let mut r = body(packet, 2)?;
+    let xmp = packet[0] == XMP_VERSION;
     let mut players = Vec::new();
     while !r.done() {
-        let Ok(id) = r.u32() else { break };
-        let (Ok(name), Ok(ping), Ok(score), Ok(_stats_id)) =
-            (r.string(), r.u32(), r.i32(), r.u32())
-        else {
+        let Ok((id, player)) = player_record(&mut r, xmp) else {
             break;
         };
-        if id == 0 && name.ends_with("Team Score") {
+        if !xmp && id == 0 && player.name.ends_with("Team Score") {
             continue;
         }
-        players.push(Player {
+        players.push(player);
+    }
+    Ok(players)
+}
+
+fn player_record(r: &mut Reader<'_>, xmp: bool) -> io::Result<(u32, Player)> {
+    let id = r.u32()?;
+    if xmp {
+        // XMP sends both a player number and a player ID, left unset.
+        let _player_id = r.u32()?;
+    }
+    let name = r.string()?;
+    let ping = r.u32()?;
+    let score = r.i32()?;
+    let _stats_id = r.u32()?;
+    if xmp {
+        // Consume per-player properties (such as team and class) before the next record.
+        for _ in 0..r.u8()? {
+            r.string()?;
+            r.string()?;
+        }
+    }
+    Ok((
+        id,
+        Player {
             name,
             score,
             ping: Some(ping),
             time_secs: None,
-        });
-    }
-    Ok(players)
+        },
+    ))
 }
 
 /// Build a normalized server from the collected answer packets.
@@ -239,7 +275,8 @@ pub fn server_from_packets(
 ) -> io::Result<Server> {
     let info = packets
         .iter()
-        .find_map(|packet| parse_info(packet).ok())
+        .filter_map(|packet| parse_info(packet).ok())
+        .find(|info| info_matches_game(info, game))
         .ok_or_else(|| invalid("no Unreal server info answer"))?;
     let mut rules: BTreeMap<String, String> = BTreeMap::new();
     let mut players = Vec::new();

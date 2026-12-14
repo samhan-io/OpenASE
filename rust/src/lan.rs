@@ -9,7 +9,7 @@ use crate::quake3::{OUT_OF_BAND_PREFIX, latin1, parse_info_response};
 
 /// Ports probed for each protocol family.
 const QUAKE3_PORTS: [u16; 8] = [27960, 27961, 27962, 27963, 28960, 28961, 28962, 28963];
-const GAMESPY_PORTS: [u16; 5] = [7778, 7788, 7798, 28910, 28911];
+const GAMESPY_PORTS: [u16; 7] = [2235, 2303, 7778, 7788, 7798, 28910, 28911];
 const A2S_PORTS: [u16; 4] = [27015, 27016, 27017, 27018];
 const QUAKE2_PORTS: [u16; 3] = [27910, 31510, 31511];
 const QUAKEWORLD_PORTS: [u16; 2] = [27500, 27501];
@@ -119,6 +119,13 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     for port in QUAKE2_PORTS.into_iter().chain(QUAKEWORLD_PORTS) {
         let _ = socket.send_to(&status, SocketAddrV4::new(broadcast, port));
     }
+    // QFusion R5 and later use getinfo on the two historical ports.
+    for port in [27910, 27911] {
+        let _ = socket.send_to(
+            b"\xff\xff\xff\xffgetinfo openase\n",
+            SocketAddrV4::new(broadcast, port),
+        );
+    }
     for port in UNREAL2_PORTS {
         let _ = socket.send_to(
             &crate::unreal2::request(0),
@@ -213,12 +220,21 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                     address = format!("{}:{}", from.ip(), from.port().saturating_sub(2));
                 })
         } else if crate::unreal2::is_answer(packet) {
-            // 128 is UT2004, older protocol numbers UT2003.
-            Some(if packet[0] == crate::unreal2::UT2004_VERSION {
-                "ut2004"
-            } else {
-                "ut2003"
-            })
+            // The XMP demo and full game share a wire version but use
+            // different game classes. Only the info reply identifies them.
+            match packet[0] {
+                crate::unreal2::UT2004_VERSION => Some("ut2004"),
+                crate::unreal2::XMP_VERSION => {
+                    crate::unreal2::parse_info(packet).ok().map(|info| {
+                        if info.game_type.eq_ignore_ascii_case("XMPGameDemo") {
+                            "ase-unreal-2-xmp-demo"
+                        } else {
+                            "ase-unreal-2-xmp"
+                        }
+                    })
+                }
+                _ => Some("ut2003"),
+            }
         } else if let Ok(reply) = crate::ase::parse_reply(packet) {
             // Addresses of ASE games hold the game port, not the query port.
             let id = match reply.game.to_ascii_lowercase().as_str() {
@@ -241,14 +257,33 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             Some(u32::from(TRIBES_LAN_KEY)),
         ) {
             Some("tribes2")
+        } else if (27910..=27911).contains(&from.port())
+            && crate::quake2::parse_qfusion(packet).is_ok()
+        {
+            Some("ase-qfusion")
         } else if let Ok(info) = parse_info_response(packet) {
             Some(guess_quake3_game(&info, from.port()))
         } else if packet.starts_with(b"\\") || latin1(packet).contains("\\final\\") {
-            Some(if latin1(packet).contains("\\gamename\\sofretail") {
-                "sof"
-            } else {
-                "ut99"
-            })
+            let pairs = crate::gamespy::parse_kv(&latin1(packet));
+            let tag = pairs
+                .iter()
+                .find(|(k, _)| k.eq_ignore_ascii_case("gamename"))
+                .map(|(_, v)| v.to_ascii_lowercase())
+                .unwrap_or_default();
+            match tag.as_str() {
+                "opflash" | "opflashr" if from.port() > 1 => {
+                    // Flashpoint rows store the game port, unlike UT99.
+                    address = format!("{}:{}", from.ip(), from.port() - 1);
+                    Some(if tag == "opflash" {
+                        "ase-operation-flashpoint"
+                    } else {
+                        "ase-operation-flashpoint-resistance"
+                    })
+                }
+                "sofretail" => Some("sof"),
+                _ if matches!(from.port(), 2235 | 2303) => None,
+                _ => Some("ut99"),
+            }
         } else if packet.starts_with(b"\xff\xff\xff\xffprint\n") {
             Some(if (31500..32000).contains(&from.port()) {
                 "kingpin"
@@ -280,6 +315,42 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lan_separates_flashpoint_editions_and_xmp_from_ut() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = client.local_addr().unwrap();
+        let source = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let query = source.local_addr().unwrap();
+        for tag in ["opflash", "opflashr"] {
+            source
+                .send_to(format!(r"\gamename\{tag}\final\").as_bytes(), target)
+                .unwrap();
+        }
+        // A rules packet alone must not create a spurious UT2003 row.
+        source.send_to(&[0x7e, 0, 0, 0, 1], target).unwrap();
+        for class in ["XMPGameDemo", "XMPGame"] {
+            let mut packet = vec![0x7e, 0, 0, 0, 0];
+            packet.extend([0; 15]); // id, IP, ports, empty name and map
+            packet.push((class.len() + 1) as u8);
+            packet.extend(class.as_bytes());
+            packet.extend([0; 9]); // terminator and player counts
+            source.send_to(&packet, target).unwrap();
+        }
+        let found = collect_replies(&client, Duration::from_millis(100)).unwrap();
+        assert_eq!(found.len(), 4, "{found:?}");
+        for (game, port) in [
+            ("ase-operation-flashpoint", query.port() - 1),
+            ("ase-operation-flashpoint-resistance", query.port() - 1),
+            ("ase-unreal-2-xmp-demo", query.port()),
+            ("ase-unreal-2-xmp", query.port()),
+        ] {
+            assert!(found.contains(&LanServer {
+                game: game.into(),
+                address: format!("127.0.0.1:{port}")
+            }));
+        }
+    }
 
     #[test]
     fn lan_matches_game_tags_and_merges_devastation_beacons() {

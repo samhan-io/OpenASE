@@ -65,6 +65,13 @@ pub fn parse_status(
         text.strip_prefix("print\n")
             .ok_or_else(|| ParseError("expected a Quake 2 print answer".into()))?
     };
+    parse_status_body(body, quakeworld)
+}
+
+fn parse_status_body(
+    body: &str,
+    quakeworld: bool,
+) -> Result<(BTreeMap<String, String>, Vec<Quake2Player>), ParseError> {
     let mut lines = body.split('\n').filter(|line| {
         !line
             .trim_matches(|c: char| c.is_whitespace() || c == '\0')
@@ -172,6 +179,48 @@ fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<UdpSocket> {
     Ok(socket)
 }
 
+/// Warfork/qfusion_old, server/sv_main.c (a4a2ba47, d0aab110, d2fa7fcf).
+/// R1–4 use Quake 2 status. R5–10 append the challenge *after* the
+/// player rows in infoResponse, unlike the usual Quake 3 info string.
+pub(crate) fn parse_qfusion(
+    packet: &[u8],
+) -> Result<(BTreeMap<String, String>, Vec<Quake2Player>), ParseError> {
+    let (info, players) = if let Some(body) = packet.strip_prefix(b"\xff\xff\xff\xffinfoResponse\n")
+    {
+        let text = latin1(body);
+        let body = text
+            .trim_end_matches(['\0', '\n', '\r'])
+            .strip_suffix("\n\\challenge\\openase")
+            .ok_or_else(|| ParseError("invalid QFusion challenge".into()))?;
+        let (info, players) = parse_status_body(body, false)?;
+        if !matches!(
+            info.get("protocol").map(String::as_str),
+            Some("40" | "41" | "42" | "43")
+        ) {
+            return err("unexpected QFusion info protocol");
+        }
+        (info, players)
+    } else {
+        let (info, players) = parse_status(packet, Protocol::Quake2)?;
+        if !matches!(
+            info.get("protocol").map(String::as_str),
+            Some("36" | "37" | "38" | "39")
+        ) {
+            return err("unexpected QFusion status protocol");
+        }
+        (info, players)
+    };
+    if info.get("gamename").is_some_and(|name| {
+        // The first releases used baseq3 for the game data.
+        !(name.eq_ignore_ascii_case("qfusion")
+            || (packet.starts_with(b"\xff\xff\xff\xffprint\n")
+                && name.eq_ignore_ascii_case("baseq3")))
+    }) {
+        return err("unexpected QFusion game name");
+    }
+    Ok((info, players))
+}
+
 /// Query a server's status. Returns the normalized server and the round-trip time.
 pub fn status(
     game: &Game,
@@ -184,10 +233,18 @@ pub fn status(
     payload.extend_from_slice(b"status\n");
     let started = Instant::now();
     socket.send(&payload)?;
+    // Both generations used port 27910. Send both commands within one timeout.
+    if game.id == "ase-qfusion" {
+        socket.send(b"\xff\xff\xff\xffgetinfo openase\n")?;
+    }
     let mut buffer = [0u8; 16384];
     let size = socket.recv(&mut buffer)?;
     let rtt = started.elapsed();
-    let (info, players) = parse_status(&buffer[..size], game.protocol)?;
+    let (info, players) = if game.id == "ase-qfusion" {
+        parse_qfusion(&buffer[..size])?
+    } else {
+        parse_status(&buffer[..size], game.protocol)?
+    };
     Ok((server_from_status(game, host, port, info, players), rtt))
 }
 
@@ -256,6 +313,9 @@ pub fn server_from_status(
     server.online = true;
     let get = |key: &str| info.get(key).cloned().unwrap_or_default();
     server.name = clean_text(&get("hostname"));
+    if game.id == "ase-qfusion" && server.name.is_empty() {
+        server.name = clean_text(&get("sv_hostname"));
+    }
     server.map = if info.contains_key("mapname") {
         get("mapname")
     } else {
@@ -284,6 +344,12 @@ pub fn server_from_status(
         })
         .collect();
     server.num_players = server.players.len();
+    if game.id == "ase-qfusion" {
+        // The server can truncate player rows to fit a single datagram.
+        server.num_players = server
+            .num_players
+            .max(parse_count(info.get("clients")).unwrap_or_default());
+    }
     server.rules = info;
     server
 }

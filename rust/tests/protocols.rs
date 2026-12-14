@@ -709,17 +709,28 @@ fn lithtech_fallback_uses_only_the_matching_game_port() {
 }
 
 #[test]
-fn resistance_queries_the_next_port_but_joins_the_listed_game_port() {
-    let game = game("ase-operation-flashpoint-resistance").unwrap();
-    assert!(matches!(game.masters.as_slice(), [Master::HttpList { url }]
-        if url == "https://master.ofpisnotdead.com/servers.txt"));
+fn flashpoint_editions_use_separate_servers_and_query_the_next_port() {
+    let classic = game("ase-operation-flashpoint").unwrap();
+    let resistance = game("ase-operation-flashpoint-resistance").unwrap();
+    assert!(classic.masters.is_empty());
+    assert_eq!(classic.default_port, 2234);
+    assert!(
+        matches!(resistance.masters.as_slice(), [Master::HttpList { url }]
+        if url == "https://master.ofpisnotdead.com/servers.txt")
+    );
+    for (game, expected) in [(classic, "opflash"), (resistance, "opflashr")] {
+        check_flashpoint(game, expected);
+    }
+}
+
+fn check_flashpoint(game: &openase::catalog::Game, expected: &str) {
     let options = QueryOptions {
         timeout: Duration::from_secs(2),
         pings: 1,
         retries: 0,
     };
     assert!(!query_server(game, "127.0.0.1", u16::MAX, &options).online);
-    for tag in ["opflashr", "other"] {
+    for tag in ["opflash", "opflashr", "other"] {
         let listener = UdpSocket::bind("127.0.0.1:0").unwrap();
         listener.set_read_timeout(Some(options.timeout)).unwrap();
         let port = listener.local_addr().unwrap().port() - 1;
@@ -733,7 +744,7 @@ fn resistance_queries_the_next_port_but_joins_the_listed_game_port() {
         });
         let server = query_server(game, "127.0.0.1", port, &options);
         fixture.join().unwrap();
-        assert_eq!(server.online, tag == "opflashr");
+        assert_eq!(server.online, tag == expected);
         if server.online {
             assert_eq!((server.port, server.join_port), (port, port));
             assert_eq!(server.mod_name, "RES");
@@ -1110,6 +1121,8 @@ fn launch_mod_skips_base_mod_and_display_strings() {
 fn games_querying_the_game_port_plus_one() {
     let expected = [
         "ase-kiss-psycho-circus",
+        "ase-unreal-2-xmp",
+        "ase-unreal-2-xmp-demo",
         "ut99",
         "unreal",
         "deusex",

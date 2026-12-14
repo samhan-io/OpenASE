@@ -4,6 +4,57 @@ use openase::model::Server;
 use openase::settings::GameSettings;
 
 #[test]
+fn xmp_uses_a_single_travel_url_before_client_switches() {
+    for id in ["ase-unreal-2-xmp", "ase-unreal-2-xmp-demo"] {
+        let game = game(id).unwrap();
+        let mut server = Server::new(id, "127.0.0.1", game.default_port);
+        assert_eq!(server.port, 7778);
+        server.join_port = 7777;
+        let settings = GameSettings {
+            player_name: "OAXmp".into(),
+            extra_args: "-windowed".into(),
+            ..Default::default()
+        };
+        assert_eq!(
+            join_args(game, &settings, &server, "secret"),
+            ["127.0.0.1:7777?Name=OAXmp?Password=secret", "-windowed"]
+        );
+        assert_eq!(
+            join_args(game, &GameSettings::default(), &server, ""),
+            ["127.0.0.1:7777"]
+        );
+    }
+}
+
+#[test]
+fn qfusion_keeps_custom_ports_and_optional_launch_arguments() {
+    let game = game("ase-qfusion").unwrap();
+    let server = Server::new(&game.id, "127.0.0.1", 27911);
+    let settings = GameSettings {
+        player_name: "Player One".into(),
+        config_file: "duel.cfg".into(),
+        ..Default::default()
+    };
+    assert_eq!(
+        join_args(game, &settings, &server, "two words"),
+        [
+            "+connect",
+            "127.0.0.1:27911",
+            "+exec",
+            "duel.cfg",
+            "+name",
+            "Player One",
+            "+password",
+            "two words"
+        ]
+    );
+    assert_eq!(
+        join_args(game, &GameSettings::default(), &server, ""),
+        ["+connect", "127.0.0.1:27911"]
+    );
+}
+
+#[test]
 fn mta_lets_the_game_prompt_for_passwords_that_break_its_startup_uri() {
     let game = game("mta").unwrap();
     let settings = GameSettings {
