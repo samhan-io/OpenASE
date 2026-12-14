@@ -34,6 +34,7 @@ pub mod ravenshield;
 pub mod rules;
 pub mod savage;
 pub mod settings;
+mod soldat;
 pub mod steam;
 pub mod text;
 pub mod tribes;

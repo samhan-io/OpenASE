@@ -45,6 +45,9 @@ from the original Yahoo program.
 | QFusion (historical releases, unreleased) | Quake 2 status and QFusion getinfo | LAN, Add server (27910 or 27911), dpmaster for protocols 42 and 43 |
 | Operation Flashpoint: Resistance | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
+| Aliens vs. Predator 2 demo, Laser Arena (unreleased) | GameSpy | Add server by query address (27888 and 20150 respectively). Laser Arena requires a reported game port. |
+| Chaser and demo, Chrome, Painkiller, Scorched3D (unreleased) | ASE | LAN or Add server by game address |
+| Soldat (unreleased) | [Public lobby](https://api.soldat.pl/v0/servers) | Listed without ping |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
 | KISS: Psycho Circus | GameSpy | Add server by query address. Game addresses and Join added in development. |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
@@ -76,7 +79,7 @@ from the original Yahoo program.
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
 The development catalog has 181 entries, including demos and older editions. The development
-build can query 101 entries, up from 87 in v0.9.10. Entries whose server query protocol
+build supports direct queries for 108 entries and lobby listings for Soldat. The v0.9.10 download supports 87 entries. Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.

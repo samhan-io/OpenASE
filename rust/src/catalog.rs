@@ -46,6 +46,8 @@ pub enum Protocol {
     QuakeWorld,
     Unreal2,
     Ase,
+    /// Soldat refreshes server details from its public lobby.
+    Soldat,
     /// GameSpy version 2 query (Halo, SWAT 4).
     Gamespy2,
     /// GameSpy version 3 query, also called GameSpy 4 (Battlefield 2).
@@ -92,6 +94,8 @@ pub enum Master {
     Avp2 { address: String },
     /// AAO285 public server directory with server details.
     Army { url: String },
+    /// Soldat lobby with game addresses and map previews.
+    Soldat { url: String },
     /// Beamdog publishes Enhanced Edition sessions separately from classic NWN.
     Beamdog { url: String },
     /// Giants community directory with session previews.
@@ -178,6 +182,7 @@ impl Master {
             | Master::Csv { url }
             | Master::HttpList { url }
             | Master::Army { url }
+            | Master::Soldat { url }
             | Master::Beamdog { url }
             | Master::FarCry { url }
             | Master::Il2 { url }
@@ -265,6 +270,9 @@ pub struct Game {
     /// games or editions. Leave empty for games that omit this field.
     #[serde(default)]
     pub gamespy_name: String,
+    /// Expected EYE1 game tag, including distinct tags for demo editions.
+    #[serde(default)]
+    pub ase_name: String,
     /// Some games answer queries on the game port + this offset (1),
     /// and server addresses hold that query port. Players share the game
     /// port, so an address typed by hand is checked with

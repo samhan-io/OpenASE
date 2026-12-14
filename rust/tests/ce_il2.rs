@@ -138,6 +138,32 @@ fn il2_uses_the_advertised_join_port_and_game_version() {
 }
 
 #[test]
+fn laser_arena_joins_only_on_the_reported_game_port() {
+    let game = game("ase-laser-arena").unwrap();
+    let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let port = socket.local_addr().unwrap().port();
+    let settings = openase::settings::GameSettings::default();
+    let missing = status_reply(game, port, &socket, r"\gamename\laserarena\final\");
+    assert_eq!(
+        openase::launch::join(game, &settings, &missing, "")
+            .unwrap_err()
+            .kind(),
+        io::ErrorKind::Other
+    );
+    let server = status_reply(
+        game,
+        port,
+        &socket,
+        r"\gamename\laserarena\hostport\26000\final\",
+    );
+    assert!(server.online);
+    assert_eq!(
+        openase::launch::join_args(game, &settings, &server, ""),
+        ["+connect", LOOPBACK, "+port", "26000"]
+    );
+}
+
+#[test]
 fn outbreak_requires_a_verified_host_port_before_launch() {
     let game = game("ase-codename-outbreak").unwrap();
     let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();

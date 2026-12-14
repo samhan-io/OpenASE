@@ -87,6 +87,12 @@ pub fn fetch_master(
                 total: None,
             });
         }
+        Master::Soldat { url } => {
+            return Ok(MasterList {
+                servers: crate::soldat::master_list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::Army { url } => {
             return Ok(MasterList {
                 servers: crate::army::master_list(url, timeout * 10)?,
@@ -288,27 +294,37 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
     if !game.supports_queries() {
         return Server::offline(&game.id, host, port, "server query protocol not verified");
     }
-    // AAO285 lists native game ports, which do not speak GameSpy. Keep the
-    // standard query path for manually added GameSpy addresses.
-    if port != game.default_port
+    // Soldat and AAO285 list native join endpoints. Refresh those rows
+    // through the directory without reporting an invented UDP ping.
+    let army = port != game.default_port
         && game.id == "ase-america-s-army"
-        && crate::army::public_host(host)
-    {
-        let mut error = "server missing from AAO285".to_owned();
+        && crate::army::public_host(host);
+    if army || game.protocol == Protocol::Soldat {
+        let mut error = if army {
+            "server missing from AAO285"
+        } else {
+            "server missing from Soldat lobby"
+        }
+        .to_owned();
         for master in &game.masters {
-            if let Master::Army { url } = master {
-                match crate::army::master_list(url, options.timeout * 10) {
-                    Ok(entries) => {
-                        if let Some(server) = entries
-                            .into_iter()
-                            .filter_map(|row| row.preview)
-                            .find(|server| server.host == host && server.port == port)
-                        {
-                            return server;
-                        }
-                    }
-                    Err(failure) => error = failure.to_string(),
+            let entries = match master {
+                Master::Army { url } if army => crate::army::master_list(url, options.timeout * 10),
+                Master::Soldat { url } if !army => {
+                    crate::soldat::master_list(url, options.timeout * 10)
                 }
+                _ => continue,
+            };
+            match entries {
+                Ok(rows) => {
+                    if let Some(server) = rows
+                        .into_iter()
+                        .filter_map(|row| row.preview)
+                        .find(|s| s.host == host && s.port == port)
+                    {
+                        return server;
+                    }
+                }
+                Err(failure) => error = failure.to_string(),
             }
         }
         let mut server = Server::offline(&game.id, host, port, error);
@@ -410,7 +426,7 @@ fn status_once(
     timeout: Duration,
 ) -> io::Result<(Server, Duration)> {
     match game.protocol {
-        Protocol::Unverified => Err(io::ErrorKind::Unsupported.into()),
+        Protocol::Unverified | Protocol::Soldat => Err(io::ErrorKind::Unsupported.into()),
         Protocol::Quake3 => {
             let raw = Quake3Client::new(timeout).status(host, port);
             if !raw.online {
@@ -456,7 +472,20 @@ fn status_once(
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::status(game, host, port, timeout),
         Protocol::Doom3 => doom3::status(game, host, port, timeout),
         Protocol::Unreal2 => unreal2::status(&game.id, host, port, timeout),
-        Protocol::Ase => ase::status(&game.id, host, port, timeout),
+        Protocol::Ase => {
+            let (server, rtt) = ase::status(&game.id, host, port, timeout)?;
+            if !game.ase_name.is_empty()
+                && !server
+                    .rule("game")
+                    .is_some_and(|tag| tag.eq_ignore_ascii_case(&game.ase_name))
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    format!("expected {} status", game.ase_name),
+                ));
+            }
+            Ok((server, rtt))
+        }
         Protocol::Savage => savage::status(&game.id, host, port, timeout),
         Protocol::Ravenshield => ravenshield::status(&game.id, host, port, timeout),
         Protocol::Ghostrecon => ghostrecon::status(&game.id, host, port, timeout),
@@ -484,7 +513,7 @@ fn status_once(
 
 fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Result<Duration> {
     match game.protocol {
-        Protocol::Unverified => Err(io::ErrorKind::Unsupported.into()),
+        Protocol::Unverified | Protocol::Soldat => Err(io::ErrorKind::Unsupported.into()),
         Protocol::Quake3 => {
             let raw = Quake3Client::new(timeout).info(host, port);
             match (raw.online, raw.ping_ms) {

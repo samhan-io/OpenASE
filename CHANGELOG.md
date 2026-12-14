@@ -5,6 +5,12 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Show Soldat lobby entries without a ping. Add LAN and direct queries for
+  Chaser, the Chaser demo, Chrome, Painkiller and Scorched3D.
+- Add direct queries for Laser Arena and the Aliens vs. Predator 2 demo.
+  Launch both AvP2 editions through the adjacent LithTech engine.
+  These launch commands still need in-game confirmation.
+
 - Sort games A–Z by name in the sidebar, game pickers, setup wizard and
   command-line list. Keep the existing groups and default game.
 

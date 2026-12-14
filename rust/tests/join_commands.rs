@@ -4,6 +4,61 @@ use openase::model::Server;
 use openase::settings::GameSettings;
 
 #[test]
+fn lobby_and_lan_games_join_on_the_playable_port() {
+    let settings = GameSettings {
+        player_name: "Test Player".into(),
+        ..Default::default()
+    };
+    for (id, args) in [
+        ("ase-soldat", vec!["-join", "192.0.2.1", "23073", "test pw"]),
+        (
+            "ase-chaser",
+            vec!["-connect", "192.0.2.1:3000", "-name", "Test Player"],
+        ),
+        (
+            "ase-chaser-demo",
+            vec!["-connect", "192.0.2.1:3000", "-name", "Test Player"],
+        ),
+        (
+            "ase-chrome",
+            vec![
+                "client",
+                "192.0.2.1:2177",
+                "nick",
+                "Test Player",
+                "pass",
+                "test pw",
+            ],
+        ),
+        (
+            "ase-scorched3d",
+            vec![
+                "-connect",
+                "192.0.2.1:27270",
+                "-nooptions",
+                "-name",
+                "Test Player",
+            ],
+        ),
+        (
+            "ase-painkiller",
+            vec![
+                "+connect",
+                "192.0.2.1:3455",
+                "+name",
+                "Test Player",
+                "+password",
+                "test pw",
+            ],
+        ),
+    ] {
+        let g = game(id).unwrap();
+        let server = Server::new(id, "192.0.2.1", g.default_port);
+        assert_eq!(join_args(g, &settings, &server, "test pw"), args, "{id}");
+    }
+}
+
+#[test]
 fn swat4_travel_url_precedes_extra_flags() {
     // https://induktio.net/wiki/Command_line_parameters
     let settings = GameSettings {

@@ -264,6 +264,12 @@ fn legacy_games_using_the_ase_protocol_query_the_game_port_plus_123() {
     for (id, tag) in [
         ("ase-far-cry", "farcry"),
         ("ase-devastation", "devastation"),
+        ("ase-chaser", "chaser"),
+        ("ase-chaser", "chaserd"),
+        ("ase-chaser-demo", "chaserd"),
+        ("ase-chrome", "chrome"),
+        ("ase-painkiller", "painkiller"),
+        ("ase-scorched3d", "scorch3d"),
     ] {
         let definition = game(id).unwrap();
         let listener = UdpSocket::bind("127.0.0.1:0").unwrap();
@@ -293,7 +299,11 @@ fn legacy_games_using_the_ase_protocol_query_the_game_port_plus_123() {
         };
         let reply = query_server(definition, "127.0.0.1", game_port, &options);
         server.join().unwrap();
-        assert!(reply.online);
+        if id == "ase-chaser" && tag == "chaserd" {
+            assert!(!reply.online);
+            continue;
+        }
+        assert!(reply.online, "{id} {:?}", reply.error);
         assert_eq!(reply.game, id);
         assert_eq!(reply.name, "Local");
         assert_eq!(reply.join_port, game_port);

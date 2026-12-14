@@ -18,7 +18,7 @@ const UNREAL2_PORTS: [u16; 3] = [7778, 7788, 7798];
 /// id Tech 4 default ports (Doom 3, Quake 4).
 const DOOM3_PORTS: [u16; 2] = [27666, 28004];
 /// Game port + 123 for Multi Theft Auto, Far Cry and Devastation.
-const ASE_PORTS: [u16; 4] = [22126, 22127, 49124, 7900];
+const ASE_PORTS: [u16; 8] = [22126, 22127, 49124, 7900, 3123, 2300, 3578, 27393];
 const DEVASTATION_BEACON: u16 = 8777;
 /// Starsiege: Tribes and Tribes 2 game ports.
 const TRIBES_PORTS: [u16; 3] = [28001, 28002, 28003];
@@ -240,7 +240,12 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             let id = match reply.game.to_ascii_lowercase().as_str() {
                 "farcry" => "ase-far-cry",
                 "devastation" => "ase-devastation",
-                _ => &reply.game,
+                _ => crate::catalog::games()
+                    .iter()
+                    .find(|g| {
+                        !g.ase_name.is_empty() && g.ase_name.eq_ignore_ascii_case(&reply.game)
+                    })
+                    .map_or(reply.game.as_str(), |g| g.id.as_str()),
             };
             crate::catalog::game(id)
                 .filter(|game| game.protocol == crate::catalog::Protocol::Ase)
@@ -368,7 +373,11 @@ mod tests {
         }
         beacon.send_to(b"devastation 7787\0", target).unwrap();
         beacon.send_to(b"devastation 7797", target).unwrap();
-        for (tag, port) in [("devastation", "7777"), ("farcry", "49001")] {
+        for (tag, port) in [
+            ("devastation", "7777"),
+            ("farcry", "49001"),
+            ("chaserd", "3000"),
+        ] {
             let mut reply = b"EYE1".to_vec();
             for value in [tag, port, "Server", "DM", "map", "1", "0", "0", "16", ""] {
                 reply.push((value.len() + 1) as u8);
@@ -377,8 +386,9 @@ mod tests {
             status.send_to(&reply, target).unwrap();
         }
         let found = collect_replies(&client, Duration::from_millis(100)).unwrap();
-        assert_eq!(found.len(), 3);
+        assert_eq!(found.len(), 4);
         for (id, port) in [
+            ("ase-chaser-demo", 3000),
             ("ase-devastation", 7777),
             ("ase-devastation", 7787),
             ("ase-far-cry", 49001),

@@ -158,14 +158,16 @@ pub fn join(
     }
     // These games use a separate query endpoint. Only a status reply
     // gives the game port, so a placeholder cannot be used to connect.
-    if matches!(game.id.as_str(), "renegade" | "ase-codename-outbreak")
-        && (!server.online
-            || crate::gamespy::is_other_w3d_game(server)
-            || server
-                .rules
-                .get("hostport")
-                .and_then(|value| value.trim().parse::<u16>().ok())
-                .is_none_or(|port| port == 0 || port != server.join_port))
+    if matches!(
+        game.id.as_str(),
+        "renegade" | "ase-codename-outbreak" | "ase-laser-arena"
+    ) && (!server.online
+        || crate::gamespy::is_other_w3d_game(server)
+        || server
+            .rules
+            .get("hostport")
+            .and_then(|value| value.trim().parse::<u16>().ok())
+            .is_none_or(|port| port == 0 || port != server.join_port))
     {
         return Err(io::Error::other(tr(
             "Refresh this server to get its game port before joining.",
@@ -174,13 +176,32 @@ pub fn join(
     let program = settings.program_location.trim();
     if !program.is_empty() {
         let path = Path::new(program);
+        // The AvP2 launchers show the setup dialog. The adjacent engine
+        // accepts the resource list and GameSpy connection arguments.
+        let engine;
+        let path = if matches!(
+            game.id.as_str(),
+            "ase-aliens-vs-predator-2" | "ase-aliens-vs-predator-2-demo"
+        ) && path
+            .file_name()
+            .and_then(|s| s.to_str())
+            .is_some_and(|name| {
+                game.exe_names
+                    .iter()
+                    .any(|exe| exe.eq_ignore_ascii_case(name))
+            }) {
+            engine = path.with_file_name("lithtech.exe");
+            engine.as_path()
+        } else {
+            path
+        };
         let mut command = Command::new(path);
         command.args(join_args(game, settings, server, password));
         if let Some(dir) = path.parent().filter(|dir| dir.is_dir()) {
             command.current_dir(dir);
         }
         command.spawn()?;
-        return Ok(Launched::Program(program.to_string()));
+        return Ok(Launched::Program(path.display().to_string()));
     }
     if game.steam_appid.is_some() {
         let mut url = format!("steam://connect/{}", server.join_address());

@@ -127,7 +127,7 @@ still need verification, including demos and older editions.
 - [x] KISS: Psycho Circus by address. [LANCommander](https://lancommander.app/GameServers/KissPsychoCircus/)
   documents game port 42972 and GameSpy port 42973. OpenASE checks the
   adjacent port before accepting a game address.
-- [ ] Aliens vs. Predator 2 demo
+- [x] Aliens vs. Predator 2 demo (direct GameSpy query, separate edition)
 - [x] Shogo server previews from [ShogoServers](https://www.shogoservers.com/)
 - [ ] Confirm direct queries and joining on live Shogo and Blood 2 servers.
   The [Blood 2 list](https://master.333networks.com/s/blood2) was empty on 2026-12-12.
@@ -153,7 +153,8 @@ still need verification, including demos and older editions.
 - [ ] Verify a live classic server and client. Keep the Resistance directory separate.
 - [x] ST: Bridge Commander
 - [x] Command & Conquer: Renegade (Tiberian Technologies GameSpy master)
-- [ ] Renegade demo, Terminus, Laser Arena
+- [ ] Renegade demo, Terminus
+- [x] Laser Arena (direct GameSpy query, join using hostport)
 - [x] IL-2 Sturmovik: Forgotten Battles / 1946. On 2026-12-13, 12 of 15
   [listed servers](https://joingameservers.com/il2-sturmovik-server) answered
   with `il2sturmovikfb`. Check the version and mods on each server.
@@ -213,8 +214,10 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [x] Far Cry (JoinGameServers, LAN and direct queries)
 - [x] Devastation (LAN beacon and direct queries)
 - [ ] Find a public Devastation directory with live entries
-- [ ] Painkiller, Chrome, Chaser (and demo)
-- [ ] Soldat, Scorched3D, IGI2 (and demo), Purge Jihad (and demo)
+- [x] Painkiller, Chrome, Chaser (and demo), Scorched3D (direct and LAN queries)
+- [x] Soldat (public lobby)
+- [ ] Verify live client connections for these games and Laser Arena
+- [ ] IGI2 (and demo), Purge Jihad (and demo)
 - [ ] Splinter Cell: Pandora Tomorrow, Chaos Theory Coop and Versus
 - [ ] Xpand Rally (and demo), Cross Racing Championship 2005 (and demo), Scrapland (and demo)
 - [ ] Sacred Underworld, Soldiers: Heroes of WWII, Universal Combat, Battlecruiser Millennium Gold
@@ -289,6 +292,10 @@ discovery and launching with a direct IP.
   - [x] On 2026-12-14 a Windows argument recorder received the expected game
     addresses for Enhanced Edition, KISS and Outbreak. Multi-word player names
     and passwords stayed intact where supported.
+  - [ ] On 2026-12-14 the original Allied Assault client received the local
+    address but exited before server admission. The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
+    launched through LithTech. No UDP packet reached the loopback listener
+    within 25 seconds. Confirm both connections in game.
   - [ ] Verify actual connections using installed clients. Command references
     include [Serious Sam](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/SeriousSam/CmdLine.cpp#L112-L133),
     [Halo](https://www.reclaimers.net/h1/engine/arguments/),
