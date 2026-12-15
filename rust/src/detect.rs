@@ -103,6 +103,16 @@ pub fn search_roots() -> Vec<PathBuf> {
     roots
 }
 
+/// The Secret Weapons demo shares BF1942.exe with retail. Only its
+/// edition-specific registry entry or a manual selection identifies it.
+pub fn disk_search_names(game: &Game) -> &[String] {
+    if game.id == "ase-battlefield-1942-secret-weapons-demo" {
+        &[]
+    } else {
+        &game.exe_names
+    }
+}
+
 /// Search `roots` for any of `exe_names`, reporting each folder visited.
 /// Stops early when `cancel` is set. Returns every match found.
 pub fn search(
@@ -112,6 +122,9 @@ pub fn search(
     progress: &mut dyn FnMut(&Path),
     found: &mut dyn FnMut(&Path),
 ) {
+    if exe_names.is_empty() {
+        return;
+    }
     let mut visited = std::collections::HashSet::new();
     for root in roots {
         walk(root, exe_names, cancel, progress, found, &mut visited);
@@ -182,7 +195,18 @@ fn names_match(a: &str, b: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::registered_executable;
+    use super::{disk_search_names, registered_executable};
+    use crate::catalog::game;
+
+    #[test]
+    fn battlefield_demo_search_does_not_offer_retail_by_filename() {
+        let demo = game("ase-battlefield-1942-secret-weapons-demo").unwrap();
+        assert!(disk_search_names(demo).is_empty());
+        assert!(!demo.registry.is_empty());
+        for id in ["bf1942", "ase-battlefield-1942-demo"] {
+            assert!(!disk_search_names(game(id).unwrap()).is_empty());
+        }
+    }
 
     #[test]
     fn resolves_install_folder_and_quoted_executable() {

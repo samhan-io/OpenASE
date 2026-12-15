@@ -654,7 +654,7 @@ impl OpenAseApp {
             let mut last = Instant::now();
             detect::search(
                 &detect::search_roots(),
-                &game.exe_names,
+                detect::disk_search_names(game),
                 &stop,
                 &mut |dir: &Path| {
                     if last.elapsed() > Duration::from_millis(80) {

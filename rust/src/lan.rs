@@ -278,7 +278,7 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                     && if g.ase_name.is_empty() {
                         g.id == legacy_id
                     } else {
-                        crate::ase::matches_edition(g, &tag, &reply.version)
+                        crate::ase::matches_edition(g, &reply)
                     }
             }) {
                 let port = if matches!(game.id.as_str(), "ase-purge-jihad" | "ase-purge-demo") {
@@ -437,6 +437,52 @@ mod tests {
         ] {
             assert!(found.contains(&LanServer {
                 game: game.into(),
+                address: format!("127.0.0.1:{port}")
+            }));
+        }
+    }
+
+    #[test]
+    fn lan_rejects_retail_battlefield_and_separates_chaos_theory_modes() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for (tag, port, mod_id) in [
+            ("bf1942", "14567", "bf1942"),
+            ("bf1942", "14568", "XPack2"),
+            ("scct", "8888", ""),
+            ("scctc", "8890", ""),
+        ] {
+            let mut packet = b"EYE1".to_vec();
+            for v in [
+                tag,
+                port,
+                "Test",
+                "conquest",
+                "Hellendoorn",
+                "v1.45",
+                "0",
+                "0",
+                "16",
+                "gameId",
+                mod_id,
+                "",
+            ] {
+                packet.push((v.len() + 1) as u8);
+                packet.extend_from_slice(v.as_bytes());
+            }
+            sender
+                .send_to(&packet, client.local_addr().unwrap())
+                .unwrap();
+        }
+        let rows = collect_replies(&client, Duration::from_millis(100)).unwrap();
+        assert_eq!(rows.len(), 3, "{rows:?}");
+        for (id, port) in [
+            ("ase-battlefield-1942-secret-weapons-demo", 14568),
+            ("ase-splinter-cell-chaos-theory-versus", 8888),
+            ("ase-splinter-cell-chaos-theory-coop", 8890),
+        ] {
+            assert!(rows.contains(&LanServer {
+                game: id.into(),
                 address: format!("127.0.0.1:{port}")
             }));
         }

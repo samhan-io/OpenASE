@@ -5,6 +5,13 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Add LAN and direct queries for the Battlefield 1942 multiplayer and
+  Secret Weapons demos, GTA3:MTA, both Splinter Cell Chaos Theory modes,
+  legacy Soldiers: Heroes of WWII, Novawar and DzWords.
+- Check map, extension, mode and version before matching a Secret Weapons
+  demo server. Use the demo registry entry for automatic detection to avoid
+  offering the retail executable with the same filename.
+
 - Add direct and LAN queries for Baldur's Gate, Baldur's Gate 2, Throne of
   Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Red Ace Squadron,
   Rally Masters, RalliSport Challenge, Universal Combat, Battlecruiser

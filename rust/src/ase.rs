@@ -75,12 +75,30 @@ impl Reader<'_> {
 
 /// Some editions share a protocol identifier. Apply the same version
 /// checks to manual queries and LAN replies. CRC 2005 allows both clients.
-pub(crate) fn matches_edition(game: &crate::catalog::Game, tag: &str, version: &str) -> bool {
-    if !game.ase_name.eq_ignore_ascii_case(tag) {
+pub(crate) fn matches_edition(game: &crate::catalog::Game, reply: &AseReply) -> bool {
+    if !game.ase_name.eq_ignore_ascii_case(&reply.game) {
         return false;
     }
-    let version = version.trim();
+    let version = reply.version.trim();
     match game.id.as_str() {
+        // The Secret Weapons demo reports the retail identifier. Check the
+        // raw extension and mode fields before normalizing the server rules.
+        "ase-battlefield-1942-secret-weapons-demo" => {
+            let rule = |key: &str| {
+                reply
+                    .rules
+                    .iter()
+                    .find(|(k, _)| k.eq_ignore_ascii_case(key))
+                    .map(|(_, v)| v.as_str())
+            };
+            reply.map.eq_ignore_ascii_case("hellendoorn")
+                && (reply.map == "Hellendoorn" || reply.name.to_ascii_lowercase().contains("demo"))
+                && version == "v1.45"
+                && rule("gameId").or_else(|| rule("Game Id")) == Some("XPack2")
+                && !reply.game_type.eq_ignore_ascii_case("objectivemode")
+                && !rule("game").is_some_and(|v| v.eq_ignore_ascii_case("objectivemode"))
+                && !rule("dedicated").is_some_and(|v| v.eq_ignore_ascii_case("linux"))
+        }
         "ase-igi2" | "ase-igi2-demo" => {
             let Some((major, minor)) = version.split_once('.') else {
                 return false;
@@ -237,8 +255,25 @@ pub fn status(
     port: u16,
     timeout: Duration,
 ) -> io::Result<(Server, Duration)> {
+    status_checked(game, crate::catalog::game(game), host, port, timeout)
+}
+
+/// Keep custom game definitions in sync with catalog queries.
+pub(crate) fn status_checked(
+    game: &str,
+    definition: Option<&crate::catalog::Game>,
+    host: &str,
+    port: u16,
+    timeout: Duration,
+) -> io::Result<(Server, Duration)> {
     let (data, rtt) = exchange(host, port, timeout)?;
     let reply = parse_reply(&data)?;
+    if let Some(definition) = definition
+        && !definition.ase_name.is_empty()
+        && !matches_edition(definition, &reply)
+    {
+        return Err(invalid(&format!("expected {} status", definition.ase_name)));
+    }
     if matches!(game, "ase-purge-jihad" | "ase-purge-demo") && reply.port == 0 {
         return Err(invalid("missing Purge game port"));
     }

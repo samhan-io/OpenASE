@@ -703,13 +703,17 @@ fn lithtech_fallback_uses_only_the_matching_game_port() {
         ("ase-shogo", 149, true),
         ("ase-shogo", 149, false),
     ] {
-        let (game_socket, query_socket) = (0..100)
-            .find_map(|_| {
-                let socket = UdpSocket::bind("127.0.0.1:0").ok()?;
-                let port = socket.local_addr().ok()?.port().checked_add(offset)?;
-                Some((socket, UdpSocket::bind(("127.0.0.1", port)).ok()?))
+        // A whole block of consecutive ports may be reserved on Windows.
+        // Try spaced pairs below the ephemeral range and keep both sockets
+        // bound so that concurrent tests cannot reuse either endpoint.
+        let (game_socket, query_socket) = (0..100u16)
+            .find_map(|index| {
+                let port = 20000 + index * 257;
+                let game = UdpSocket::bind(("127.0.0.1", port)).ok()?;
+                let query = UdpSocket::bind(("127.0.0.1", port + offset)).ok()?;
+                Some((game, query))
             })
-            .unwrap();
+            .expect("could not reserve a loopback LithTech port pair");
         let port = game_socket.local_addr().unwrap().port();
         let fixture = std::thread::spawn(move || {
             query_socket

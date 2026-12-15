@@ -472,22 +472,7 @@ fn status_once(
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::status(game, host, port, timeout),
         Protocol::Doom3 => doom3::status(game, host, port, timeout),
         Protocol::Unreal2 => unreal2::status(&game.id, host, port, timeout),
-        Protocol::Ase => {
-            let (server, rtt) = ase::status(&game.id, host, port, timeout)?;
-            if !game.ase_name.is_empty()
-                && !ase::matches_edition(
-                    game,
-                    server.rule("game").unwrap_or_default(),
-                    server.rule("version").unwrap_or_default(),
-                )
-            {
-                return Err(io::Error::new(
-                    io::ErrorKind::InvalidData,
-                    format!("expected {} status", game.ase_name),
-                ));
-            }
-            Ok((server, rtt))
-        }
+        Protocol::Ase => ase::status_checked(&game.id, Some(game), host, port, timeout),
         Protocol::Savage => savage::status(&game.id, host, port, timeout),
         Protocol::Ravenshield => ravenshield::status(&game.id, host, port, timeout),
         Protocol::Ghostrecon => ghostrecon::status(&game.id, host, port, timeout),

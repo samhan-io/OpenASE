@@ -64,6 +64,60 @@ fn legacy_clients_query_the_ase_socket_and_join_the_game_socket() {
     }
 }
 
+#[test]
+fn legacy_editions_reject_other_clients_on_the_same_query_port() {
+    let settings = GameSettings {
+        player_name: "Player One".into(),
+        config_file: "Team One.cfg".into(),
+        ..Default::default()
+    };
+    for (id, tag, other, port) in [
+        ("ase-dzwords", "dzwords", "novawar", 8088),
+        ("ase-novawar", "novawar", "dzwords", 8764),
+        ("ase-gta3-mta", "gta3mta", "mta", 2003),
+        ("ase-soldiers-heroes-of-wwii", "soldiers", "soldat", 23073),
+        ("ase-splinter-cell-chaos-theory-coop", "scctc", "scct", 8888),
+        (
+            "ase-splinter-cell-chaos-theory-versus",
+            "scct",
+            "scctc",
+            8888,
+        ),
+    ] {
+        let g = game(id).unwrap();
+        assert_eq!(g.default_port, port);
+        assert_eq!(g.query_port_offset, 123);
+        assert!(!loopback_status(g, other).online);
+        let s = loopback_status(g, tag);
+        assert!(s.online, "{id} {:?}", s.error);
+        let address = s.address();
+        let args = join_args(g, &settings, &s, "two words");
+        let expected = match tag {
+            "dzwords" | "novawar" => vec![
+                "+connect",
+                address.as_str(),
+                "+name",
+                "Player One",
+                "+config",
+                "Team One.cfg",
+                "+password",
+                "two words",
+            ],
+            "gta3mta" => vec!["+connect", address.as_str()],
+            "soldiers" => vec![
+                "-join",
+                address.as_str(),
+                "-playerName",
+                "Player One",
+                "-password",
+                "two words",
+            ],
+            _ => vec!["-connect", address.as_str()],
+        };
+        assert_eq!(args, expected, "{id}");
+    }
+}
+
 fn loopback_status(definition: &Game, tag: &str) -> Server {
     let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
     socket

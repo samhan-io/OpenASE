@@ -216,9 +216,13 @@ still need verification, including demos and older editions.
 These games answered ASE's own query, so OpenASE can speak it too.
 
 - [x] Multi Theft Auto (San Andreas)
-- [ ] GTA3:MTA
+- [x] GTA3:MTA (direct and LAN queries, separate from San Andreas)
 - [x] Battlefield 1942 (GameSpy v1 via OpenSpy), Battlefield Vietnam (GameSpy v2)
-- [ ] Battlefield 1942 demos, Battlefield Vietnam ASE SDK test
+- [x] Battlefield 1942 multiplayer demo and Secret Weapons demo (direct
+  and LAN queries). [Loopback tests](rust/tests/bf_demos.rs) check the
+  edition, map and extension. Select the Secret Weapons executable manually
+  if its registry entry is missing. Both editions use BF1942.exe.
+- [ ] Battlefield Vietnam ASE SDK test
 - [x] Far Cry (JoinGameServers, LAN and direct queries)
 - [x] Devastation (LAN beacon and direct queries)
 - [ ] Find a public Devastation directory with live entries
@@ -226,7 +230,8 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [x] Soldat (public lobby)
 - [ ] Verify live client connections for these games and Laser Arena
 - [x] IGI2 and demo, Purge Jihad and Purge demo (LAN and direct, version checks)
-- [ ] Splinter Cell: Pandora Tomorrow, Chaos Theory Coop and Versus
+- [x] Splinter Cell Chaos Theory Coop and Versus (distinct LAN and direct replies)
+- [ ] Splinter Cell: Pandora Tomorrow
 - [x] Xpand Rally, Cross Racing Championship 2005 and Scrapland, including demos (LAN and direct)
 - [ ] Verify these clients in game. CRC 2005 accepts both editions on the same hosts.
   Xpand Rally only takes an IP address on its join command.
@@ -235,8 +240,11 @@ These games answered ASE's own query, so OpenASE can speak it too.
   [New World Order](https://www.gameswelt.de/new-world-order/news/erweiterte-taktische-moeglichkeiten-durch-das-update-71426)
   (LAN and direct queries, [loopback tests](rust/tests/extra_ase.rs))
 - [ ] Verify public servers and client connections for these three games.
-- [ ] Sacred Underworld, Soldiers: Heroes of WWII
-- [ ] Novawar, DzWords, SDK test
+- [x] Soldiers: Heroes of WWII (legacy builds), Novawar and DzWords
+  (direct and LAN queries, [loopback tests](rust/tests/extra_ase.rs))
+- [ ] Verify live servers and client connections for these three games,
+  the Battlefield 1942 demos, GTA3:MTA and both Chaos Theory modes.
+- [ ] Sacred Underworld and SDK test
 
 ### GameSpy v2 and v3 (OpenSpy, BF2Hub revivals)
 
@@ -316,9 +324,14 @@ discovery and launching with a direct IP.
     OpenASE queried 12579 and 12591, then launched the clients on 12479 and
     12491 respectively. Client and server logs confirmed entry on mohdm6
     with password-protected OpenMoHAA servers configured for each expansion.
+  - [ ] Retest the original Allied Assault multiplayer demo. On 2026-12-14
+    MOHAANetDemo.exe stopped during graphics initialization. On 2026-12-15
+    OpenASE queried a local OpenMoHAA demo server on 12557 and launched
+    OpenMoHAA on 12457. The client stopped progressing during OpenGL setup.
+    The server reported mohaa, which does not distinguish it from retail.
   - [ ] The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
     launched through LithTech. No UDP packet reached the loopback listener
-    within 25 seconds on either attempt. Confirm a connection in game.
+    within 25 seconds on repeated attempts. Confirm a connection in game.
   - [ ] Verify actual connections using installed clients. Command references
     include [Serious Sam](https://github.com/Croteam-official/Serious-Engine/blob/b408e88a16fd01aa1cfd0e0a999c86c2c1437c9e/Sources/SeriousSam/CmdLine.cpp#L112-L133),
     [Halo](https://www.reclaimers.net/h1/engine/arguments/),

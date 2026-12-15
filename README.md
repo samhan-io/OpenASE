@@ -45,6 +45,8 @@ from the original Yahoo program.
 | Baldur's Gate, Baldur's Gate 2, Throne of Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Rally Masters, RalliSport Challenge (unreleased) | GameSpy | LAN or query address. Join requires a reported game port. |
 | Red Ace Squadron (unreleased) | GameSpy | LAN or query address. The client joins by IP only. |
 | Battlecruiser Millennium Gold, Universal Combat, New World Order (unreleased) | ASE | LAN or game address (2302 for the first two, 27015 for New World Order) |
+| Battlefield 1942 multiplayer and Secret Weapons demos (unreleased) | ASE | LAN or game address (14567). Select the demo installation when configuring Secret Weapons. |
+| GTA3:MTA, Splinter Cell Chaos Theory Coop and Versus, Soldiers: Heroes of WWII, Novawar, DzWords (unreleased) | ASE | LAN or game address. Legacy builds only. These entries have been tested with simulated replies. |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
 | Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
 | Operation Flashpoint (classic, unreleased) | GameSpy | LAN or Add server by game address (default 2234) |
@@ -85,7 +87,7 @@ from the original Yahoo program.
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
 The development catalog has 181 entries, including demos and older editions. The development
-build supports direct queries for 135 entries and lobby listings for Soldat. The v0.9.10 download supports 87 entries. Entries whose server query protocol
+build supports direct queries for 143 entries and lobby listings for Soldat. The v0.9.10 download supports 87 entries. Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
