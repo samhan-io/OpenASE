@@ -61,6 +61,14 @@ pub struct Quake3Server {
     pub ping_ms: Option<u32>,
 }
 
+/// Both an info reply and a status reply can identify the MP Test.
+pub(crate) fn is_sof2_test(info: &BTreeMap<String, String>) -> bool {
+    info.get("protocol").is_some_and(|v| v == "2001")
+        && info
+            .get("gamename")
+            .is_none_or(|v| v.eq_ignore_ascii_case("sof2mp"))
+}
+
 /// Convert a duration to whole milliseconds, saturating.
 pub fn millis(duration: Duration) -> u32 {
     duration.as_millis().min(u128::from(u32::MAX)) as u32

@@ -1154,6 +1154,9 @@ fn games_querying_the_game_port_plus_one() {
     let expected = [
         "ase-kiss-psycho-circus",
         "ase-nerf-arenablast",
+        "ase-no-one-lives-forever-2-demo",
+        "ase-serious-sam-the-second-encounter-demo",
+        "ase-tribes-vengeance-demo",
         "ase-unreal-2-xmp",
         "ase-unreal-2-xmp-demo",
         "ut99",

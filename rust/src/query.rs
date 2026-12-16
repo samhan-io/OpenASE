@@ -419,6 +419,65 @@ pub fn apply_ping_stats(server: &mut Server, samples: &[Duration], attempts: u32
     server.packet_loss = Some((lost * 100 / attempts.max(1)) as u8);
 }
 
+fn check_gamespy_identity(game: &Game, server: &Server) -> io::Result<()> {
+    // Older retail builds can omit gamename. Reject an explicit demo identity
+    // without requiring a new field in otherwise valid retail responses.
+    let demo = match game.id.as_str() {
+        "bf2" => Some("battlefield2d"),
+        "fear" => Some("feard"),
+        "tribesv" => Some("tribesvd"),
+        "nolf2" => Some("nolf2d"),
+        "sstse" => Some("serioussamsed"),
+        _ => None,
+    };
+    if demo
+        .zip(server.rule("gamename"))
+        .is_some_and(|(demo, tag)| tag.eq_ignore_ascii_case(demo))
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "demo server in retail list",
+        ));
+    }
+    if !game.gamespy_name.is_empty()
+        && !server
+            .rule("gamename")
+            .is_some_and(|id| game.matches_gamespy_name(id))
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!("expected {} status", game.gamespy_name),
+        ));
+    }
+    Ok(())
+}
+
+/// Manual queries and LAN discovery must agree about edition and game port.
+pub(crate) fn checked_binary_status(
+    game: &Game,
+    host: &str,
+    port: u16,
+    response: gamespy2::Response,
+) -> io::Result<Server> {
+    let server = gamespy2::server_from_response(&game.id, host, port, response);
+    check_gamespy_identity(game, &server)?;
+    // Binary replies default to the query socket on a missing hostport.
+    // Never present that fallback as the address for manual connection.
+    if game.require_hostport
+        && !server.rule("hostport").is_some_and(|p| {
+            p.trim()
+                .parse::<u16>()
+                .is_ok_and(|p| p > 0 && p == server.join_port)
+        })
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "missing or invalid game port",
+        ));
+    }
+    Ok(server)
+}
+
 fn status_once(
     game: &Game,
     host: &str,
@@ -435,6 +494,21 @@ fn status_once(
                     raw.error.unwrap_or_default(),
                 ));
             }
+            // The MP Test and retail clients share a port, but not a wire protocol.
+            if game.id == "sof2" && crate::quake3::is_sof2_test(&raw.info) {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "SOF2 MP Test server in retail list",
+                ));
+            }
+            if game.id == "ase-soldier-of-fortune-2-mp-test"
+                && !crate::quake3::is_sof2_test(&raw.info)
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "expected SOF2 MP Test protocol 2001",
+                ));
+            }
             let rtt = Duration::from_millis(u64::from(raw.ping_ms.unwrap_or(0)));
             Ok((from_quake3(game, raw), rtt))
         }
@@ -447,17 +521,7 @@ fn status_once(
                 ));
             }
             let mut server = gamespy::server_from_status(&game.id, host, port, pairs);
-            if !game.gamespy_name.is_empty()
-                && !server
-                    .rules
-                    .get("gamename")
-                    .is_some_and(|id| game.matches_gamespy_name(id))
-            {
-                return Err(io::Error::new(
-                    io::ErrorKind::InvalidData,
-                    format!("expected {} status", game.gamespy_name),
-                ));
-            }
+            check_gamespy_identity(game, &server)?;
             // Some games, including Bridge Commander, report the mode in a different rule.
             if let Some(value) = server.rules.get(&game.game_type_key) {
                 server.game_type.clone_from(value);
@@ -485,7 +549,7 @@ fn status_once(
             } else {
                 gamespy2::query_v3(host, port, timeout)?
             };
-            let mut server = gamespy2::server_from_response(&game.id, host, port, response);
+            let mut server = checked_binary_status(game, host, port, response)?;
             server.mod_name = if game.mod_key.is_empty() {
                 String::new()
             } else {

@@ -261,6 +261,54 @@ fn shared_gamespy_ports_require_the_right_game_and_an_advertised_join_port() {
 }
 
 #[test]
+fn classic_demos_require_the_demo_tag_before_joining() {
+    let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();
+    let port = socket.local_addr().unwrap().port();
+    let settings = openase::settings::GameSettings {
+        player_name: "Test Player".into(),
+        ..Default::default()
+    };
+    for (id, tag, retail, expected) in [
+        (
+            "ase-no-one-lives-forever-2-demo",
+            "nolf2d",
+            "nolf2",
+            vec![
+                "-GOMULTIJOIN",
+                "1",
+                "+join",
+                "127.0.0.1:27888",
+                "+password",
+                "two words",
+                "+playername",
+                "Test Player",
+            ],
+        ),
+        (
+            "ase-serious-sam-the-second-encounter-demo",
+            "serioussamsed",
+            "serioussamse",
+            vec!["+connect", "127.0.0.1:27888", "+password", "two words"],
+        ),
+    ] {
+        let g = game(id).unwrap();
+        assert_eq!(g.game_port_query_offset, 1);
+        assert!(!status_reply(g, port, &socket, &format!(r"\gamename\{retail}\final\")).online);
+        let s = status_reply(
+            g,
+            port,
+            &socket,
+            &format!(r"\gamename\{tag}\hostport\27888\final\"),
+        );
+        assert!(s.online);
+        assert_eq!(
+            openase::launch::join_args(g, &settings, &s, "two words"),
+            expected
+        );
+    }
+}
+
+#[test]
 fn laser_arena_joins_only_on_the_reported_game_port() {
     let game = game("ase-laser-arena").unwrap();
     let socket = UdpSocket::bind((LOOPBACK, 0)).unwrap();

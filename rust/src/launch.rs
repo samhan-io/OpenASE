@@ -128,6 +128,7 @@ pub fn join_args(
             game.id.as_str(),
             "ase-il-2-sturmovik"
                 | "ase-il-2-sturmovik-forgotten-battles"
+                | "ase-tribes-vengeance-demo"
                 | "swat4"
                 | "ase-nerf-arenablast"
         )

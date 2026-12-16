@@ -112,7 +112,11 @@ still need verification, including demos and older editions.
 - [x] Jedi Knight II, Jedi Academy
 - [x] ST: Elite Force
 - [x] Star Trek: Elite Force II (HaZardModding and SFU masters)
-- [x] Soldier of Fortune 2 (and SoF2 MP Test)
+- [x] Soldier of Fortune 2 and SoF2 MP Test. On 2026-12-16 the 1fx master
+  (master.1fxmod.org:20110) listed six protocol 2001 servers. All six
+  answered OpenASE status queries on mp_shop.
+- [ ] Verify actual client connections to the MP Test and the new demos.
+  The [demo tests](rust/tests/demo_status.rs) use local UDP fixtures.
 - [x] Medal Of Honor (Allied Assault), Spearhead, Breakthrough (and demos)
 - [x] Unreal Tournament
 - [x] Unreal
@@ -248,7 +252,11 @@ These games answered ASE's own query, so OpenASE can speak it too.
 
 ### GameSpy v2 and v3 (OpenSpy, BF2Hub revivals)
 
-- [x] Battlefield 2 (and demo), Battlefield Vietnam
+- [x] Battlefield 2 and Battlefield Vietnam. The Battlefield 2 demo
+  supports [direct status](rust/tests/bf2_demo.rs) on the query port
+  (29900 by default). Enter the reported game address in the demo manually.
+- [ ] Find a live demo directory for Battlefield 2. On 2026-12-16 the
+  333networks lists for nolf2d and serioussamsed also returned no entries.
 - [ ] Medal of Honor: Pacific Assault (and demo)
 - [x] SWAT 4, Tribes: Vengeance (and demo), FEAR (and demo)
 - [x] Halo (and Custom Edition), Star Wars: Battlefront
@@ -303,6 +311,9 @@ discovery and launching with a direct IP.
     build 1001 on Windows, 2026-12-14. OpenASE queried UDP 49778 and launched
     U2XMP.exe on 127.0.0.1:49777. The XMP-Garden server logged a successful
     join and OpenASE displayed the player. See [captured replies](rust/tests/xmp.rs).
+  - [x] On 2026-12-16 OpenASE launched U2XMP.exe with a password
+    on a local XMP-Garden server. A new query to UDP 49778 showed the
+    requested player name after connecting to game port 49777.
   - [x] A Windows argument recorder checked full XMP, historical QFusion
     and classic Operation Flashpoint on 2026-12-14.
   - [x] Windows multiplayer demos of UT2003 (2206, DM-Antalus) and UT2004
@@ -329,6 +340,8 @@ discovery and launching with a direct IP.
     OpenASE queried a local OpenMoHAA demo server on 12557 and launched
     OpenMoHAA on 12457. The client stopped progressing during OpenGL setup.
     The server reported mohaa, which does not distinguish it from retail.
+    On 2026-12-16 another attempt with the original demo failed during
+    startup (Windows Application event 1000). The server recorded no join.
   - [ ] The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
     launched through LithTech. No UDP packet reached the loopback listener
     within 25 seconds on repeated attempts. Confirm a connection in game.

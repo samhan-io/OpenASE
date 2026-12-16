@@ -5,6 +5,15 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- List Soldier of Fortune 2 MP Test servers from the 1fx master. Separate
+  protocol 2001 from the retail versions in direct and LAN queries.
+- Add LAN and direct queries for the F.E.A.R., Tribes: Vengeance,
+  No One Lives Forever 2 and Serious Sam: The Second Encounter demos.
+- Look up Battlefield 2 Demo servers by query address. The Join action
+  shows the game address for manual entry in the demo.
+- Skip filename-only detection when a demo shares its executable name
+  with the full game.
+
 ## 0.9.11 — 2026-12-16
 
 OpenASE now supports server queries or listings for **144 of 181 catalog entries**,

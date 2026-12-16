@@ -191,6 +191,9 @@ pub fn french(text: &str) -> Option<&'static str> {
         "{} has no automatic server list. Add a server by address." => {
             "Aucune liste automatique pour {}. Ajoutez un serveur par son adresse."
         }
+        "Enter {} in the Battlefield 2 Demo server browser." => {
+            "Saisissez {} dans le navigateur de serveurs de la démo de Battlefield 2."
+        }
         "Join is not available for {}." => "La connexion au jeu n’est pas disponible pour {}.",
         "Filters added: {}. Already present: {}. Skipped: {}." => {
             "Filtres ajoutés : {}. Déjà présents : {}. Ignorés : {}."

@@ -8,7 +8,9 @@ use std::time::{Duration, Instant};
 use crate::quake3::{OUT_OF_BAND_PREFIX, latin1, parse_info_response};
 
 /// Ports probed for each protocol family.
-const QUAKE3_PORTS: [u16; 8] = [27960, 27961, 27962, 27963, 28960, 28961, 28962, 28963];
+const QUAKE3_PORTS: [u16; 9] = [
+    20100, 27960, 27961, 27962, 27963, 28960, 28961, 28962, 28963,
+];
 const UT_PORTS: [u16; 3] = [7778, 7788, 7798];
 const SOF_PORTS: [u16; 2] = [28910, 28911];
 const A2S_PORTS: [u16; 4] = [27015, 27016, 27017, 27018];
@@ -52,12 +54,16 @@ pub fn guess_quake3_game(info: &BTreeMap<String, String>, port: u16) -> &'static
             .map(|value| value.to_lowercase())
             .unwrap_or_default()
     };
+    if crate::quake3::is_sof2_test(info) {
+        return "ase-soldier-of-fortune-2-mp-test";
+    }
     let gamename = get("gamename");
     let protocol = get("protocol");
     if gamename.starts_with("q3urt") {
         return "urt";
     }
     match protocol.as_str() {
+        "2002" | "2004" if gamename == "sof2mp" || port == 20100 => "sof2",
         "71" => "oa",
         "84" | "83" | "82" => "et",
         "118" | "117" | "116" | "115" => "cod2",
@@ -112,7 +118,7 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     gamespy_ports.extend(SOF_PORTS);
     for game in crate::catalog::games()
         .iter()
-        .filter(|g| !g.gamespy_name.is_empty())
+        .filter(|g| g.protocol == crate::catalog::Protocol::Gamespy && !g.gamespy_name.is_empty())
     {
         if let Some(port) = game
             .fixed_query_port
@@ -123,6 +129,14 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     }
     for port in gamespy_ports {
         let _ = socket.send_to(b"\\status\\", SocketAddrV4::new(broadcast, port));
+    }
+    // Binary GameSpy v2 has a different request and response framing.
+    let binary = crate::gamespy2::v2_request();
+    for game in crate::catalog::games()
+        .iter()
+        .filter(|g| g.protocol == crate::catalog::Protocol::Gamespy2 && !g.gamespy_name.is_empty())
+    {
+        let _ = socket.send_to(&binary, SocketAddrV4::new(broadcast, game.default_port));
     }
     let mut a2s = vec![0xff; 4];
     a2s.extend_from_slice(b"TSource Engine Query\0");
@@ -225,6 +239,27 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             crate::descent3::parse_status("descent3", &from.ip().to_string(), from.port(), packet)
                 .ok()
                 .map(|_| "descent3")
+        } else if let Ok(reply) = crate::gamespy2::parse_v2(packet) {
+            let tag = reply
+                .rules
+                .iter()
+                .find(|(k, _)| k == "gamename")
+                .map_or("", |(_, v)| v.as_str());
+            crate::catalog::games()
+                .iter()
+                .find(|g| {
+                    g.protocol == crate::catalog::Protocol::Gamespy2 && g.matches_gamespy_name(tag)
+                })
+                .and_then(|g| {
+                    crate::query::checked_binary_status(
+                        g,
+                        &from.ip().to_string(),
+                        from.port(),
+                        reply,
+                    )
+                    .ok()
+                    .map(|_| g.id.as_str())
+                })
         } else if let Some(port) = devastation_port(packet) {
             address = format!("{}:{}", from.ip(), port);
             Some("ase-devastation")
@@ -318,10 +353,9 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                 .unwrap_or_default();
             if tag == "sofretail" {
                 Some("sof")
-            } else if let Some(game) = crate::catalog::games()
-                .iter()
-                .find(|g| g.matches_gamespy_name(&tag))
-            {
+            } else if let Some(game) = crate::catalog::games().iter().find(|g| {
+                g.protocol == crate::catalog::Protocol::Gamespy && g.matches_gamespy_name(&tag)
+            }) {
                 // Flashpoint rows store the game port, unlike UT99.
                 let Some(port) = from
                     .port()
@@ -368,6 +402,29 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lan_separates_binary_gamespy_demos_and_sof2_protocols() {
+        let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = socket.local_addr().unwrap();
+        for (tag, port) in [("tribesvd", "0"), ("feard", "27888"), ("tribesv", "7777")] {
+            let mut reply = vec![0];
+            reply.extend(crate::gamespy2::REQUEST_ID);
+            reply.extend_from_slice(format!("gamename\0{tag}\0hostport\0{port}\0\0").as_bytes());
+            sender.send_to(&reply, target).unwrap();
+        }
+        for protocol in [2001, 2002, 2004] {
+            let mut packet = b"\xff\xff\xff\xffinfoResponse\n".to_vec();
+            packet.extend_from_slice(format!(r"\gamename\sof2mp\protocol\{protocol}").as_bytes());
+            sender.send_to(&packet, target).unwrap();
+        }
+        let rows = collect_replies(&socket, Duration::from_millis(100)).unwrap();
+        assert_eq!(rows.len(), 3, "{rows:?}");
+        for id in ["ase-fear-demo", "ase-soldier-of-fortune-2-mp-test", "sof2"] {
+            assert!(rows.iter().any(|row| row.game == id));
+        }
+    }
 
     #[test]
     fn gamespy_lan_uses_the_same_edition_checks_as_manual_queries() {

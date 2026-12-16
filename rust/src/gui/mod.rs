@@ -1097,6 +1097,19 @@ impl OpenAseApp {
 
     pub(crate) fn join(&mut self, key: &ServerKey) {
         let Some(server) = self.find(key) else { return };
+        // BF2 Demo only supports entering the endpoint in its own browser.
+        // Show it before prompting for any password or executable.
+        if key.game == "ase-battlefield-2-demo" {
+            self.status = if server.online {
+                fill(
+                    tr("Enter {} in the Battlefield 2 Demo server browser."),
+                    &[&server.join_address()],
+                )
+            } else {
+                tr("Refresh this server to get its game port before joining.").to_owned()
+            };
+            return;
+        }
         if server.password {
             self.dialogs.password = Some((key.clone(), String::new()));
         } else {

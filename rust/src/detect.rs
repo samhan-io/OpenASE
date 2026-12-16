@@ -103,10 +103,16 @@ pub fn search_roots() -> Vec<PathBuf> {
     roots
 }
 
-/// The Secret Weapons demo shares BF1942.exe with retail. Only its
-/// edition-specific registry entry or a manual selection identifies it.
+/// These demos share an executable name with retail. Only a dedicated
+/// registry entry or a manual selection identifies the right installation.
 pub fn disk_search_names(game: &Game) -> &[String] {
-    if game.id == "ase-battlefield-1942-secret-weapons-demo" {
+    if matches!(
+        game.id.as_str(),
+        "ase-battlefield-1942-secret-weapons-demo"
+            | "ase-battlefield-2-demo"
+            | "ase-no-one-lives-forever-2-demo"
+            | "ase-serious-sam-the-second-encounter-demo"
+    ) {
         &[]
     } else {
         &game.exe_names

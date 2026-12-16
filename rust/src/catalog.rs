@@ -270,7 +270,7 @@ pub struct Game {
     /// games or editions. Leave empty for games that omit this field.
     #[serde(default)]
     pub gamespy_name: String,
-    /// Never infer the playable port from a GameSpy query socket.
+    /// Require an advertised game port when the GameSpy socket is query-only.
     #[serde(default)]
     pub require_hostport: bool,
     /// Expected EYE1 game tag, including distinct tags for demo editions.
