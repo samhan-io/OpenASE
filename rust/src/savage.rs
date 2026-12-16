@@ -34,6 +34,9 @@ use crate::quake3::{ParseError, latin1};
 /// Default query and join port.
 pub const DEFAULT_PORT: u16 = 11235;
 
+/// Catalog identifier of the separately listed Savage demo.
+pub(crate) const DEMO_GAME_ID: &str = "ase-savage-demo";
+
 /// Magic prefix of every request and answer.
 pub const MAGIC: [u8; 5] = [0x9e, 0x4c, 0x23, 0x00, 0x00];
 
@@ -46,6 +49,11 @@ pub const REQUEST_INFO: [u8; 10] = [0x9e, 0x4c, 0x23, 0x00, 0x00, 0xc8, 0x01, 0x
 /// True when `packet` looks like a Savage answer.
 pub fn is_answer(packet: &[u8]) -> bool {
     packet.len() > 11 && packet.starts_with(&MAGIC) && matches!(packet[5], 0xc9 | 0xcf)
+}
+
+/// Match the Savage demo browser's filter on a normalized server name.
+pub(crate) fn is_demo_name(name: &str) -> bool {
+    name.to_ascii_lowercase().contains("demo")
 }
 
 /// Remove S2 color codes: `^RGB` (three digits), `^clan N^` icons and
@@ -190,7 +198,16 @@ pub fn status(
     let packet = receive(&socket)?;
     let rtt = started.elapsed();
     let fields = parse_fields(&packet)?;
-    Ok((server_from_fields(game, host, port, fields), rtt))
+    let server = server_from_fields(game, host, port, fields);
+    // Both editions use SAV. The Savage demo browser filter also requires
+    // the advertised server name to contain "demo".
+    if game == DEMO_GAME_ID && !is_demo_name(&server.name) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "Savage demo requires a server name containing demo",
+        ));
+    }
+    Ok((server, rtt))
 }
 
 /// Round-trip time of the short info request.

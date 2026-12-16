@@ -146,6 +146,38 @@ fn secret_weapons_demo_requires_the_original_ase_server_signature() {
     }
 }
 
+#[test]
+fn vietnam_sdk_test_uses_eye1_without_changing_retail_gamespy() {
+    let game_def = game("ase-battlefield-vietnam-ase-sdk-test").unwrap();
+    assert_eq!(game_def.default_port, 15567);
+    assert_eq!(game_def.query_port_offset, 123);
+    assert_eq!(game("bfv").unwrap().protocol, Protocol::Gamespy2);
+    let status = Status {
+        tag: "bfvietnam",
+        name: "Vietnam SDK",
+        map: "Hue",
+        game_id: "bfvietnam",
+        ..HELLENDOORN
+    };
+    let server = loopback_status(game_def, status);
+    assert!(server.online);
+    assert_eq!(server.join_port, server.port);
+    assert_eq!(
+        join_args(game_def, &GameSettings::default(), &server, "secret"),
+        [
+            "+restart",
+            "1",
+            "+joinServer",
+            &server.join_address(),
+            "+isInternet",
+            "1",
+            "+password",
+            "secret"
+        ]
+    );
+    assert!(!loopback_status(game_def, HELLENDOORN).online);
+}
+
 #[derive(Clone, Copy, Debug)]
 struct Status {
     tag: &'static str,

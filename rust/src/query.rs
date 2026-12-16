@@ -260,6 +260,26 @@ pub fn merge_listed(game: &Game, entries: impl IntoIterator<Item = Listed>) -> V
         .into_iter()
         .partition(|entry| entry.preview.is_some());
     let mut seen = HashSet::new();
+    // The shared UT2004 directory publishes native query sockets (game + 1).
+    // Only its legacy GameSpy view uses game + 10. Convert previews before
+    // deduplication, leaving plain addresses and cached native pages alone.
+    if game.id == "ase-unreal-tournament-2004-old" {
+        previews.retain_mut(|entry| {
+            let Some(server) = &mut entry.preview else {
+                return false;
+            };
+            let Some(port) = server
+                .join_port
+                .checked_add(game.game_port_query_offset)
+                .filter(|_| server.join_port != 0)
+            else {
+                return false;
+            };
+            server.port = port;
+            entry.address = server.address();
+            true
+        });
+    }
     previews.retain(|entry| seen.insert(entry.address.clone()));
     for entry in &mut previews {
         if let Some(server) = &mut entry.preview {
@@ -276,7 +296,7 @@ pub fn merge_listed(game: &Game, entries: impl IntoIterator<Item = Listed>) -> V
 
 /// Query port of a server given by hand (Add server, imported lists).
 ///
-/// Unreal engine games answer queries on the game port + 1, but players share
+/// Most Unreal engine games answer queries on the game port + 1, but players share
 /// the game port. Queries sent to a game port open a dead connection on the
 /// server, so this sends one query to `port + game_port_query_offset` and
 /// returns that port when the server there reports `port` as its game port.
@@ -504,6 +524,22 @@ fn status_once(
                 return Err(io::Error::new(
                     io::ErrorKind::TimedOut,
                     raw.error.unwrap_or_default(),
+                ));
+            }
+            // The Map Test overlaps OpenArena and shares retail ET's port.
+            let wrong_edition = match game.id.as_str() {
+                crate::quake3::ET_MAP_TEST => !crate::quake3::is_et_map_test(&raw.info),
+                "et" => raw
+                    .info
+                    .get("protocol")
+                    .is_some_and(|v| v.parse::<u16>().is_ok_and(|protocol| protocol < 81)),
+                "oa" => crate::quake3::is_et_map_test(&raw.info),
+                _ => false,
+            };
+            if wrong_edition {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "server identity or protocol does not match the selected edition",
                 ));
             }
             // The MP Test and retail clients share a port, but not a wire protocol.

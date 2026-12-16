@@ -5,6 +5,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Browse Unreal Tournament 2004 servers using the older GameSpy protocol.
+  The native browser keeps its own query port.
+- Add direct and LAN queries for the Enemy Territory Map Test, Savage demo
+  and Battlefield Vietnam SDK test. Avoid identifying special editions
+  from executable names shared with the full games.
 - Give Tactical Ops a separate server list filtered by game type from
   the 333networks Unreal Tournament directory. Support direct and LAN queries.
 - Add direct queries for Medal of Honor: Pacific Assault and its d1.00 demo.

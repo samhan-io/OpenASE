@@ -332,6 +332,7 @@ pub fn server_from_status(
 /// from the supplied port when a status reply omits the host port.
 pub(crate) fn fallback_join_port(game: &str, port: u16) -> u16 {
     match game {
+        "ase-unreal-tournament-2004-old" => port.saturating_sub(10),
         "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo" => {
             port.saturating_sub(97)
         }

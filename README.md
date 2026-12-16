@@ -71,6 +71,10 @@ from the original Yahoo program.
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
 | Serious Sam: The First / Second Encounter, Heretic II, Global Operations | GameSpy | 333networks, OpenSpy |
 | No One Lives Forever 1 and 2, Gore, Vietcong, Star Trek: Bridge Commander, Battlefield 1942 | GameSpy | OpenSpy |
+| Battlefield Vietnam ASE SDK Test (unreleased) | ASE | LAN or game port 15567. Queries use UDP 15690 by default. |
+| Savage demo (unreleased) | Savage | LAN or direct, port 11235. The advertised name must contain “demo”. Join passes only the server address. |
+| Unreal Tournament 2004 old (unreleased) | GameSpy | UT2004 directory, LAN or direct. Refresh to check GameSpy support on the game port + 10. |
+| Wolfenstein: Enemy Territory test (unreleased) | Quake 3 | LAN or direct, port 27960. Requires an ET signature and protocol 71–80. |
 | Tactical Ops (unreleased) | GameSpy | TO340, TO350 and s_SwatGame from the first 1,000 UT entries on 333networks, LAN or Add server |
 | Medal of Honor: Pacific Assault and demo (unreleased) | GameSpy | Add server by game or query port (13203 or 13300 by default). The demo filter expects d1.00. |
 | Sacred Underworld and Splinter Cell: Pandora Tomorrow (unreleased) | ASE | LAN or query port (2004 and 2346 respectively). Join requires a reported game port. |
@@ -96,7 +100,7 @@ from the original Yahoo program.
 OpenASE 0.9.11 supports server queries or listings for 144 of 181 catalog entries,
 including demos and older editions. You can query 143 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
-The development build adds eleven entries for a total of 155. The other 26
+The development build adds fifteen entries for a total of 159. The other 22
 appear under **Legacy games**. See the [roadmap](ROADMAP.md) for client tests.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.

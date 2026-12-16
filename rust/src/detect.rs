@@ -103,7 +103,7 @@ pub fn search_roots() -> Vec<PathBuf> {
     roots
 }
 
-/// These demos share an executable name with retail. Only a dedicated
+/// These editions share an executable name with retail. Only a dedicated
 /// registry entry or a manual selection identifies the right installation.
 pub fn disk_search_names(game: &Game) -> &[String] {
     if matches!(
@@ -112,6 +112,9 @@ pub fn disk_search_names(game: &Game) -> &[String] {
             | "ase-battlefield-2-demo"
             | "ase-no-one-lives-forever-2-demo"
             | "ase-serious-sam-the-second-encounter-demo"
+            | crate::quake3::ET_MAP_TEST
+            | "ase-unreal-tournament-2004-old"
+            | "ase-battlefield-vietnam-ase-sdk-test"
     ) {
         &[]
     } else {

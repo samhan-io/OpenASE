@@ -1181,6 +1181,8 @@ fn game_to_query_port_offsets() {
             "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo"
         ) {
             97
+        } else if game.id == "ase-unreal-tournament-2004-old" {
+            10
         } else {
             0
         };

@@ -109,7 +109,9 @@ still need verification, including demos and older editions.
 - [x] Call of Duty: United Offensive
 - [x] Return to Castle Wolfenstein
 - [x] Wolfenstein: Enemy Territory
-- [ ] Identify the ET map test separately from retail servers.
+- [x] Separate the Enemy Territory Map Test from retail ET and OpenArena.
+  [Local UDP tests](rust/tests/et_map.rs) require protocol 71–80 and an ET signature.
+- [ ] Check the signature against a real Map Test installation.
 - [x] Jedi Knight II, Jedi Academy
 - [x] ST: Elite Force
 - [x] Star Trek: Elite Force II (HaZardModding and SFU masters)
@@ -225,7 +227,11 @@ still need verification, including demos and older editions.
   Match XMPGameDemo separately and decode the extra player properties.
 - [ ] Find a live XMP directory and confirm joining with the full client.
 - [x] Unreal Tournament 2003 (and demo)
-- [x] Unreal Tournament 2004 (demo and old versions included)
+- [x] Unreal Tournament 2004 and demo. The legacy GameSpy view uses the
+  [UT2004 directory](https://ut2004master.333networks.com/json/ut2004).
+  Four public servers answered on game port + 10 on 2026-12-16, including
+  builds 3339, 3369 and 3374. Directory previews alone do not confirm
+  GameSpy support. See [port and identity tests](rust/tests/ut2004_old.rs).
 
 ### The ASE protocol itself
 
@@ -238,7 +244,9 @@ These games answered ASE's own query, so OpenASE can speak it too.
   and LAN queries). [Loopback tests](rust/tests/bf_demos.rs) check the
   edition, map and extension. Select the Secret Weapons executable manually
   if its registry entry is missing. Both editions use BF1942.exe.
-- [ ] Battlefield Vietnam ASE SDK test
+- [x] Battlefield Vietnam ASE SDK test ([EYE1 loopback](rust/tests/bf_demos.rs)
+  on game port + 123). The regular edition still uses GameSpy v2.
+- [ ] Check the SDK test with a live server and client.
 - [x] Far Cry (JoinGameServers, LAN and direct queries)
 - [x] Devastation (LAN beacon and direct queries)
 - [ ] Find a public Devastation directory with live entries
@@ -286,7 +294,10 @@ These games answered ASE's own query, so OpenASE can speak it too.
   answered direct UDP queries. Joining with the game client remains unverified.
 - [ ] Find an active public directory for classic NWN 1.69.
 - [x] Tribes, Tribes 2
-- [x] Savage (the demo is not added)
+- [x] Savage and [Savage demo](rust/tests/savage_demo.rs). The demo uses a
+  case-insensitive server name filter, so a matching name alone cannot
+  prove compatibility. Join passes only the address to the demo.
+- [ ] Verify the Savage demo with a live client and server.
 - [ ] Razor Unit (and demo)
 - [ ] Rogue Spear, Urban Ops, Black Thorn (no live server and an undocumented protocol)
 - [x] Raven Shield

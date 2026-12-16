@@ -54,6 +54,9 @@ pub fn guess_quake3_game(info: &BTreeMap<String, String>, port: u16) -> &'static
             .map(|value| value.to_lowercase())
             .unwrap_or_default()
     };
+    if crate::quake3::is_et_map_test(info) {
+        return crate::quake3::ET_MAP_TEST;
+    }
     if crate::quake3::is_sof2_test(info) {
         return "ase-soldier-of-fortune-2-mp-test";
     }
@@ -65,7 +68,7 @@ pub fn guess_quake3_game(info: &BTreeMap<String, String>, port: u16) -> &'static
     match protocol.as_str() {
         "2002" | "2004" if gamename == "sof2mp" || port == 20100 => "sof2",
         "71" => "oa",
-        "84" | "83" | "82" => "et",
+        "84" | "83" | "82" | "81" => "et",
         "118" | "117" | "116" | "115" => "cod2",
         "5" | "6" if port >= 28960 || gamename.contains("call of duty") => {
             if get("shortversion").starts_with("1.7") || gamename.contains("4") {
@@ -266,7 +269,16 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         } else if let Some(game) = guess_doom3_game(packet) {
             Some(game)
         } else if crate::savage::is_answer(packet) {
-            Some("savage")
+            let fields = crate::savage::parse_fields(packet).ok();
+            let demo = fields
+                .as_ref()
+                .and_then(|fields| fields.get("name"))
+                .is_some_and(|name| crate::savage::is_demo_name(&crate::savage::strip_codes(name)));
+            Some(if demo {
+                crate::savage::DEMO_GAME_ID
+            } else {
+                "savage"
+            })
         // Raven Shield and Red Storm addresses hold the game port.
         } else if crate::ravenshield::is_answer(packet) {
             crate::ravenshield::parse_report(packet).ok().map(|report| {
@@ -409,6 +421,22 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn savage_lan_uses_the_visible_server_name() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let server = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for (name, expected) in [("De^123MO", "ase-savage-demo"), ("Arena", "savage")] {
+            let mut reply = crate::savage::MAGIC.to_vec();
+            reply.extend_from_slice(b"\xc9\xffname\xfe");
+            reply.extend_from_slice(name.as_bytes());
+            server
+                .send_to(&reply, client.local_addr().unwrap())
+                .unwrap();
+            let found = collect_replies(&client, Duration::from_millis(100)).unwrap();
+            assert_eq!(found[0].game, expected);
+        }
+    }
 
     #[test]
     fn shared_gamespy_tags_use_mode_and_version() {

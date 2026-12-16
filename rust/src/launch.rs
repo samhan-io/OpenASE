@@ -131,6 +131,7 @@ pub fn join_args(
                 | "ase-tribes-vengeance-demo"
                 | "swat4"
                 | "ase-nerf-arenablast"
+                | "ase-unreal-tournament-2004-old"
         )
     {
         join.chain(extra).collect()
@@ -159,6 +160,22 @@ pub fn join(
             tr("Join is not available for {}."),
             &[&game.name],
         )));
+    }
+    // Silverback evaluates the address as part of its autoexec console script.
+    // Only pass an IPv4 address or DNS name and a nonzero port.
+    if game.id == crate::savage::DEMO_GAME_ID
+        && (server.join_port == 0
+            || server.host.is_empty()
+            || server.host.len() > 253
+            || !server
+                .host
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-')))
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "Invalid Savage demo server address",
+        ));
     }
     // These clients require a playable port in the EYE1 header.
     if crate::ase::uses_query_address(&game.id) && (!server.online || server.join_port == 0) {

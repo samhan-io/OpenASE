@@ -69,6 +69,21 @@ pub(crate) fn is_sof2_test(info: &BTreeMap<String, String>) -> bool {
             .is_none_or(|v| v.eq_ignore_ascii_case("sof2mp"))
 }
 
+pub(crate) const ET_MAP_TEST: &str = "ase-wolfenstein-enemy-territory-test";
+
+/// The Enemy Territory Map Test requires an RTCW-family server and
+/// protocol 71–80. A protocol alone cannot distinguish OpenArena (71).
+/// Use the ET base game or engine signature when the game field is absent.
+pub(crate) fn is_et_map_test(info: &BTreeMap<String, String>) -> bool {
+    matches!(
+        info.get("protocol").and_then(|v| v.parse::<u16>().ok()),
+        Some(71..=80)
+    ) && match info.get("gamename") {
+        Some(name) => name.eq_ignore_ascii_case("etmain"),
+        None => info.get("version").is_some_and(|v| v.starts_with("ET ")),
+    }
+}
+
 /// Convert a duration to whole milliseconds, saturating.
 pub fn millis(duration: Duration) -> u32 {
     duration.as_millis().min(u128::from(u32::MAX)) as u32
