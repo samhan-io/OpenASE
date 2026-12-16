@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenASE | Server browser for classic multiplayer games</title>
   <link rel="canonical" href="https://openase.org/">
+  <meta property="og:site_name" content="OpenASE">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "OpenASE",
+      "url": "https://openase.org/"
+    }
+  </script>
   <meta property="og:url" content="https://openase.org/">
   <meta property="og:type" content="website">
-  <meta name="description" content="OpenASE is an open-source game server browser inspired by The All-Seeing Eye. Find servers for Quake 3, Call of Duty, Unreal Tournament, Half-Life, Counter-Strike and more, with ping, flux, packet loss, friends and one-click join.">
+  <meta name="description" content="Find multiplayer servers for Quake, Unreal Tournament, Half-Life and more. Download OpenASE, an open-source game server browser for Windows, Linux and macOS.">
   <meta property="og:title" content="OpenASE | Server browser for classic multiplayer games">
   <meta property="og:description" content="Browse classic game servers, check the ping, spot your friends and double-click to join.">
   <meta property="og:image" content="https://openase.org/screenshot.png">
@@ -36,7 +45,9 @@
       --display: "Orbitron", "Rajdhani", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    .skip { position: fixed; top: 8px; left: 8px; z-index: 99; background: var(--bg); padding: 10px; transform: translateY(-150%); }
+    .skip:focus { transform: none; }
     body {
       margin: 0;
       background: var(--bg);
@@ -139,6 +150,7 @@
 
     .kicker { font: 800 clamp(22px, 3.4vw, 40px) var(--display); letter-spacing: .1em; margin: 0 0 16px; }
     .kicker .c1 { color: var(--red); } .kicker .c3 { color: var(--yellow); } .kicker .c5 { color: var(--cyan); }
+    h1.lead { margin-bottom: 8px; color: var(--text); }
     .lead { font-size: clamp(19px, 2vw, 23px); max-width: 38em; color: #c6cfdc; margin: 0 0 30px; }
     .cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
     .btn {
@@ -204,7 +216,7 @@
     .game:hover::before { opacity: .38; }
     .fam { font: 800 15px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin: 34px 0 14px; }
     .game .badge { position: relative; display: inline-block; padding: 4px 9px; font: 800 13px var(--display); color: #fff; background: var(--c); border-radius: 3px; letter-spacing: .06em; }
-    .game h3 { position: relative; font: 800 20px var(--display); margin: 14px 0 4px; letter-spacing: .03em; }
+    .game h5 { position: relative; font: 800 20px var(--display); margin: 14px 0 4px; letter-spacing: .03em; }
     .game p { position: relative; margin: 0; font: 400 13px var(--mono); color: var(--muted); }
     .catalog-list {
       columns: 3 16rem; column-gap: 32px; margin: 16px 0; padding-left: 20px; color: #c2cbd8;
@@ -237,13 +249,13 @@
     .card li { margin: 6px 0; }
     kbd { font: 700 13px var(--mono); padding: 2px 7px; border-radius: 3px; border: 1px solid rgba(255,255,255,.25); border-bottom-width: 3px; background: #121826; color: var(--text); }
     table.keys { width: 100%; border-collapse: collapse; font-size: 17px; }
-    table.keys td { padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,.06); color: #c2cbd8; }
-    table.keys td:first-child { width: 120px; }
+    table.keys td, table.keys th { padding: 7px 4px; border-bottom: 1px solid rgba(255,255,255,.06); color: #c2cbd8; }
+    table.keys th { text-align: left; width: 120px; }
 
     /* install */
     .term { background: #020305; border: 1px solid rgba(57,255,20,.3); border-radius: 4px; padding: 20px 22px; font: 400 15px/1.9 var(--mono); color: #b9ffb0; box-shadow: inset 0 0 40px rgba(57,255,20,.06); overflow-x: auto; }
     .term .p { color: var(--green); }
-    .term .c { color: #4d5a66; }
+    .term .c { color: #8596a6; }
     .install { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
 
     /* faq */
@@ -257,8 +269,11 @@
     footer .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
     footer p { margin: 0 0 6px; max-width: 46em; }
 
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
-    .reveal.in { opacity: 1; transform: none; }
+    /* Keep content visible when scripts fail or an observer never fires. */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal.in { animation: reveal-content .55s ease-out; }
+      @keyframes reveal-content { from { opacity: .4; transform: translateY(14px); } }
+    }
 
     /* quad damage */
     .quad { position: fixed; inset: 0; z-index: 200; pointer-events: none; display: grid; place-items: center; opacity: 0;
@@ -271,10 +286,17 @@
       .games { grid-template-columns: 1fr 1fr; }
       .features { grid-template-columns: 1fr 1fr; }
       .timeline, .manual, .install { grid-template-columns: 1fr; }
-      header.nav nav a:not(.pill) { display: none; }
+      header.nav nav { gap: 14px; }
       .hot { display: none; }
       .hero { flex-direction: column; justify-content: center; }
       .demon { position: relative; right: auto; top: auto; transform: none; width: min(62vw, 300px); margin: 0 auto 6px; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 98px; }
+      header.nav .wrap { height: 88px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+      header.nav nav { margin: 0; width: 100%; justify-content: space-between; gap: 4px; }
+      header.nav nav a { padding: 6px 0; letter-spacing: .06em; }
+      header.nav .pill { position: absolute; right: 20px; top: 10px; padding: 6px 12px; }
     }
     @media (max-width: 600px) {
       body { font-size: 17px; }
@@ -295,6 +317,7 @@
 <div class="vignette"></div>
 <div class="quad" id="quad"><b>QUAD DAMAGE</b></div>
 
+<a class="skip" href="#top">Skip to content</a>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="OpenASE home">
@@ -311,7 +334,7 @@
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
   <div class="hero">
     <canvas id="radar" aria-hidden="true"></canvas>
     <div class="demon" id="demon" aria-hidden="true">
@@ -376,9 +399,10 @@
     <div class="grid-floor" aria-hidden="true"></div>
     <div class="wrap">
       <span class="tag"><span class="blink"></span>Masters online · free &amp; open source</span>
-      <h1 class="glitch" data-text="OPENASE">OPEN<span class="o">ASE</span></h1>
+      <div class="glitch" aria-hidden="true" data-text="OPENASE">OPEN<span class="o">ASE</span></div>
       <p class="kicker"><span class="c1">THE</span> <span class="c3">EYE</span> <span class="c5">IS BACK.</span></p>
-      <p class="lead">The legendary server browser from the LAN-party days, rebuilt from scratch. Find a server, check the ping, spot your mates, double-click, frag. Browse Quake&nbsp;3, Call of Duty, Unreal Tournament, Battlefield, Counter-Strike and more, with an English and French interface.</p>
+      <h1 class="lead">OpenASE is an open-source server browser for classic multiplayer games.</h1>
+      <p class="lead">Find Quake&nbsp;3, Call of Duty, Unreal Tournament, Battlefield and Counter-Strike servers. Check the ping, spot your friends and double-click to join.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.11">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -386,7 +410,7 @@
         </a>
         <a class="btn" href="#manual">Read the manual</a>
       </div>
-      <div class="sub-cta">OpenASE 0.9.11 · <time datetime="2026-12-16">December 16, 2026</time> · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.11">Release notes</a></div>
+      <div class="sub-cta">OpenASE 0.9.11 · <time datetime="2026-12-16">December 16, 2026</time> · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.11">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
       <div class="stats">
         <div class="stat"><b data-count="181">181</b><span>catalog entries</span></div>
         <div class="stat"><b data-count="144">144</b><span>games and editions with server lists or queries</span></div>
@@ -404,7 +428,7 @@
   <section class="showcase">
     <div class="wrap">
       <p class="eyebrow">Muscle memory</p>
-      <h2>Exactly where <em>you left it.</em></h2>
+      <h2>The server browser <em>in action.</em></h2>
       <p class="sub">Filter tree on the left. Servers on the right. Friends, players and rules at the bottom. Colored names, padlocks, your favorites starred. Your hands still know the way.</p>
       <div class="screen reveal">
         <div class="chrome"><i></i><i></i><i></i></div>
@@ -420,7 +444,7 @@
   <section id="games" style="background:linear-gradient(180deg,transparent,rgba(0,240,255,.03),transparent)">
     <div class="wrap">
       <p class="eyebrow">Pick your poison</p>
-      <h2>Find your <em>game.</em></h2>
+      <h2>Supported <em>games.</em></h2>
       <p class="sub">Find servers through community masters, web directories, Steam and your LAN. Some games require a server address. The game sidebar, pickers and setup wizard list games A–Z within their groups.</p>
       <details class="catalog">
         <summary>All 144 supported games and editions (A–Z)</summary>
@@ -583,120 +607,120 @@
         <p>For Battlefield 2 Demo, add the query address and enter the reported game address manually in the client. The <a href="https://github.com/samhan-io/OpenASE/blob/main/CHANGELOG.md#unreleased">development changes</a> are not included in the 0.9.11 download.</p>
       </details>
       <h3 class="fam">Featured games by protocol</h3>
-      <h3 class="fam">Doom 3 engine</h3>
+      <h4 class="fam">Doom 3 engine</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#c0392b"><span class="badge">D3</span><h3>DOOM 3</h3><p>idnet.ua-corp.com</p></div>
-        <div class="game reveal" style="--c:#3f7fb5"><span class="badge">Q4</span><h3>Quake 4</h3><p>q4master.idsoftware.com</p></div>
+        <div class="game reveal" style="--c:#c0392b"><span class="badge">D3</span><h5>DOOM 3</h5><p>idnet.ua-corp.com</p></div>
+        <div class="game reveal" style="--c:#3f7fb5"><span class="badge">Q4</span><h5>Quake 4</h5><p>q4master.idsoftware.com</p></div>
       </div>
-      <h3 class="fam">GameSpy (v1)</h3>
+      <h4 class="fam">GameSpy (v1)</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#8c7a28"><span class="badge">BF</span><h3>Battlefield 1942</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#3a6e9b"><span class="badge">BII</span><h3>Battlezone II (classic)</h3><p>333networks · Add server</p></div>
-        <div class="game reveal" style="--c:#8c2828"><span class="badge">B2</span><h3>Blood 2</h3><p>333networks · Add server</p></div>
-        <div class="game reveal" style="--c:#76543c"><span class="badge">DK</span><h3>Daikatana</h3><p>master.maraakate.org</p></div>
-        <div class="game reveal" style="--c:#3c6e5a"><span class="badge">DR</span><h3>Drakan: Order of the Flame</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#4a5a6e"><span class="badge">GlOps</span><h3>Global Operations</h3><p>333networks · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#8c2828"><span class="badge">Gore</span><h3>Gore</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#8c3c28"><span class="badge">H2</span><h3>Heretic II</h3><p>333networks · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#6e7a3c"><span class="badge">MoH</span><h3>Medal of Honor: Allied Assault</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#6e6e46"><span class="badge">MoHB</span><h3>Medal of Honor: Allied Assault Breakthrough</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#7a6e3c"><span class="badge">MoHS</span><h3>Medal of Honor: Allied Assault Spearhead</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#c83278"><span class="badge">NOLF</span><h3>No One Lives Forever</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#b43c6e"><span class="badge">NOLF2</span><h3>No One Lives Forever 2</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#5a6e3c"><span class="badge">OFR</span><h3>Operation Flashpoint: Resistance</h3><p>OFP is not dead</p></div>
-        <div class="game reveal" style="--c:#c8641e"><span class="badge">SS</span><h3>Serious Sam: The First Encounter</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#b4782a"><span class="badge">SS2</span><h3>Serious Sam: The Second Encounter</h3><p>333networks · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#3c5a8c"><span class="badge">SHOGO</span><h3>Shogo</h3><p>ShogoServers · Add server</p></div>
-        <div class="game reveal" style="--c:#6e563c"><span class="badge">SiN</span><h3>SiN</h3><p>master.maraakate.org</p></div>
-        <div class="game reveal" style="--c:#8c2a1e"><span class="badge">SoF</span><h3>Soldier of Fortune</h3><p>333networks · errorist · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#3c5a96"><span class="badge">BC</span><h3>Star Trek: Bridge Commander</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#4a6e2a"><span class="badge">T2</span><h3>Turok 2: Seeds of Evil</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#5a7832"><span class="badge">VC</span><h3>Vietcong</h3><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#8c7a28"><span class="badge">BF</span><h5>Battlefield 1942</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#3a6e9b"><span class="badge">BII</span><h5>Battlezone II (classic)</h5><p>333networks · Add server</p></div>
+        <div class="game reveal" style="--c:#8c2828"><span class="badge">B2</span><h5>Blood 2</h5><p>333networks · Add server</p></div>
+        <div class="game reveal" style="--c:#76543c"><span class="badge">DK</span><h5>Daikatana</h5><p>master.maraakate.org</p></div>
+        <div class="game reveal" style="--c:#3c6e5a"><span class="badge">DR</span><h5>Drakan: Order of the Flame</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#4a5a6e"><span class="badge">GlOps</span><h5>Global Operations</h5><p>333networks · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#8c2828"><span class="badge">Gore</span><h5>Gore</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#8c3c28"><span class="badge">H2</span><h5>Heretic II</h5><p>333networks · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#6e7a3c"><span class="badge">MoH</span><h5>Medal of Honor: Allied Assault</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#6e6e46"><span class="badge">MoHB</span><h5>Medal of Honor: Allied Assault Breakthrough</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#7a6e3c"><span class="badge">MoHS</span><h5>Medal of Honor: Allied Assault Spearhead</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#c83278"><span class="badge">NOLF</span><h5>No One Lives Forever</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#b43c6e"><span class="badge">NOLF2</span><h5>No One Lives Forever 2</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#5a6e3c"><span class="badge">OFR</span><h5>Operation Flashpoint: Resistance</h5><p>OFP is not dead</p></div>
+        <div class="game reveal" style="--c:#c8641e"><span class="badge">SS</span><h5>Serious Sam: The First Encounter</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#b4782a"><span class="badge">SS2</span><h5>Serious Sam: The Second Encounter</h5><p>333networks · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#3c5a8c"><span class="badge">SHOGO</span><h5>Shogo</h5><p>ShogoServers · Add server</p></div>
+        <div class="game reveal" style="--c:#6e563c"><span class="badge">SiN</span><h5>SiN</h5><p>master.maraakate.org</p></div>
+        <div class="game reveal" style="--c:#8c2a1e"><span class="badge">SoF</span><h5>Soldier of Fortune</h5><p>333networks · errorist · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#3c5a96"><span class="badge">BC</span><h5>Star Trek: Bridge Commander</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#4a6e2a"><span class="badge">T2</span><h5>Turok 2: Seeds of Evil</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#5a7832"><span class="badge">VC</span><h5>Vietcong</h5><p>OpenSpy</p></div>
       </div>
-      <h3 class="fam">GameSpy v2 and v3</h3>
+      <h4 class="fam">GameSpy v2 and v3</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#c87d1e"><span class="badge">BF2</span><h3>Battlefield 2</h3><p>OpenSpy · battlefield2.ms.playbf2.ru</p></div>
-        <div class="game reveal" style="--c:#5f7a2e"><span class="badge">BFV</span><h3>Battlefield Vietnam</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#a01e1e"><span class="badge">FEAR</span><h3>F.E.A.R.</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#4b7d3c"><span class="badge">Halo</span><h3>Halo: Combat Evolved</h3><p>s1.master.hosthpc.com</p></div>
-        <div class="game reveal" style="--c:#3c6e8c"><span class="badge">HCE</span><h3>Halo: Custom Edition</h3><p>s1.master.hosthpc.com</p></div>
-        <div class="game reveal" style="--c:#b4a03c"><span class="badge">SWBF</span><h3>Star Wars: Battlefront</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#2d4b6e"><span class="badge">SWAT</span><h3>SWAT 4</h3><p>master.swat4stats.com · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#7d3c8c"><span class="badge">T:V</span><h3>Tribes: Vengeance</h3><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#c87d1e"><span class="badge">BF2</span><h5>Battlefield 2</h5><p>OpenSpy · battlefield2.ms.playbf2.ru</p></div>
+        <div class="game reveal" style="--c:#5f7a2e"><span class="badge">BFV</span><h5>Battlefield Vietnam</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#a01e1e"><span class="badge">FEAR</span><h5>F.E.A.R.</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#4b7d3c"><span class="badge">Halo</span><h5>Halo: Combat Evolved</h5><p>s1.master.hosthpc.com</p></div>
+        <div class="game reveal" style="--c:#3c6e8c"><span class="badge">HCE</span><h5>Halo: Custom Edition</h5><p>s1.master.hosthpc.com</p></div>
+        <div class="game reveal" style="--c:#b4a03c"><span class="badge">SWBF</span><h5>Star Wars: Battlefront</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#2d4b6e"><span class="badge">SWAT</span><h5>SWAT 4</h5><p>master.swat4stats.com · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#7d3c8c"><span class="badge">T:V</span><h5>Tribes: Vengeance</h5><p>OpenSpy</p></div>
       </div>
-      <h3 class="fam">Half-Life and Source (Steam)</h3>
+      <h4 class="fam">Half-Life and Source (Steam)</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#d2a01e"><span class="badge">CS</span><h3>Counter-Strike 1.6</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#b8892a"><span class="badge">CZ</span><h3>Counter-Strike: Condition Zero</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#c9a227"><span class="badge">CS:S</span><h3>Counter-Strike: Source</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#3f6b4f"><span class="badge">DoD</span><h3>Day of Defeat</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#4f7a3a"><span class="badge">DoD:S</span><h3>Day of Defeat: Source</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#a63a3a"><span class="badge">DMC</span><h3>Deathmatch Classic</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#e08a1e"><span class="badge">HL</span><h3>Half-Life</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#d46a1a"><span class="badge">HL2DM</span><h3>Half-Life 2: Deathmatch</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#5b7f3a"><span class="badge">OF</span><h3>Half-Life: Opposing Force</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#2f8fa8"><span class="badge">RIC</span><h3>Ricochet</h3><p>Valve A2S · Steam Web API key</p></div>
-        <div class="game reveal" style="--c:#d2561f"><span class="badge">TFC</span><h3>Team Fortress Classic</h3><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#d2a01e"><span class="badge">CS</span><h5>Counter-Strike 1.6</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#b8892a"><span class="badge">CZ</span><h5>Counter-Strike: Condition Zero</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#c9a227"><span class="badge">CS:S</span><h5>Counter-Strike: Source</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#3f6b4f"><span class="badge">DoD</span><h5>Day of Defeat</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#4f7a3a"><span class="badge">DoD:S</span><h5>Day of Defeat: Source</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#a63a3a"><span class="badge">DMC</span><h5>Deathmatch Classic</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#e08a1e"><span class="badge">HL</span><h5>Half-Life</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#d46a1a"><span class="badge">HL2DM</span><h5>Half-Life 2: Deathmatch</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#5b7f3a"><span class="badge">OF</span><h5>Half-Life: Opposing Force</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#2f8fa8"><span class="badge">RIC</span><h5>Ricochet</h5><p>Valve A2S · Steam Web API key</p></div>
+        <div class="game reveal" style="--c:#d2561f"><span class="badge">TFC</span><h5>Team Fortress Classic</h5><p>Valve A2S · Steam Web API key</p></div>
       </div>
-      <h3 class="fam">Half-Life retail games (WON2)</h3>
+      <h4 class="fam">Half-Life retail games (WON2)</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#d2a01e"><span class="badge">CS</span><h3>Counter-Strike (retail)</h3><p>WON2 · Add server</p></div>
-        <div class="game reveal" style="--c:#3f6b4f"><span class="badge">DoD</span><h3>Day of Defeat (retail)</h3><p>WON2 · Add server</p></div>
-        <div class="game reveal" style="--c:#5b7f3a"><span class="badge">GC</span><h3>Gunman Chronicles</h3><p>WON2 · Add server</p></div>
-        <div class="game reveal" style="--c:#e08a1e"><span class="badge">HL</span><h3>Half-Life (retail)</h3><p>WON2 · Add server</p></div>
+        <div class="game reveal" style="--c:#d2a01e"><span class="badge">CS</span><h5>Counter-Strike (retail)</h5><p>WON2 · Add server</p></div>
+        <div class="game reveal" style="--c:#3f6b4f"><span class="badge">DoD</span><h5>Day of Defeat (retail)</h5><p>WON2 · Add server</p></div>
+        <div class="game reveal" style="--c:#5b7f3a"><span class="badge">GC</span><h5>Gunman Chronicles</h5><p>WON2 · Add server</p></div>
+        <div class="game reveal" style="--c:#e08a1e"><span class="badge">HL</span><h5>Half-Life (retail)</h5><p>WON2 · Add server</p></div>
       </div>
-      <h3 class="fam">Multi Theft Auto</h3>
+      <h4 class="fam">Multi Theft Auto</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#d26e14"><span class="badge">MTA</span><h3>Multi Theft Auto: San Andreas</h3><p>master.multitheftauto.com</p></div>
+        <div class="game reveal" style="--c:#d26e14"><span class="badge">MTA</span><h5>Multi Theft Auto: San Andreas</h5><p>master.multitheftauto.com</p></div>
       </div>
-      <h3 class="fam">Quake 2 and QuakeWorld</h3>
+      <h4 class="fam">Quake 2 and QuakeWorld</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#6e6e3c"><span class="badge">KP</span><h3>Kingpin</h3><p>master.kingpin.info · master4.kingpin.info</p></div>
-        <div class="game reveal" style="--c:#a0522d"><span class="badge">Q2</span><h3>Quake 2</h3><p>QuakeServers.net · ITBacon · Telefragged · Q2Servers</p></div>
-        <div class="game reveal" style="--c:#8b5a2b"><span class="badge">QW</span><h3>QuakeWorld</h3><p>master.quakeservers.net · qwmaster.fodquake.net</p></div>
+        <div class="game reveal" style="--c:#6e6e3c"><span class="badge">KP</span><h5>Kingpin</h5><p>master.kingpin.info · master4.kingpin.info</p></div>
+        <div class="game reveal" style="--c:#a0522d"><span class="badge">Q2</span><h5>Quake 2</h5><p>QuakeServers.net · ITBacon · Telefragged · Q2Servers</p></div>
+        <div class="game reveal" style="--c:#8b5a2b"><span class="badge">QW</span><h5>QuakeWorld</h5><p>master.quakeservers.net · qwmaster.fodquake.net</p></div>
       </div>
-      <h3 class="fam">Quake 3 engine</h3>
+      <h4 class="fam">Quake 3 engine</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#8c6e3c"><span class="badge">CoD</span><h3>Call of Duty</h3><p>Activision master</p></div>
-        <div class="game reveal" style="--c:#7a5a2a"><span class="badge">CoD2</span><h3>Call of Duty 2</h3><p>Activision master</p></div>
-        <div class="game reveal" style="--c:#4a5a3a"><span class="badge">CoD4</span><h3>Call of Duty 4</h3><p>Activision master</p></div>
-        <div class="game reveal" style="--c:#9a7c46"><span class="badge">CoDUO</span><h3>Call of Duty: United Offensive</h3><p>coduomaster.activision.com</p></div>
-        <div class="game reveal" style="--c:#6e7d3c"><span class="badge">ET</span><h3>Enemy Territory</h3><p>idsoftware · etlegacy masters</p></div>
-        <div class="game reveal" style="--c:#1fa39a"><span class="badge">JKA</span><h3>Jedi Academy</h3><p>jkhub · jk2mv masters</p></div>
-        <div class="game reveal" style="--c:#2e78d2"><span class="badge">JK2</span><h3>Jedi Outcast</h3><p>jkhub · jk2mv masters</p></div>
-        <div class="game reveal" style="--c:#e08a1e"><span class="badge">OA</span><h3>OpenArena</h3><p>dpmaster.deathmask.net</p></div>
-        <div class="game reveal" style="--c:#c8321e"><span class="badge">Q3</span><h3>Quake III Arena</h3><p>quake3arena · excessiveplus · dpmaster</p></div>
-        <div class="game reveal" style="--c:#8a2432"><span class="badge">RtCW</span><h3>Return to Castle Wolfenstein</h3><p>wolfmaster.idsoftware.com</p></div>
-        <div class="game reveal" style="--c:#a02828"><span class="badge">SoF2</span><h3>Soldier of Fortune II: Double Helix</h3><p>master.1fxmod.org</p></div>
-        <div class="game reveal" style="--c:#3565ad"><span class="badge">EF2</span><h3>Star Trek: Elite Force II</h3><p>HaZardModding · SFU</p></div>
-        <div class="game reveal" style="--c:#3a6fc4"><span class="badge">EF</span><h3>Star Trek: Voyager Elite Force</h3><p>master.stvef.org · efmaster.tjps.eu</p></div>
-        <div class="game reveal" style="--c:#3c78c8"><span class="badge">UrT</span><h3>Urban Terror</h3><p>master.urbanterror.info</p></div>
+        <div class="game reveal" style="--c:#8c6e3c"><span class="badge">CoD</span><h5>Call of Duty</h5><p>Activision master</p></div>
+        <div class="game reveal" style="--c:#7a5a2a"><span class="badge">CoD2</span><h5>Call of Duty 2</h5><p>Activision master</p></div>
+        <div class="game reveal" style="--c:#4a5a3a"><span class="badge">CoD4</span><h5>Call of Duty 4</h5><p>Activision master</p></div>
+        <div class="game reveal" style="--c:#9a7c46"><span class="badge">CoDUO</span><h5>Call of Duty: United Offensive</h5><p>coduomaster.activision.com</p></div>
+        <div class="game reveal" style="--c:#6e7d3c"><span class="badge">ET</span><h5>Enemy Territory</h5><p>idsoftware · etlegacy masters</p></div>
+        <div class="game reveal" style="--c:#1fa39a"><span class="badge">JKA</span><h5>Jedi Academy</h5><p>jkhub · jk2mv masters</p></div>
+        <div class="game reveal" style="--c:#2e78d2"><span class="badge">JK2</span><h5>Jedi Outcast</h5><p>jkhub · jk2mv masters</p></div>
+        <div class="game reveal" style="--c:#e08a1e"><span class="badge">OA</span><h5>OpenArena</h5><p>dpmaster.deathmask.net</p></div>
+        <div class="game reveal" style="--c:#c8321e"><span class="badge">Q3</span><h5>Quake III Arena</h5><p>quake3arena · excessiveplus · dpmaster</p></div>
+        <div class="game reveal" style="--c:#8a2432"><span class="badge">RtCW</span><h5>Return to Castle Wolfenstein</h5><p>wolfmaster.idsoftware.com</p></div>
+        <div class="game reveal" style="--c:#a02828"><span class="badge">SoF2</span><h5>Soldier of Fortune II: Double Helix</h5><p>master.1fxmod.org</p></div>
+        <div class="game reveal" style="--c:#3565ad"><span class="badge">EF2</span><h5>Star Trek: Elite Force II</h5><p>HaZardModding · SFU</p></div>
+        <div class="game reveal" style="--c:#3a6fc4"><span class="badge">EF</span><h5>Star Trek: Voyager Elite Force</h5><p>master.stvef.org · efmaster.tjps.eu</p></div>
+        <div class="game reveal" style="--c:#3c78c8"><span class="badge">UrT</span><h5>Urban Terror</h5><p>master.urbanterror.info</p></div>
       </div>
-      <h3 class="fam">Their own protocols</h3>
+      <h4 class="fam">Their own protocols</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#805437"><span class="badge">DS3</span><h3>Descent 3</h3><p>api.tsetsefly.de · LAN</p></div>
-        <div class="game reveal" style="--c:#5a6e3c"><span class="badge">GR</span><h3>Ghost Recon</h3><p>Add server · LAN</p></div>
-        <div class="game reveal" style="--c:#6e824b"><span class="badge">GRD</span><h3>Ghost Recon Demo</h3><p>Add server · LAN</p></div>
-        <div class="game reveal" style="--c:#3565ad"><span class="badge">GCK</span><h3>Giants: Citizen Kabuto 1.5</h3><p>Giants community directory · DirectPlay 8</p></div>
-        <div class="game reveal" style="--c:#3c6e9b"><span class="badge">RVS</span><h3>Rainbow Six 3: Raven Shield</h3><p>OpenRVS list</p></div>
-        <div class="game reveal" style="--c:#7a5a2a"><span class="badge">SAV</span><h3>Savage: The Battle for Newerth</h3><p>Savage DRX list</p></div>
-        <div class="game reveal" style="--c:#3c6e9b"><span class="badge">T1</span><h3>Starsiege: Tribes</h3><p>t1m1.tribes1.co · t1m1.pu.net</p></div>
-        <div class="game reveal" style="--c:#8c3228"><span class="badge">SOAF</span><h3>The Sum of All Fears</h3><p>Add server · LAN</p></div>
-        <div class="game reveal" style="--c:#a04b3c"><span class="badge">SOAFD</span><h3>The Sum of All Fears Demo</h3><p>Add server · LAN</p></div>
-        <div class="game reveal" style="--c:#9b5a2d"><span class="badge">T2</span><h3>Tribes 2</h3><p>TribesNext list</p></div>
+        <div class="game reveal" style="--c:#805437"><span class="badge">DS3</span><h5>Descent 3</h5><p>api.tsetsefly.de · LAN</p></div>
+        <div class="game reveal" style="--c:#5a6e3c"><span class="badge">GR</span><h5>Ghost Recon</h5><p>Add server · LAN</p></div>
+        <div class="game reveal" style="--c:#6e824b"><span class="badge">GRD</span><h5>Ghost Recon Demo</h5><p>Add server · LAN</p></div>
+        <div class="game reveal" style="--c:#3565ad"><span class="badge">GCK</span><h5>Giants: Citizen Kabuto 1.5</h5><p>Giants community directory · DirectPlay 8</p></div>
+        <div class="game reveal" style="--c:#3c6e9b"><span class="badge">RVS</span><h5>Rainbow Six 3: Raven Shield</h5><p>OpenRVS list</p></div>
+        <div class="game reveal" style="--c:#7a5a2a"><span class="badge">SAV</span><h5>Savage: The Battle for Newerth</h5><p>Savage DRX list</p></div>
+        <div class="game reveal" style="--c:#3c6e9b"><span class="badge">T1</span><h5>Starsiege: Tribes</h5><p>t1m1.tribes1.co · t1m1.pu.net</p></div>
+        <div class="game reveal" style="--c:#8c3228"><span class="badge">SOAF</span><h5>The Sum of All Fears</h5><p>Add server · LAN</p></div>
+        <div class="game reveal" style="--c:#a04b3c"><span class="badge">SOAFD</span><h5>The Sum of All Fears Demo</h5><p>Add server · LAN</p></div>
+        <div class="game reveal" style="--c:#9b5a2d"><span class="badge">T2</span><h5>Tribes 2</h5><p>TribesNext list</p></div>
       </div>
-      <h3 class="fam">Unreal engine</h3>
+      <h4 class="fam">Unreal engine</h4>
       <div class="games">
-        <div class="game reveal" style="--c:#2a6e8c"><span class="badge">DX</span><h3>Deus Ex</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#5a7a4a"><span class="badge">MF</span><h3>Mobile Forces</h3><p>333networks</p></div>
-        <div class="game reveal" style="--c:#8c4a2a"><span class="badge">RU</span><h3>Rune</h3><p>333networks · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#6a8a3c"><span class="badge">UN</span><h3>Unreal</h3><p>333networks · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#5a3c8c"><span class="badge">UT</span><h3>Unreal Tournament</h3><p>GameSpy via 333networks</p></div>
-        <div class="game reveal" style="--c:#3c5a8c"><span class="badge">UT2K3</span><h3>Unreal Tournament 2003</h3><p>OpenSpy</p></div>
-        <div class="game reveal" style="--c:#3c5a8c"><span class="badge">UT2K3</span><h3>Unreal Tournament 2003 demo</h3><p>Add a compatible demo server by address</p></div>
-        <div class="game reveal" style="--c:#8c2d19"><span class="badge">UT2K4</span><h3>Unreal Tournament 2004</h3><p>333networks · OpenSpy</p></div>
-        <div class="game reveal" style="--c:#8c2d19"><span class="badge">UT2K4</span><h3>Unreal Tournament 2004 demo</h3><p>Add a compatible demo server by address</p></div>
-        <div class="game reveal" style="--c:#7a6a3a"><span class="badge">WoT</span><h3>Wheel of Time</h3><p>333networks</p></div>
+        <div class="game reveal" style="--c:#2a6e8c"><span class="badge">DX</span><h5>Deus Ex</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#5a7a4a"><span class="badge">MF</span><h5>Mobile Forces</h5><p>333networks</p></div>
+        <div class="game reveal" style="--c:#8c4a2a"><span class="badge">RU</span><h5>Rune</h5><p>333networks · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#6a8a3c"><span class="badge">UN</span><h5>Unreal</h5><p>333networks · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#5a3c8c"><span class="badge">UT</span><h5>Unreal Tournament</h5><p>GameSpy via 333networks</p></div>
+        <div class="game reveal" style="--c:#3c5a8c"><span class="badge">UT2K3</span><h5>Unreal Tournament 2003</h5><p>OpenSpy</p></div>
+        <div class="game reveal" style="--c:#3c5a8c"><span class="badge">UT2K3</span><h5>Unreal Tournament 2003 demo</h5><p>Add a compatible demo server by address</p></div>
+        <div class="game reveal" style="--c:#8c2d19"><span class="badge">UT2K4</span><h5>Unreal Tournament 2004</h5><p>333networks · OpenSpy</p></div>
+        <div class="game reveal" style="--c:#8c2d19"><span class="badge">UT2K4</span><h5>Unreal Tournament 2004 demo</h5><p>Add a compatible demo server by address</p></div>
+        <div class="game reveal" style="--c:#7a6a3a"><span class="badge">WoT</span><h5>Wheel of Time</h5><p>333networks</p></div>
       </div>
     </div>
   </section>
@@ -704,7 +728,7 @@
   <section id="features">
     <div class="wrap">
       <p class="eyebrow">Loadout</p>
-      <h2>Everything ASE did. <em>Then some.</em></h2>
+      <h2>Server browser <em>features.</em></h2>
       <p class="sub">No ads, no account, no tracking. Just the tool you remember, written in fast native Rust.</p>
       <div class="features">
         <div class="feat big reveal" style="--c:var(--cyan)">
@@ -783,11 +807,11 @@
   <section id="manual">
     <div class="wrap">
       <p class="eyebrow">RTFM</p>
-      <h2>The <em>manual.</em></h2>
+      <h2>OpenASE <em>manual.</em></h2>
       <p class="sub">Two minutes and you're in. Press F1 in OpenASE to land here.</p>
       <div class="manual">
         <div class="card reveal">
-          <h3>Quick start</h3>
+          <h3 id="downloads">Download OpenASE</h3>
           <ol>
             <li>Download the package for your system, then run OpenASE to start the setup wizard.
               <ul>
@@ -806,12 +830,12 @@
         <div class="card reveal">
           <h3>Keys</h3>
           <table class="keys">
-            <tr><td><kbd>F5</kbd></td><td>Refresh the selected game or list</td></tr>
-            <tr><td><kbd>Enter</kbd></td><td>Join the selected server</td></tr>
-            <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Show the selected server</td></tr>
-            <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Clear every filter</td></tr>
-            <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd></td><td>Collapse the whole tree</td></tr>
-            <tr><td><kbd>F1</kbd></td><td>This manual</td></tr>
+            <tr><th scope="row"><kbd>F5</kbd></th><td>Refresh the selected game or list</td></tr>
+            <tr><th scope="row"><kbd>Enter</kbd></th><td>Join the selected server</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>E</kbd></th><td>Show the selected server</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>D</kbd></th><td>Clear every filter</td></tr>
+            <tr><th scope="row"><kbd>Ctrl</kbd>+<kbd>Q</kbd></th><td>Collapse the whole tree</td></tr>
+            <tr><th scope="row"><kbd>F1</kbd></th><td>This manual</td></tr>
           </table>
         </div>
         <div class="card reveal">
@@ -844,7 +868,7 @@
   <section id="install" style="padding-top:20px">
     <div class="wrap">
       <p class="eyebrow">Build it yourself</p>
-      <h2>Compile <em>&amp; play.</em></h2>
+      <h2>Build <em>from source.</em></h2>
       <div class="install">
         <div class="term reveal">
           <div class="c"># Windows, Linux, macOS · Rust 1.88+</div>
