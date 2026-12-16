@@ -332,10 +332,33 @@ pub fn server_from_status(
 /// from the supplied port when a status reply omits the host port.
 pub(crate) fn fallback_join_port(game: &str, port: u16) -> u16 {
     match game {
+        "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo" => {
+            port.saturating_sub(97)
+        }
         "ase-aliens-vs-predator-2" | "ase-aliens-vs-predator-2-demo" => port,
         "ase-codename-eagle" | "cneagle" => 24711,
         "ase-il-2-sturmovik" | "ase-il-2-sturmovik-forgotten-battles" | "il2sturmovikfb" => port,
         "ase-shogo" | "ase-blood-2" | "ase-battlezone-ii" | "shogo" | "blood2" | "bz2" => port,
         _ => port.saturating_sub(1),
+    }
+}
+
+pub(crate) fn tactical_mode(mode: &str) -> bool {
+    ["TO340", "TO350", "s_SwatGame"]
+        .iter()
+        .any(|name| name.eq_ignore_ascii_case(mode.trim()))
+}
+
+/// Shared GameSpy tags need a second check in both direct and LAN queries.
+pub(crate) fn matches_mode<'a>(id: &str, rule: impl Fn(&str) -> &'a str) -> bool {
+    match id {
+        "ase-tactical-ops" => tactical_mode(rule("gametype")),
+        "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo" => {
+            let version = rule("gamever").trim();
+            !rule("gametype_i").trim().is_empty()
+                && !version.is_empty()
+                && (version.eq_ignore_ascii_case("d1.00") == id.ends_with("-demo"))
+        }
+        _ => true,
     }
 }

@@ -71,6 +71,9 @@ from the original Yahoo program.
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
 | Serious Sam: The First / Second Encounter, Heretic II, Global Operations | GameSpy | 333networks, OpenSpy |
 | No One Lives Forever 1 and 2, Gore, Vietcong, Star Trek: Bridge Commander, Battlefield 1942 | GameSpy | OpenSpy |
+| Tactical Ops (unreleased) | GameSpy | TO340, TO350 and s_SwatGame from the first 1,000 UT entries on 333networks, LAN or Add server |
+| Medal of Honor: Pacific Assault and demo (unreleased) | GameSpy | Add server by game or query port (13203 or 13300 by default). The demo filter expects d1.00. |
+| Sacred Underworld and Splinter Cell: Pandora Tomorrow (unreleased) | ASE | LAN or query port (2004 and 2346 respectively). Join requires a reported game port. |
 | Soldier of Fortune 2 MP Test (unreleased) | Quake 3 | 1fx master, protocol 2001, LAN or Add server |
 | Battlefield 2 Demo (unreleased) | GameSpy v3 | Add the query address (29900 by default). Copy the reported game address and enter it manually in the demo. |
 | F.E.A.R. and Tribes: Vengeance demos (unreleased) | GameSpy v2 | LAN or query address (27888 and 7778 respectively) |
@@ -93,9 +96,8 @@ from the original Yahoo program.
 OpenASE 0.9.11 supports server queries or listings for 144 of 181 catalog entries,
 including demos and older editions. You can query 143 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
-The development build adds six entries for a total of 150. The other 31
-appear under **Legacy games**. The new demo entries have not been tested
-with their original clients yet.
+The development build adds eleven entries for a total of 155. The other 26
+appear under **Legacy games**. See the [roadmap](ROADMAP.md) for client tests.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.

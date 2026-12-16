@@ -258,6 +258,17 @@ pub fn status(
     status_checked(game, crate::catalog::game(game), host, port, timeout)
 }
 
+/// Store the query socket for refresh and use the EYE1 header for Join.
+pub(crate) fn uses_query_address(game: &str) -> bool {
+    matches!(
+        game,
+        "ase-purge-jihad"
+            | "ase-purge-demo"
+            | "ase-sacred-underworld"
+            | "ase-splinter-cell-pandora-tomorrow"
+    )
+}
+
 /// Keep custom game definitions in sync with catalog queries.
 pub(crate) fn status_checked(
     game: &str,
@@ -274,8 +285,8 @@ pub(crate) fn status_checked(
     {
         return Err(invalid(&format!("expected {} status", definition.ase_name)));
     }
-    if matches!(game, "ase-purge-jihad" | "ase-purge-demo") && reply.port == 0 {
-        return Err(invalid("missing Purge game port"));
+    if uses_query_address(game) && reply.port == 0 {
+        return Err(invalid("missing advertised game port"));
     }
     Ok((server_from_reply(game, host, port, reply), rtt))
 }

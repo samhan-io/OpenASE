@@ -132,6 +132,11 @@ pub enum Master {
         #[serde(default)]
         api: String,
     },
+    /// Tactical Ops shares the UT directory and needs a mode filter.
+    TacticalOps {
+        #[serde(default)]
+        api: String,
+    },
     /// GameSpy server browsing master (TCP 28910, encoding X), as run by
     /// OpenSpy and BF2Hub.
     GamespySb {
@@ -155,7 +160,9 @@ pub enum Master {
 impl Master {
     pub fn label(&self) -> String {
         match self {
-            Master::Networks333 { api, .. } if api.is_empty() => "333networks".to_string(),
+            Master::TacticalOps { api } | Master::Networks333 { api, .. } if api.is_empty() => {
+                "333networks".to_string()
+            }
             _ => self.endpoint().to_owned(),
         }
     }
@@ -175,8 +182,10 @@ impl Master {
             | Master::GamespySb { address, .. }
             | Master::Tribes { address } => address,
             Master::SteamWeb { .. } => "Steam Web API",
-            Master::Networks333 { api, .. } if api.is_empty() => crate::networks333::API,
-            Master::Networks333 { api, .. } => api,
+            Master::TacticalOps { api } | Master::Networks333 { api, .. } if api.is_empty() => {
+                crate::networks333::API
+            }
+            Master::TacticalOps { api } | Master::Networks333 { api, .. } => api,
             Master::Mta { url }
             | Master::SavageDrx { url }
             | Master::Csv { url }
@@ -276,7 +285,7 @@ pub struct Game {
     /// Expected EYE1 game tag, including distinct tags for demo editions.
     #[serde(default)]
     pub ase_name: String,
-    /// Some games answer queries on the game port + this offset (1),
+    /// Some games answer queries on the game port + this offset (usually 1),
     /// and server addresses hold that query port. Players share the game
     /// port, so an address typed by hand is checked with
     /// [`crate::query::resolve_query_port`] and never queried on the game port.
@@ -289,9 +298,15 @@ pub struct Game {
 }
 
 impl Game {
-    /// RalliSport variants share a prefix. All other identifiers match exactly.
+    /// RalliSport variants share a prefix. Pacific Assault also checks the edition by version.
     /// A missing identifier must never classify an unrelated LAN response.
     pub(crate) fn matches_gamespy_name(&self, name: &str) -> bool {
+        // A shared retail tag still requires the demo version in matches_mode.
+        if self.id == "ase-medal-of-honor-pacific-assault-demo"
+            && name.eq_ignore_ascii_case("mohpa")
+        {
+            return true;
+        }
         if let Some(prefix) = self.gamespy_name.strip_suffix('*') {
             return !prefix.is_empty()
                 && name

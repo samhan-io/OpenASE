@@ -130,6 +130,12 @@ pub fn fetch_master(
             version,
         } => unreal2::master_list(address, client, *version, timeout * 3),
         Master::Mta { url } => ase::mta_master_list(url, timeout * 10),
+        Master::TacticalOps { api } => {
+            return Ok(MasterList {
+                servers: networks333::tactical_ops(api, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::Networks333 { gamename, api } => {
             let page = networks333::fetch_page(api, gamename, 1, timeout * 10)?;
             return Ok(MasterList {
@@ -437,6 +443,12 @@ fn check_gamespy_identity(game: &Game, server: &Server) -> io::Result<()> {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
             "demo server in retail list",
+        ));
+    }
+    if !gamespy::matches_mode(&game.id, |key| server.rule(key).unwrap_or_default()) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "wrong GameSpy mode or edition",
         ));
     }
     if !game.gamespy_name.is_empty()

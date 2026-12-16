@@ -93,7 +93,24 @@ static REQUEST: Mutex<()> = Mutex::new(());
 /// ([`API`] when empty). A page fetched less than [`CACHE_TTL`] ago is served
 /// from memory without a request.
 pub fn fetch_page(api: &str, gamename: &str, page: usize, timeout: Duration) -> io::Result<Page> {
-    let url = page_url(api, gamename, page);
+    fetch_url(page_url(api, gamename, page), timeout)
+}
+
+/// Most UT servers run other modes. Filter a single maximum-size snapshot
+/// before counting entries so the browser never shows the whole UT total.
+pub(crate) fn tactical_ops(api: &str, timeout: Duration) -> io::Result<Vec<Listed>> {
+    let api = if api.is_empty() { API } else { api };
+    let mut page = fetch_url(format!("{api}ut?r=1000&p=1&s=numplayers&o=d"), timeout)?;
+    page.servers.retain(|entry| {
+        entry
+            .preview
+            .as_ref()
+            .is_some_and(|s| crate::gamespy::tactical_mode(&s.game_type))
+    });
+    Ok(page.servers)
+}
+
+fn fetch_url(url: String, timeout: Duration) -> io::Result<Page> {
     let _request = REQUEST
         .lock()
         .unwrap_or_else(|poisoned| poisoned.into_inner());

@@ -160,10 +160,8 @@ pub fn join(
             &[&game.name],
         )));
     }
-    // Purge advertises its playable port in the EYE1 header.
-    if matches!(game.id.as_str(), "ase-purge-jihad" | "ase-purge-demo")
-        && (!server.online || server.join_port == 0)
-    {
+    // These clients require a playable port in the EYE1 header.
+    if crate::ase::uses_query_address(&game.id) && (!server.online || server.join_port == 0) {
         return Err(io::Error::other(tr(
             "Refresh this server to get its game port before joining.",
         )));

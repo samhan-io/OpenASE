@@ -111,6 +111,36 @@ fn direct_join_uses_igi_game_port_and_purge_advertised_port() {
 }
 
 #[test]
+fn sacred_and_pandora_require_their_own_tag_and_a_playable_port() {
+    for (id, tag, query, port, password) in [
+        ("ase-sacred-underworld", "sacrund", 2004, 2006, true),
+        (
+            "ase-splinter-cell-pandora-tomorrow",
+            "scpt",
+            2346,
+            2456,
+            false,
+        ),
+    ] {
+        let game = game(id).unwrap();
+        assert_eq!(game.default_port, query);
+        let status = loopback_status_with_port(game, tag, "1", Some(port));
+        assert!(status.online);
+        assert_eq!(status.join_port, port);
+        let mut expected = vec!["+connect".to_owned(), format!("127.0.0.1:{port}")];
+        if password {
+            expected.extend(["+password".to_owned(), "two words".to_owned()]);
+        }
+        assert_eq!(
+            join_args(game, &GameSettings::default(), &status, "two words"),
+            expected
+        );
+        assert!(!loopback_status_with_port(game, tag, "1", Some(0)).online);
+        assert!(!loopback_status_with_port(game, "other", "1", Some(port)).online);
+    }
+}
+
+#[test]
 fn racing_clients_and_scrapland_choose_matching_hosts() {
     let settings = GameSettings {
         player_name: "Test Player".into(),

@@ -1150,7 +1150,7 @@ fn launch_mod_skips_base_mod_and_display_strings() {
 }
 
 #[test]
-fn games_querying_the_game_port_plus_one() {
+fn game_to_query_port_offsets() {
     let expected = [
         "ase-kiss-psycho-circus",
         "ase-nerf-arenablast",
@@ -1159,6 +1159,7 @@ fn games_querying_the_game_port_plus_one() {
         "ase-tribes-vengeance-demo",
         "ase-unreal-2-xmp",
         "ase-unreal-2-xmp-demo",
+        "ase-tactical-ops",
         "ut99",
         "unreal",
         "deusex",
@@ -1175,6 +1176,11 @@ fn games_querying_the_game_port_plus_one() {
     for game in openase::catalog::games() {
         let offset = if expected.contains(&game.id.as_str()) {
             1
+        } else if matches!(
+            game.id.as_str(),
+            "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo"
+        ) {
+            97
         } else {
             0
         };

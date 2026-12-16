@@ -301,7 +301,7 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                 continue;
             }
             // CRC 2005 hosts accept both editions. Keep one row per compatible
-            // client. Purge needs the query socket for subsequent refreshes.
+            // client. Some games need the query socket for refreshes.
             let tag = reply.game.to_ascii_lowercase();
             let legacy_id = match tag.as_str() {
                 "farcry" => "ase-far-cry",
@@ -316,7 +316,7 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                         crate::ase::matches_edition(g, &reply)
                     }
             }) {
-                let port = if matches!(game.id.as_str(), "ase-purge-jihad" | "ase-purge-demo") {
+                let port = if crate::ase::uses_query_address(&game.id) {
                     from.port()
                 } else {
                     reply.port
@@ -354,7 +354,14 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             if tag == "sofretail" {
                 Some("sof")
             } else if let Some(game) = crate::catalog::games().iter().find(|g| {
-                g.protocol == crate::catalog::Protocol::Gamespy && g.matches_gamespy_name(&tag)
+                g.protocol == crate::catalog::Protocol::Gamespy
+                    && g.matches_gamespy_name(&tag)
+                    && crate::gamespy::matches_mode(&g.id, |key| {
+                        pairs
+                            .iter()
+                            .find(|(k, _)| k.eq_ignore_ascii_case(key))
+                            .map_or("", |(_, v)| v.as_str())
+                    })
             }) {
                 // Flashpoint rows store the game port, unlike UT99.
                 let Some(port) = from
@@ -402,6 +409,31 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shared_gamespy_tags_use_mode_and_version() {
+        let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for packet in [
+            r"\gamename\ut\gametype\TO340\final\",
+            r"\gamename\ut\gametype\DeathMatchPlus\final\",
+            r"\gamename\mohpa\gamever\d1.00\gametype_i\6\final\",
+            r"\gamename\mohpa\gamever\1.1\gametype_i\6\final\",
+        ] {
+            sender
+                .send_to(packet.as_bytes(), socket.local_addr().unwrap())
+                .unwrap();
+        }
+        let rows = collect_replies(&socket, Duration::from_millis(150)).unwrap();
+        for expected in [
+            "ut99",
+            "ase-tactical-ops",
+            "ase-medal-of-honor-pacific-assault",
+            "ase-medal-of-honor-pacific-assault-demo",
+        ] {
+            assert!(rows.iter().any(|row| row.game == expected), "{rows:?}");
+        }
+    }
 
     #[test]
     fn lan_separates_binary_gamespy_demos_and_sof2_protocols() {

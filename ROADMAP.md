@@ -108,19 +108,31 @@ still need verification, including demos and older editions.
 - [x] Call of Duty, Call of Duty 2
 - [x] Call of Duty: United Offensive
 - [x] Return to Castle Wolfenstein
-- [x] Wolfenstein: Enemy Territory (and the ET test release)
+- [x] Wolfenstein: Enemy Territory
+- [ ] Identify the ET map test separately from retail servers.
 - [x] Jedi Knight II, Jedi Academy
 - [x] ST: Elite Force
 - [x] Star Trek: Elite Force II (HaZardModding and SFU masters)
 - [x] Soldier of Fortune 2 and SoF2 MP Test. On 2026-12-16 the 1fx master
   (master.1fxmod.org:20110) listed six protocol 2001 servers. All six
-  answered OpenASE status queries on mp_shop.
+  answered OpenASE status queries on mp_shop. A local V1.02t dedicated
+  server also answered. The Windows MP Test client crashed during startup
+  before joining (Application Error events 1000, 2026-12-16).
 - [ ] Verify actual client connections to the MP Test and the new demos.
   The [demo tests](rust/tests/demo_status.rs) use local UDP fixtures.
-- [x] Medal Of Honor (Allied Assault), Spearhead, Breakthrough (and demos)
+- [x] Medal Of Honor (Allied Assault), Spearhead, Breakthrough
+- [ ] Distinguish the Allied Assault and Breakthrough demos from retail servers.
 - [x] Unreal Tournament
 - [x] Unreal
-- [x] Tactical Ops (its servers are listed under Unreal Tournament)
+- [x] Tactical Ops filters the busiest 1,000 [UT entries](https://master.333networks.com/json/ut?r=1000&p=1&s=numplayers&o=d)
+  for TO340, TO350 and s_SwatGame. On 2026-12-16 two public servers
+  answered OpenASE queries with TO340 and TO350 respectively.
+- [x] Medal of Honor: Pacific Assault and demo, [direct GameSpy queries](rust/tests/pacific_assault.rs).
+  The [demo manual](https://www.moddb.com/games/medal-of-honor-pacific-assault/downloads/medal-of-honor-pacific-assault-mp-demo-1)
+  lists UDP 13203 and 13300. The [GameSpy identifiers](https://aluigi.altervista.org/papers/gslist.cfg)
+  are mohpa and mohpad. The demo check requires gamever d1.00.
+- [ ] Verify both Pacific Assault editions with live servers, including LAN-only
+  hosts. Check the original clients for these two editions and Tactical Ops.
 - [x] Deus Ex, Rune, Wheel of Time, Mobile Forces
 - [x] Nerf ArenaBlast through [333networks](https://master.333networks.com/json/nerfarena)
   or by address. The directory returned zero entries on 2026-12-14.
@@ -235,7 +247,9 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] Verify live client connections for these games and Laser Arena
 - [x] IGI2 and demo, Purge Jihad and Purge demo (LAN and direct, version checks)
 - [x] Splinter Cell Chaos Theory Coop and Versus (distinct LAN and direct replies)
-- [ ] Splinter Cell: Pandora Tomorrow
+- [x] Splinter Cell: Pandora Tomorrow and Sacred Underworld
+  ([local status tests](rust/tests/igi_purge.rs), advertised game port required)
+- [ ] Check both games with live hosts and their original clients.
 - [x] Xpand Rally, Cross Racing Championship 2005 and Scrapland, including demos (LAN and direct)
 - [ ] Verify these clients in game. CRC 2005 accepts both editions on the same hosts.
   Xpand Rally only takes an IP address on its join command.
@@ -248,7 +262,7 @@ These games answered ASE's own query, so OpenASE can speak it too.
   (direct and LAN queries, [loopback tests](rust/tests/extra_ase.rs))
 - [ ] Verify live servers and client connections for these three games,
   the Battlefield 1942 demos, GTA3:MTA and both Chaos Theory modes.
-- [ ] Sacred Underworld and SDK test
+- [ ] SDK test
 
 ### GameSpy v2 and v3 (OpenSpy, BF2Hub revivals)
 
@@ -257,7 +271,6 @@ These games answered ASE's own query, so OpenASE can speak it too.
   (29900 by default). Enter the reported game address in the demo manually.
 - [ ] Find a live demo directory for Battlefield 2. On 2026-12-16 the
   333networks lists for nolf2d and serioussamsed also returned no entries.
-- [ ] Medal of Honor: Pacific Assault (and demo)
 - [x] SWAT 4, Tribes: Vengeance (and demo), FEAR (and demo)
 - [x] Halo (and Custom Edition), Star Wars: Battlefront
 - [x] America's Army 2.8.5 (AAO285.gg directory and GameSpy queries by address)
@@ -313,12 +326,15 @@ discovery and launching with a direct IP.
     join and OpenASE displayed the player. See [captured replies](rust/tests/xmp.rs).
   - [x] On 2026-12-16 OpenASE launched U2XMP.exe with a password
     on a local XMP-Garden server. A new query to UDP 49778 showed the
-    requested player name after connecting to game port 49777.
+    requested player name after connecting to game port 49777. A repeat
+    test confirmed the player after allowing extra time for the map to load.
   - [x] A Windows argument recorder checked full XMP, historical QFusion
     and classic Operation Flashpoint on 2026-12-14.
   - [x] Windows multiplayer demos of UT2003 (2206, DM-Antalus) and UT2004
     (3334, DM-Rankin). Both clients joined local servers with and without
-    a password and with extra launch switches.
+    a password and with extra launch switches. On 2026-12-16 both
+    password-protected retests showed the player in the server log and
+    in the OpenASE player list.
   - [x] Check the arguments received by a Windows test executable for 11 launches
     on 2026-12-13. This covers the two Serious Sam games, Halo and Halo CE,
     NOLF and NOLF2, MTA, Codename Eagle, IL-2 and Neverwinter Nights.

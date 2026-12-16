@@ -5,6 +5,13 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Give Tactical Ops a separate server list filtered by game type from
+  the 333networks Unreal Tournament directory. Support direct and LAN queries.
+- Add direct queries for Medal of Honor: Pacific Assault and its d1.00 demo.
+  Detect the query port 97 above the game port and prefer the reported game port.
+- Query Sacred Underworld and Splinter Cell: Pandora Tomorrow by address
+  or on the LAN. Keep the query address for refresh and use the advertised
+  game port when joining.
 - List Soldier of Fortune 2 MP Test servers from the 1fx master. Separate
   protocol 2001 from the retail versions in direct and LAN queries.
 - Add LAN and direct queries for the F.E.A.R., Tribes: Vengeance,

@@ -41,6 +41,7 @@ pub fn accepts_address(game: &Game) -> bool {
 fn web(game: &Game, url: String) -> Master {
     for template in &game.masters {
         return match template {
+            Master::TacticalOps { .. } => Master::TacticalOps { api: url },
             Master::Networks333 { gamename, .. } => Master::Networks333 {
                 gamename: gamename.clone(),
                 api: url,
@@ -64,7 +65,7 @@ fn web(game: &Game, url: String) -> Master {
 
 pub fn url_hint(game: &Game) -> &'static str {
     match web(game, String::new()) {
-        Master::Networks333 { .. } => "333networks API base URL",
+        Master::TacticalOps { .. } | Master::Networks333 { .. } => "333networks API base URL",
         Master::HttpList { .. } => "Plain text URL (one host:port per line)",
         _ => "Compatible directory URL",
     }
@@ -111,7 +112,12 @@ fn normalize(game: &Game, input: &str) -> Result<String, &'static str> {
         {
             return Err(invalid);
         }
-        if crate::query::has_paged_master(game) {
+        if crate::query::has_paged_master(game)
+            || game
+                .masters
+                .iter()
+                .any(|m| matches!(m, Master::TacticalOps { .. }))
+        {
             if url.query().is_some() {
                 return Err("Use a 333networks API base URL without a query string.");
             }
