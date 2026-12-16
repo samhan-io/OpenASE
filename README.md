@@ -34,35 +34,35 @@ from the original Yahoo program.
 | Soldier of Fortune | GameSpy | 333networks, errorist.eu, OpenSpy |
 | Daikatana, SiN | GameSpy | master.maraakate.org |
 | Command & Conquer: Renegade | GameSpy | renmaster.cncirc.net |
-| Codename: Outbreak (unreleased) | GameSpy | Add server by query address. Join requires a reply with the game port. |
-| Codename Eagle (unreleased) | GameSpy | [CEServers](https://ceservers.net/), Add server by game address |
-| IL-2 Sturmovik: Forgotten Battles / 1946 (unreleased) | GameSpy | [JoinGameServers](https://joingameservers.com/il2-sturmovik-server), check the server version before joining |
-| Neverwinter Nights: Enhanced Edition (unreleased) | NWN1 | [Beamdog](https://nwn.beamdog.net/), Add server by game address |
-| Neverwinter Nights (unreleased) | NWN1 | Add server by game address, default port 5121 |
-| IL-2 Sturmovik (original), Renegade demo, Terminus (unreleased) | GameSpy | LAN or query address. Renegade demo and Terminus require a reported game port. |
-| IGI2, Xpand Rally, Scrapland, Cross Racing Championship 2005 and their demos (unreleased) | ASE | LAN or game address. Xpand Rally launches by IP only. |
-| Purge Jihad and Purge demo (unreleased) | ASE | LAN or query address (27777). Join uses the advertised game port. |
-| Baldur's Gate, Baldur's Gate 2, Throne of Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Rally Masters, RalliSport Challenge (unreleased) | GameSpy | LAN or query address. Join requires a reported game port. |
-| Red Ace Squadron (unreleased) | GameSpy | LAN or query address. The client joins by IP only. |
-| Battlecruiser Millennium Gold, Universal Combat, New World Order (unreleased) | ASE | LAN or game address (2302 for the first two, 27015 for New World Order) |
-| Battlefield 1942 multiplayer and Secret Weapons demos (unreleased) | ASE | LAN or game address (14567). Select the demo installation when configuring Secret Weapons. |
-| GTA3:MTA, Splinter Cell Chaos Theory Coop and Versus, Soldiers: Heroes of WWII, Novawar, DzWords (unreleased) | ASE | LAN or game address. Legacy builds only. These entries have been tested with simulated replies. |
+| Codename: Outbreak | GameSpy | Add server by query address. Join requires a reply with the game port. |
+| Codename Eagle | GameSpy | [CEServers](https://ceservers.net/), Add server by game address |
+| IL-2 Sturmovik: Forgotten Battles / 1946 | GameSpy | [JoinGameServers](https://joingameservers.com/il2-sturmovik-server), check the server version before joining |
+| Neverwinter Nights: Enhanced Edition | NWN1 | [Beamdog](https://nwn.beamdog.net/), Add server by game address |
+| Neverwinter Nights | NWN1 | Add server by game address, default port 5121 |
+| IL-2 Sturmovik (original), Renegade demo, Terminus | GameSpy | LAN or query address. Renegade demo and Terminus require a reported game port. |
+| IGI2, Xpand Rally, Scrapland, Cross Racing Championship 2005 and their demos | ASE | LAN or game address. Xpand Rally launches by IP only. |
+| Purge Jihad and Purge demo | ASE | LAN or query address (27777). Join uses the advertised game port. |
+| Baldur's Gate, Baldur's Gate 2, Throne of Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Rally Masters, RalliSport Challenge | GameSpy | LAN or query address. Join requires a reported game port. |
+| Red Ace Squadron | GameSpy | LAN or query address. The client joins by IP only. |
+| Battlecruiser Millennium Gold, Universal Combat, New World Order | ASE | LAN or game address (2302 for the first two, 27015 for New World Order) |
+| Battlefield 1942 multiplayer and Secret Weapons demos | ASE | LAN or game address (14567). Select the demo installation when configuring Secret Weapons. |
+| GTA3:MTA, Splinter Cell Chaos Theory Coop and Versus, Soldiers: Heroes of WWII, Novawar, DzWords | ASE | LAN or game address. Legacy builds only. These entries have been tested with simulated replies. |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
 | Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
-| Operation Flashpoint (classic, unreleased) | GameSpy | LAN or Add server by game address (default 2234) |
-| QFusion (historical releases, unreleased) | Quake 2 status and QFusion getinfo | LAN, Add server (27910 or 27911), dpmaster for protocols 42 and 43 |
+| Operation Flashpoint (classic) | GameSpy | LAN or Add server by game address (default 2234) |
+| QFusion (historical releases) | Quake 2 status and QFusion getinfo | LAN, Add server (27910 or 27911), dpmaster for protocols 42 and 43 |
 | Operation Flashpoint: Resistance | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
-| Aliens vs. Predator 2 demo, Laser Arena (unreleased) | GameSpy | Add server by query address (27888 and 20150 respectively). Laser Arena requires a reported game port. |
-| Chaser and demo, Chrome, Painkiller, Scorched3D (unreleased) | ASE | LAN or Add server by game address |
-| Soldat (unreleased) | [Public lobby](https://api.soldat.pl/v0/servers) | Listed without ping |
+| Aliens vs. Predator 2 demo, Laser Arena | GameSpy | Add server by query address (27888 and 20150 respectively). Laser Arena requires a reported game port. |
+| Chaser and demo, Chrome, Painkiller, Scorched3D | ASE | LAN or Add server by game address |
+| Soldat | [Public lobby](https://api.soldat.pl/v0/servers) | Listed without ping |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
-| KISS: Psycho Circus | GameSpy | Add server by query address. Game addresses and Join added in development. |
+| KISS: Psycho Circus | GameSpy | Add server by game or query address. |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
 | Shogo | GameSpy | [ShogoServers](https://www.shogoservers.com/), Add server |
-| Unreal II XMP and its demo (unreleased) | Unreal Engine 2 | LAN or Add server by game or query address. Select the matching edition. |
+| Unreal II XMP and its demo | Unreal Engine 2 | LAN or Add server by game or query address. Select the matching edition. |
 | Unreal Tournament 2003 and 2004 demos | Unreal Engine 2 | Add a compatible demo server by address |
 | Unreal Tournament 2004 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament 2003 | Unreal Engine 2 | OpenSpy |
@@ -81,13 +81,15 @@ from the original Yahoo program.
 | Savage: The Battle for Newerth | Savage | Savage DRX server list |
 | Rainbow Six 3: Raven Shield | Raven Shield | OpenRVS server list |
 | Ghost Recon (+ demo), The Sum of All Fears (+ demo) | Ghost Recon | none: Add server and LAN only |
-| Half-Life, Counter-Strike, Day of Defeat (retail) and Gunman Chronicles (unreleased) | WON | [WON2](https://v5.steamlessproject.nl/index.php?page=jumpstart_players), Add server |
-| Nerf ArenaBlast (unreleased) | GameSpy | [333networks](https://333networks.com/instructions/nerfarena), Add server by game or query address |
+| Half-Life, Counter-Strike, Day of Defeat (retail) and Gunman Chronicles | WON | [WON2](https://v5.steamlessproject.nl/index.php?page=jumpstart_players), Add server |
+| Nerf ArenaBlast | GameSpy | [333networks](https://333networks.com/instructions/nerfarena), Add server by game or query address |
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-The development catalog has 181 entries, including demos and older editions. The development
-build supports direct queries for 143 entries and lobby listings for Soldat. The v0.9.10 download supports 87 entries. Entries whose server query protocol
+OpenASE 0.9.11 supports server queries or listings for 144 of 181 catalog entries,
+including demos and older editions. You can query 143 entries directly. Soldat
+uses its public lobby and shows entries without a ping.
+Entries whose server query protocol
 still needs verification appear under **Legacy games**.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
@@ -169,7 +171,7 @@ press **F5** in the game's server list. **Cancel** discards your edits.
 
 ## Download
 
-Download [OpenASE v0.9.10](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.10)
+Download [OpenASE v0.9.11](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.11)
 for Windows, Linux or macOS. The release page includes installation packages,
 release notes and the checksums in `SHA256SUMS.txt`.
 
@@ -179,7 +181,7 @@ release notes and the checksums in `SHA256SUMS.txt`.
 | Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
 | macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
 
-The tag in each filename includes the leading `v`, for example `v0.9.10`.
+The tag in each filename includes the leading `v`, for example `v0.9.11`.
 
 The games themselves still need to run on your system: native Linux and macOS
 builds exist for ioquake3, Urban Terror, OpenArena, ET: Legacy, Jedi Outcast
@@ -223,7 +225,7 @@ so the list comes from the Steam Web API. Get a free key at https://steamcommuni
 Options > General. Servers added by hand work without a key.
 
 For pre-Steam games, select the retail entry and point it to the matching
-client. The development build queries WON2 directly without a Steam key.
+client. OpenASE queries WON2 directly without a Steam key.
 Joining a WON2 server may require a [compatible client patch](https://v5.steamlessproject.nl/index.php?page=jumpstart_players).
 
 ## References

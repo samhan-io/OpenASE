@@ -5,54 +5,59 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+## 0.9.11 — 2026-12-16
+
+OpenASE now supports server queries or listings for **144 of 181 catalog entries**,
+up from 87 in 0.9.10. Some games need a server address or a LAN host.
+Support for a query does not guarantee that the original client can join.
+
+### Browsing and joining
+
+- Sort games A–Z by name in the sidebar, game pickers, setup wizard and
+  command-line list. Keep the existing groups and default game.
+- Confirmed that the original Allied Assault, Spearhead and Breakthrough
+  clients joined password-protected local OpenMoHAA servers on Windows.
+
+### Games and server discovery
+
 - Add LAN and direct queries for the Battlefield 1942 multiplayer and
   Secret Weapons demos, GTA3:MTA, both Splinter Cell Chaos Theory modes,
   legacy Soldiers: Heroes of WWII, Novawar and DzWords.
 - Check map, extension, mode and version before matching a Secret Weapons
   demo server. Use the demo registry entry for automatic detection to avoid
   offering the retail executable with the same filename.
-
 - Add direct and LAN queries for Baldur's Gate, Baldur's Gate 2, Throne of
   Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Red Ace Squadron,
   Rally Masters, RalliSport Challenge, Universal Combat, Battlecruiser
   Millennium Gold and New World Order.
 - Use the catalog to discover GameSpy games on LAN. Query shared ports
   once and identify the game from its reply before offering a client.
-
 - Add direct and LAN queries for original IL-2 Sturmovik, Renegade demo,
   Terminus, IGI2, Purge Jihad, Xpand Rally, Scrapland and Cross Racing
   Championship 2005, including demos of the last five games. Match editions
   by game identifier or version and show compatible CRC hosts to both clients.
-
 - Show Soldat lobby entries without a ping. Add LAN and direct queries for
   Chaser, the Chaser demo, Chrome, Painkiller and Scorched3D.
 - Add direct queries for Laser Arena and the Aliens vs. Predator 2 demo.
   Launch both AvP2 editions through the adjacent LithTech engine.
   These launch commands still need in-game confirmation.
-
-- Sort games A–Z by name in the sidebar, game pickers, setup wizard and
-  command-line list. Keep the existing groups and default game.
-
 - Browse WON2 servers for retail Half-Life, Counter-Strike, Day of Defeat
   and Gunman Chronicles. Keep their queries and launch settings separate
   from the Steam editions.
 - Add Nerf ArenaBlast through 333networks or by game or query address.
 - Pass the server address before extra command-line flags when joining SWAT 4.
-
 - Discover Unreal II XMP and demo servers on the LAN, query them by address
   and join with the matching client. Show XMP players even when IDs are zero.
 - Query historical QFusion servers by address and on the LAN. Ask dpmaster
   for protocols 42 and 43.
 - Discover classic Operation Flashpoint and Resistance separately on the LAN.
   Add classic servers by game address and launch OperationFlashpoint.exe.
-
 - Browse Beamdog's Neverwinter Nights: Enhanced Edition sessions separately
   from classic Neverwinter Nights. Select the matching client for each edition.
 - Add KISS: Psycho Circus servers by game port and launch the game with
   optional player name and password.
 - Query Codename: Outbreak by GameSpy address. Join uses the game port
   reported by the server and stays unavailable until that port is known.
-
 - Discover Codename Eagle servers through CEServers and query their fixed
   GameSpy port while keeping the public game address for Join.
 - List IL-2 Sturmovik: Forgotten Battles / 1946 servers from JoinGameServers.

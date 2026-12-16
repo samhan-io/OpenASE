@@ -1107,6 +1107,8 @@ fn update_versions_compare() {
     use openase::update::{is_newer, parse_version};
     assert_eq!(parse_version("v0.6.1"), Some((0, 6, 1)));
     assert!(is_newer("v0.7.0", "0.6.0"));
+    assert!(is_newer("v0.9.11", "0.9.10"));
+    assert!(!is_newer("v0.9.10", "0.9.11"));
     assert!(is_newer("v0.9.10", "0.9.9"));
     assert!(!is_newer("v0.9.9", "0.9.10"));
     assert!(is_newer("1.0", "0.9.9"));

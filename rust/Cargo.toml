@@ -1,6 +1,6 @@
 [package]
 name = "openase"
-version = "0.9.10"
+version = "0.9.11"
 authors = ["Thomas Sautier"]
 edition = "2024"
 rust-version = "1.88"
