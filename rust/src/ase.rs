@@ -81,6 +81,7 @@ pub(crate) fn matches_edition(game: &crate::catalog::Game, reply: &AseReply) -> 
     }
     let version = reply.version.trim();
     match game.id.as_str() {
+        "ase-multi-theft-auto" | "mta" => matches_mta_edition(&game.id, reply, version),
         // The Secret Weapons demo reports the retail identifier. Check the
         // raw extension and mode fields before normalizing the server rules.
         "ase-battlefield-1942-secret-weapons-demo" => {
@@ -125,6 +126,24 @@ pub(crate) fn matches_edition(game: &crate::catalog::Game, reply: &AseReply) -> 
         }
         _ => true,
     }
+}
+
+/// Classic MTA and MTA:SA share `mta` on the wire. Use both version and mode
+/// because MTA:SA allows arbitrary game type strings.
+fn matches_mta_edition(id: &str, reply: &AseReply, version: &str) -> bool {
+    let Some((major, minor)) = version.split_once('.') else {
+        return false;
+    };
+    if !minor.starts_with(|c: char| c.is_ascii_digit()) {
+        return false;
+    }
+    if id == "mta" {
+        return major.parse::<u32>().is_ok_and(|value| value >= 1);
+    }
+    let mode = reply.game_type.trim();
+    major == "0"
+        && (mode.eq_ignore_ascii_case("GTA3:MTA")
+            || mode.to_ascii_uppercase().starts_with("MTA:VC"))
 }
 
 /// Parse an `EYE1` answer.

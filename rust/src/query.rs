@@ -99,6 +99,7 @@ pub fn fetch_master(
                 total: None,
             });
         }
+        Master::Freelancer { url } => crate::freelancer::master_list(url, timeout * 10),
         Master::Giants { url } => {
             return Ok(MasterList {
                 servers: crate::giants::master_list(url, timeout * 10)?,
@@ -580,6 +581,11 @@ fn status_once(
             Ok((server, rtt))
         }
         Protocol::Won => a2s::won_status(&game.id, host, port, timeout),
+        Protocol::Freelancer => crate::freelancer::status(game, host, port, timeout),
+        Protocol::MohDemo => {
+            let (raw, rtt) = Quake3Client::new(timeout).breakthrough_status(host, port)?;
+            Ok((from_quake3(game, raw), rtt))
+        }
         Protocol::A2s => a2s::status(&game.id, host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::status(game, host, port, timeout),
         Protocol::Doom3 => doom3::status(game, host, port, timeout),
@@ -631,6 +637,12 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
             gamespy::query(host, port, request, timeout).map(|(_, rtt)| rtt)
         }
         Protocol::Won => a2s::won_ping(host, port, timeout),
+        Protocol::Freelancer => {
+            crate::freelancer::status(game, host, port, timeout).map(|(_, rtt)| rtt)
+        }
+        Protocol::MohDemo => Quake3Client::new(timeout)
+            .breakthrough_status(host, port)
+            .map(|(_, rtt)| rtt),
         Protocol::A2s => a2s::ping(host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::ping(game, host, port, timeout),
         Protocol::Doom3 => doom3::ping(game, host, port, timeout),

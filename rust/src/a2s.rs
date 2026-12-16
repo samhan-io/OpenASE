@@ -72,6 +72,8 @@ impl<'a> Reader<'a> {
 /// Fields of an `A2S_INFO` answer (both the `I` and old GoldSrc `m` formats).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Info {
+    /// Low 16 bits of the Steam application ID in a Source A2S_INFO reply.
+    pub app_id: u16,
     pub protocol: Option<u8>,
     pub name: String,
     pub map: String,
@@ -85,6 +87,26 @@ pub struct Info {
     pub password: bool,
     pub vac: bool,
     pub version: String,
+}
+
+pub(crate) const SOURCE_MODS: &str = "ase-half-life-2-source-mods";
+
+/// Restrict this entry to custom folders on the HL2 multiplayer app.
+/// A server-provided folder is used as a single local -game argument.
+pub(crate) fn source_mod_folder(folder: &str) -> bool {
+    !folder.is_empty()
+        && folder.len() <= 128
+        && !folder.starts_with(['.', '-'])
+        && folder
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
+        && !["hl2mp", "cstrike", "hl2"]
+            .iter()
+            .any(|id| folder.eq_ignore_ascii_case(id))
+}
+
+pub(crate) fn is_source_mod(info: &Info) -> bool {
+    info.app_id == 320 && source_mod_folder(&info.folder)
 }
 
 /// Parse an `A2S_INFO` body (starting at the type byte).
@@ -104,7 +126,7 @@ fn parse_info_mode(body: &[u8], won: bool) -> io::Result<Info> {
                 game: r.string()?,
                 ..Info::default()
             };
-            let _app_id = r.bytes::<2>()?;
+            info.app_id = u16::from_le_bytes(r.bytes::<2>()?);
             info.players = r.u8()?;
             info.max_players = r.u8()?;
             info.bots = r.u8()?;
@@ -326,6 +348,9 @@ pub fn status(
     let connection = Connection::open(host, port, timeout)?;
     let (body, rtt) = connection.request(b"Im", info_request)?;
     let info = parse_info(&body)?;
+    if game == SOURCE_MODS && !is_source_mod(&info) {
+        return Err(invalid("expected a Half-Life 2 multiplayer mod"));
+    }
     build_status(game, host, port, info, rtt, |kind| {
         connection.request(
             &[kind],

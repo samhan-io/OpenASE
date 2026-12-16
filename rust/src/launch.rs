@@ -161,6 +161,13 @@ pub fn join(
             &[&game.name],
         )));
     }
+    if game.id == crate::a2s::SOURCE_MODS
+        && (!server.online || !crate::a2s::source_mod_folder(&server.mod_name))
+    {
+        return Err(io::Error::other(
+            "Refresh this server to identify the installed Source mod before joining.",
+        ));
+    }
     // Silverback evaluates the address as part of its autoexec console script.
     // Only pass an IPv4 address or DNS name and a nonzero port.
     if game.id == crate::savage::DEMO_GAME_ID

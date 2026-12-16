@@ -1795,6 +1795,7 @@
     "color": "#d26e14",
     "protocol": "ase",
     "default_port": 22003,
+    "ase_name": "mta",
     "query_port_offset": 123,
     "masters": [
       { "kind": "mta", "url": "https://master.multitheftauto.com/ase/mta/" }

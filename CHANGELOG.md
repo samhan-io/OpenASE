@@ -5,6 +5,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- List Freelancer servers from FLServer and refresh their status over DirectPlay.
+  Select the server in the LAN list after starting the client.
+- Query classic Multi Theft Auto, Medal of Honor: Breakthrough Demo and
+  Half-Life 2 multiplayer mods by address or on the LAN.
+- Distinguish classic MTA from San Andreas by version and game type.
 - Browse Unreal Tournament 2004 servers using the older GameSpy protocol.
   The native browser keeps its own query port.
 - Add direct and LAN queries for the Enemy Territory Map Test, Savage demo

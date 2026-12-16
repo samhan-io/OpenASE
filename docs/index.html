@@ -24,10 +24,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="logo-eye.svg">
   <link rel="apple-touch-icon" href="logo-eye-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/nosifer-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/orbitron-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rajdhani-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: optional; }
+    @font-face { font-family: "Nosifer"; src: url("fonts/nosifer-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: optional; }
+    @font-face { font-family: "Orbitron"; src: url("fonts/orbitron-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-display: optional; }
+    @font-face { font-family: "Rajdhani"; src: url("fonts/rajdhani-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: optional; }
+    @font-face { font-family: "Rajdhani"; src: url("fonts/rajdhani-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: optional; }
+    @font-face { font-family: "Rajdhani"; src: url("fonts/rajdhani-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: optional; }
     :root {
       --bg: #05060a;
       --bg2: #0a0d14;
@@ -56,6 +62,7 @@
       overflow-x: hidden;
     }
     a { color: var(--cyan); text-decoration: none; }
+    p a, li a, .sub-cta a { text-decoration: underline; text-underline-offset: .18em; }
     a:hover { text-shadow: 0 0 12px var(--cyan); }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
@@ -432,7 +439,10 @@
       <p class="sub">Filter tree on the left. Servers on the right. Friends, players and rules at the bottom. Colored names, padlocks, your favorites starred. Your hands still know the way.</p>
       <div class="screen reveal">
         <div class="chrome"><i></i><i></i><i></i></div>
-        <img src="screenshot.png" width="1279" height="790" alt="OpenASE showing Call of Duty 2 servers with location, colored names, ping, flux, packet loss, players, game type, map and address, and the filter tree with game types, mods, kill cam and punkbuster filters." loading="lazy">
+        <picture>
+          <source type="image/webp" srcset="screenshot-640.webp 640w, screenshot.webp 1279w" sizes="(max-width: 1180px) calc(100vw - 40px), 1140px">
+          <img src="screenshot.png" width="1279" height="790" alt="OpenASE showing Call of Duty 2 servers with location, colored names, ping, flux, packet loss, players, game type, map and address, and the filter tree with game types, mods, kill cam and punkbuster filters." loading="lazy" decoding="async">
+        </picture>
         <div class="hot" style="left:18%;top:42%"><i></i><span>Game types + checkbox filters</span></div>
         <div class="hot" style="left:57%;top:11%"><i></i><span>Ping · Flux · PL</span></div>
         <div class="hot" style="left:22%;top:20%"><i></i><span>Country from GeoIP</span></div>
@@ -599,7 +609,8 @@
         <p>See the <a href="https://github.com/samhan-io/OpenASE/tree/v0.9.11#supported-games">0.9.11 game notes</a> for discovery sources and join compatibility.</p>
       </details>
       <details id="development">
-        <summary>In development · 159 games and editions</summary>
+        <summary>In development · 163 games and editions</summary>
+        <p>Find Freelancer servers through FLServer and select the server in the game's LAN list after launch. Add classic Multi Theft Auto, Medal of Honor: Breakthrough Demo and Half-Life 2 multiplayer mods by address, or look for them on your LAN.</p>
         <p>Unreal Tournament 2004 now has a separate GameSpy view for servers that support the older query protocol. It shares the UT2004 directory. Refresh a server to check compatibility.</p>
         <p>Find the Wolfenstein: Enemy Territory Map Test and Savage demo on LAN or by address. For the Battlefield Vietnam SDK test, add the game port (15567 by default).</p>
         <p>Tactical Ops now has its own list filtered from the 333networks Unreal Tournament directory. Add Medal of Honor: Pacific Assault or its d1.00 demo by address. For Sacred Underworld and Splinter Cell: Pandora Tomorrow, use LAN discovery or add the query address.</p>
@@ -925,10 +936,10 @@
   var colors = ['#ff2d55', '#00f0ff', '#ff8a00', '#39ff14', '#ffd60a', '#ff2bd6'];
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.clientWidth; h = canvas.clientHeight;
+    var eye = document.getElementById('demon').getBoundingClientRect(), box = canvas.getBoundingClientRect();
+    w = box.width; h = box.height;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var eye = document.getElementById('demon').getBoundingClientRect(), box = canvas.getBoundingClientRect();
     cx = eye.left - box.left + eye.width / 2; cy = eye.top - box.top + eye.height / 2; radius = Math.min(w, h) * (w > 900 ? 0.42 : 0.55);
     blips = [];
     for (var i = 0; i < 46; i++) {
@@ -974,7 +985,15 @@
     angle = (angle + 0.012) % (Math.PI * 2);
     if (!reduce) requestAnimationFrame(frame);
   }
-  resize(); window.addEventListener('resize', resize); frame();
+  // Measure only after layout and batch reads before resizing the canvas.
+  if ('ResizeObserver' in window) {
+    var radarSize = new ResizeObserver(function () { resize(); if (reduce) frame(); });
+    radarSize.observe(canvas);
+    radarSize.observe(document.getElementById('demon'));
+  } else {
+    window.addEventListener('resize', function () { resize(); if (reduce) frame(); });
+  }
+  requestAnimationFrame(function () { if (!w) resize(); frame(); });
 
 
   // The demon watches you.

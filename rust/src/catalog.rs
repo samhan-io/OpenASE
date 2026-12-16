@@ -39,6 +39,10 @@ pub enum Protocol {
     Quake3,
     Gamespy,
     A2s,
+    /// Freelancer DirectPlay enumeration on the game socket.
+    Freelancer,
+    /// Breakthrough demo uses a direction byte after the Quake header.
+    MohDemo,
     /// Original GoldSrc retail clients and the WON2 community network.
     Won,
     Quake2,
@@ -100,6 +104,8 @@ pub enum Master {
     Beamdog { url: String },
     /// Giants community directory with session previews.
     Giants { url: String },
+    /// Freelancer directory with direct game links.
+    Freelancer { url: String },
     /// NetworkDLS Shogo server directory with game addresses and map previews.
     Shogo { url: String },
     /// Far Cry game addresses published by JoinGameServers.
@@ -197,6 +203,7 @@ impl Master {
             | Master::Il2 { url }
             | Master::CodenameEagle { url }
             | Master::Shogo { url }
+            | Master::Freelancer { url }
             | Master::Giants { url } => url,
         }
     }

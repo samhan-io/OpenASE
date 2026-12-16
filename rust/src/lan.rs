@@ -110,6 +110,12 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     socket.set_broadcast(true)?;
     let broadcast = Ipv4Addr::BROADCAST;
 
+    let _ = socket.send_to(
+        crate::freelancer::STATUS_REQUEST,
+        SocketAddrV4::new(broadcast, 2302),
+    );
+    let moh = [OUT_OF_BAND_PREFIX, crate::quake3::MOH_REQUEST.as_bytes()].concat();
+    let _ = socket.send_to(&moh, SocketAddrV4::new(broadcast, 12203));
     let mut getinfo = OUT_OF_BAND_PREFIX.to_vec();
     getinfo.extend_from_slice(b"getinfo openase-lan");
     for port in QUAKE3_PORTS {
@@ -238,7 +244,20 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         };
         let packet = &buffer[..size];
         let mut address = from.to_string();
-        let game = if packet.starts_with(&[1, 31]) {
+        let game = if packet.starts_with(&[0, 3]) {
+            crate::freelancer::parse_status(
+                "ase-freelancer",
+                &from.ip().to_string(),
+                from.port(),
+                packet,
+            )
+            .ok()
+            .map(|_| "ase-freelancer")
+        } else if packet.starts_with(b"\xff\xff\xff\xff\x01statusResponse") {
+            crate::quake3::parse_breakthrough(packet)
+                .ok()
+                .map(|_| "ase-medal-of-honor-breakthrough-demo")
+        } else if packet.starts_with(&[1, 31]) {
             crate::descent3::parse_status("descent3", &from.ip().to_string(), from.port(), packet)
                 .ok()
                 .map(|_| "descent3")
@@ -401,7 +420,13 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         } else if packet.starts_with(&[0xff; 4])
             && matches!(packet.get(4), Some(b'I' | b'm' | b'A'))
         {
-            Some("cs16")
+            if crate::a2s::parse_info(&packet[4..])
+                .is_ok_and(|info| crate::a2s::is_source_mod(&info))
+            {
+                Some(crate::a2s::SOURCE_MODS)
+            } else {
+                Some("cs16")
+            }
         } else {
             None
         };

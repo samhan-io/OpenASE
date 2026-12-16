@@ -12,6 +12,7 @@ pub mod descent3;
 pub mod detect;
 mod directories;
 pub mod doom3;
+pub mod freelancer;
 pub mod gamespy;
 pub mod gamespy2;
 pub mod gamespy_sb;

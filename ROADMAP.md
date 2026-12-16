@@ -123,7 +123,11 @@ still need verification, including demos and older editions.
 - [ ] Verify actual client connections to the MP Test and the new demos.
   The [demo tests](rust/tests/demo_status.rs) use local UDP fixtures.
 - [x] Medal Of Honor (Allied Assault), Spearhead, Breakthrough
-- [ ] Distinguish the Allied Assault and Breakthrough demos from retail servers.
+- [x] Breakthrough Demo by address and LAN. On 2026-12-16 a local OpenMoHAA
+  server running the demo data answered on Anzio with protocol 16 and
+  version 0.31. The client stopped progressing during OpenGL initialization.
+- [ ] Confirm joining with the original Breakthrough demo client and identify
+  the Allied Assault demo separately from retail servers.
 - [x] Unreal Tournament
 - [x] Unreal
 - [x] Tactical Ops filters the busiest 1,000 [UT entries](https://master.333networks.com/json/ut?r=1000&p=1&s=numplayers&o=d)
@@ -196,7 +200,9 @@ still need verification, including demos and older editions.
   came back from 1 of 3, 2 of 3 and 1 of 1 sampled servers for the first three games.
 - [ ] Confirm retail client joins and find a live Gunman Chronicles server.
 - [x] Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch
-- [ ] Other Source mods
+- [x] Half-Life 2 multiplayer mods on Steam app 320 by address and LAN.
+  [Local UDP tests](rust/tests/source_moh.rs) exclude stock folders and other applications.
+- [ ] Test live Source mod clients and find a filtered public directory.
 
 ### Descent 3 native direct IP
 
@@ -238,6 +244,10 @@ still need verification, including demos and older editions.
 These games answered ASE's own query, so OpenASE can speak it too.
 
 - [x] Multi Theft Auto (San Andreas)
+- [x] [Classic Multi Theft Auto](rust/tests/mta_classic.rs) by address and LAN.
+  The MTA 0.5 Vice City test uses a reply captured from a dedicated server.
+  Four public San Andreas servers also answered on 2026-12-16.
+- [ ] Verify joining with MTAClient.exe.
 - [x] GTA3:MTA (direct and LAN queries, separate from San Andreas)
 - [x] Battlefield 1942 (GameSpy v1 via OpenSpy), Battlefield Vietnam (GameSpy v2)
 - [x] Battlefield 1942 multiplayer demo and Secret Weapons demo (direct
@@ -302,7 +312,11 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] Rogue Spear, Urban Ops, Black Thorn (no live server and an undocumented protocol)
 - [x] Raven Shield
 - [x] Ghost Recon (and demo), Sum of All Fears (and demo): queries only, no master left
-- [ ] Freelancer
+- [x] Freelancer DirectPlay and [daily directory](https://flserver.de/topservers.php?timeframe=day).
+  On 2026-12-16 OpenASE listed 41 distinct addresses. All four sampled
+  servers replied, including Discovery and Rebirth. The ranking is historical.
+- [ ] Confirm the [Freelancer server shortcut](https://zoneruniverse.com/about)
+  with the game installed. The player must still select the LAN entry.
 
 ### DirectPlay lobby games (LAN and direct IP)
 

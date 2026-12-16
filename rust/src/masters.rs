@@ -50,6 +50,7 @@ fn web(game: &Game, url: String) -> Master {
             Master::Soldat { .. } => Master::Soldat { url },
             Master::Beamdog { .. } => Master::Beamdog { url },
             Master::Giants { .. } => Master::Giants { url },
+            Master::Freelancer { .. } => Master::Freelancer { url },
             Master::Shogo { .. } => Master::Shogo { url },
             Master::FarCry { .. } => Master::FarCry { url },
             Master::Il2 { .. } => Master::Il2 { url },

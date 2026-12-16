@@ -86,6 +86,10 @@ from the original Yahoo program.
 | Battlefield Vietnam, F.E.A.R., Star Wars: Battlefront, Tribes: Vengeance | GameSpy v2 | OpenSpy |
 | Halo: Combat Evolved, Halo: Custom Edition | GameSpy v2 | s1.master.hosthpc.com |
 | SWAT 4 | GameSpy | master.swat4stats.com, OpenSpy |
+| Freelancer (unreleased) | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
+| Half-Life 2: Source Mods (unreleased) | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
+| Medal of Honor: Breakthrough Demo (unreleased) | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
+| Multi Theft Auto (classic, unreleased) | ASE | LAN or game port 2003. The status query uses port 2126 by default. |
 | Multi Theft Auto: San Andreas | ASE (MTA) | master.multitheftauto.com |
 | Starsiege: Tribes | Tribes | t1m1.tribes1.co, t1m1.pu.net |
 | Tribes 2 | Tribes 2 | TribesNext (master.tribesnext.com) |
@@ -100,7 +104,7 @@ from the original Yahoo program.
 OpenASE 0.9.11 supports server queries or listings for 144 of 181 catalog entries,
 including demos and older editions. You can query 143 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
-The development build adds fifteen entries for a total of 159. The other 22
+The development build adds nineteen entries for a total of 163. The other 18
 appear under **Legacy games**. See the [roadmap](ROADMAP.md) for client tests.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.

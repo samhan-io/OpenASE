@@ -148,6 +148,28 @@ impl Quake3Client {
         }
     }
 
+    /// The extra direction byte is part of the MOH connectionless header.
+    pub(crate) fn breakthrough_status(
+        &self,
+        host: &str,
+        port: u16,
+    ) -> io::Result<(Quake3Server, Duration)> {
+        let (packet, rtt) = self.query(host, port, MOH_REQUEST)?;
+        let (info, players) = parse_breakthrough(&packet)?;
+        Ok((
+            Quake3Server {
+                host: host.to_string(),
+                port,
+                online: true,
+                info,
+                players,
+                error: None,
+                ping_ms: Some(millis(rtt)),
+            },
+            rtt,
+        ))
+    }
+
     /// Return lightweight server information from `infoResponse`.
     pub fn info(&self, host: &str, port: u16) -> Quake3Server {
         let result = self
@@ -432,4 +454,33 @@ pub fn parse_player_line(line: &str) -> Result<Quake3Player, ParseError> {
         ping: ping.parse().map_err(|_| invalid())?,
         name: crate::text::repair(name),
     })
+}
+
+pub(crate) const MOH_REQUEST: &str = "\x01getstatus openase\n";
+
+/// Protocol 16 is shared with Spearhead. The original demo identifies
+/// itself by name. OpenMoHAA in demo mode reports Breakthrough 0.31.
+pub(crate) fn parse_breakthrough(
+    packet: &[u8],
+) -> io::Result<(BTreeMap<String, String>, Vec<Quake3Player>)> {
+    let Some(body) = packet.strip_prefix(b"\xff\xff\xff\xff\x01statusResponse\n") else {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "expected MOH status",
+        ));
+    };
+    let (info, players) =
+        parse_status_response(&[b"\xff\xff\xff\xffstatusResponse\n".as_slice(), body].concat())?;
+    let version = info.get("version").map_or("", String::as_str);
+    let demo = version.starts_with("Medal of Honor: Breakthrough Demo")
+        || (version.starts_with("Medal of Honor: Breakthrough 0.31+")
+            && version.contains("OpenMoHAA")
+            && info.get("com_gamename").is_some_and(|s| s == "mohaab"));
+    if !demo || info.get("protocol").is_none_or(|v| v != "16") {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "expected Breakthrough demo",
+        ));
+    }
+    Ok((info, players))
 }
