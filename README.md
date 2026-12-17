@@ -109,9 +109,16 @@ OpenASE 0.9.12 supports server queries or listings for 170 of 181 catalog entrie
 including demos and older editions. You can query 169 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
 The other 11 appear under **Legacy games** in 0.9.12. The development build
-includes the Allied Assault multiplayer demo and [140 additional entries](CATALOG.md).
-Of 321 entries, 188 have server queries or listings, nine support direct launch,
-one uses the in-game LAN browser and 123 appear under **Catalog only**.
+includes the Allied Assault multiplayer demo, [140 directory entries](CATALOG.md)
+and [58 more multiplayer editions](MULTIPLAYER.md). Of 379 entries, 192 have
+server queries or listings, nine support direct launch, one uses the in-game
+LAN browser, 56 appear under **In-game multiplayer** and 121 under **Catalog only**.
+
+Choose **In-game multiplayer → Launch game** to start a configured executable
+or a linked Steam edition. Check the message for LAN and retired services.
+For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
+Crysis Wars and Need for Speed World, double-click a listed session for
+instructions on using the corresponding community client.
 
 In development, the game tree, server list and favorites share 16 × 16
 icons. Set the game path in **Options → Games**. OpenASE checks the local

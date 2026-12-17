@@ -19,7 +19,7 @@ use eframe::egui::{
 };
 use egui_extras::{Column, TableBuilder};
 
-use openase::catalog::{self, Game, Protocol};
+use openase::catalog::{self, Game, Multiplayer, Protocol};
 use openase::colors::{parse_hex, quake_color_segments, strip_quake_colors};
 use openase::countries::country_name;
 use openase::detect;
@@ -1109,6 +1109,20 @@ impl OpenAseApp {
 
     pub(crate) fn join(&mut self, key: &ServerKey) {
         let Some(server) = self.find(key) else { return };
+        if catalog::game(&key.game).is_some_and(|game| game.protocol == Protocol::Community) {
+            self.status = if key.game == "nfsworld" {
+                fill(
+                    tr("Select {} in the Soapbox Race World launcher."),
+                    &[&server.name],
+                )
+            } else {
+                fill(
+                    tr("Use {} in the matching community client."),
+                    &[&server.join_address()],
+                )
+            };
+            return;
+        }
         // DirectPlay sessions are selected in the client's own multiplayer UI.
         if catalog::game(&key.game).is_some_and(|game| {
             matches!(game.protocol, Protocol::Directplay | Protocol::Directplay8)
@@ -1669,15 +1683,22 @@ impl OpenAseApp {
             }
         }
 
-        for (folder, title, reference) in [
-            ("ASE catalog", tr("Legacy games"), false),
-            ("reference-games", tr("Catalog only"), true),
+        for (folder, title) in [
+            ("ASE catalog", tr("Legacy games")),
+            ("multiplayer", tr("In-game multiplayer")),
+            ("reference-games", tr("Catalog only")),
         ] {
             row(ui, 0, Some(folder), TreeIcon::Folder, title, false);
             if self.settings.open_nav.contains(folder) {
                 for game in catalog::games_by_name().filter(|game| {
                     !game.supports_queries()
-                        && game.directory_ids.is_empty() != reference
+                        && match folder {
+                            "multiplayer" => game.multiplayer.is_some(),
+                            "reference-games" => {
+                                game.multiplayer.is_none() && !game.directory_ids.is_empty()
+                            }
+                            _ => game.multiplayer.is_none() && game.directory_ids.is_empty(),
+                        }
                         && self.settings.game(&game.id).visible
                 }) {
                     let nav = Nav::Game(game.id.clone());
@@ -1944,6 +1965,30 @@ impl OpenAseApp {
 
     // ----- UI: server list ---------------------------------------------------
 
+    fn multiplayer_hint(game: &Game) -> &'static str {
+        match game.multiplayer {
+            Some(Multiplayer::Lan) => tr(
+                "Choose a LAN session in the game. Some editions require a patch or a compatible network provider.",
+            ),
+            Some(Multiplayer::InGame) => tr(
+                "Choose multiplayer in the game. Online service availability depends on the edition.",
+            ),
+            Some(Multiplayer::Retired) => tr(
+                "The original online service has closed. Launching the game does not restore matchmaking.",
+            ),
+            None => tr("Choose Multiplayer → Local Area Network or Join IP in the game."),
+        }
+    }
+
+    fn launch_from_menu(&mut self, game: &Game) -> Result<(), String> {
+        if game.manual_lan {
+            return self.launch_lan(game);
+        }
+        openase::launch::launch_multiplayer(game, &self.settings.game(&game.id))
+            .map(|_| self.status = fill(tr("Launched {}"), &[&game.name]))
+            .map_err(|error| error.to_string())
+    }
+
     fn launch_lan(&mut self, game: &Game) -> Result<(), String> {
         openase::launch::launch_lan(game, &self.settings.game(&game.id))
             .map(|_| {
@@ -1981,8 +2026,8 @@ impl OpenAseApp {
             self.on_screen.clear();
             let game = self.nav.game().and_then(catalog::game);
             let message = match game {
-                Some(game) if game.manual_lan => {
-                    tr("Choose Multiplayer → Local Area Network or Join IP in the game.").to_owned()
+                Some(game) if game.manual_lan || game.multiplayer.is_some() => {
+                    Self::multiplayer_hint(game).to_owned()
                 }
                 Some(game) if game.direct_join_only() => {
                     tr("Use Add Server to join directly by IPv4 address.").to_owned()
@@ -2010,9 +2055,9 @@ impl OpenAseApp {
             ui.vertical_centered(|ui| {
                 ui.label(RichText::new(message).color(Color32::from_gray(0x70)));
                 if let Some(game) = game {
-                    if game.manual_lan
+                    if (game.manual_lan || game.multiplayer.is_some())
                         && ui.button(tr("Launch game")).clicked()
-                        && let Err(error) = self.launch_lan(game)
+                        && let Err(error) = self.launch_from_menu(game)
                     {
                         self.dialogs.error = Some(error);
                     }

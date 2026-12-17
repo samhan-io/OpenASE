@@ -11,6 +11,7 @@
 
 ## Development
 
+- [Multiplayer editions](https://github.com/samhan-io/OpenASE/blob/main/MULTIPLAYER.md) covers the new game directories, launcher requirements and closed services.
 - [Latest changes](https://openase.org/#release-notes): New games and connection instructions in the stable release.
 - [Source code and build instructions](https://github.com/samhan-io/OpenASE): Project repository and README.
 - [Roadmap](https://github.com/samhan-io/OpenASE/blob/main/ROADMAP.md): Protocol coverage and client testing.

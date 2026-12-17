@@ -202,6 +202,22 @@ pub fn french(text: &str) -> Option<&'static str> {
         }
         "Launch game" => "Lancer le jeu",
         "Catalog only" => "Catalogue uniquement",
+        "In-game multiplayer" => "Multijoueur dans le jeu",
+        "Select {} in the Soapbox Race World launcher." => {
+            "Sélectionnez {} dans le lanceur Soapbox Race World."
+        }
+        "Use {} in the matching community client." => {
+            "Utilisez {} dans le client communautaire correspondant."
+        }
+        "Choose a LAN session in the game. Some editions require a patch or a compatible network provider." => {
+            "Choisissez une partie en réseau local dans le jeu. Certaines éditions nécessitent un correctif ou un protocole réseau compatible."
+        }
+        "Choose multiplayer in the game. Online service availability depends on the edition." => {
+            "Sélectionnez le multijoueur dans le jeu. La disponibilité des services en ligne dépend de l’édition."
+        }
+        "The original online service has closed. Launching the game does not restore matchmaking." => {
+            "Le service en ligne d’origine a fermé. Le lancement du jeu ne rétablit pas la recherche de parties."
+        }
         "Legacy games" => "Jeux classiques",
         "Server queries are not available for {}." => {
             "La consultation des serveurs n’est pas disponible pour {}."

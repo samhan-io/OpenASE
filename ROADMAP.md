@@ -387,7 +387,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 123 catalog-only entries, verify the edition, transport and response
+For the 121 catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -412,6 +412,21 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   servers responded. Operation Flashpoint: Resistance listed 22 endpoints
   and one of the first two responded. Shogo listed 19, America's Army five and Giants
   one. QFusion, Blood 2 and Battlezone II returned empty lists.
+
+### Multiplayer series, 2026-12-17
+
+- [x] OpenASE received 19 Red Faction addresses from the FactionFiles tracker.
+  All 19 answered a status query during the check. The launcher argument test
+  covers custom ports. In-game travel remains unverified.
+- [x] OpenASE displayed 15 CryMP entries, 23 Crysis Wars entries and six
+  Soapbox Race World servers. These service previews have no UDP ping.
+- [x] Add an in-game multiplayer folder with 56 client launches, including
+  Hot Pursuit 2 from the earlier directory sample. See [edition details
+  and sources](MULTIPLAYER.md). A Windows argument recorder ran from a
+  path with spaces for all 56 entries. It confirmed the working directory
+  and quoted arguments without opening Steam or a game client.
+- [ ] Verify the new client launches with installed games and record which
+  legacy network providers and community patches each edition requires.
 
 ## Not done yet
 

@@ -77,6 +77,13 @@ pub fn fetch_master(
             gamename,
             key,
         } => gamespy::master_list_compact(address, gamename, key, timeout * 3),
+        Master::Redfaction { address } => crate::redfaction::master_list(address, timeout * 3),
+        Master::Community { url, feed } => {
+            return Ok(MasterList {
+                servers: feed.list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::Avp2 { address } => avp2::master_list(address, timeout * 3),
         Master::FarCry { .. } | Master::Il2 { .. } | Master::CodenameEagle { .. } => {
             crate::directories::master_list(master, timeout * 10)
@@ -326,15 +333,20 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
     let army = port != game.default_port
         && game.id == "ase-america-s-army"
         && crate::army::public_host(host);
-    if army || game.protocol == Protocol::Soldat {
+    if army || matches!(game.protocol, Protocol::Soldat | Protocol::Community) {
         let mut error = if army {
             "server missing from AAO285"
+        } else if game.protocol == Protocol::Community {
+            "server missing from community directory"
         } else {
             "server missing from Soldat lobby"
         }
         .to_owned();
         for master in &game.masters {
             let entries = match master {
+                Master::Community { url, feed } if game.protocol == Protocol::Community => {
+                    feed.list(url, options.timeout * 10)
+                }
                 Master::Army { url } if army => crate::army::master_list(url, options.timeout * 10),
                 Master::Soldat { url } if !army => {
                     crate::soldat::master_list(url, options.timeout * 10)
@@ -527,7 +539,10 @@ fn status_once(
     timeout: Duration,
 ) -> io::Result<(Server, Duration)> {
     match game.protocol {
-        Protocol::Unverified | Protocol::Soldat => Err(io::ErrorKind::Unsupported.into()),
+        Protocol::Unverified | Protocol::Soldat | Protocol::Community => {
+            Err(io::ErrorKind::Unsupported.into())
+        }
+        Protocol::Redfaction => crate::redfaction::status(game, host, port, timeout),
         Protocol::Quake3 => {
             let raw = Quake3Client::new(timeout).status(host, port);
             if !raw.online {
@@ -640,7 +655,12 @@ fn status_once(
 
 fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Result<Duration> {
     match game.protocol {
-        Protocol::Unverified | Protocol::Soldat => Err(io::ErrorKind::Unsupported.into()),
+        Protocol::Unverified | Protocol::Soldat | Protocol::Community => {
+            Err(io::ErrorKind::Unsupported.into())
+        }
+        Protocol::Redfaction => {
+            crate::redfaction::status(game, host, port, timeout).map(|(_, rtt)| rtt)
+        }
         Protocol::Quake3 => {
             let raw = Quake3Client::new(timeout).info(host, port);
             match (raw.online, raw.ping_ms) {

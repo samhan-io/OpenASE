@@ -1,0 +1,71 @@
+//! Keep manual client launches separate from directory listings and UDP servers.
+use openase::{
+    catalog::{Multiplayer, Protocol, game, games},
+    launch::{join_args, launch_multiplayer},
+    model::Server,
+    settings::GameSettings,
+};
+use std::io::ErrorKind;
+
+#[test]
+fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
+    let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
+    assert_eq!(manual.len(), 56);
+    for entry in manual {
+        assert!(!entry.supports_queries() && !entry.allows_direct_join());
+        assert!(entry.masters.is_empty() && entry.join.is_empty());
+        assert_eq!(entry.default_port, 0);
+    }
+    for id in ["aoe", "aom", "carmageddon", "nfsu2", "nfs6"] {
+        assert_eq!(game(id).unwrap().multiplayer, Some(Multiplayer::Lan));
+    }
+    for id in ["nfsu", "crysis3", "farcry3"] {
+        assert_eq!(game(id).unwrap().multiplayer, Some(Multiplayer::Retired));
+    }
+    assert_eq!(game("farcry5").unwrap().steam_appid, Some(552520));
+    assert_ne!(
+        game("rfguerrilla").unwrap().id,
+        game("rfgrlaonliveam").unwrap().id
+    );
+    assert_eq!(
+        launch_multiplayer(game("nfsu").unwrap(), &GameSettings::default())
+            .unwrap_err()
+            .kind(),
+        ErrorKind::NotFound
+    );
+    assert_eq!(
+        launch_multiplayer(game("redfaction").unwrap(), &GameSettings::default())
+            .unwrap_err()
+            .kind(),
+        ErrorKind::Unsupported
+    );
+    // A configured executable always takes precedence over opening Steam.
+    let temp = tempfile::tempdir().unwrap();
+    let settings = GameSettings {
+        program_location: temp.path().join("not-installed.exe").display().to_string(),
+        ..Default::default()
+    };
+    assert_eq!(
+        launch_multiplayer(game("farcry5").unwrap(), &settings)
+            .unwrap_err()
+            .kind(),
+        ErrorKind::NotFound
+    );
+}
+
+#[test]
+fn community_lobbies_and_red_faction_have_distinct_launch_paths() {
+    for id in ["crysis", "crysiswars", "nfsworld"] {
+        let entry = game(id).unwrap();
+        assert_eq!(entry.protocol, Protocol::Community);
+        assert!(entry.join.is_empty());
+        assert_eq!(entry.masters.len(), 1);
+    }
+    let rf = game("redfaction").unwrap();
+    assert_eq!(rf.protocol, Protocol::Redfaction);
+    let s = Server::new("redfaction", "192.0.2.1", 7756);
+    assert_eq!(
+        join_args(rf, &GameSettings::default(), &s, ""),
+        ["-url", "rf://192.0.2.1:7756"]
+    );
+}

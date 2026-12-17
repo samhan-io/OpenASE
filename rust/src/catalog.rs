@@ -2,6 +2,7 @@
 
 use std::sync::LazyLock;
 
+use crate::community::Feed;
 use serde::Deserialize;
 
 const GAMES_JSON: &str = include_str!("games.json");
@@ -30,6 +31,9 @@ static CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
     let additional: Vec<Game> = serde_json::from_str(include_str!("additional_games.json"))
         .expect("additional_games.json is valid");
     games.extend(additional);
+    let multiplayer: Vec<Game> = serde_json::from_str(include_str!("multiplayer_games.json"))
+        .expect("multiplayer_games.json is valid");
+    games.extend(multiplayer);
     games
 });
 
@@ -61,6 +65,9 @@ pub enum Protocol {
     Ase,
     /// Soldat refreshes server details from its public lobby.
     Soldat,
+    /// Directory previews only. No UDP packets are sent to these endpoints.
+    Community,
+    Redfaction,
     /// GameSpy version 2 query (Halo, SWAT 4).
     Gamespy2,
     /// GameSpy version 3 query, also called GameSpy 4 (Battlefield 2).
@@ -90,7 +97,10 @@ pub enum Protocol {
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Master {
     /// Quake 3 style UDP master; `query` is the raw request, e.g. `getservers 68 empty full`.
-    Quake3 { address: String, query: String },
+    Quake3 {
+        address: String,
+        query: String,
+    },
     /// GameSpy TCP master with `\validate\` challenge.
     Gamespy {
         address: String,
@@ -104,33 +114,70 @@ pub enum Master {
         key: String,
     },
     /// AVPUNKNOWN community master (TCP 28900, `001` server list).
-    Avp2 { address: String },
+    Avp2 {
+        address: String,
+    },
+    Redfaction {
+        address: String,
+    },
+    Community {
+        url: String,
+        feed: Feed,
+    },
     /// AAO285 public server directory with server details.
-    Army { url: String },
+    Army {
+        url: String,
+    },
     /// Soldat lobby with game addresses and map previews.
-    Soldat { url: String },
+    Soldat {
+        url: String,
+    },
     /// Beamdog publishes Enhanced Edition sessions separately from classic NWN.
-    Beamdog { url: String },
+    Beamdog {
+        url: String,
+    },
     /// Giants community directory with session previews.
-    Giants { url: String },
+    Giants {
+        url: String,
+    },
     /// Freelancer directory with direct game links.
-    Freelancer { url: String },
+    Freelancer {
+        url: String,
+    },
     /// NetworkDLS Shogo server directory with game addresses and map previews.
-    Shogo { url: String },
+    Shogo {
+        url: String,
+    },
     /// Far Cry game addresses published by JoinGameServers.
-    FarCry { url: String },
+    FarCry {
+        url: String,
+    },
     /// IL-2 Forgotten Battles / 1946 endpoints published by JoinGameServers.
-    Il2 { url: String },
+    Il2 {
+        url: String,
+    },
     /// Game endpoints from the Codename Eagle community master.
-    CodenameEagle { url: String },
+    CodenameEagle {
+        url: String,
+    },
     /// Steam Web API `IGameServersService/GetServerList` (needs a user API key).
-    SteamWeb { filter: String },
+    SteamWeb {
+        filter: String,
+    },
     /// Quake 2 family master; `query` is the raw request, usually `query`.
-    Quake2 { address: String, query: String },
+    Quake2 {
+        address: String,
+        query: String,
+    },
     /// WON2 list filtered by the server game directory.
-    Won { address: String, folder: String },
+    Won {
+        address: String,
+        folder: String,
+    },
     /// QuakeWorld master (`c` request).
-    Quakeworld { address: String },
+    Quakeworld {
+        address: String,
+    },
     /// Unreal Engine 2 binary master (TCP); `client` and `version` identify
     /// the game (`UT2K4CLIENT` 3369 for UT2004, `CLIENT` 2225 for UT2003).
     Unreal2 {
@@ -139,7 +186,9 @@ pub enum Master {
         version: u32,
     },
     /// Multi Theft Auto HTTP master with a binary list (game ports).
-    Mta { url: String },
+    Mta {
+        url: String,
+    },
     /// 333networks JSON API serverlist for `gamename` (see `networks333`);
     /// `api` is the API base URL, the main master when empty.
     Networks333 {
@@ -160,16 +209,27 @@ pub enum Master {
         key: String,
     },
     /// Starsiege: Tribes UDP master (port 28000).
-    Tribes { address: String },
+    Tribes {
+        address: String,
+    },
     /// Plain-text HTTP list, one `ip:port` per line (TribesNext, Descent 3).
-    HttpList { url: String },
+    HttpList {
+        url: String,
+    },
     /// id Tech 4 master (`getServers`); `version` is the protocol as
     /// `major.minor` (`1.0` for Doom 3, `2.0` for Quake 4).
-    Doom3 { address: String, version: String },
+    Doom3 {
+        address: String,
+        version: String,
+    },
     /// Savage DRX community server list (JSON over HTTPS).
-    SavageDrx { url: String },
+    SavageDrx {
+        url: String,
+    },
     /// HTTP server list in CSV with `ip` and `port` columns (OpenRVS registry).
-    Csv { url: String },
+    Csv {
+        url: String,
+    },
 }
 
 impl Master {
@@ -188,6 +248,7 @@ impl Master {
             Master::Quake3 { address, .. }
             | Master::Gamespy { address, .. }
             | Master::GamespyCompact { address, .. }
+            | Master::Redfaction { address }
             | Master::Avp2 { address }
             | Master::Quake2 { address, .. }
             | Master::Doom3 { address, .. }
@@ -206,6 +267,7 @@ impl Master {
             | Master::Csv { url }
             | Master::HttpList { url }
             | Master::Army { url }
+            | Master::Community { url, .. }
             | Master::Soldat { url }
             | Master::Beamdog { url }
             | Master::FarCry { url }
@@ -254,8 +316,20 @@ pub struct RegistryEntry {
     pub exe: String,
 }
 
+/// Games where the player selects a session outside OpenASE. The original
+/// publisher service may have closed even when community play is possible.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Multiplayer {
+    Lan,
+    InGame,
+    Retired,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct Game {
+    #[serde(default)]
+    pub multiplayer: Option<Multiplayer>,
     pub id: String,
     pub name: String,
     pub short: String,

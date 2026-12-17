@@ -20,6 +20,7 @@ fn native(game: &Game, target: &str) -> impl Iterator<Item = Master> {
             | Master::Quakeworld { address }
             | Master::Doom3 { address, .. }
             | Master::Tribes { address }
+            | Master::Redfaction { address }
             | Master::Avp2 { address }
             | Master::Unreal2 { address, .. }
             | Master::Gamespy { address, .. }
@@ -47,6 +48,7 @@ fn web(game: &Game, url: String) -> Master {
                 api: url,
             },
             Master::Army { .. } => Master::Army { url },
+            Master::Community { feed, .. } => Master::Community { url, feed: *feed },
             Master::Soldat { .. } => Master::Soldat { url },
             Master::Beamdog { .. } => Master::Beamdog { url },
             Master::Giants { .. } => Master::Giants { url },

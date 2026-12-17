@@ -1,8 +1,11 @@
 # Additional games in development
 
-These 140 entries supplement the original 181 entries. All can be looked up
+These 140 entries supplement the original 181 entries. See also the
+[58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
-identifier. Seventeen have verified status queries. A status reply does not
+identifier. Seventeen have verified status queries. Crysis uses the
+[CryMP directory](https://crymp.org/api/servers). Hot Pursuit 2 has a
+manual client launch. The other 121 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -53,7 +56,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Conflict: Global Storm PS2 | `conflictsops2` | Catalog only |
 | Conflict: Special Ops PC | `conflictsopc` | Catalog only |
 | Contract Jack | `contractjack` | Status by address |
-| Crysis (PC) | `crysis` | Catalog only |
+| Crysis (PC) | `crysis` | CryMP directory |
 | D-Day: 1944 Battle of the Bulge | `ddayxp1` | Catalog only |
 | Darkness Within 2: The Dark Lineage | `DW2TheDarkLineage` | Catalog only |
 | Dawn Of Magic 2 | `DawnOfMagic2` | Catalog only |
@@ -105,7 +108,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | MotoGP 08 | `motogp08d2d` | Catalog only |
 | My Pocket World (DS) | `pocketwrldds` | Catalog only |
 | Nancy Drew Dossier Resorting To Danger | `nancydrewrtd` | Catalog only |
-| Need For Speed: Hot Pursuit 2 | `nfs6` | Catalog only |
+| Need for Speed: Hot Pursuit 2 | `nfs6` | In-game multiplayer |
 | Nexuiz (classic) | `nexuiz` | Public list and status |
 | OutRun2006 Coast 2 Coast | `outrun06` | Catalog only |
 | Painkiller Overdose | `poverdose`, `painkillerod` | Catalog only |

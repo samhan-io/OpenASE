@@ -283,7 +283,7 @@ impl OpenAseApp {
         let mut submit = false;
         let mut add_by_address = false;
         let mut direct = None;
-        let mut manual_lan = None;
+        let mut manual_game = None;
         dialog("Add Server").show(ctx, |ui| {
             egui::Grid::new("add-grid")
                 .num_columns(2)
@@ -304,8 +304,9 @@ impl OpenAseApp {
                             }
                         });
                     ui.end_row();
-                    manual_lan = catalog::game(&game).filter(|g| g.manual_lan);
-                    if manual_lan.is_some() {
+                    manual_game =
+                        catalog::game(&game).filter(|g| g.manual_lan || g.multiplayer.is_some());
+                    if manual_game.is_some() {
                         return;
                     }
                     direct = catalog::game(&game).filter(|g| g.allows_direct_join());
@@ -338,10 +339,8 @@ impl OpenAseApp {
                         ui.end_row();
                     }
                 });
-            if manual_lan.is_some() {
-                ui.label(tr(
-                    "Choose Multiplayer → Local Area Network or Join IP in the game.",
-                ));
+            if let Some(entry) = manual_game {
+                ui.label(Self::multiplayer_hint(entry));
             } else if direct.is_some_and(|g| g.supports_queries()) {
                 ui.label(tr(
                     "Add to query the server, or join directly using the game port.",
@@ -358,7 +357,7 @@ impl OpenAseApp {
                     submit |= add_by_address;
                 }
                 submit |= ui
-                    .button(if manual_lan.is_some() {
+                    .button(if manual_game.is_some() {
                         tr("Launch game")
                     } else if direct.is_some() {
                         tr("   Join   ")
@@ -371,8 +370,8 @@ impl OpenAseApp {
         if submit {
             // Only an explicit Join click launches a client. Never create an
             // offline favorite or start a query for a direct-only game.
-            let result = if let Some(entry) = manual_lan {
-                self.launch_lan(entry)
+            let result = if let Some(entry) = manual_game {
+                self.launch_from_menu(entry)
             } else if let Some(entry) = direct.filter(|_| !add_by_address) {
                 openase::launch::direct_target(entry, &address)
                     .and_then(|target| {

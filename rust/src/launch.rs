@@ -221,6 +221,24 @@ pub fn launch_lan(game: &Game, settings: &GameSettings) -> io::Result<Launched> 
     start_program(game, Path::new(program), split_args(&settings.extra_args))
 }
 
+/// Start a game whose clients choose sessions themselves. Never turn a lobby
+/// or authentication service into a game address or pass it to steam://connect.
+pub fn launch_multiplayer(game: &Game, settings: &GameSettings) -> io::Result<Launched> {
+    if game.multiplayer.is_none() {
+        return Err(io::ErrorKind::Unsupported.into());
+    }
+    let program = settings.program_location.trim();
+    if !program.is_empty() {
+        return start_program(game, Path::new(program), split_args(&settings.extra_args));
+    }
+    if let Some(id) = game.steam_appid {
+        let url = format!("steam://rungameid/{id}");
+        open_url(&url)?;
+        return Ok(Launched::SteamUrl(url));
+    }
+    Err(missing_program(game))
+}
+
 /// Start the game on `server`. Falls back to a `steam://connect` link for
 /// Steam games without a configured program.
 pub fn join(

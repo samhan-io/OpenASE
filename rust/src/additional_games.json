@@ -89,7 +89,7 @@
     "gamespy_name": "contractjack",
     "mod_key": "modname"
   },
-  {"id": "crysis", "name": "Crysis (PC)", "short": "CRYSIS", "directory_ids": ["crysis"]},
+  {"id": "crysis", "name": "Crysis (PC)", "short": "CRYSIS", "directory_ids": ["crysis"], "protocol": "community", "default_port": 64087, "steam_appid": 17300, "masters": [{"kind": "community", "feed": "crymp", "url": "https://crymp.org/api/servers"}]},
   {"id": "ddayxp1", "name": "D-Day: 1944 Battle of the Bulge", "short": "DDAYXP", "directory_ids": ["ddayxp1"]},
   {"id": "dw2thedarklineage", "name": "Darkness Within 2: The Dark Lineage", "short": "DW2THE", "directory_ids": ["DW2TheDarkLineage"]},
   {"id": "dawnofmagic2", "name": "Dawn Of Magic 2", "short": "DAWNOF", "directory_ids": ["DawnOfMagic2"]},
@@ -172,7 +172,7 @@
   {"id": "motogp08d2d", "name": "MotoGP 08", "short": "MOTOGP", "directory_ids": ["motogp08d2d"]},
   {"id": "pocketwrldds", "name": "My Pocket World (DS)", "short": "POCKET", "directory_ids": ["pocketwrldds"]},
   {"id": "nancydrewrtd", "name": "Nancy Drew Dossier Resorting To Danger", "short": "NANCYD", "directory_ids": ["nancydrewrtd"]},
-  {"id": "nfs6", "name": "Need For Speed: Hot Pursuit 2", "short": "NFS6", "directory_ids": ["nfs6"]},
+  {"id": "nfs6", "name": "Need for Speed: Hot Pursuit 2", "short": "NFS6", "directory_ids": ["nfs6"], "multiplayer": "lan"},
   {
     "id": "nexuiz",
     "name": "Nexuiz (classic)",
