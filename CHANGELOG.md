@@ -5,10 +5,17 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+## 0.9.12 — 2026-12-17
+
+OpenASE now supports server queries or listings for **170 of 181 catalog entries**,
+up from 144. Ten more editions can launch by address without server status.
+Their launch arguments were checked on Windows. In-game verification is pending.
+
+### Changes
+
 - Launch ten legacy clients by IPv4 from Add Server when no status query
   is available. The Join button starts the game without adding a favorite.
 - Query SDK test by game address and keep its query port out of LAN broadcasts.
-
 - Query DirectPlay sessions by address for Age of Empires II, The Conquerors,
   Cossacks, Praetorians, its multiplayer demo and Age of Wonders: Shadow Magic.
   OpenASE shows the first matching session. Join from the game's multiplayer menu.

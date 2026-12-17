@@ -71,28 +71,28 @@ from the original Yahoo program.
 | Deus Ex, Wheel of Time, Mobile Forces, Drakan, Turok 2, Medal of Honor: Allied Assault (+ Spearhead, Breakthrough) | GameSpy | 333networks |
 | Serious Sam: The First / Second Encounter, Heretic II, Global Operations | GameSpy | 333networks, OpenSpy |
 | No One Lives Forever 1 and 2, Gore, Vietcong, Star Trek: Bridge Commander, Battlefield 1942 | GameSpy | OpenSpy |
-| Battlefield Vietnam ASE SDK Test (unreleased) | ASE | LAN or game port 15567. Queries use UDP 15690 by default. |
-| Savage demo (unreleased) | Savage | LAN or direct, port 11235. The advertised name must contain “demo”. Join passes only the server address. |
-| Unreal Tournament 2004 old (unreleased) | GameSpy | UT2004 directory, LAN or direct. Refresh to check GameSpy support on the game port + 10. |
-| Wolfenstein: Enemy Territory test (unreleased) | Quake 3 | LAN or direct, port 27960. Requires an ET signature and protocol 71–80. |
-| Tactical Ops (unreleased) | GameSpy | TO340, TO350 and s_SwatGame from the first 1,000 UT entries on 333networks, LAN or Add server |
-| Medal of Honor: Pacific Assault and demo (unreleased) | GameSpy | Add server by game or query port (13203 or 13300 by default). The demo filter expects d1.00. |
-| Sacred Underworld and Splinter Cell: Pandora Tomorrow (unreleased) | ASE | LAN or query port (2004 and 2346 respectively). Join requires a reported game port. |
-| Soldier of Fortune 2 MP Test (unreleased) | Quake 3 | 1fx master, protocol 2001, LAN or Add server |
-| Battlefield 2 Demo (unreleased) | GameSpy v3 | Add the query address (29900 by default). Copy the reported game address and enter it manually in the demo. |
-| F.E.A.R. and Tribes: Vengeance demos (unreleased) | GameSpy v2 | LAN or query address (27888 and 7778 respectively) |
-| No One Lives Forever 2 and Serious Sam: The Second Encounter demos (unreleased) | GameSpy | LAN or Add server by game or query address |
+| Battlefield Vietnam ASE SDK Test | ASE | LAN or game port 15567. Queries use UDP 15690 by default. |
+| Savage demo | Savage | LAN or direct, port 11235. The advertised name must contain “demo”. Join passes only the server address. |
+| Unreal Tournament 2004 old | GameSpy | UT2004 directory, LAN or direct. Refresh to check GameSpy support on the game port + 10. |
+| Wolfenstein: Enemy Territory test | Quake 3 | LAN or direct, port 27960. Requires an ET signature and protocol 71–80. |
+| Tactical Ops | GameSpy | TO340, TO350 and s_SwatGame from the first 1,000 UT entries on 333networks, LAN or Add server |
+| Medal of Honor: Pacific Assault and demo | GameSpy | Add server by game or query port (13203 or 13300 by default). The demo filter expects d1.00. |
+| Sacred Underworld and Splinter Cell: Pandora Tomorrow | ASE | LAN or query port (2004 and 2346 respectively). Join requires a reported game port. |
+| Soldier of Fortune 2 MP Test | Quake 3 | 1fx master, protocol 2001, LAN or Add server |
+| Battlefield 2 Demo | GameSpy v3 | Add the query address (29900 by default). Copy the reported game address and enter it manually in the demo. |
+| F.E.A.R. and Tribes: Vengeance demos | GameSpy v2 | LAN or query address (27888 and 7778 respectively) |
+| No One Lives Forever 2 and Serious Sam: The Second Encounter demos | GameSpy | LAN or Add server by game or query address |
 | Battlefield 2 | GameSpy v3 | OpenSpy, battlefield2.ms.playbf2.ru |
 | Battlefield Vietnam, F.E.A.R., Star Wars: Battlefront, Tribes: Vengeance | GameSpy v2 | OpenSpy |
 | Halo: Combat Evolved, Halo: Custom Edition | GameSpy v2 | s1.master.hosthpc.com |
 | SWAT 4 | GameSpy | master.swat4stats.com, OpenSpy |
-| Age of Empires II, The Conquerors, Cossacks, Praetorians and its demo (unreleased) | DirectPlay 4 | Add the host on UDP 47624. Replies need a TCP callback on a local port in 2300–2400. Join manually in the game. |
-| Age of Wonders: Shadow Magic (unreleased) | DirectPlay 8 | Add the host's session port (try UDP 2302 first). Join manually in the game. |
-| SDK test (unreleased) | EYE1 | Enter the game port (default 500). OpenASE queries UDP at that port + 123. Configure the executable manually. No LAN broadcasts. |
-| Freelancer (unreleased) | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
-| Half-Life 2: Source Mods (unreleased) | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
-| Medal of Honor: Breakthrough Demo (unreleased) | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
-| Multi Theft Auto (classic, unreleased) | ASE | LAN or game port 2003. The status query uses port 2126 by default. |
+| Age of Empires II, The Conquerors, Cossacks, Praetorians and its demo | DirectPlay 4 | Add the host on UDP 47624. Replies need a TCP callback on a local port in 2300–2400. Join manually in the game. |
+| Age of Wonders: Shadow Magic | DirectPlay 8 | Add the host's session port (try UDP 2302 first). Join manually in the game. |
+| SDK test | EYE1 | Enter the game port (default 500). OpenASE queries UDP at that port + 123. Configure the executable manually. No LAN broadcasts. |
+| Freelancer | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
+| Half-Life 2: Source Mods | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
+| Medal of Honor: Breakthrough Demo | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
+| Multi Theft Auto (classic) | ASE | LAN or game port 2003. The status query uses port 2126 by default. |
 | Multi Theft Auto: San Andreas | ASE (MTA) | master.multitheftauto.com |
 | Starsiege: Tribes | Tribes | t1m1.tribes1.co, t1m1.pu.net |
 | Tribes 2 | Tribes 2 | TribesNext (master.tribesnext.com) |
@@ -104,16 +104,16 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE 0.9.11 supports server queries or listings for 144 of 181 catalog entries,
-including demos and older editions. You can query 143 entries directly. Soldat
+OpenASE 0.9.12 supports server queries or listings for 170 of 181 catalog entries,
+including demos and older editions. You can query 169 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
-The development build adds 26 entries for a total of 170. The other 11
+The other 11
 appear under **Legacy games**. See the [roadmap](ROADMAP.md) for client tests.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.
 
-### Direct launch without server status (development build)
+### Direct launch without server status
 
 Configure the executable in **Options → Games**, choose **Add Server**, select
 the game and click **Join**. This starts the client without saving a favorite.
@@ -199,7 +199,7 @@ press **F5** in the game's server list. **Cancel** discards your edits.
 
 ## Download
 
-Download [OpenASE v0.9.11](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.11)
+Download [OpenASE v0.9.12](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.12)
 for Windows, Linux or macOS. The release page includes installation packages,
 release notes and the checksums in `SHA256SUMS.txt`.
 
@@ -209,7 +209,7 @@ release notes and the checksums in `SHA256SUMS.txt`.
 | Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
 | macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
 
-The tag in each filename includes the leading `v`, for example `v0.9.11`.
+The tag in each filename includes the leading `v`, for example `v0.9.12`.
 
 The games themselves still need to run on your system: native Linux and macOS
 builds exist for ioquake3, Urban Terror, OpenArena, ET: Legacy, Jedi Outcast
