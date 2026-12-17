@@ -1948,6 +1948,9 @@ impl OpenAseApp {
             self.on_screen.clear();
             let game = self.nav.game().and_then(catalog::game);
             let message = match game {
+                Some(game) if game.direct_join_only() => {
+                    tr("Use Add Server to join directly by IPv4 address.").to_owned()
+                }
                 Some(game) if !game.supports_queries() => fill(
                     tr("Server queries are not available for {}."),
                     &[&game.name],

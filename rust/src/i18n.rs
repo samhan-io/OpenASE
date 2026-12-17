@@ -184,6 +184,16 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Filter file" => "Fichier de filtres",
         "Filter import" => "Import de filtres",
         "Imported modifiers" => "Modificateurs importés",
+        "Optional password" => "Mot de passe facultatif",
+        "Use Add Server to join directly by IPv4 address." => {
+            "Utilisez Ajouter un serveur pour rejoindre une partie par adresse IPv4."
+        }
+        "Launch the client directly. Server status is unavailable." => {
+            "Lancement direct du jeu. L’état du serveur est indisponible."
+        }
+        "Enter a valid IPv4 address and the requested game port." => {
+            "Saisissez une adresse IPv4 valide et le port de jeu si demandé."
+        }
         "Legacy games" => "Jeux classiques",
         "Server queries are not available for {}." => {
             "La consultation des serveurs n’est pas disponible pour {}."

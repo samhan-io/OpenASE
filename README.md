@@ -88,6 +88,7 @@ from the original Yahoo program.
 | SWAT 4 | GameSpy | master.swat4stats.com, OpenSpy |
 | Age of Empires II, The Conquerors, Cossacks, Praetorians and its demo (unreleased) | DirectPlay 4 | Add the host on UDP 47624. Replies need a TCP callback on a local port in 2300–2400. Join manually in the game. |
 | Age of Wonders: Shadow Magic (unreleased) | DirectPlay 8 | Add the host's session port (try UDP 2302 first). Join manually in the game. |
+| SDK test (unreleased) | EYE1 | Enter the game port (default 500). OpenASE queries UDP at that port + 123. Configure the executable manually. No LAN broadcasts. |
 | Freelancer (unreleased) | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
 | Half-Life 2: Source Mods (unreleased) | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
 | Medal of Honor: Breakthrough Demo (unreleased) | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
@@ -106,14 +107,24 @@ from the original Yahoo program.
 OpenASE 0.9.11 supports server queries or listings for 144 of 181 catalog entries,
 including demos and older editions. You can query 143 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
-The development build adds 25 entries for a total of 169. The other 12
+The development build adds 26 entries for a total of 170. The other 11
 appear under **Legacy games**. See the [roadmap](ROADMAP.md) for client tests.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.
-Rogue Spear, Urban Ops and Black Thorn appear under **Legacy games** while
-their query protocols await verification. [ROADMAP.md](ROADMAP.md) tracks
-remaining multiplayer support.
+
+### Direct launch without server status (development build)
+
+Configure the executable in **Options → Games**, choose **Add Server**, select
+the game and click **Join**. This starts the client without saving a favorite.
+
+- Enter an IPv4 address for Moto GP 2, Real War and Real War: Rogue States.
+- Enter IPv4 and the actual game port (for example `192.0.2.1:2346`) for
+  Rogue Spear, Urban Ops, Black Thorn, Hidden & Dangerous, Razor Unit and its
+  demo, and the Medal of Honor demo. The latter three accept an optional password.
+
+Windows argument tests cover all ten entries. In-game verification is pending.
+Rise of Nations remains catalog-only. See the [roadmap](ROADMAP.md).
 
 The Join command of many of the newer games has not been tested with the game
 installed, see [issue #1](https://github.com/samhan-io/OpenASE/issues/1).

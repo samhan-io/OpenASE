@@ -280,7 +280,9 @@ These games answered ASE's own query, so OpenASE can speak it too.
   (direct and LAN queries, [loopback tests](rust/tests/extra_ase.rs))
 - [ ] Verify live servers and client connections for these three games,
   the Battlefield 1942 demos, GTA3:MTA and both Chaos Theory modes.
-- [ ] SDK test
+- [x] SDK test by game address ([loopback tests](rust/tests/sdk.rs)).
+  Query UDP at game port + 123. No broadcast or executable auto-detection.
+- [ ] Verify SDK test against a live host and client.
 
 ### GameSpy v2 and v3 (OpenSpy, BF2Hub revivals)
 
@@ -330,6 +332,27 @@ These games answered ASE's own query, so OpenASE can speak it too.
 - [ ] LAN discovery and automatic joining for DirectPlay games.
 - [ ] Hidden & Dangerous, Moto GP 2, Real War, Real War: Rogue States
   and Rise of Nations.
+
+### Direct launch and directory checks, 2026-12-17
+
+- [x] OpenASE launched the Windows demos of UT2003 and UT2004 against
+  password-protected loopback servers. Both clients loaded their maps
+  (DM-Antalus and DM-Rankin) and both servers recorded the new players.
+  Neither admitted the wrong password. UT2004 reported WRONGPW explicitly.
+- [ ] Verify the original Breakthrough client in game. OpenASE resolved
+  query port 12323 to game port 12223, then Windows required elevation
+  to launch the installed War Chest executable (error 740).
+- [x] [Direct launch arguments](rust/tests/manual_join.rs) checked with a Windows
+  argument recorder for Hidden & Dangerous, Medal of Honor demo, Moto GP 2,
+  Razor Unit and its demo, Real War and Rogue States, Rogue Spear, Urban Ops
+  and Black Thorn. These ten entries remain outside the query count.
+- [ ] Confirm in-game connections for these clients and identify their query
+  protocols. Rise of Nations still requires manual LAN selection.
+- [x] Public lists returned 87 addresses for Aliens vs. Predator 2, 21 for
+  Operation Flashpoint: Resistance and two for Codename Eagle. Direct replies
+  from the first two addresses in each list numbered 2, 1 and 2 respectively.
+  Shogo listed 19, America's Army five and Giants one. No entries were returned
+  for QFusion, Blood 2 or Battlezone II.
 
 ## Not done yet
 

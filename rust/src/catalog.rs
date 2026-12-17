@@ -330,6 +330,17 @@ impl Game {
         !name.is_empty() && self.gamespy_name.eq_ignore_ascii_case(name)
     }
 
+    /// These clients can take an address without a prior status reply.
+    /// Their server protocol is still unknown, so keep them out of scans.
+    pub fn direct_join_only(&self) -> bool {
+        !self.supports_queries() && !self.join.is_empty()
+    }
+
+    /// Whether a manual destination needs an explicit game port.
+    pub fn join_needs_port(&self) -> bool {
+        self.join.contains("{port}") || self.join.contains("{address}")
+    }
+
     pub fn supports_queries(&self) -> bool {
         self.protocol != Protocol::Unverified
     }

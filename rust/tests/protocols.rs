@@ -163,7 +163,11 @@ fn legacy_catalog_preserves_editions_and_does_not_assume_query_support() {
 
     for entry in imported.iter().filter(|game| !game.supports_queries()) {
         assert!(entry.masters.is_empty());
-        assert!(entry.join.is_empty());
+        assert!(
+            entry.join.is_empty()
+                || entry.join.contains("{ip}")
+                || entry.join.contains("{address}")
+        );
     }
     let result = query_server(
         game("ase-hidden-dangerous").unwrap(),

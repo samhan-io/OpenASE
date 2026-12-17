@@ -147,6 +147,41 @@ pub enum Launched {
     SteamUrl(String),
 }
 
+/// Build an unqueried destination for a direct-only client. Never use a
+/// directory or query port as a game port. Some clients take only an IP.
+pub fn direct_target(game: &Game, address: &str) -> io::Result<Server> {
+    let invalid = || {
+        io::Error::new(
+            io::ErrorKind::InvalidInput,
+            tr("Enter a valid IPv4 address and the requested game port."),
+        )
+    };
+    if !game.direct_join_only() {
+        return Err(io::ErrorKind::Unsupported.into());
+    }
+    let address = address.trim();
+    let (ip, port) = if game.join_needs_port() {
+        let endpoint = address
+            .parse::<std::net::SocketAddrV4>()
+            .map_err(|_| invalid())?;
+        if endpoint.port() == 0 {
+            return Err(invalid());
+        }
+        (*endpoint.ip(), endpoint.port())
+    } else {
+        (
+            address
+                .parse::<std::net::Ipv4Addr>()
+                .map_err(|_| invalid())?,
+            0,
+        )
+    };
+    if ip.is_unspecified() || ip.is_multicast() || ip.is_broadcast() {
+        return Err(invalid());
+    }
+    Ok(Server::new(&game.id, &ip.to_string(), port))
+}
+
 /// Start the game on `server`. Falls back to a `steam://connect` link for
 /// Steam games without a configured program.
 pub fn join(

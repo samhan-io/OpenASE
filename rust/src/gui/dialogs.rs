@@ -100,7 +100,7 @@ pub struct SearchState {
 pub struct Dialogs {
     pub error: Option<String>,
     pub about: bool,
-    pub add: Option<(String, String)>,
+    pub add: Option<(String, String, String)>,
     pub find: Option<String>,
     pub friends: Option<String>,
     pub password: Option<(ServerKey, String)>,
@@ -137,7 +137,7 @@ impl Dialogs {
 
     pub fn open_add(&mut self, game: Option<&str>) {
         let game = game.unwrap_or(&catalog::games()[0].id).to_string();
-        self.add = Some((game, String::new()));
+        self.add = Some((game, String::new(), String::new()));
     }
 
     pub fn open_options_at(&mut self, settings: &Settings, tab: usize) {
@@ -273,11 +273,12 @@ impl OpenAseApp {
     }
 
     fn add_window(&mut self, ctx: &egui::Context) {
-        let Some((mut game, mut address)) = self.dialogs.add.clone() else {
+        let Some((mut game, mut address, mut password)) = self.dialogs.add.clone() else {
             return;
         };
         let mut close = false;
         let mut submit = false;
+        let mut direct = None;
         dialog("Add Server").show(ctx, |ui| {
             egui::Grid::new("add-grid")
                 .num_columns(2)
@@ -289,38 +290,79 @@ impl OpenAseApp {
                         .selected_text(catalog::game(&game).map_or("", |g| g.name.as_str()))
                         .show_ui(ui, |ui| {
                             for entry in catalog::games_by_name() {
-                                ui.selectable_value(&mut game, entry.id.clone(), &entry.name);
+                                if ui
+                                    .selectable_value(&mut game, entry.id.clone(), &entry.name)
+                                    .changed()
+                                {
+                                    password.clear();
+                                }
                             }
                         });
                     ui.end_row();
+                    direct = catalog::game(&game).filter(|g| g.direct_join_only());
+                    let hint = match direct {
+                        Some(g) if g.join_needs_port() => "IPv4:port",
+                        Some(_) => "IPv4",
+                        None => "host:port",
+                    };
                     ui.label(tr("Address"));
                     let response = ui.add(
                         egui::TextEdit::singleline(&mut address)
-                            .hint_text("host:port")
+                            .hint_text(hint)
                             .desired_width(240.0),
                     );
-                    if response.lost_focus()
+                    if direct.is_none()
+                        && response.lost_focus()
                         && ui.input(|input| input.key_pressed(egui::Key::Enter))
                     {
                         submit = true;
                     }
                     ui.end_row();
+                    if direct.is_some_and(|g| g.join.contains("{password}")) {
+                        ui.label(tr("Optional password"));
+                        ui.add(
+                            egui::TextEdit::singleline(&mut password)
+                                .password(true)
+                                .desired_width(240.0),
+                        );
+                        ui.end_row();
+                    }
                 });
+            if direct.is_some() {
+                ui.label(tr(
+                    "Launch the client directly. Server status is unavailable.",
+                ));
+            }
             buttons_right(ui, |ui| {
                 close |= ui.button(tr("Cancel")).clicked();
-                submit |= ui.button(tr("   Add   ")).clicked();
+                submit |= ui
+                    .button(if direct.is_some() {
+                        tr("   Join   ")
+                    } else {
+                        tr("   Add   ")
+                    })
+                    .clicked();
             });
         });
         if submit {
-            match self.add_server(ctx, &game, &address) {
-                Ok(()) => self.dialogs.add = None,
+            // Only an explicit Join click launches a client. Never create an
+            // offline favorite or start a query for a direct-only game.
+            let result = if let Some(entry) = direct {
+                openase::launch::direct_target(entry, &address)
+                    .and_then(|target| {
+                        openase::launch::join(entry, &self.settings.game(&game), &target, &password)
+                    })
+                    .map(|_| self.status = fill(tr("Launched {}"), &[&entry.name]))
+                    .map_err(|error| error.to_string())
+            } else {
+                self.add_server(ctx, &game, &address)
+            };
+            match result {
+                Ok(()) => close = true,
                 Err(error) => self.dialogs.error = Some(error),
             }
-        } else if close {
-            self.dialogs.add = None;
-        } else {
-            self.dialogs.add = Some((game, address));
         }
+        self.dialogs.add = (!close).then_some((game, address, password));
     }
 
     fn password_window(&mut self, ctx: &egui::Context) {
