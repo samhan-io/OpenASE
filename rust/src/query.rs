@@ -592,7 +592,7 @@ fn status_once(
             crate::freelancer::status(game, host, port, timeout)
         }
         Protocol::MohDemo => {
-            let (raw, rtt) = Quake3Client::new(timeout).breakthrough_status(host, port)?;
+            let (raw, rtt) = Quake3Client::new(timeout).moh_status(&game.id, host, port)?;
             Ok((from_quake3(game, raw), rtt))
         }
         Protocol::A2s => a2s::status(&game.id, host, port, timeout),
@@ -653,7 +653,7 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
             crate::freelancer::status(game, host, port, timeout).map(|(_, rtt)| rtt)
         }
         Protocol::MohDemo => Quake3Client::new(timeout)
-            .breakthrough_status(host, port)
+            .moh_status(&game.id, host, port)
             .map(|(_, rtt)| rtt),
         Protocol::A2s => a2s::ping(host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::ping(game, host, port, timeout),

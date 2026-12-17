@@ -149,13 +149,29 @@ impl Quake3Client {
     }
 
     /// The extra direction byte is part of the MOH connectionless header.
-    pub(crate) fn breakthrough_status(
+    pub(crate) fn moh_status(
         &self,
+        game: &str,
         host: &str,
         port: u16,
     ) -> io::Result<(Quake3Server, Duration)> {
-        let (packet, rtt) = self.query(host, port, MOH_REQUEST)?;
-        let (info, players) = parse_breakthrough(&packet)?;
+        let request = if game == AA_DEMO {
+            AA_REQUEST
+        } else {
+            BT_REQUEST
+        };
+        let (packet, rtt) = self.query(host, port, request)?;
+        let MohResponse {
+            edition,
+            info,
+            players,
+        } = parse_moh_demo(&packet)?;
+        if edition != game {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "wrong Medal of Honor demo",
+            ));
+        }
         Ok((
             Quake3Server {
                 host: host.to_string(),
@@ -456,13 +472,21 @@ pub fn parse_player_line(line: &str) -> Result<Quake3Player, ParseError> {
     })
 }
 
-pub(crate) const MOH_REQUEST: &str = "\x01getstatus openase\n";
+pub(crate) const AA_DEMO: &str = "ase-medal-of-honor-demo";
+const BT_DEMO: &str = "ase-medal-of-honor-breakthrough-demo";
 
-/// Protocol 16 is shared with Spearhead. The original demo identifies
-/// itself by name. OpenMoHAA in demo mode reports Breakthrough 0.31.
-pub(crate) fn parse_breakthrough(
-    packet: &[u8],
-) -> io::Result<(BTreeMap<String, String>, Vec<Quake3Player>)> {
+// The original Allied Assault multiplayer demo ignores direction 1 on
+// requests, but sends direction 1 on replies. Breakthrough accepts 1.
+pub(crate) const AA_REQUEST: &str = "\x02getstatus openase\n";
+pub(crate) const BT_REQUEST: &str = "\x01getstatus openase\n";
+
+pub(crate) struct MohResponse {
+    pub edition: &'static str,
+    info: BTreeMap<String, String>,
+    players: Vec<Quake3Player>,
+}
+
+pub(crate) fn parse_moh_demo(packet: &[u8]) -> io::Result<MohResponse> {
     let Some(body) = packet.strip_prefix(b"\xff\xff\xff\xff\x01statusResponse\n") else {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
@@ -472,15 +496,33 @@ pub(crate) fn parse_breakthrough(
     let (info, players) =
         parse_status_response(&[b"\xff\xff\xff\xffstatusResponse\n".as_slice(), body].concat())?;
     let version = info.get("version").map_or("", String::as_str);
+    // Protocol 6 is shared with retail. Match the build string from the
+    // original Windows demo server, not just its version number.
+    let protocol = info.get("protocol").map_or("", String::as_str);
+    if protocol == "6"
+        && version == "Medal of Honor Allied Assault 1.00 win-x86 Dec 12 2001"
+        && info.get("challenge").is_some_and(|v| v == CHALLENGE)
+    {
+        return Ok(MohResponse {
+            edition: AA_DEMO,
+            info,
+            players,
+        });
+    }
+    // Protocol 16 is shared with Spearhead.
     let demo = version.starts_with("Medal of Honor: Breakthrough Demo")
         || (version.starts_with("Medal of Honor: Breakthrough 0.31+")
             && version.contains("OpenMoHAA")
             && info.get("com_gamename").is_some_and(|s| s == "mohaab"));
-    if !demo || info.get("protocol").is_none_or(|v| v != "16") {
+    if !demo || protocol != "16" {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            "expected Breakthrough demo",
+            "unknown Medal of Honor demo",
         ));
     }
-    Ok((info, players))
+    Ok(MohResponse {
+        edition: BT_DEMO,
+        info,
+        players,
+    })
 }

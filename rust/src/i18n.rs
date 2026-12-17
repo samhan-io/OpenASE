@@ -184,6 +184,9 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Filter file" => "Fichier de filtres",
         "Filter import" => "Import de filtres",
         "Imported modifiers" => "Modificateurs importés",
+        "Add to query the server, or join directly using the game port." => {
+            "Ajoutez le serveur pour l’interroger ou rejoignez-le directement avec le port de jeu."
+        }
         "Optional password" => "Mot de passe facultatif",
         "Use Add Server to join directly by IPv4 address." => {
             "Utilisez Ajouter un serveur pour rejoindre une partie par adresse IPv4."

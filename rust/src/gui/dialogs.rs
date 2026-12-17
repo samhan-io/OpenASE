@@ -278,6 +278,7 @@ impl OpenAseApp {
         };
         let mut close = false;
         let mut submit = false;
+        let mut add_by_address = false;
         let mut direct = None;
         let mut manual_lan = None;
         dialog("Add Server").show(ctx, |ui| {
@@ -304,8 +305,9 @@ impl OpenAseApp {
                     if manual_lan.is_some() {
                         return;
                     }
-                    direct = catalog::game(&game).filter(|g| g.direct_join_only());
+                    direct = catalog::game(&game).filter(|g| g.allows_direct_join());
                     let hint = match direct {
+                        Some(g) if g.supports_queries() => "IPv4:12203",
                         Some(g) if g.join_needs_port() => "IPv4:port",
                         Some(_) => "IPv4",
                         None => "host:port",
@@ -337,6 +339,10 @@ impl OpenAseApp {
                 ui.label(tr(
                     "Choose Multiplayer → Local Area Network or Join IP in the game.",
                 ));
+            } else if direct.is_some_and(|g| g.supports_queries()) {
+                ui.label(tr(
+                    "Add to query the server, or join directly using the game port.",
+                ));
             } else if direct.is_some() {
                 ui.label(tr(
                     "Launch the client directly. Server status is unavailable.",
@@ -344,6 +350,10 @@ impl OpenAseApp {
             }
             buttons_right(ui, |ui| {
                 close |= ui.button(tr("Cancel")).clicked();
+                if direct.is_some_and(|g| g.supports_queries()) {
+                    add_by_address = ui.button(tr("   Add   ")).clicked();
+                    submit |= add_by_address;
+                }
                 submit |= ui
                     .button(if manual_lan.is_some() {
                         tr("Launch game")
@@ -360,7 +370,7 @@ impl OpenAseApp {
             // offline favorite or start a query for a direct-only game.
             let result = if let Some(entry) = manual_lan {
                 self.launch_lan(entry)
-            } else if let Some(entry) = direct {
+            } else if let Some(entry) = direct.filter(|_| !add_by_address) {
                 openase::launch::direct_target(entry, &address)
                     .and_then(|target| {
                         openase::launch::join(entry, &self.settings.game(&game), &target, &password)

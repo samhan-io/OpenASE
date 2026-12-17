@@ -5,6 +5,10 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Query the original Windows Medal of Honor: Allied Assault multiplayer demo
+  by game address or on the LAN. Keep direct launch available alongside Add.
+  Separate demo builds from retail and Breakthrough responses.
+
 - Start Rise of Nations from Legacy games or Add Server, then select the
   session in the game's multiplayer menu.
 - Open Add Server directly from each of the ten IPv4 launch entries.

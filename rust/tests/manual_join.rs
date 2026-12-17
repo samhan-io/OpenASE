@@ -1,4 +1,4 @@
-//! Argument boundaries for clients without a verified server query protocol.
+//! Argument boundaries for clients that support launching without a server response.
 use openase::{
     catalog::{game, games},
     launch::{direct_target, join_args},
@@ -40,7 +40,7 @@ fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
     };
     for game in games()
         .iter()
-        .filter(|g| g.direct_join_only() || g.manual_lan)
+        .filter(|g| g.allows_direct_join() || g.manual_lan)
     {
         let expected = if game.manual_lan {
             launch_lan(game, &settings).unwrap();
@@ -149,12 +149,12 @@ fn direct_launch_uses_the_supplied_game_address_without_a_status_reply() {
         ),
     ];
     assert_eq!(
-        games().iter().filter(|g| g.direct_join_only()).count(),
+        games().iter().filter(|g| g.allows_direct_join()).count(),
         cases.len()
     );
     for &(id, expected) in cases {
         let g = game(id).unwrap();
-        assert!(g.direct_join_only());
+        assert!(g.allows_direct_join());
         let addr = if g.join_needs_port() {
             "192.0.2.1:12345"
         } else {
@@ -203,7 +203,7 @@ fn rise_of_nations_uses_the_in_game_browser_without_an_endpoint() {
     use std::io::ErrorKind;
     let ron = game("ase-rise-of-nations").unwrap();
     assert!(ron.manual_lan);
-    assert!(!ron.direct_join_only() && !ron.supports_queries());
+    assert!(!ron.allows_direct_join() && !ron.supports_queries());
     assert!(ron.join.is_empty() && ron.masters.is_empty());
     assert_eq!(ron.registry[0].value, "EXE Path");
     assert_eq!(ron.registry[0].exe, "Nations.exe");

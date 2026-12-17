@@ -122,6 +122,12 @@ still need verification, including demos and older editions.
   before joining (Application Error events 1000, 2026-12-16).
 - [ ] Verify actual client connections to the MP Test and the new demos.
   The [demo tests](rust/tests/demo_status.rs) use local UDP fixtures.
+- [x] Medal of Honor: Allied Assault multiplayer demo, direct and LAN queries
+  ([UDP tests](rust/tests/source_moh.rs)). On 2026-12-17 the original Windows
+  demo server (build Dec 12 2001) answered OpenASE twice on 127.0.0.1:12203.
+  It returned dm/mohdm6, Team-Match, 0/4 players and 34 rules. The query
+  needs direction byte 2 and the reply uses 1. Protocol 6 alone also matches
+  retail, so check the build and echoed challenge. No public list verified.
 - [x] Medal Of Honor (Allied Assault), Spearhead, Breakthrough
 - [x] Breakthrough Demo by address and LAN. On 2026-12-16 a local OpenMoHAA
   server running the demo data answered on Anzio with protocol 16 and
@@ -424,6 +430,8 @@ These games answered ASE's own query, so OpenASE can speak it too.
     OpenASE queried 12579 and 12591, then launched the clients on 12479 and
     12491 respectively. Client and server logs confirmed entry on mohdm6
     with password-protected OpenMoHAA servers configured for each expansion.
+  - [x] On 2026-12-17 the XMP demo rejoined the protected XMP-Garden
+    server. OpenASE found the requested player on query port 49778.
   - [ ] Retest the original Allied Assault multiplayer demo. On 2026-12-14
     MOHAANetDemo.exe stopped during graphics initialization. On 2026-12-15
     OpenASE queried a local OpenMoHAA demo server on 12557 and launched
@@ -431,6 +439,9 @@ These games answered ASE's own query, so OpenASE can speak it too.
     The server reported mohaa, which does not distinguish it from retail.
     On 2026-12-16 another attempt with the original demo failed during
     startup (Windows Application event 1000). The server recorded no join.
+    On 2026-12-17 OpenASE launched MOHAANetDemo.exe against the original
+    demo server. The client log ended during OpenGL initialization, Windows
+    recorded event 1000 and the player count remained zero.
   - [ ] The [AvP2 demo](https://archive.thedatadungeon.com/aliens_versus_predator_2_2001/distributions/2001-10-08_microsoft_windows_v1.0.9.2_mp_demo/)
     launched through LithTech. No UDP packet reached the loopback listener
     within 25 seconds on repeated attempts. Confirm a connection in game.

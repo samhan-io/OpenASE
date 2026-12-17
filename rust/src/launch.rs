@@ -147,7 +147,7 @@ pub enum Launched {
     SteamUrl(String),
 }
 
-/// Build an unqueried destination for a direct-only client. Never use a
+/// Build an unqueried destination for a direct launch. Never use a
 /// directory or query port as a game port. Some clients take only an IP.
 pub fn direct_target(game: &Game, address: &str) -> io::Result<Server> {
     let invalid = || {
@@ -156,7 +156,7 @@ pub fn direct_target(game: &Game, address: &str) -> io::Result<Server> {
             tr("Enter a valid IPv4 address and the requested game port."),
         )
     };
-    if !game.direct_join_only() {
+    if !game.allows_direct_join() {
         return Err(io::ErrorKind::Unsupported.into());
     }
     let address = address.trim();

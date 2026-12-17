@@ -91,6 +91,7 @@ from the original Yahoo program.
 | SDK test | EYE1 | Enter the game port (default 500). OpenASE queries UDP at that port + 123. Configure the executable manually. No LAN broadcasts. |
 | Freelancer | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
 | Half-Life 2: Source Mods | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
+| Medal of Honor: Allied Assault multiplayer demo (development) | MOH | LAN or direct on UDP 12203. Add queries the Windows demo from December 12, 2001. Join launches the client directly. |
 | Medal of Honor: Breakthrough Demo | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
 | Multi Theft Auto (classic) | ASE | LAN or game port 2003. The status query uses port 2126 by default. |
 | Multi Theft Auto: San Andreas | ASE (MTA) | master.multitheftauto.com |
@@ -107,8 +108,9 @@ from the original Yahoo program.
 OpenASE 0.9.12 supports server queries or listings for 170 of 181 catalog entries,
 including demos and older editions. You can query 169 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
-The other 11
-appear under **Legacy games**. See the [roadmap](ROADMAP.md) for client tests.
+The other 11 appear under **Legacy games** in 0.9.12. The development build
+adds the Allied Assault multiplayer demo, bringing the total to 171 entries
+with server queries or listings. See the [roadmap](ROADMAP.md) for client tests.
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.

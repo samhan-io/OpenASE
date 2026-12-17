@@ -45,7 +45,7 @@ pub enum Protocol {
     Directplay,
     /// DirectPlay 8 enumeration on the specified UDP session port.
     Directplay8,
-    /// Breakthrough demo uses a direction byte after the Quake header.
+    /// Medal of Honor demos have edition-specific request direction bytes.
     MohDemo,
     /// Original GoldSrc retail clients and the WON2 community network.
     Won,
@@ -337,6 +337,11 @@ impl Game {
     /// Their server protocol is still unknown, so keep them out of scans.
     pub fn direct_join_only(&self) -> bool {
         !self.supports_queries() && !self.join.is_empty()
+    }
+
+    /// Keep direct launch available for the Allied Assault demo even if the host is silent.
+    pub fn allows_direct_join(&self) -> bool {
+        self.direct_join_only() || self.id == crate::quake3::AA_DEMO
     }
 
     /// Whether a manual destination needs an explicit game port.

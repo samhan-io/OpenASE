@@ -116,8 +116,10 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         crate::freelancer::STATUS_REQUEST,
         SocketAddrV4::new(broadcast, 2302),
     );
-    let moh = [OUT_OF_BAND_PREFIX, crate::quake3::MOH_REQUEST.as_bytes()].concat();
-    let _ = socket.send_to(&moh, SocketAddrV4::new(broadcast, 12203));
+    for request in [crate::quake3::AA_REQUEST, crate::quake3::BT_REQUEST] {
+        let moh = [OUT_OF_BAND_PREFIX, request.as_bytes()].concat();
+        let _ = socket.send_to(&moh, SocketAddrV4::new(broadcast, 12203));
+    }
     let mut getinfo = OUT_OF_BAND_PREFIX.to_vec();
     getinfo.extend_from_slice(b"getinfo openase-lan");
     for port in QUAKE3_PORTS {
@@ -256,9 +258,9 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             .ok()
             .map(|_| "ase-freelancer")
         } else if packet.starts_with(b"\xff\xff\xff\xff\x01statusResponse") {
-            crate::quake3::parse_breakthrough(packet)
+            crate::quake3::parse_moh_demo(packet)
                 .ok()
-                .map(|_| "ase-medal-of-honor-breakthrough-demo")
+                .map(|reply| reply.edition)
         } else if packet.starts_with(&[1, 31]) {
             crate::descent3::parse_status("descent3", &from.ip().to_string(), from.port(), packet)
                 .ok()
@@ -674,6 +676,39 @@ mod tests {
                 game: id.into(),
                 address: format!("127.0.0.1:{port}")
             }));
+        }
+    }
+
+    #[test]
+    fn lan_distinguishes_medal_of_honor_demos_from_retail() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let host = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for (version, protocol, id) in [
+            (
+                "Medal of Honor Allied Assault 1.00 win-x86 Dec 12 2001",
+                6,
+                Some("ase-medal-of-honor-demo"),
+            ),
+            ("Medal of Honor Allied Assault 1.11", 6, None),
+            (
+                "Medal of Honor: Breakthrough Demo 0.30",
+                16,
+                Some("ase-medal-of-honor-breakthrough-demo"),
+            ),
+        ] {
+            let reply = [
+                b"\xff\xff\xff\xff\x01statusResponse\n".as_slice(),
+                format!("\\challenge\\openase\\version\\{version}\\protocol\\{protocol}\n")
+                    .as_bytes(),
+            ]
+            .concat();
+            host.send_to(&reply, client.local_addr().unwrap()).unwrap();
+            let found = collect_replies(&client, Duration::from_millis(100)).unwrap();
+            assert_eq!(found.len(), usize::from(id.is_some()));
+            if let Some(id) = id {
+                assert_eq!(found[0].game, id);
+                assert_eq!(found[0].address, host.local_addr().unwrap().to_string());
+            }
         }
     }
 
