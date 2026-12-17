@@ -11,7 +11,7 @@
 
 ## Development
 
-- [Development build](https://openase.org/#development): Changes that are not in the stable release.
+- [Latest changes](https://openase.org/#release-notes): New games and connection instructions in the stable release.
 - [Source code and build instructions](https://github.com/samhan-io/OpenASE): Project repository and README.
 - [Roadmap](https://github.com/samhan-io/OpenASE/blob/main/ROADMAP.md): Protocol coverage and client testing.
 - [Issue tracker](https://github.com/samhan-io/OpenASE/issues): Bug reports and compatibility requests.
