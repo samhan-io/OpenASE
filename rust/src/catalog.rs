@@ -41,6 +41,10 @@ pub enum Protocol {
     A2s,
     /// Freelancer DirectPlay enumeration on the game socket.
     Freelancer,
+    /// DirectPlay 4 session discovery with a TCP callback.
+    Directplay,
+    /// DirectPlay 8 enumeration on the specified UDP session port.
+    Directplay8,
     /// Breakthrough demo uses a direction byte after the Quake header.
     MohDemo,
     /// Original GoldSrc retail clients and the WON2 community network.
@@ -292,6 +296,9 @@ pub struct Game {
     /// Expected EYE1 game tag, including distinct tags for demo editions.
     #[serde(default)]
     pub ase_name: String,
+    /// Application identifier used to select matching DirectPlay sessions.
+    #[serde(default)]
+    pub directplay_guid: String,
     /// Some games answer queries on the game port + this offset (usually 1),
     /// and server addresses hold that query port. Players share the game
     /// port, so an address typed by hand is checked with

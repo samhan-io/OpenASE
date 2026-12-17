@@ -11,6 +11,7 @@ pub mod countries;
 pub mod descent3;
 pub mod detect;
 mod directories;
+pub mod directplay;
 pub mod doom3;
 pub mod freelancer;
 pub mod gamespy;

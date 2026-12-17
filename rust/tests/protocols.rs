@@ -166,7 +166,7 @@ fn legacy_catalog_preserves_editions_and_does_not_assume_query_support() {
         assert!(entry.join.is_empty());
     }
     let result = query_server(
-        game("ase-age-of-empires-ii").unwrap(),
+        game("ase-hidden-dangerous").unwrap(),
         "not-a-real-server.invalid",
         27015,
         &QueryOptions::default(),

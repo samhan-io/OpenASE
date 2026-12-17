@@ -21,11 +21,19 @@ fn invalid(message: &str) -> io::Error {
 
 /// Decode the fixed application description and its variable UTF-16 session name.
 pub fn parse_status(game: &str, host: &str, port: u16, packet: &[u8]) -> io::Result<Server> {
-    if packet.len() < 92
-        || packet[..4] != [0, 3, 0x30, 0x12]
-        || packet[76..92] != STATUS_REQUEST[5..]
-    {
-        return Err(invalid("unexpected Freelancer enum response"));
+    parse_session(game, host, port, packet, &STATUS_REQUEST[5..], true)
+}
+
+fn parse_session(
+    game: &str,
+    host: &str,
+    port: u16,
+    packet: &[u8],
+    guid: &[u8],
+    dedicated: bool,
+) -> io::Result<Server> {
+    if packet.len() < 92 || packet[..4] != [0, 3, 0x30, 0x12] || packet[76..92] != *guid {
+        return Err(invalid("unexpected DirectPlay enum response"));
     }
     let field = |i: usize| u32::from_le_bytes(packet[i..i + 4].try_into().unwrap()) as usize;
     // DirectPlay offsets exclude the four-byte enumeration header.
@@ -36,8 +44,12 @@ pub fn parse_status(game: &str, host: &str, port: u16, packet: &[u8]) -> io::Res
         }
         Ok(&body[offset..offset + size])
     };
-    if field(12) != 80 || !field(32).is_multiple_of(2) || field(24) == 0 || field(20) < field(24) {
-        return Err(invalid("invalid Freelancer session description"));
+    if field(12) != 80
+        || !field(32).is_multiple_of(2)
+        || field(24) == 0
+        || ((dedicated || field(20) != 0) && field(20) < field(24))
+    {
+        return Err(invalid("invalid DirectPlay session description"));
     }
     let raw = section(field(28), field(32))?;
     if field(8) > 0 {
@@ -57,6 +69,8 @@ pub fn parse_status(game: &str, host: &str, port: u16, packet: &[u8]) -> io::Res
     if name.trim().is_empty() || name.contains('\0') {
         return Err(invalid("invalid session name"));
     }
+    // Peer sessions count the host as a player. Freelancer reserves a server slot.
+    let reserved = usize::from(dedicated || field(16) & 1 != 0);
     Ok(Server {
         game: game.into(),
         host: host.into(),
@@ -65,9 +79,8 @@ pub fn parse_status(game: &str, host: &str, port: u16, packet: &[u8]) -> io::Res
         online: true,
         name,
         password: field(16) & 128 != 0,
-        // Both counts include the dedicated server itself.
-        num_players: field(24) - 1,
-        max_players: Some(field(20) - 1),
+        num_players: field(24) - reserved,
+        max_players: (field(20) != 0).then(|| field(20) - reserved),
         ..Default::default()
     })
 }
@@ -88,11 +101,19 @@ pub fn status(
     socket.set_write_timeout(Some(timeout))?;
     socket.connect(target)?;
     let started = Instant::now();
-    socket.send(STATUS_REQUEST)?;
+    let mut request = STATUS_REQUEST.to_vec();
+    let freelancer = game.protocol == crate::catalog::Protocol::Freelancer;
+    if !freelancer {
+        request[5..].copy_from_slice(&crate::directplay::application_guid(&game.directplay_guid)?);
+    }
+    socket.send(&request)?;
     let mut buf = [0; 65535];
     let len = socket.recv(&mut buf)?;
     let elapsed = started.elapsed();
-    Ok((parse_status(&game.id, host, port, &buf[..len])?, elapsed))
+    Ok((
+        parse_session(&game.id, host, port, &buf[..len], &request[5..], freelancer)?,
+        elapsed,
+    ))
 }
 
 /// Extract the join links published by w0dk4 at

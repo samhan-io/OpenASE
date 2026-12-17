@@ -5,6 +5,9 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Query DirectPlay sessions by address for Age of Empires II, The Conquerors,
+  Cossacks, Praetorians, its multiplayer demo and Age of Wonders: Shadow Magic.
+  OpenASE shows the first matching session. Join from the game's multiplayer menu.
 - List Freelancer servers from FLServer and refresh their status over DirectPlay.
   Select the server in the LAN list after starting the client.
 - Query classic Multi Theft Auto, Medal of Honor: Breakthrough Demo and

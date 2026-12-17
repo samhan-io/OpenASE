@@ -16,6 +16,46 @@ fn response() -> Vec<u8> {
 }
 
 #[test]
+fn shadow_magic_requires_its_own_guid_and_counts_the_host() {
+    use openase::{
+        catalog,
+        query::{QueryOptions, query_server},
+    };
+    use std::{net::UdpSocket, time::Duration};
+    let game = catalog::game("ase-age-of-wonders-shadow-magic").unwrap();
+    let guid = [
+        0x54, 0x9b, 0xb3, 0xc1, 0x52, 0xd1, 0xf0, 0x49, 0x89, 0x37, 0xaf, 0x0d, 0x84, 0x76, 0x68,
+        0xa4,
+    ];
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    let port = socket.local_addr().unwrap().port();
+    let options = QueryOptions {
+        pings: 1,
+        retries: 0,
+        timeout: Duration::from_secs(2),
+    };
+    socket.set_read_timeout(Some(options.timeout)).unwrap();
+    let peer = std::thread::spawn(move || {
+        let mut data = response();
+        for matching in [false, true] {
+            let mut buf = [0; 64];
+            let (n, from) = socket.recv_from(&mut buf).unwrap();
+            assert_eq!(buf[..5], [0, 2, 0x30, 0x12, 1]);
+            assert_eq!(buf[5..n], guid);
+            if matching {
+                data[76..92].copy_from_slice(&guid);
+            }
+            socket.send_to(&data, from).unwrap();
+        }
+    });
+    assert!(!query_server(game, "127.0.0.1", port, &options).online);
+    let s = query_server(game, "127.0.0.1", port, &options);
+    peer.join().unwrap();
+    assert!(s.online && s.password);
+    assert_eq!((s.num_players, s.max_players), (3, Some(33)));
+}
+
+#[test]
 fn freelancer_identity_and_host_slot() {
     let data = response();
     assert_eq!(&STATUS_REQUEST[..5], &[0, 2, 0x30, 0x12, 1]);

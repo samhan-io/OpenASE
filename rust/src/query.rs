@@ -398,7 +398,13 @@ pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) 
         return Server::offline(&game.id, host, port, last_error);
     };
 
-    for _ in 1..options.pings.max(1) {
+    // Every DirectPlay 4 sample would open another TCP listener.
+    let samples_requested = if game.protocol == Protocol::Directplay {
+        1
+    } else {
+        options.pings
+    };
+    for _ in 1..samples_requested {
         attempts += 1;
         // Some servers rate-limit queries per address (MTA) or ignore the
         // short ping request (Elite Force, NOLF 2). Retry once after a pause
@@ -581,7 +587,10 @@ fn status_once(
             Ok((server, rtt))
         }
         Protocol::Won => a2s::won_status(&game.id, host, port, timeout),
-        Protocol::Freelancer => crate::freelancer::status(game, host, port, timeout),
+        Protocol::Directplay => crate::directplay::status(game, host, port, timeout),
+        Protocol::Freelancer | Protocol::Directplay8 => {
+            crate::freelancer::status(game, host, port, timeout)
+        }
         Protocol::MohDemo => {
             let (raw, rtt) = Quake3Client::new(timeout).breakthrough_status(host, port)?;
             Ok((from_quake3(game, raw), rtt))
@@ -637,7 +646,10 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
             gamespy::query(host, port, request, timeout).map(|(_, rtt)| rtt)
         }
         Protocol::Won => a2s::won_ping(host, port, timeout),
-        Protocol::Freelancer => {
+        Protocol::Directplay => {
+            crate::directplay::status(game, host, port, timeout).map(|(_, rtt)| rtt)
+        }
+        Protocol::Freelancer | Protocol::Directplay8 => {
             crate::freelancer::status(game, host, port, timeout).map(|(_, rtt)| rtt)
         }
         Protocol::MohDemo => Quake3Client::new(timeout)

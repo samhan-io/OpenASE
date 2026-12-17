@@ -1097,6 +1097,16 @@ impl OpenAseApp {
 
     pub(crate) fn join(&mut self, key: &ServerKey) {
         let Some(server) = self.find(key) else { return };
+        // DirectPlay sessions are selected in the client's own multiplayer UI.
+        if catalog::game(&key.game).is_some_and(|game| {
+            matches!(game.protocol, Protocol::Directplay | Protocol::Directplay8)
+        }) {
+            self.status = fill(
+                tr("Enter {} in the game's multiplayer browser."),
+                &[&server.host],
+            );
+            return;
+        }
         // BF2 Demo only supports entering the endpoint in its own browser.
         // Show it before prompting for any password or executable.
         if key.game == "ase-battlefield-2-demo" {

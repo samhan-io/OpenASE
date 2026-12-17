@@ -320,13 +320,16 @@ These games answered ASE's own query, so OpenASE can speak it too.
 
 ### DirectPlay lobby games (LAN and direct IP)
 
-These used Microsoft DirectPlay lobbies, which no longer exist. The goal is LAN
-discovery and launching with a direct IP.
-
-- [ ] Age of Empires II, Age of Empires II: The Conquerors
-- [ ] Age of Wonders: Shadow Magic, Cossacks, Hidden & Dangerous
-- [ ] Moto GP 2, Praetorians (and demo), Real War, Real War: Rogue States
-- [ ] Rise of Nations
+- [x] Query the first matching [DirectPlay 4 session](https://learn.microsoft.com/en-us/openspecs/windows_protocols/mc-dpl4cs/24b0e20f-57b1-4566-bc29-fa563d6c209b)
+  by address for Age of Empires II, The Conquerors, Cossacks, Praetorians
+  and its demo. UDP 47624 requires a TCP callback from the same host.
+- [x] Query Age of Wonders: Shadow Magic on the actual [DirectPlay 8 session port](https://learn.microsoft.com/en-us/openspecs/windows_protocols/mc-dplhp/9c75bebe-911a-4819-9ed2-9380a72c5d7c).
+  UDP 2302 is the initial suggestion. The host can use a different port.
+- [ ] Verify these six editions with real hosts and clients. Tests on
+  2026-12-17 used simulated sessions on loopback. Joining is manual.
+- [ ] LAN discovery and automatic joining for DirectPlay games.
+- [ ] Hidden & Dangerous, Moto GP 2, Real War, Real War: Rogue States
+  and Rise of Nations.
 
 ## Not done yet
 
@@ -353,6 +356,11 @@ discovery and launching with a direct IP.
     on a local XMP-Garden server. A new query to UDP 49778 showed the
     requested player name after connecting to game port 49777. A repeat
     test confirmed the player after allowing extra time for the map to load.
+  - [x] On 2026-12-17 the XMP demo joined the protected local server again.
+    The player list changed from zero to one and included the requested name.
+  - [ ] Retest the original Spearhead client. On 2026-12-17 OpenASE resolved
+    local query port 12313 to game port 12213. Windows required elevation
+    to start moh_spearhead.exe (error 740).
   - [x] A Windows argument recorder checked full XMP, historical QFusion
     and classic Operation Flashpoint on 2026-12-14.
   - [x] Windows multiplayer demos of UT2003 (2206, DM-Antalus) and UT2004
