@@ -5,6 +5,75 @@ use openase::{
     settings::GameSettings,
 };
 
+/// Check the OS process boundary and working directory independently of a
+/// game installation. The recorder never contacts a server.
+#[test]
+fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
+    use openase::launch::{join, launch_lan};
+    use std::{
+        env, fs,
+        process::Command,
+        thread,
+        time::{Duration, Instant},
+    };
+
+    let installation = tempfile::Builder::new()
+        .prefix("Game folder ")
+        .tempdir()
+        .unwrap();
+    let exe = installation
+        .path()
+        .join(format!("Test client{}", env::consts::EXE_SUFFIX));
+    let status = Command::new(env::var_os("RUSTC").unwrap_or_else(|| "rustc".into()))
+        .args(["--edition=2024", "tests/fixtures/record_args.rs", "-o"])
+        .arg(&exe)
+        .status()
+        .unwrap();
+    assert!(status.success());
+
+    let file = installation.path().join("args.txt");
+    let settings = GameSettings {
+        program_location: exe.display().to_string(),
+        extra_args: r#"-profile "My profile""#.into(),
+        player_name: "Test Player".into(),
+        ..Default::default()
+    };
+    for game in games()
+        .iter()
+        .filter(|g| g.direct_join_only() || g.manual_lan)
+    {
+        let expected = if game.manual_lan {
+            launch_lan(game, &settings).unwrap();
+            vec!["-profile".to_owned(), "My profile".to_owned()]
+        } else {
+            let address = if game.join_needs_port() {
+                "192.0.2.1:2346"
+            } else {
+                "192.0.2.1"
+            };
+            let target = direct_target(game, address).unwrap();
+            join(game, &settings, &target, "test password").unwrap();
+            join_args(game, &settings, &target, "test password")
+        };
+        let start = Instant::now();
+        while !file.exists() {
+            assert!(
+                start.elapsed() < Duration::from_secs(10),
+                "no arguments recorded for {}",
+                game.id
+            );
+            thread::sleep(Duration::from_millis(20));
+        }
+        assert_eq!(
+            fs::read_to_string(&file).unwrap(),
+            format!("{expected:?}"),
+            "{}",
+            game.id
+        );
+        fs::remove_file(&file).unwrap();
+    }
+}
+
 #[test]
 fn direct_launch_uses_the_supplied_game_address_without_a_status_reply() {
     let settings = GameSettings {
@@ -126,4 +195,37 @@ fn manual_addresses_do_not_guess_ports_or_accept_command_arguments() {
     for id in ["ase-moto-gp-2", "ase-rise-of-nations", "ase-sdk-test"] {
         assert!(direct_target(game(id).unwrap(), "192.0.2.1:1234").is_err());
     }
+}
+
+#[test]
+fn rise_of_nations_uses_the_in_game_browser_without_an_endpoint() {
+    use openase::launch::launch_lan;
+    use std::io::ErrorKind;
+    let ron = game("ase-rise-of-nations").unwrap();
+    assert!(ron.manual_lan);
+    assert!(!ron.direct_join_only() && !ron.supports_queries());
+    assert!(ron.join.is_empty() && ron.masters.is_empty());
+    assert_eq!(ron.registry[0].value, "EXE Path");
+    assert_eq!(ron.registry[0].exe, "Nations.exe");
+    let mut settings = GameSettings::default();
+    assert_eq!(
+        launch_lan(ron, &settings).unwrap_err().kind(),
+        ErrorKind::NotFound
+    );
+    let temp = tempfile::tempdir().unwrap();
+    settings.program_location = temp
+        .path()
+        .join("Missing Nations.exe")
+        .display()
+        .to_string();
+    assert_eq!(
+        launch_lan(ron, &settings).unwrap_err().kind(),
+        ErrorKind::NotFound
+    );
+    assert_eq!(
+        launch_lan(game("ase-rogue-spear").unwrap(), &settings)
+            .unwrap_err()
+            .kind(),
+        ErrorKind::Unsupported
+    );
 }

@@ -124,7 +124,10 @@ the game and click **Join**. This starts the client without saving a favorite.
   demo, and the Medal of Honor demo. The latter three accept an optional password.
 
 Windows argument tests cover all ten entries. In-game verification is pending.
-Rise of Nations remains catalog-only. See the [roadmap](ROADMAP.md).
+In 0.9.12, Rise of Nations is listed for reference. In the development build,
+select **Legacy games → Rise of Nations → Launch game**, then choose a LAN
+session or enter the host address with **Join IP** in the game. OpenASE
+does not query the host or join automatically. See the [roadmap](ROADMAP.md).
 
 The Join command of many of the newer games has not been tested with the game
 installed, see [issue #1](https://github.com/samhan-io/OpenASE/issues/1).

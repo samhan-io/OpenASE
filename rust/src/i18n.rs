@@ -194,6 +194,10 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Enter a valid IPv4 address and the requested game port." => {
             "Saisissez une adresse IPv4 valide et le port de jeu si demandé."
         }
+        "Choose Multiplayer → Local Area Network or Join IP in the game." => {
+            "Dans le jeu, ouvrez Multijoueur → Réseau local ou choisissez Rejoindre par IP."
+        }
+        "Launch game" => "Lancer le jeu",
         "Legacy games" => "Jeux classiques",
         "Server queries are not available for {}." => {
             "La consultation des serveurs n’est pas disponible pour {}."

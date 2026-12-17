@@ -182,6 +182,45 @@ pub fn direct_target(game: &Game, address: &str) -> io::Result<Server> {
     Ok(Server::new(&game.id, &ip.to_string(), port))
 }
 
+fn missing_program(game: &Game) -> io::Error {
+    io::Error::new(
+        io::ErrorKind::NotFound,
+        fill(
+            tr("Set the program location of {} in Options > Games first."),
+            &[&game.name],
+        ),
+    )
+}
+
+fn start_program(game: &Game, path: &Path, args: Vec<String>) -> io::Result<Launched> {
+    let mut command = Command::new(path);
+    command.args(args);
+    if let Some(dir) = path.parent().filter(|dir| dir.is_dir()) {
+        command.current_dir(dir);
+    }
+    command.spawn().map_err(|error| {
+        if error.kind() == io::ErrorKind::NotFound && !path.is_file() {
+            missing_program(game)
+        } else {
+            error
+        }
+    })?;
+    Ok(Launched::Program(path.display().to_string()))
+}
+
+/// A manual LAN launch has no server, query, password or connection flags.
+/// Keep only the user's extra arguments and the executable's working directory.
+pub fn launch_lan(game: &Game, settings: &GameSettings) -> io::Result<Launched> {
+    if !game.manual_lan {
+        return Err(io::ErrorKind::Unsupported.into());
+    }
+    let program = settings.program_location.trim();
+    if program.is_empty() {
+        return Err(missing_program(game));
+    }
+    start_program(game, Path::new(program), split_args(&settings.extra_args))
+}
+
 /// Start the game on `server`. Falls back to a `steam://connect` link for
 /// Steam games without a configured program.
 pub fn join(
@@ -262,13 +301,7 @@ pub fn join(
         } else {
             path
         };
-        let mut command = Command::new(path);
-        command.args(join_args(game, settings, server, password));
-        if let Some(dir) = path.parent().filter(|dir| dir.is_dir()) {
-            command.current_dir(dir);
-        }
-        command.spawn()?;
-        return Ok(Launched::Program(path.display().to_string()));
+        return start_program(game, path, join_args(game, settings, server, password));
     }
     if game.steam_appid.is_some() {
         let mut url = format!("steam://connect/{}", server.join_address());
@@ -279,13 +312,7 @@ pub fn join(
         open_url(&url)?;
         return Ok(Launched::SteamUrl(url));
     }
-    Err(io::Error::new(
-        io::ErrorKind::NotFound,
-        fill(
-            tr("Set the program location of {} in Options > Games first."),
-            &[&game.name],
-        ),
-    ))
+    Err(missing_program(game))
 }
 
 /// Open a URL with the system handler.

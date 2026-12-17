@@ -335,6 +335,23 @@ These games answered ASE's own query, so OpenASE can speak it too.
 
 ### Direct launch and directory checks, 2026-12-17
 
+- [x] Start Rise of Nations with its working directory and user options.
+  The [original manual](https://steamcdn-a.akamaihd.net/steam/apps/287450/manuals/Manual.PDF#page=16)
+  describes LAN selection and Join IP. Both are handled inside the game.
+  The [process test](rust/tests/manual_join.rs) checks the arguments and
+  working directory for this launcher and the ten direct clients with a
+  stand-in executable. Run `cargo test --test manual_join` from `rust/`.
+- [ ] Verify a real Rise of Nations session. No compatible installation
+  was available for this test.
+- [ ] Find active listings. The 333networks API returned zero entries for
+  [Rogue Spear](https://master.333networks.com/json/roguespear),
+  [Urban Ops](https://master.333networks.com/json/rsurbanops) and the
+  [Allied Assault demo](https://master.333networks.com/json/mohaad).
+  Empty lists do not establish client compatibility.
+- [ ] Repeat the original Allied Assault client and demo tests. Both executables
+  started on Windows against protected loopback servers. Neither server logged
+  a join in this run. The available client logs predated the tests.
+
 - [x] OpenASE launched the Windows demos of UT2003 and UT2004 against
   password-protected loopback servers. Both clients loaded their maps
   (DM-Antalus and DM-Rankin) and both servers recorded the new players.

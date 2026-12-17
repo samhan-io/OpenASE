@@ -1920,6 +1920,15 @@ impl OpenAseApp {
 
     // ----- UI: server list ---------------------------------------------------
 
+    fn launch_lan(&mut self, game: &Game) -> Result<(), String> {
+        openase::launch::launch_lan(game, &self.settings.game(&game.id))
+            .map(|_| {
+                self.status =
+                    tr("Choose Multiplayer → Local Area Network or Join IP in the game.").to_owned()
+            })
+            .map_err(|error| error.to_string())
+    }
+
     fn server_list(&mut self, ui: &mut egui::Ui) {
         let want_scroll = std::mem::take(&mut self.scroll_to_selected);
         let rows = self.visible_rows();
@@ -1948,6 +1957,9 @@ impl OpenAseApp {
             self.on_screen.clear();
             let game = self.nav.game().and_then(catalog::game);
             let message = match game {
+                Some(game) if game.manual_lan => {
+                    tr("Choose Multiplayer → Local Area Network or Join IP in the game.").to_owned()
+                }
                 Some(game) if game.direct_join_only() => {
                     tr("Use Add Server to join directly by IPv4 address.").to_owned()
                 }
@@ -1973,6 +1985,17 @@ impl OpenAseApp {
             ui.add_space(30.0);
             ui.vertical_centered(|ui| {
                 ui.label(RichText::new(message).color(Color32::from_gray(0x70)));
+                if let Some(game) = game {
+                    if game.manual_lan
+                        && ui.button(tr("Launch game")).clicked()
+                        && let Err(error) = self.launch_lan(game)
+                    {
+                        self.dialogs.error = Some(error);
+                    }
+                    if game.direct_join_only() && ui.button(tr("Add Server")).clicked() {
+                        self.dialogs.open_add(Some(&game.id));
+                    }
+                }
             });
             return;
         }

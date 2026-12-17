@@ -5,6 +5,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Start Rise of Nations from Legacy games or Add Server, then select the
+  session in the game's multiplayer menu.
+- Open Add Server directly from each of the ten IPv4 launch entries.
+- Show a configuration hint when a configured game executable is missing.
+
 ## 0.9.12 — 2026-12-17
 
 OpenASE now supports server queries or listings for **170 of 181 catalog entries**,

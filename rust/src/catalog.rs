@@ -279,6 +279,9 @@ pub struct Game {
     pub exe_names: Vec<String>,
     #[serde(default)]
     pub join: String,
+    /// Start the client and let the player choose the session in its LAN menu.
+    #[serde(default)]
+    pub manual_lan: bool,
     /// Added to the host port to reach the query port (123 for ASE in Multi
     /// Theft Auto). Server addresses then hold the host port players join.
     #[serde(default)]
