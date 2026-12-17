@@ -1,4 +1,4 @@
-//! Quake 1 / Quake 2 family queries: QuakeWorld, Quake 2, Kingpin, Soldier of Fortune.
+//! Quake 1 / Quake 2 family queries, including Alien Arena.
 //!
 //! Both families use connectionless UDP packets that start with four 0xFF
 //! bytes. A `status` request is answered with a header line (`print` for
@@ -65,12 +65,12 @@ pub fn parse_status(
         text.strip_prefix("print\n")
             .ok_or_else(|| ParseError("expected a Quake 2 print answer".into()))?
     };
-    parse_status_body(body, quakeworld)
+    parse_status_body(body, |line| parse_player_row(line, quakeworld))
 }
 
 fn parse_status_body(
     body: &str,
-    quakeworld: bool,
+    parse_row: impl Fn(&str) -> Result<Quake2Player, ParseError>,
 ) -> Result<(BTreeMap<String, String>, Vec<Quake2Player>), ParseError> {
     let mut lines = body.split('\n').filter(|line| {
         !line
@@ -81,9 +81,7 @@ fn parse_status_body(
         return err("status answer has no rules");
     };
     let info = parse_info_string(first.trim_end_matches('\0'))?;
-    let players = lines
-        .map(|line| parse_player_row(line, quakeworld))
-        .collect::<Result<Vec<_>, _>>()?;
+    let players = lines.map(parse_row).collect::<Result<Vec<_>, _>>()?;
     Ok((info, players))
 }
 
@@ -179,6 +177,36 @@ fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<UdpSocket> {
     Ok(socket)
 }
 
+/// Alien Arena's `SV_StatusString` appends a quoted placeholder address
+/// and team number to each Quake 2 player row (alienarena/alienarena, f03cc69).
+pub(crate) fn parse_alien_arena(
+    packet: &[u8],
+) -> Result<(BTreeMap<String, String>, Vec<Quake2Player>), ParseError> {
+    let body = packet
+        .strip_prefix(b"\xff\xff\xff\xffprint\n")
+        .ok_or_else(|| ParseError("expected an Alien Arena print answer".into()))?;
+    let (info, players) = parse_status_body(&latin1(body), |line| {
+        let invalid = || ParseError("invalid Alien Arena player row".into());
+        let (row, suffix) = line.rsplit_once("\" \"").ok_or_else(invalid)?;
+        let (address, team) = suffix.split_once('"').ok_or_else(invalid)?;
+        if address.is_empty() || team.trim().parse::<i32>().is_err() {
+            return Err(invalid());
+        }
+        // Keep the closing quote before the address so embedded quotes in
+        // the name are handled by the same parser as standard Quake 2 rows.
+        parse_player_row(&line[..row.len() + 1], false)
+    })?;
+    if !is_alien_arena(&info) {
+        return err("unexpected Alien Arena protocol or game directory");
+    }
+    Ok((info, players))
+}
+
+fn is_alien_arena(info: &BTreeMap<String, String>) -> bool {
+    info.get("protocol").map(String::as_str) == Some("36")
+        && info.get("gamedir").map(String::as_str) == Some("arena")
+}
+
 /// Warfork/qfusion_old, server/sv_main.c (a4a2ba47, d0aab110, d2fa7fcf).
 /// R1–4 use Quake 2 status. R5–10 append the challenge *after* the
 /// player rows in infoResponse, unlike the usual Quake 3 info string.
@@ -192,7 +220,7 @@ pub(crate) fn parse_qfusion(
             .trim_end_matches(['\0', '\n', '\r'])
             .strip_suffix("\n\\challenge\\openase")
             .ok_or_else(|| ParseError("invalid QFusion challenge".into()))?;
-        let (info, players) = parse_status_body(body, false)?;
+        let (info, players) = parse_status_body(body, |line| parse_player_row(line, false))?;
         if !matches!(
             info.get("protocol").map(String::as_str),
             Some("40" | "41" | "42" | "43")
@@ -210,12 +238,14 @@ pub(crate) fn parse_qfusion(
         }
         (info, players)
     };
-    if info.get("gamename").is_some_and(|name| {
-        // The first releases used baseq3 for the game data.
-        !(name.eq_ignore_ascii_case("qfusion")
-            || (packet.starts_with(b"\xff\xff\xff\xffprint\n")
-                && name.eq_ignore_ascii_case("baseq3")))
-    }) {
+    if is_alien_arena(&info)
+        || info.get("gamename").is_some_and(|name| {
+            // The first releases used baseq3 for the game data.
+            !(name.eq_ignore_ascii_case("qfusion")
+                || (packet.starts_with(b"\xff\xff\xff\xffprint\n")
+                    && name.eq_ignore_ascii_case("baseq3")))
+        })
+    {
         return err("unexpected QFusion game name");
     }
     Ok((info, players))
@@ -240,10 +270,19 @@ pub fn status(
     let mut buffer = [0u8; 16384];
     let size = socket.recv(&mut buffer)?;
     let rtt = started.elapsed();
-    let (info, players) = if game.id == "ase-qfusion" {
-        parse_qfusion(&buffer[..size])?
-    } else {
-        parse_status(&buffer[..size], game.protocol)?
+    let packet = &buffer[..size];
+    let (info, players) = match game.id.as_str() {
+        "alienarena" => parse_alien_arena(packet)?,
+        "ase-qfusion" => parse_qfusion(packet)?,
+        _ => {
+            let (info, players) = parse_status(packet, game.protocol)?;
+            if is_alien_arena(&info) {
+                return Err(
+                    ParseError("expected a different game, received Alien Arena".into()).into(),
+                );
+            }
+            (info, players)
+        }
     };
     Ok((server_from_status(game, host, port, info, players), rtt))
 }

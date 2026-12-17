@@ -332,6 +332,17 @@ pub fn server_from_response(game: &str, host: &str, port: u16, response: Respons
     server.name = rules.get("hostname").cloned().unwrap_or_default();
     server.map = rules.get("mapname").cloned().unwrap_or_default();
     server.game_type = rules.get("gametype").cloned().unwrap_or_default();
+    if game == "ut3pc" {
+        // UT3 sends session properties inside mapname. Prefer individual
+        // properties when present and keep the original mapname for inspection.
+        for item in server.map.split(',') {
+            if let Some((key @ ("p1073741825" | "p1073741826"), value)) = item.split_once('=') {
+                rules.entry(key.into()).or_insert_with(|| value.into());
+            }
+        }
+        server.map = rules.get("p1073741825").cloned().unwrap_or_default();
+        server.game_type = rules.get("p1073741826").cloned().unwrap_or_default();
+    }
     server.num_players = parse_count(rules.get("numplayers")).unwrap_or(players.len());
     server.max_players = parse_count(rules.get("maxplayers"));
     server.password = rules.get("password").is_some_and(|value| {

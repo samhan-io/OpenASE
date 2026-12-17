@@ -1129,6 +1129,19 @@ impl OpenAseApp {
             };
             return;
         }
+        // Query-only games with a verified hostport can still show the
+        // connection address without asking for an executable or a password.
+        if catalog::game(&key.game).is_some_and(|g| g.require_hostport && g.join.is_empty()) {
+            self.status = if server.online && server.join_port != 0 {
+                fill(
+                    tr("Enter {} in the game's multiplayer browser."),
+                    &[&server.join_address()],
+                )
+            } else {
+                tr("Refresh this server to get its game port before joining.").to_owned()
+            };
+            return;
+        }
         if server.password {
             self.dialogs.password = Some((key.clone(), String::new()));
         } else {

@@ -5,9 +5,13 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
-- Add [140 catalog entries](CATALOG.md), including ten games with server queries
-  and six with public server lists. Add DarkPlaces status queries for Xonotic
+- Add [140 catalog entries](CATALOG.md), including 17 games with server queries
+  and seven with public server lists. Add DarkPlaces status queries for Xonotic
   and Nexuiz.
+- Discover Alien Arena through both masters, launch the client and separate its status and player
+  rows from Quake II and QFusion. Add direct status for Battlefield 2142,
+  Contract Jack, Deer Hunter 2004, F.E.A.R. Perseus Mandate, Unreal Tournament 3
+  and Vietcong 2. Read UT3 maps and modes from session properties.
 - Browse and filter local server snapshots separately from live results.
 
 - Query the original Windows Medal of Honor: Allied Assault multiplayer demo

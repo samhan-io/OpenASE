@@ -481,11 +481,28 @@ fn check_gamespy_identity(game: &Game, server: &Server) -> io::Result<()> {
     if !game.gamespy_name.is_empty()
         && !server
             .rule("gamename")
+            .or_else(|| server.rule("gsgamename"))
             .is_some_and(|id| game.matches_gamespy_name(id))
     {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
             format!("expected {} status", game.gamespy_name),
+        ));
+    }
+    // A missing hostport can produce a fallback based on the query port.
+    // Never present that fallback as the address for manual connection.
+    // Older text clients keep partial results visible and validate at launch.
+    if game.require_hostport
+        && (game.protocol != Protocol::Gamespy || game.join.is_empty())
+        && !server.rule("hostport").is_some_and(|p| {
+            p.trim()
+                .parse::<u16>()
+                .is_ok_and(|p| p > 0 && p == server.join_port)
+        })
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "missing or invalid game port",
         ));
     }
     Ok(())
@@ -500,20 +517,6 @@ pub(crate) fn checked_binary_status(
 ) -> io::Result<Server> {
     let server = gamespy2::server_from_response(&game.id, host, port, response);
     check_gamespy_identity(game, &server)?;
-    // Binary replies default to the query socket on a missing hostport.
-    // Never present that fallback as the address for manual connection.
-    if game.require_hostport
-        && !server.rule("hostport").is_some_and(|p| {
-            p.trim()
-                .parse::<u16>()
-                .is_ok_and(|p| p > 0 && p == server.join_port)
-        })
-    {
-        return Err(io::Error::new(
-            io::ErrorKind::InvalidData,
-            "missing or invalid game port",
-        ));
-    }
     Ok(server)
 }
 

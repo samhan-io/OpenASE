@@ -339,7 +339,8 @@ pub(crate) fn fallback_join_port(game: &str, port: u16) -> u16 {
         "ase-aliens-vs-predator-2" | "ase-aliens-vs-predator-2-demo" => port,
         "ase-codename-eagle" | "cneagle" => 24711,
         "ase-il-2-sturmovik" | "ase-il-2-sturmovik-forgotten-battles" | "il2sturmovikfb" => port,
-        "ase-shogo" | "ase-blood-2" | "ase-battlezone-ii" | "shogo" | "blood2" | "bz2" => port,
+        "contractjack" | "ase-shogo" | "ase-blood-2" | "ase-battlezone-ii" | "shogo" | "blood2"
+        | "bz2" => port,
         _ => port.saturating_sub(1),
     }
 }
@@ -353,6 +354,27 @@ pub(crate) fn tactical_mode(mode: &str) -> bool {
 /// Shared GameSpy tags need a second check in both direct and LAN queries.
 pub(crate) fn matches_mode<'a>(id: &str, rule: impl Fn(&str) -> &'a str) -> bool {
     match id {
+        // Some editions omit gamename. Use their own wire fields and reject
+        // a conflicting explicit tag, including replies on reused query ports.
+        "contractjack" | "fearxp2" => rule("gsgamename").eq_ignore_ascii_case(id),
+        "fear" => !rule("gsgamename").eq_ignore_ascii_case("fearxp2"),
+        "dh2004" => {
+            (rule("gamename").is_empty() || rule("gamename").eq_ignore_ascii_case(id))
+                && matches!(rule("gamever"), "1.0" | "1.1")
+                && !rule("gamevariant").is_empty()
+                && rule("timeelapsed").parse::<u32>().is_ok()
+        }
+        "vietcong2" => {
+            (rule("gamename").is_empty() || rule("gamename").eq_ignore_ascii_case(id))
+                && rule("extinfo").starts_with("FQ")
+                && !rule("uver").is_empty()
+                && !rule("usermapid").is_empty()
+        }
+        "ut3pc" => {
+            (rule("gamename").is_empty() || rule("gamename").eq_ignore_ascii_case(id))
+                && !rule("p1073741825").is_empty()
+                && !rule("p1073741826").is_empty()
+        }
         "ase-tactical-ops" => tactical_mode(rule("gametype")),
         "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo" => {
             let version = rule("gamever").trim();

@@ -276,7 +276,7 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             let tag = reply
                 .rules
                 .iter()
-                .find(|(k, _)| k == "gamename")
+                .find(|(k, _)| k == "gamename" || k == "gsgamename")
                 .map_or("", |(_, v)| v.as_str());
             crate::catalog::games()
                 .iter()
@@ -381,6 +381,8 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             Some(u32::from(TRIBES_LAN_KEY)),
         ) {
             Some("tribes2")
+        } else if crate::quake2::parse_alien_arena(packet).is_ok() {
+            Some("alienarena")
         } else if (27910..=27911).contains(&from.port())
             && crate::quake2::parse_qfusion(packet).is_ok()
         {
@@ -393,7 +395,9 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             let pairs = crate::gamespy::parse_kv(&latin1(packet));
             let tag = pairs
                 .iter()
-                .find(|(k, _)| k.eq_ignore_ascii_case("gamename"))
+                .find(|(k, _)| {
+                    k.eq_ignore_ascii_case("gamename") || k.eq_ignore_ascii_case("gsgamename")
+                })
                 .map(|(_, v)| v.to_ascii_lowercase())
                 .unwrap_or_default();
             if tag == "sofretail" {

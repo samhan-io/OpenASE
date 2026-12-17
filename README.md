@@ -110,8 +110,8 @@ including demos and older editions. You can query 169 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
 The other 11 appear under **Legacy games** in 0.9.12. The development build
 includes the Allied Assault multiplayer demo and [140 additional entries](CATALOG.md).
-Of 321 entries, 181 have server queries or listings, nine support direct launch,
-one uses the in-game LAN browser and 130 appear under **Catalog only**.
+Of 321 entries, 188 have server queries or listings, nine support direct launch,
+one uses the in-game LAN browser and 123 appear under **Catalog only**.
 
 Use **File → Open server snapshot...** to browse a local JSON file with a
 `servers` array (.json or .txt). Filter by game, hostname, map or IP address.

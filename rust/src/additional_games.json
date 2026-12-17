@@ -1,14 +1,51 @@
 [
   {"id": "actofwarhtd", "name": "Act of War: High Treason Demo", "short": "ACTOFW", "directory_ids": ["actofwarhtd"]},
   {"id": "aoe2demo", "name": "Age of Empires II Trial", "short": "AOE2DE", "directory_ids": ["aoe2demo"]},
-  {"id": "alienarena", "name": "Alien Arena", "short": "ALIENA", "directory_ids": ["alienarena"]},
+  {
+    "id": "alienarena",
+    "name": "Alien Arena",
+    "short": "ALIENA",
+    "directory_ids": [
+      "alienarena"
+    ],
+    "protocol": "quake2",
+    "default_port": 27910,
+    "masters": [
+      {
+        "kind": "quake2",
+        "address": "master.alienarena.org:27900",
+        "query": "query"
+      },
+      {
+        "kind": "quake2",
+        "address": "master2.alienarena.org:27900",
+        "query": "query"
+      }
+    ],
+    "mod_key": "mods",
+    "exe_names": ["alienarena.exe", "alienarena"],
+    "join": "[+set name \"{name}\" ][+set password \"{password}\" ]+connect {address}"
+  },
   {"id": "ankhreversethecurs", "name": "Ankh: Reverse the Curse", "short": "ANKHRE", "directory_ids": ["AnkhReversetheCurs"]},
   {"id": "aquanox", "name": "Aquanox", "short": "AQUANO", "directory_ids": ["aquanox"]},
   {"id": "armoredfist3", "name": "Armored Fist 3", "short": "ARMORE", "directory_ids": ["ArmoredFist3"]},
   {"id": "assultwii", "name": "Assult (Wii)", "short": "ASSULT", "directory_ids": ["assultwii"]},
   {"id": "axisallies", "name": "Axis & Allies", "short": "AXISAL", "directory_ids": ["axisallies"]},
   {"id": "baseballmogul2010", "name": "Baseball Mogul 2010", "short": "BASEBA", "directory_ids": ["baseballmogul2010"]},
-  {"id": "stella", "name": "Battlefield 2142", "short": "STELLA", "directory_ids": ["stella"]},
+  {
+    "id": "stella",
+    "name": "Battlefield 2142",
+    "short": "STELLA",
+    "directory_ids": [
+      "stella"
+    ],
+    "protocol": "gamespy3",
+    "default_port": 29900,
+    "gamespy_name": "stella",
+    "require_hostport": true,
+    "mod_key": "gamevariant",
+    "base_mod": "bf2142"
+  },
   {"id": "bsmidwaypc", "name": "Battlestations Midway PC", "short": "BSMIDW", "directory_ids": ["bsmidwaypc"]},
   {"id": "betonsoldier", "name": "Bet on Soldier", "short": "BETONS", "directory_ids": ["betonsoldier"]},
   {"id": "bioshock2mp", "name": "BioShock 2 Multiplayer", "short": "BIOSHO", "directory_ids": ["bioshock2mp"]},
@@ -40,14 +77,35 @@
   {"id": "cc3kwcdam", "name": "Command & Conquer 3: Kane’s Wrath", "short": "CC3KWC", "directory_ids": ["cc3kwcdam"]},
   {"id": "conflictsops2", "name": "Conflict: Global Storm PS2", "short": "CONFLI", "directory_ids": ["conflictsops2"]},
   {"id": "conflictsopc", "name": "Conflict: Special Ops PC", "short": "CONFLI", "directory_ids": ["conflictsopc"]},
-  {"id": "contractjack", "name": "Contract Jack", "short": "CONTRA", "directory_ids": ["contractjack"]},
+  {
+    "id": "contractjack",
+    "name": "Contract Jack",
+    "short": "CONTRA",
+    "directory_ids": [
+      "contractjack"
+    ],
+    "protocol": "gamespy",
+    "default_port": 27897,
+    "gamespy_name": "contractjack",
+    "mod_key": "modname"
+  },
   {"id": "crysis", "name": "Crysis (PC)", "short": "CRYSIS", "directory_ids": ["crysis"]},
   {"id": "ddayxp1", "name": "D-Day: 1944 Battle of the Bulge", "short": "DDAYXP", "directory_ids": ["ddayxp1"]},
   {"id": "dw2thedarklineage", "name": "Darkness Within 2: The Dark Lineage", "short": "DW2THE", "directory_ids": ["DW2TheDarkLineage"]},
   {"id": "dawnofmagic2", "name": "Dawn Of Magic 2", "short": "DAWNOF", "directory_ids": ["DawnOfMagic2"]},
   {"id": "dtrackres", "name": "Death Track: Resurrection", "short": "DTRACK", "directory_ids": ["dtrackres"]},
   {"id": "decsprt3euwii", "name": "Deca Sports 3 (Europe) (Wii)", "short": "DECSPR", "directory_ids": ["decsprt3euwii"]},
-  {"id": "dh2004", "name": "Deer Hunter 2004", "short": "DH2004", "directory_ids": ["dh2004"]},
+  {
+    "id": "dh2004",
+    "name": "Deer Hunter 2004",
+    "short": "DH2004",
+    "directory_ids": [
+      "dh2004"
+    ],
+    "protocol": "gamespy",
+    "default_port": 34567,
+    "require_hostport": true
+  },
   {"id": "dh2005", "name": "Deer Hunter 2005", "short": "DH2005", "directory_ids": ["dh2005"]},
   {"id": "blkhwkdnps2", "name": "Delta Force: Black Hawk Down (PS2)", "short": "BLKHWK", "directory_ids": ["blkhwkdnps2"]},
   {"id": "digichampds", "name": "Digimon Championship (DS)", "short": "DIGICH", "directory_ids": ["digichampds"]},
@@ -57,7 +115,17 @@
   {"id": "f1comp", "name": "F1 1999-2000 Compilation", "short": "F1COMP", "directory_ids": ["f1comp"]},
   {"id": "facesofwar", "name": "Faces of War", "short": "FACESO", "directory_ids": ["facesofwar"]},
   {"id": "fallenearth", "name": "Fallen Earth", "short": "FALLEN", "directory_ids": ["fallenearth"]},
-  {"id": "fearxp2", "name": "FEAR Perseus Mandate (PC)", "short": "FEARXP", "directory_ids": ["fearxp2"]},
+  {
+    "id": "fearxp2",
+    "name": "FEAR Perseus Mandate (PC)",
+    "short": "FEARXP",
+    "directory_ids": [
+      "fearxp2"
+    ],
+    "protocol": "gamespy2",
+    "default_port": 27890,
+    "gamespy_name": "fearxp2"
+  },
   {"id": "fifaman10", "name": "FIFA Manager 10", "short": "FIFAMA", "directory_ids": ["fifaman10"]},
   {"id": "ffantasy3ds", "name": "Final Fantasy III (DS)", "short": "FFANTA", "directory_ids": ["ffantasy3ds"]},
   {"id": "flatout2pc", "name": "FlatOut 2 (PC)", "short": "FLATOU", "directory_ids": ["flatout2pc"]},
@@ -230,7 +298,17 @@
   },
   {"id": "universalcombatsem", "name": "Universal Combat: Special Edition Multiplayer", "short": "UNIVER", "directory_ids": ["UniversalCombatSEM"]},
   {"id": "unowii", "name": "UNO (WiiWare)", "short": "UNOWII", "directory_ids": ["unowii"]},
-  {"id": "ut3pc", "name": "Unreal Tournament 3 (PC)", "short": "UT3PC", "directory_ids": ["ut3pc"]},
+  {
+    "id": "ut3pc",
+    "name": "Unreal Tournament 3 (PC)",
+    "short": "UT3PC",
+    "directory_ids": [
+      "ut3pc"
+    ],
+    "protocol": "gamespy3",
+    "default_port": 6500,
+    "require_hostport": true
+  },
   {"id": "utdc", "name": "Unreal Tournament: Dreamcast", "short": "UTDC", "directory_ids": ["utdc"]},
   {
     "id": "unvanquished",
@@ -244,7 +322,17 @@
     "join": "+connect {address}",
     "game_type_key": "g_gametype"
   },
-  {"id": "vietcong2", "name": "Vietcong 2", "short": "VIETCO", "directory_ids": ["vietcong2"]},
+  {
+    "id": "vietcong2",
+    "name": "Vietcong 2",
+    "short": "VIETCO",
+    "directory_ids": [
+      "vietcong2"
+    ],
+    "protocol": "gamespy2",
+    "default_port": 19967,
+    "require_hostport": true
+  },
   {"id": "virtuatennis4", "name": "Virtua Tennis 4", "short": "VIRTUA", "directory_ids": ["virtuatennis4"]},
   {"id": "dow-dc", "name": "Warhammer 40,000: Dawn of War – Dark Crusade", "short": "DOW_DC", "directory_ids": ["dow_dc"]},
   {"id": "warmonger", "name": "Warmonger", "short": "WARMON", "directory_ids": ["warmonger"]},

@@ -387,8 +387,31 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 130 catalog-only entries, verify the edition, transport and response
+For the 123 catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
+
+### Live checks, 2026-12-17
+
+- Both Alien Arena masters replied. OpenASE merged 20 addresses and received
+  17 status replies in one pass. A second pass returned 16 replies.
+  OpenASE launched the [Windows client](https://github.com/alienarena/alienarena/tree/b73f7769e4b65407f0dd231d9922f810fa2451d1)
+  with the reported address. The client logged a successful connection and
+  a fresh query confirmed the test player on dm-dynamo. The local Windows
+  dedicated server exited during startup on two maps. Only the public join
+  was verified. The client also reported a missing lightmap on dm-dynamo.
+- Direct queries returned Sidi_Power_Plant_coop (Battlefield 2142),
+  DE_VALLEY (Contract Jack), Central Texas (Deer Hunter 2004), Labs
+  (Perseus Mandate), VCTF-AnarchyHalls_Coda (UT3) and park (Vietcong 2).
+  Client joins for these six games remain unverified.
+- For [#1](https://github.com/samhan-io/OpenASE/issues/1), the Windows
+  multiplayer demos of UT2003 (2206) and UT2004 (3334) joined local servers
+  through the current launch code. Both server logs recorded the player.
+  Client logs confirmed DM-Antalus and DM-Rankin respectively. Full editions
+  still need separate checks.
+- For [#4](https://github.com/samhan-io/OpenASE/issues/4), both Codename Eagle
+  servers responded. Operation Flashpoint: Resistance listed 22 endpoints
+  and one of the first two responded. Shogo listed 19, America's Army five and Giants
+  one. QFusion, Blood 2 and Battlezone II returned empty lists.
 
 ## Not done yet
 

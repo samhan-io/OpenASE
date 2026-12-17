@@ -2,7 +2,7 @@
 
 These 140 entries supplement the original 181 entries. All can be looked up
 by directory identifier in a local server snapshot if the file contains that
-identifier. Only ten have verified status queries. A status reply does not
+identifier. Seventeen have verified status queries. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -15,20 +15,31 @@ Public lists checked on December 17, 2026 include
 [DPMaster](https://dpmaster.deathmask.net/), master.smokin-guns.org and
 333networks ([POSTAL 2](https://master.333networks.com/json/postal2),
 [Undying](https://master.333networks.com/json/undying)).
+For [Alien Arena](https://alienarena.org/), the two masters returned 20
+unique addresses. The Windows client joined a public server and a second
+status query confirmed the player on dm-dynamo. The client accepts the [connect command](https://github.com/alienarena/alienarena/blob/b73f7769e4b65407f0dd231d9922f810fa2451d1/CMD.md#connection-commands).
+
+For status by address, use the query port. Ports observed on December 17,
+2026 include 29900 for Battlefield 2142, 27897 for Contract Jack, 34567 for
+Deer Hunter 2004, 27890 for Perseus Mandate, 6500 for UT3 and 19967 for
+Vietcong 2. Individual servers can use different ports. For Battlefield 2142,
+Deer Hunter 2004, UT3 and Vietcong 2, Join shows the reported game address
+for manual connection. Contract Jack and Perseus Mandate support status only.
+
 See the [game definitions](rust/src/additional_games.json) for exact settings.
 
 | Game or edition | Directory identifiers | Server support |
 | --- | --- | --- |
 | Act of War: High Treason Demo | `actofwarhtd` | Catalog only |
 | Age of Empires II Trial | `aoe2demo` | Catalog only |
-| Alien Arena | `alienarena` | Catalog only |
+| Alien Arena | `alienarena` | Public list and status |
 | Ankh: Reverse the Curse | `AnkhReversetheCurs` | Catalog only |
 | Aquanox | `aquanox` | Catalog only |
 | Armored Fist 3 | `ArmoredFist3` | Catalog only |
 | Assult (Wii) | `assultwii` | Catalog only |
 | Axis & Allies | `axisallies` | Catalog only |
 | Baseball Mogul 2010 | `baseballmogul2010` | Catalog only |
-| Battlefield 2142 | `stella` | Catalog only |
+| Battlefield 2142 | `stella` | Status by address |
 | Battlestations Midway PC | `bsmidwaypc` | Catalog only |
 | Bet on Soldier | `betonsoldier` | Catalog only |
 | BioShock 2 Multiplayer | `bioshock2mp` | Catalog only |
@@ -41,14 +52,14 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Command & Conquer 3: Kane’s Wrath | `cc3kwcdam` | Catalog only |
 | Conflict: Global Storm PS2 | `conflictsops2` | Catalog only |
 | Conflict: Special Ops PC | `conflictsopc` | Catalog only |
-| Contract Jack | `contractjack` | Catalog only |
+| Contract Jack | `contractjack` | Status by address |
 | Crysis (PC) | `crysis` | Catalog only |
 | D-Day: 1944 Battle of the Bulge | `ddayxp1` | Catalog only |
 | Darkness Within 2: The Dark Lineage | `DW2TheDarkLineage` | Catalog only |
 | Dawn Of Magic 2 | `DawnOfMagic2` | Catalog only |
 | Death Track: Resurrection | `dtrackres` | Catalog only |
 | Deca Sports 3 (Europe) (Wii) | `decsprt3euwii` | Catalog only |
-| Deer Hunter 2004 | `dh2004` | Catalog only |
+| Deer Hunter 2004 | `dh2004` | Status by address |
 | Deer Hunter 2005 | `dh2005` | Catalog only |
 | Delta Force: Black Hawk Down (PS2) | `blkhwkdnps2` | Catalog only |
 | Digimon Championship (DS) | `digichampds` | Catalog only |
@@ -58,7 +69,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | F1 1999-2000 Compilation | `f1comp` | Catalog only |
 | Faces of War | `facesofwar` | Catalog only |
 | Fallen Earth | `fallenearth` | Catalog only |
-| FEAR Perseus Mandate (PC) | `fearxp2` | Catalog only |
+| FEAR Perseus Mandate (PC) | `fearxp2` | Status by address |
 | FIFA Manager 10 | `fifaman10` | Catalog only |
 | Final Fantasy III (DS) | `ffantasy3ds` | Catalog only |
 | FlatOut 2 (PC) | `flatout2pc` | Catalog only |
@@ -143,10 +154,10 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Tremulous | `tremulous` | Status by address |
 | Universal Combat: Special Edition Multiplayer | `UniversalCombatSEM` | Catalog only |
 | UNO (WiiWare) | `unowii` | Catalog only |
-| Unreal Tournament 3 (PC) | `ut3pc` | Catalog only |
+| Unreal Tournament 3 (PC) | `ut3pc` | Status by address |
 | Unreal Tournament: Dreamcast | `utdc` | Catalog only |
 | Unvanquished | `unvanquished` | Status by address |
-| Vietcong 2 | `vietcong2` | Catalog only |
+| Vietcong 2 | `vietcong2` | Status by address |
 | Virtua Tennis 4 | `virtuatennis4` | Catalog only |
 | Warhammer 40,000: Dawn of War – Dark Crusade | `dow_dc` | Catalog only |
 | Warmonger | `warmonger` | Catalog only |
