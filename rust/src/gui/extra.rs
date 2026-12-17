@@ -246,6 +246,16 @@ impl OpenAseApp {
     // ----- menus ----------------------------------------------------------------
 
     pub(super) fn file_menu(&mut self, ui: &mut egui::Ui) {
+        if ui
+            .add_enabled(
+                !self.dialogs.snapshot_loading,
+                egui::Button::new(tr("Open server snapshot...")),
+            )
+            .clicked()
+        {
+            ui.close();
+            self.open_snapshot(ui.ctx(), &[]);
+        }
         if ui.button(tr("Export user profile...")).clicked() {
             ui.close();
             if let Some(path) = rfd::FileDialog::new()

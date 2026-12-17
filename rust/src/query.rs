@@ -533,6 +533,15 @@ fn status_once(
                     raw.error.unwrap_or_default(),
                 ));
             }
+            let detected = crate::quake3::additional_game(&raw.info);
+            if (detected.is_some() || !game.directory_ids.is_empty())
+                && detected != Some(game.id.as_str())
+            {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "unexpected game in status response",
+                ));
+            }
             // The Map Test overlaps OpenArena and shares retail ET's port.
             let wrong_edition = match game.id.as_str() {
                 crate::quake3::ET_MAP_TEST => !crate::quake3::is_et_map_test(&raw.info),
@@ -587,6 +596,7 @@ fn status_once(
             Ok((server, rtt))
         }
         Protocol::Won => a2s::won_status(&game.id, host, port, timeout),
+        Protocol::Darkplaces => crate::darkplaces::status(game, host, port, timeout),
         Protocol::Directplay => crate::directplay::status(game, host, port, timeout),
         Protocol::Freelancer | Protocol::Directplay8 => {
             crate::freelancer::status(game, host, port, timeout)
@@ -646,6 +656,9 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
             gamespy::query(host, port, request, timeout).map(|(_, rtt)| rtt)
         }
         Protocol::Won => a2s::won_ping(host, port, timeout),
+        Protocol::Darkplaces => {
+            crate::darkplaces::status(game, host, port, timeout).map(|(_, rtt)| rtt)
+        }
         Protocol::Directplay => {
             crate::directplay::status(game, host, port, timeout).map(|(_, rtt)| rtt)
         }

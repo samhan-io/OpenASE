@@ -4,6 +4,7 @@
 mod dialogs;
 mod extra;
 mod icons;
+mod snapshot;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -143,6 +144,7 @@ const COLUMNS: [(Col, &str, f32); 10] = [
 
 /// Messages from worker threads.
 pub enum Msg {
+    Snapshot(Result<snapshot::View, String>),
     MasterList {
         generation: u64,
         game: String,
@@ -895,6 +897,13 @@ impl OpenAseApp {
                     };
                     self.upsert(server);
                 }
+                Msg::Snapshot(result) => {
+                    self.dialogs.snapshot_loading = false;
+                    match result {
+                        Ok(view) => self.dialogs.snapshot = Some(view),
+                        Err(error) => self.dialogs.error = Some(error),
+                    }
+                }
                 Msg::SearchProgress(dir) => self.dialogs.search_progress(dir),
                 Msg::SearchFound(path) => self.dialogs.search_found(path),
                 Msg::SearchDone => self.dialogs.search_done(),
@@ -1643,33 +1652,31 @@ impl OpenAseApp {
             }
         }
 
-        let legacy_catalog = "ASE catalog";
-        row(
-            ui,
-            0,
-            Some(legacy_catalog),
-            TreeIcon::Folder,
-            tr("Legacy games"),
-            false,
-        );
-        if self.settings.open_nav.contains(legacy_catalog) {
-            for game in catalog::games_by_name()
-                .filter(|game| !game.supports_queries() && self.settings.game(&game.id).visible)
-            {
-                let nav = Nav::Game(game.id.clone());
-                if row(
-                    ui,
-                    1,
-                    None,
-                    TreeIcon::Game(game),
-                    &game.name,
-                    self.nav == nav,
-                ) {
-                    new_nav = Some(nav);
+        for (folder, title, reference) in [
+            ("ASE catalog", tr("Legacy games"), false),
+            ("reference-games", tr("Catalog only"), true),
+        ] {
+            row(ui, 0, Some(folder), TreeIcon::Folder, title, false);
+            if self.settings.open_nav.contains(folder) {
+                for game in catalog::games_by_name().filter(|game| {
+                    !game.supports_queries()
+                        && game.directory_ids.is_empty() != reference
+                        && self.settings.game(&game.id).visible
+                }) {
+                    let nav = Nav::Game(game.id.clone());
+                    if row(
+                        ui,
+                        1,
+                        None,
+                        TreeIcon::Game(game),
+                        &game.name,
+                        self.nav == nav,
+                    ) {
+                        new_nav = Some(nav);
+                    }
                 }
             }
         }
-
         for game in catalog::games_by_name() {
             if !game.supports_queries() || !self.settings.game(&game.id).visible {
                 continue;
@@ -1991,6 +1998,17 @@ impl OpenAseApp {
                         && let Err(error) = self.launch_lan(game)
                     {
                         self.dialogs.error = Some(error);
+                    }
+                    if !game.supports_queries()
+                        && !game.directory_ids.is_empty()
+                        && ui
+                            .add_enabled(
+                                !self.dialogs.snapshot_loading,
+                                egui::Button::new(tr("Open server snapshot...")),
+                            )
+                            .clicked()
+                    {
+                        self.open_snapshot(ui.ctx(), &game.directory_ids);
                     }
                     if game.direct_join_only() && ui.button(tr("Add Server")).clicked() {
                         self.dialogs.open_add(Some(&game.id));

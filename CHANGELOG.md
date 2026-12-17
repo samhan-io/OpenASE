@@ -5,6 +5,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Add [140 catalog entries](CATALOG.md), including ten games with server queries
+  and six with public server lists. Add DarkPlaces status queries for Xonotic
+  and Nexuiz.
+- Browse and filter local server snapshots separately from live results.
+
 - Query the original Windows Medal of Honor: Allied Assault multiplayer demo
   by game address or on the LAN. Keep direct launch available alongside Add.
   Separate demo builds from retail and Breakthrough responses.

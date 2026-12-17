@@ -1,0 +1,296 @@
+[
+  {"id": "actofwarhtd", "name": "Act of War: High Treason Demo", "short": "ACTOFW", "directory_ids": ["actofwarhtd"]},
+  {"id": "aoe2demo", "name": "Age of Empires II Trial", "short": "AOE2DE", "directory_ids": ["aoe2demo"]},
+  {"id": "alienarena", "name": "Alien Arena", "short": "ALIENA", "directory_ids": ["alienarena"]},
+  {"id": "ankhreversethecurs", "name": "Ankh: Reverse the Curse", "short": "ANKHRE", "directory_ids": ["AnkhReversetheCurs"]},
+  {"id": "aquanox", "name": "Aquanox", "short": "AQUANO", "directory_ids": ["aquanox"]},
+  {"id": "armoredfist3", "name": "Armored Fist 3", "short": "ARMORE", "directory_ids": ["ArmoredFist3"]},
+  {"id": "assultwii", "name": "Assult (Wii)", "short": "ASSULT", "directory_ids": ["assultwii"]},
+  {"id": "axisallies", "name": "Axis & Allies", "short": "AXISAL", "directory_ids": ["axisallies"]},
+  {"id": "baseballmogul2010", "name": "Baseball Mogul 2010", "short": "BASEBA", "directory_ids": ["baseballmogul2010"]},
+  {"id": "stella", "name": "Battlefield 2142", "short": "STELLA", "directory_ids": ["stella"]},
+  {"id": "bsmidwaypc", "name": "Battlestations Midway PC", "short": "BSMIDW", "directory_ids": ["bsmidwaypc"]},
+  {"id": "betonsoldier", "name": "Bet on Soldier", "short": "BETONS", "directory_ids": ["betonsoldier"]},
+  {"id": "bioshock2mp", "name": "BioShock 2 Multiplayer", "short": "BIOSHO", "directory_ids": ["bioshock2mp"]},
+  {"id": "codbigredps2", "name": "Call of Duty 2: Big Red One (PS2)", "short": "CODBIG", "directory_ids": ["codbigredps2"]},
+  {"id": "s-blackopsmultipla", "name": "Call of Duty: Black Ops Multiplayer", "short": "S_BLAC", "directory_ids": ["s_BlackOpsMultipla"]},
+  {"id": "casinotourwiiam", "name": "Casino Tournament (Wii)", "short": "CASINO", "directory_ids": ["casinotourwiiam"]},
+  {"id": "chessrevmac", "name": "chess revolution mac", "short": "CHESSR", "directory_ids": ["chessrevmac"]},
+  {"id": "civrevasiaps3", "name": "Civilization Revolution (Asia) (PS3)", "short": "CIVREV", "directory_ids": ["civrevasiaps3"]},
+  {
+    "id": "undying",
+    "name": "Clive Barker's Undying",
+    "short": "UNDYIN",
+    "directory_ids": [
+      "undying"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "undying",
+    "default_port": 7778,
+    "require_hostport": true,
+    "masters": [
+      {
+        "kind": "networks333",
+        "gamename": "undying"
+      }
+    ],
+    "game_port_query_offset": 1,
+    "join": "{address}[?Name={name}][?Password={password}]"
+  },
+  {"id": "cc3kwcdam", "name": "Command & Conquer 3: Kane’s Wrath", "short": "CC3KWC", "directory_ids": ["cc3kwcdam"]},
+  {"id": "conflictsops2", "name": "Conflict: Global Storm PS2", "short": "CONFLI", "directory_ids": ["conflictsops2"]},
+  {"id": "conflictsopc", "name": "Conflict: Special Ops PC", "short": "CONFLI", "directory_ids": ["conflictsopc"]},
+  {"id": "contractjack", "name": "Contract Jack", "short": "CONTRA", "directory_ids": ["contractjack"]},
+  {"id": "crysis", "name": "Crysis (PC)", "short": "CRYSIS", "directory_ids": ["crysis"]},
+  {"id": "ddayxp1", "name": "D-Day: 1944 Battle of the Bulge", "short": "DDAYXP", "directory_ids": ["ddayxp1"]},
+  {"id": "dw2thedarklineage", "name": "Darkness Within 2: The Dark Lineage", "short": "DW2THE", "directory_ids": ["DW2TheDarkLineage"]},
+  {"id": "dawnofmagic2", "name": "Dawn Of Magic 2", "short": "DAWNOF", "directory_ids": ["DawnOfMagic2"]},
+  {"id": "dtrackres", "name": "Death Track: Resurrection", "short": "DTRACK", "directory_ids": ["dtrackres"]},
+  {"id": "decsprt3euwii", "name": "Deca Sports 3 (Europe) (Wii)", "short": "DECSPR", "directory_ids": ["decsprt3euwii"]},
+  {"id": "dh2004", "name": "Deer Hunter 2004", "short": "DH2004", "directory_ids": ["dh2004"]},
+  {"id": "dh2005", "name": "Deer Hunter 2005", "short": "DH2005", "directory_ids": ["dh2005"]},
+  {"id": "blkhwkdnps2", "name": "Delta Force: Black Hawk Down (PS2)", "short": "BLKHWK", "directory_ids": ["blkhwkdnps2"]},
+  {"id": "digichampds", "name": "Digimon Championship (DS)", "short": "DIGICH", "directory_ids": ["digichampds"]},
+  {"id": "dtr2", "name": "Dirt Track Racing II", "short": "DTR2", "directory_ids": ["dtr2"]},
+  {"id": "dqmonjoker2ds", "name": "Dragon Quest Monsters: Joker 2 (DS)", "short": "DQMONJ", "directory_ids": ["dqmonjoker2ds"]},
+  {"id": "poriginpcjp", "name": "F.E.A.R. 2: Project Origin (PC, Japan)", "short": "PORIGI", "directory_ids": ["poriginpcjp"]},
+  {"id": "f1comp", "name": "F1 1999-2000 Compilation", "short": "F1COMP", "directory_ids": ["f1comp"]},
+  {"id": "facesofwar", "name": "Faces of War", "short": "FACESO", "directory_ids": ["facesofwar"]},
+  {"id": "fallenearth", "name": "Fallen Earth", "short": "FALLEN", "directory_ids": ["fallenearth"]},
+  {"id": "fearxp2", "name": "FEAR Perseus Mandate (PC)", "short": "FEARXP", "directory_ids": ["fearxp2"]},
+  {"id": "fifaman10", "name": "FIFA Manager 10", "short": "FIFAMA", "directory_ids": ["fifaman10"]},
+  {"id": "ffantasy3ds", "name": "Final Fantasy III (DS)", "short": "FFANTA", "directory_ids": ["ffantasy3ds"]},
+  {"id": "flatout2pc", "name": "FlatOut 2 (PC)", "short": "FLATOU", "directory_ids": ["flatout2pc"]},
+  {"id": "fxtrainingds", "name": "FX Training DS (DS)", "short": "FXTRAI", "directory_ids": ["fxtrainingds"]},
+  {"id": "gspoker", "name": "GameSpy Poker", "short": "GSPOKE", "directory_ids": ["gspoker"]},
+  {"id": "gsreversi", "name": "GameSpy Reversi", "short": "GSREVE", "directory_ids": ["gsreversi"]},
+  {"id": "gemshop", "name": "Gem Shop", "short": "GEMSHO", "directory_ids": ["gemshop"]},
+  {"id": "ghostraw", "name": "Ghost Recon Advanced Warfighter", "short": "GHOSTR", "directory_ids": ["ghostraw"]},
+  {"id": "greconawf2", "name": "Ghost Recon: Advanced Warfighter 2", "short": "GRECON", "directory_ids": ["greconawf2"]},
+  {"id": "gorese", "name": "Gore Special Edition", "short": "GORESE", "directory_ids": ["gorese"]},
+  {"id": "greedblackborder", "name": "Greed: Black Border", "short": "GREEDB", "directory_ids": ["greedblackborder"]},
+  {"id": "hardtruckapocalyps", "name": "Hard Truck Apocalypse: Rise of Clans", "short": "HARDTR", "directory_ids": ["hardtruckapocalyps"]},
+  {"id": "racko", "name": "Hasbro's Rack-O", "short": "RACKO", "directory_ids": ["racko"]},
+  {
+    "id": "jbnightfire",
+    "name": "James Bond 007: Nightfire",
+    "short": "JBNIGH",
+    "directory_ids": [
+      "jbnightfire"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "jbnightfire",
+    "default_port": 6550,
+    "require_hostport": true
+  },
+  {"id": "juicedpc", "name": "Juiced (PC)", "short": "JUICED", "directory_ids": ["juicedpc"]},
+  {"id": "knelynch2ddolam", "name": "Kane & Lynch 2: Dog Days (OnLive)", "short": "KNELYN", "directory_ids": ["knelynch2ddolam"]},
+  {"id": "kohan", "name": "Kohan: Immortal Sovereigns", "short": "KOHAN", "directory_ids": ["kohan"]},
+  {"id": "leadfoot", "name": "Leadfoot", "short": "LEADFO", "directory_ids": ["leadfoot"]},
+  {"id": "legendsmm", "name": "Legends of Might and Magic", "short": "LEGEND", "directory_ids": ["legendsmm"]},
+  {"id": "vietnamso", "name": "Line of Sight: Vietnam", "short": "VIETNA", "directory_ids": ["vietnamso"]},
+  {"id": "vietnamsod", "name": "Line of Sight: Vietnam Demo", "short": "VIETNA", "directory_ids": ["vietnamsod"]},
+  {"id": "lionheart", "name": "Lionheart", "short": "LIONHE", "directory_ids": ["lionheart"]},
+  {"id": "makebouncybouncy", "name": "Make Bouncy Bouncy", "short": "MAKEBO", "directory_ids": ["makebouncybouncy"]},
+  {"id": "marvlegpcam", "name": "Marvel Legends (PC)", "short": "MARVLE", "directory_ids": ["marvlegpcam"]},
+  {"id": "maxpayne3ps3d", "name": "Max Payne 3 Demo (PS3)", "short": "MAXPAY", "directory_ids": ["maxpayne3ps3d"]},
+  {"id": "metalmax3dsam", "name": "Metal Max 3 (DS)", "short": "METALM", "directory_ids": ["metalmax3dsam"]},
+  {"id": "mclub3ps2", "name": "Midnight Club 3 DUB Edition (PS2)", "short": "MCLUB3", "directory_ids": ["mclub3ps2"]},
+  {"id": "mclub4ps3", "name": "Midnight Club 4 (PS3)", "short": "MCLUB4", "directory_ids": ["mclub4ps3"]},
+  {"id": "moutlawned", "name": "Midnight Outlaw Illegal Street Drag Nitro Edition Demo", "short": "MOUTLA", "directory_ids": ["moutlawned"]},
+  {"id": "mdamiiwalkds", "name": "Minna de Aruku! Mii Walk (DS)", "short": "MDAMII", "directory_ids": ["mdamiiwalkds"]},
+  {"id": "mmadexps3d", "name": "Monster Madness EX Demo (PS3)", "short": "MMADEX", "directory_ids": ["mmadexps3d"]},
+  {"id": "mkdeceppalps2", "name": "Mortal Kombat Deception PAL (PS2)", "short": "MKDECE", "directory_ids": ["mkdeceppalps2"]},
+  {"id": "motogp08d2d", "name": "MotoGP 08", "short": "MOTOGP", "directory_ids": ["motogp08d2d"]},
+  {"id": "pocketwrldds", "name": "My Pocket World (DS)", "short": "POCKET", "directory_ids": ["pocketwrldds"]},
+  {"id": "nancydrewrtd", "name": "Nancy Drew Dossier Resorting To Danger", "short": "NANCYD", "directory_ids": ["nancydrewrtd"]},
+  {"id": "nfs6", "name": "Need For Speed: Hot Pursuit 2", "short": "NFS6", "directory_ids": ["nfs6"]},
+  {
+    "id": "nexuiz",
+    "name": "Nexuiz (classic)",
+    "short": "NEXUIZ",
+    "directory_ids": [
+      "nexuiz"
+    ],
+    "protocol": "darkplaces",
+    "default_port": 26000,
+    "join": "+connect {address}",
+    "game_type_key": "gametype",
+    "masters": [
+      {
+        "kind": "quake3",
+        "address": "dpmaster.deathmask.net:27950",
+        "query": "getservers Nexuiz 3 empty full"
+      }
+    ]
+  },
+  {"id": "outrun06", "name": "OutRun2006 Coast 2 Coast", "short": "OUTRUN", "directory_ids": ["outrun06"]},
+  {"id": "poverdose", "name": "Painkiller Overdose", "short": "POVERD", "directory_ids": ["poverdose", "painkillerod"]},
+  {"id": "pkodgermand", "name": "Painkiller Overdose Demo (German)", "short": "PKODGE", "directory_ids": ["pkodgermand"]},
+  {"id": "ptacticsds", "name": "Panzer Tactics (DS)", "short": "PTACTI", "directory_ids": ["ptacticsds"]},
+  {"id": "picrossds", "name": "Picross (DS)", "short": "PICROS", "directory_ids": ["picrossds"]},
+  {"id": "pipemania", "name": "Pipe Mania", "short": "PIPEMA", "directory_ids": ["PipeMania"]},
+  {
+    "id": "postal2",
+    "name": "POSTAL 2",
+    "short": "POSTAL",
+    "directory_ids": [
+      "postal2"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "postal2",
+    "default_port": 7778,
+    "require_hostport": true,
+    "masters": [
+      {
+        "kind": "networks333",
+        "gamename": "postal2"
+      }
+    ],
+    "game_port_query_offset": 1,
+    "join": "{address}[?Name={name}][?Password={password}]"
+  },
+  {"id": "rdriver3ps2", "name": "Race Driver 3 (PS2)", "short": "RDRIVE", "directory_ids": ["rdriver3ps2"]},
+  {"id": "radiohitzwii", "name": "Radiohitz: Guess That Song! (WiiWare)", "short": "RADIOH", "directory_ids": ["radiohitzwii"]},
+  {"id": "rscovertops", "name": "Rainbow Six: Covert Ops Essentials", "short": "RSCOVE", "directory_ids": ["rscovertops"]},
+  {"id": "rfgrlaonliveam", "name": "Red Faction Guerrilla ONLIVE", "short": "RFGRLA", "directory_ids": ["rfgrlaonliveam"]},
+  {"id": "risk2", "name": "Risk II", "short": "RISK2", "directory_ids": ["risk2"]},
+  {
+    "id": "rmth2003",
+    "name": "Rocky Mountain Trophy Hunter 2003",
+    "short": "RMTH20",
+    "directory_ids": [
+      "rmth2003"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "rmth2003",
+    "default_port": 34568,
+    "require_hostport": true
+  },
+  {"id": "runawaytdott", "name": "Runaway: The Dream of the Turtle", "short": "RUNAWA", "directory_ids": ["RunawayTDoTT"]},
+  {"id": "scsdw", "name": "S.C.S. Dangerous Waters", "short": "SCSDW", "directory_ids": ["scsdw"]},
+  {"id": "safecracker", "name": "Safecracker", "short": "SAFECR", "directory_ids": ["safecracker"]},
+  {"id": "srow2pc", "name": "Saints Row 2 (PC)", "short": "SROW2P", "directory_ids": ["srow2pc"]},
+  {"id": "saturdayns", "name": "Saturday Night Speedway", "short": "SATURD", "directory_ids": ["saturdayns"]},
+  {"id": "sbk09pcam", "name": "SBK '09 (PC)", "short": "SBK09P", "directory_ids": ["sbk09pcam"]},
+  {"id": "scrabble", "name": "Scrabble v2.0", "short": "SCRABB", "directory_ids": ["scrabble"]},
+  {"id": "srally2dmo", "name": "Sega Rally 2 PC Demo", "short": "SRALLY", "directory_ids": ["srally2dmo"]},
+  {
+    "id": "smokinguns",
+    "name": "Smokin' Guns",
+    "short": "SMOKIN",
+    "directory_ids": [
+      "smokinguns"
+    ],
+    "protocol": "quake3",
+    "default_port": 27960,
+    "join": "+connect {address}",
+    "game_type_key": "g_gametype",
+    "masters": [
+      {
+        "kind": "quake3",
+        "address": "master.smokin-guns.org:27950",
+        "query": "getservers 68 empty full"
+      }
+    ]
+  },
+  {"id": "sniperelpc", "name": "Sniper Elite (PC)", "short": "SNIPER", "directory_ids": ["sniperelpc"]},
+  {"id": "soccerjamds", "name": "Soccer Jam (DS)", "short": "SOCCER", "directory_ids": ["soccerjamds"]},
+  {"id": "sonicrushads", "name": "Sonic Rush Adventure (DS)", "short": "SONICR", "directory_ids": ["sonicrushads"]},
+  {"id": "spellforce", "name": "Spellforce: The Order of Dawn", "short": "SPELLF", "directory_ids": ["spellforce"]},
+  {"id": "swbfespsp", "name": "Star Wars: Battlefront - Elite Squadron (PSP)", "short": "SWBFES", "directory_ids": ["swbfespsp"]},
+  {"id": "swrcommando", "name": "Star Wars: Republic Commando", "short": "SWRCOM", "directory_ids": ["swrcommando"]},
+  {"id": "starcraft", "name": "StarCraft", "short": "STARCR", "directory_ids": ["starcraft"]},
+  {"id": "sf3remixps3mb", "name": "Street Fighter 3 Remix (PS3)", "short": "SF3REM", "directory_ids": ["SF3RemixPS3mb"]},
+  {"id": "sf3remixxboxam", "name": "Street Fighter 3 Remix (Xbox360)", "short": "SF3REM", "directory_ids": ["SF3RemixXboxam"]},
+  {"id": "strongholdl", "name": "Stronghold Legends", "short": "STRONG", "directory_ids": ["strongholdl"]},
+  {"id": "bballarenaps3", "name": "Supersonic Acrobatic Rocket-Powered Battle-Cars (PS3)", "short": "BBALLA", "directory_ids": ["bballarenaps3"]},
+  {"id": "tablegamestds", "name": "Table Game Stadium (D3-Yuki) (Wii)", "short": "TABLEG", "directory_ids": ["tablegamestds"]},
+  {"id": "talesofmonkeyep2", "name": "Tales of Monkey Island: Chapter 2 - The Siege of Spin", "short": "TALESO", "directory_ids": ["TalesOfMonkeyEp2"]},
+  {"id": "tecmoblkickds", "name": "Tecmo Bowl Kickoff (DS)", "short": "TECMOB", "directory_ids": ["tecmoblkickds"]},
+  {"id": "terminator3", "name": "Terminator 3: The War of the Machines", "short": "TERMIN", "directory_ids": ["terminator3"]},
+  {"id": "tesseract", "name": "Tesseract", "short": "TESSER", "directory_ids": ["tesseract"]},
+  {"id": "lotro", "name": "The Lord of the Rings Online", "short": "LOTRO", "directory_ids": ["lotro"]},
+  {"id": "themovies", "name": "The Movies", "short": "THEMOV", "directory_ids": ["TheMovies"]},
+  {"id": "sims3outdoorliving", "name": "The Sims 3: Outdoor Living Stuff", "short": "SIMS3O", "directory_ids": ["Sims3OutdoorLiving"]},
+  {"id": "thugpro", "name": "THUG Pro", "short": "THUGPR", "directory_ids": ["thugpro"]},
+  {"id": "thawpc", "name": "Tony Hawk's American Wasteland (PC)", "short": "THAWPC", "directory_ids": ["thawpc"]},
+  {"id": "thps4pc", "name": "Tony Hawk's Pro Skater 4 (PC)", "short": "THPS4P", "directory_ids": ["thps4pc"]},
+  {
+    "id": "tremulous",
+    "name": "Tremulous",
+    "short": "TREMUL",
+    "directory_ids": [
+      "tremulous"
+    ],
+    "protocol": "quake3",
+    "default_port": 30722,
+    "join": "+connect {address}",
+    "game_type_key": "g_gametype"
+  },
+  {"id": "universalcombatsem", "name": "Universal Combat: Special Edition Multiplayer", "short": "UNIVER", "directory_ids": ["UniversalCombatSEM"]},
+  {"id": "unowii", "name": "UNO (WiiWare)", "short": "UNOWII", "directory_ids": ["unowii"]},
+  {"id": "ut3pc", "name": "Unreal Tournament 3 (PC)", "short": "UT3PC", "directory_ids": ["ut3pc"]},
+  {"id": "utdc", "name": "Unreal Tournament: Dreamcast", "short": "UTDC", "directory_ids": ["utdc"]},
+  {
+    "id": "unvanquished",
+    "name": "Unvanquished",
+    "short": "UNVANQ",
+    "directory_ids": [
+      "unvanquished"
+    ],
+    "protocol": "quake3",
+    "default_port": 27960,
+    "join": "+connect {address}",
+    "game_type_key": "g_gametype"
+  },
+  {"id": "vietcong2", "name": "Vietcong 2", "short": "VIETCO", "directory_ids": ["vietcong2"]},
+  {"id": "virtuatennis4", "name": "Virtua Tennis 4", "short": "VIRTUA", "directory_ids": ["virtuatennis4"]},
+  {"id": "dow-dc", "name": "Warhammer 40,000: Dawn of War – Dark Crusade", "short": "DOW_DC", "directory_ids": ["dow_dc"]},
+  {"id": "warmonger", "name": "Warmonger", "short": "WARMON", "directory_ids": ["warmonger"]},
+  {
+    "id": "warsow",
+    "name": "Warsow",
+    "short": "WARSOW",
+    "directory_ids": [
+      "warsow"
+    ],
+    "protocol": "quake3",
+    "default_port": 44400,
+    "join": "+connect {address}",
+    "game_type_key": "gametype",
+    "masters": [
+      {
+        "kind": "quake3",
+        "address": "dpmaster.deathmask.net:27950",
+        "query": "getservers Warsow 22 empty full"
+      }
+    ]
+  },
+  {"id": "wingsofpreyd", "name": "Wings of Prey Demo", "short": "WINGSO", "directory_ids": ["wingsofpreyd"]},
+  {"id": "woodytwolegs", "name": "Woody Two-Legs: Attack of the Zombie Pirates", "short": "WOODYT", "directory_ids": ["WoodyTwoLegs"]},
+  {"id": "wsoppc", "name": "World Series of Poker (PC)", "short": "WSOPPC", "directory_ids": ["wsoppc"]},
+  {"id": "wormswiiware", "name": "Worms (WiiWare)", "short": "WORMSW", "directory_ids": ["wormswiiware"]},
+  {"id": "smackdnps2r", "name": "WWE Smackdown vs RAW (PS2) Retail", "short": "SMACKD", "directory_ids": ["smackdnps2r"]},
+  {"id": "xmenlegps2pals", "name": "X-Men Legends (PS2, PAL Spanish)", "short": "XMENLE", "directory_ids": ["xmenlegps2pals"]},
+  {"id": "xmenlegpc", "name": "X-Men Legends PC", "short": "XMENLE", "directory_ids": ["xmenlegpc"]},
+  {
+    "id": "xonotic",
+    "name": "Xonotic",
+    "short": "XONOTI",
+    "directory_ids": [
+      "xonotic"
+    ],
+    "protocol": "darkplaces",
+    "default_port": 26000,
+    "join": "+connect {address}",
+    "game_type_key": "gametype",
+    "masters": [
+      {
+        "kind": "quake3",
+        "address": "dpmaster.deathmask.net:27950",
+        "query": "getservers Xonotic 3 empty full"
+      }
+    ]
+  }
+]

@@ -472,6 +472,27 @@ pub fn parse_player_line(line: &str) -> Result<Quake3Player, ParseError> {
     })
 }
 
+/// Some unrelated engines share the Quake status header and protocol number.
+/// Require game-specific evidence before assigning their server rows.
+pub(crate) fn additional_game(info: &BTreeMap<String, String>) -> Option<&'static str> {
+    let get = |key: &str| info.get(key).map_or("", String::as_str);
+    match get("protocol") {
+        "22" if get("gamename").eq_ignore_ascii_case("Warsow") => Some("warsow"),
+        "71" if get("com_gamename").eq_ignore_ascii_case("Tremulous")
+            || get("version").eq_ignore_ascii_case("tremulous") =>
+        {
+            Some("tremulous")
+        }
+        "68" if get("gamename").eq_ignore_ascii_case("smokinguns") => Some("smokinguns"),
+        "86" if get("version").starts_with("Unvanquished ")
+            || get("com_gamename").eq_ignore_ascii_case("Unvanquished") =>
+        {
+            Some("unvanquished")
+        }
+        _ => None,
+    }
+}
+
 pub(crate) const AA_DEMO: &str = "ase-medal-of-honor-demo";
 const BT_DEMO: &str = "ase-medal-of-honor-breakthrough-demo";
 

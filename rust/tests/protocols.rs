@@ -35,7 +35,9 @@ fn display_order_is_alphabetical_without_changing_the_default_game() {
 
 #[test]
 fn catalog_has_every_game_with_masters_and_join_template() {
-    let active = games().iter().filter(|game| !game.id.starts_with("ase-"));
+    let active = games()
+        .iter()
+        .filter(|game| !game.id.starts_with("ase-") && game.directory_ids.is_empty());
     let ids: Vec<&str> = active.clone().map(|game| game.id.as_str()).collect();
     assert_eq!(
         ids,
@@ -1156,6 +1158,8 @@ fn launch_mod_skips_base_mod_and_display_strings() {
 #[test]
 fn game_to_query_port_offsets() {
     let expected = [
+        "postal2",
+        "undying",
         "ase-kiss-psycho-circus",
         "ase-nerf-arenablast",
         "ase-no-one-lives-forever-2-demo",

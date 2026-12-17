@@ -1,0 +1,161 @@
+# Additional games in development
+
+These 140 entries supplement the original 181 entries. All can be looked up
+by directory identifier in a local server snapshot if the file contains that
+identifier. Only ten have verified status queries. A status reply does not
+confirm that a client can join.
+
+The December 17, 2026 comparison used a 100-record game directory sample and
+a snapshot containing 107 distinct tags. It counts editions separately and
+groups Painkiller Overdose aliases. Existing games, service and patch records,
+development tags and ambiguous names such as `wolf` were excluded.
+The snapshot viewer still shows unrecognized tags.
+
+Public lists checked on December 17, 2026 include
+[DPMaster](https://dpmaster.deathmask.net/), master.smokin-guns.org and
+333networks ([POSTAL 2](https://master.333networks.com/json/postal2),
+[Undying](https://master.333networks.com/json/undying)).
+See the [game definitions](rust/src/additional_games.json) for exact settings.
+
+| Game or edition | Directory identifiers | Server support |
+| --- | --- | --- |
+| Act of War: High Treason Demo | `actofwarhtd` | Catalog only |
+| Age of Empires II Trial | `aoe2demo` | Catalog only |
+| Alien Arena | `alienarena` | Catalog only |
+| Ankh: Reverse the Curse | `AnkhReversetheCurs` | Catalog only |
+| Aquanox | `aquanox` | Catalog only |
+| Armored Fist 3 | `ArmoredFist3` | Catalog only |
+| Assult (Wii) | `assultwii` | Catalog only |
+| Axis & Allies | `axisallies` | Catalog only |
+| Baseball Mogul 2010 | `baseballmogul2010` | Catalog only |
+| Battlefield 2142 | `stella` | Catalog only |
+| Battlestations Midway PC | `bsmidwaypc` | Catalog only |
+| Bet on Soldier | `betonsoldier` | Catalog only |
+| BioShock 2 Multiplayer | `bioshock2mp` | Catalog only |
+| Call of Duty 2: Big Red One (PS2) | `codbigredps2` | Catalog only |
+| Call of Duty: Black Ops Multiplayer | `s_BlackOpsMultipla` | Catalog only |
+| Casino Tournament (Wii) | `casinotourwiiam` | Catalog only |
+| chess revolution mac | `chessrevmac` | Catalog only |
+| Civilization Revolution (Asia) (PS3) | `civrevasiaps3` | Catalog only |
+| Clive Barker's Undying | `undying` | Public list and status |
+| Command & Conquer 3: Kane’s Wrath | `cc3kwcdam` | Catalog only |
+| Conflict: Global Storm PS2 | `conflictsops2` | Catalog only |
+| Conflict: Special Ops PC | `conflictsopc` | Catalog only |
+| Contract Jack | `contractjack` | Catalog only |
+| Crysis (PC) | `crysis` | Catalog only |
+| D-Day: 1944 Battle of the Bulge | `ddayxp1` | Catalog only |
+| Darkness Within 2: The Dark Lineage | `DW2TheDarkLineage` | Catalog only |
+| Dawn Of Magic 2 | `DawnOfMagic2` | Catalog only |
+| Death Track: Resurrection | `dtrackres` | Catalog only |
+| Deca Sports 3 (Europe) (Wii) | `decsprt3euwii` | Catalog only |
+| Deer Hunter 2004 | `dh2004` | Catalog only |
+| Deer Hunter 2005 | `dh2005` | Catalog only |
+| Delta Force: Black Hawk Down (PS2) | `blkhwkdnps2` | Catalog only |
+| Digimon Championship (DS) | `digichampds` | Catalog only |
+| Dirt Track Racing II | `dtr2` | Catalog only |
+| Dragon Quest Monsters: Joker 2 (DS) | `dqmonjoker2ds` | Catalog only |
+| F.E.A.R. 2: Project Origin (PC, Japan) | `poriginpcjp` | Catalog only |
+| F1 1999-2000 Compilation | `f1comp` | Catalog only |
+| Faces of War | `facesofwar` | Catalog only |
+| Fallen Earth | `fallenearth` | Catalog only |
+| FEAR Perseus Mandate (PC) | `fearxp2` | Catalog only |
+| FIFA Manager 10 | `fifaman10` | Catalog only |
+| Final Fantasy III (DS) | `ffantasy3ds` | Catalog only |
+| FlatOut 2 (PC) | `flatout2pc` | Catalog only |
+| FX Training DS (DS) | `fxtrainingds` | Catalog only |
+| GameSpy Poker | `gspoker` | Catalog only |
+| GameSpy Reversi | `gsreversi` | Catalog only |
+| Gem Shop | `gemshop` | Catalog only |
+| Ghost Recon Advanced Warfighter | `ghostraw` | Catalog only |
+| Ghost Recon: Advanced Warfighter 2 | `greconawf2` | Catalog only |
+| Gore Special Edition | `gorese` | Catalog only |
+| Greed: Black Border | `greedblackborder` | Catalog only |
+| Hard Truck Apocalypse: Rise of Clans | `hardtruckapocalyps` | Catalog only |
+| Hasbro's Rack-O | `racko` | Catalog only |
+| James Bond 007: Nightfire | `jbnightfire` | Status by address |
+| Juiced (PC) | `juicedpc` | Catalog only |
+| Kane & Lynch 2: Dog Days (OnLive) | `knelynch2ddolam` | Catalog only |
+| Kohan: Immortal Sovereigns | `kohan` | Catalog only |
+| Leadfoot | `leadfoot` | Catalog only |
+| Legends of Might and Magic | `legendsmm` | Catalog only |
+| Line of Sight: Vietnam | `vietnamso` | Catalog only |
+| Line of Sight: Vietnam Demo | `vietnamsod` | Catalog only |
+| Lionheart | `lionheart` | Catalog only |
+| Make Bouncy Bouncy | `makebouncybouncy` | Catalog only |
+| Marvel Legends (PC) | `marvlegpcam` | Catalog only |
+| Max Payne 3 Demo (PS3) | `maxpayne3ps3d` | Catalog only |
+| Metal Max 3 (DS) | `metalmax3dsam` | Catalog only |
+| Midnight Club 3 DUB Edition (PS2) | `mclub3ps2` | Catalog only |
+| Midnight Club 4 (PS3) | `mclub4ps3` | Catalog only |
+| Midnight Outlaw Illegal Street Drag Nitro Edition Demo | `moutlawned` | Catalog only |
+| Minna de Aruku! Mii Walk (DS) | `mdamiiwalkds` | Catalog only |
+| Monster Madness EX Demo (PS3) | `mmadexps3d` | Catalog only |
+| Mortal Kombat Deception PAL (PS2) | `mkdeceppalps2` | Catalog only |
+| MotoGP 08 | `motogp08d2d` | Catalog only |
+| My Pocket World (DS) | `pocketwrldds` | Catalog only |
+| Nancy Drew Dossier Resorting To Danger | `nancydrewrtd` | Catalog only |
+| Need For Speed: Hot Pursuit 2 | `nfs6` | Catalog only |
+| Nexuiz (classic) | `nexuiz` | Public list and status |
+| OutRun2006 Coast 2 Coast | `outrun06` | Catalog only |
+| Painkiller Overdose | `poverdose`, `painkillerod` | Catalog only |
+| Painkiller Overdose Demo (German) | `pkodgermand` | Catalog only |
+| Panzer Tactics (DS) | `ptacticsds` | Catalog only |
+| Picross (DS) | `picrossds` | Catalog only |
+| Pipe Mania | `PipeMania` | Catalog only |
+| POSTAL 2 | `postal2` | Public list and status |
+| Race Driver 3 (PS2) | `rdriver3ps2` | Catalog only |
+| Radiohitz: Guess That Song! (WiiWare) | `radiohitzwii` | Catalog only |
+| Rainbow Six: Covert Ops Essentials | `rscovertops` | Catalog only |
+| Red Faction Guerrilla ONLIVE | `rfgrlaonliveam` | Catalog only |
+| Risk II | `risk2` | Catalog only |
+| Rocky Mountain Trophy Hunter 2003 | `rmth2003` | Status by address |
+| Runaway: The Dream of the Turtle | `RunawayTDoTT` | Catalog only |
+| S.C.S. Dangerous Waters | `scsdw` | Catalog only |
+| Safecracker | `safecracker` | Catalog only |
+| Saints Row 2 (PC) | `srow2pc` | Catalog only |
+| Saturday Night Speedway | `saturdayns` | Catalog only |
+| SBK '09 (PC) | `sbk09pcam` | Catalog only |
+| Scrabble v2.0 | `scrabble` | Catalog only |
+| Sega Rally 2 PC Demo | `srally2dmo` | Catalog only |
+| Smokin' Guns | `smokinguns` | Public list and status |
+| Sniper Elite (PC) | `sniperelpc` | Catalog only |
+| Soccer Jam (DS) | `soccerjamds` | Catalog only |
+| Sonic Rush Adventure (DS) | `sonicrushads` | Catalog only |
+| Spellforce: The Order of Dawn | `spellforce` | Catalog only |
+| Star Wars: Battlefront - Elite Squadron (PSP) | `swbfespsp` | Catalog only |
+| Star Wars: Republic Commando | `swrcommando` | Catalog only |
+| StarCraft | `starcraft` | Catalog only |
+| Street Fighter 3 Remix (PS3) | `SF3RemixPS3mb` | Catalog only |
+| Street Fighter 3 Remix (Xbox360) | `SF3RemixXboxam` | Catalog only |
+| Stronghold Legends | `strongholdl` | Catalog only |
+| Supersonic Acrobatic Rocket-Powered Battle-Cars (PS3) | `bballarenaps3` | Catalog only |
+| Table Game Stadium (D3-Yuki) (Wii) | `tablegamestds` | Catalog only |
+| Tales of Monkey Island: Chapter 2 - The Siege of Spin | `TalesOfMonkeyEp2` | Catalog only |
+| Tecmo Bowl Kickoff (DS) | `tecmoblkickds` | Catalog only |
+| Terminator 3: The War of the Machines | `terminator3` | Catalog only |
+| Tesseract | `tesseract` | Catalog only |
+| The Lord of the Rings Online | `lotro` | Catalog only |
+| The Movies | `TheMovies` | Catalog only |
+| The Sims 3: Outdoor Living Stuff | `Sims3OutdoorLiving` | Catalog only |
+| THUG Pro | `thugpro` | Catalog only |
+| Tony Hawk's American Wasteland (PC) | `thawpc` | Catalog only |
+| Tony Hawk's Pro Skater 4 (PC) | `thps4pc` | Catalog only |
+| Tremulous | `tremulous` | Status by address |
+| Universal Combat: Special Edition Multiplayer | `UniversalCombatSEM` | Catalog only |
+| UNO (WiiWare) | `unowii` | Catalog only |
+| Unreal Tournament 3 (PC) | `ut3pc` | Catalog only |
+| Unreal Tournament: Dreamcast | `utdc` | Catalog only |
+| Unvanquished | `unvanquished` | Status by address |
+| Vietcong 2 | `vietcong2` | Catalog only |
+| Virtua Tennis 4 | `virtuatennis4` | Catalog only |
+| Warhammer 40,000: Dawn of War – Dark Crusade | `dow_dc` | Catalog only |
+| Warmonger | `warmonger` | Catalog only |
+| Warsow | `warsow` | Public list and status |
+| Wings of Prey Demo | `wingsofpreyd` | Catalog only |
+| Woody Two-Legs: Attack of the Zombie Pirates | `WoodyTwoLegs` | Catalog only |
+| World Series of Poker (PC) | `wsoppc` | Catalog only |
+| Worms (WiiWare) | `wormswiiware` | Catalog only |
+| WWE Smackdown vs RAW (PS2) Retail | `smackdnps2r` | Catalog only |
+| X-Men Legends (PS2, PAL Spanish) | `xmenlegps2pals` | Catalog only |
+| X-Men Legends PC | `xmenlegpc` | Catalog only |
+| Xonotic | `xonotic` | Public list and status |

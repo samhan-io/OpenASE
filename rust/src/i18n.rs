@@ -201,6 +201,7 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Dans le jeu, ouvrez Multijoueur → Réseau local ou choisissez Rejoindre par IP."
         }
         "Launch game" => "Lancer le jeu",
+        "Catalog only" => "Catalogue uniquement",
         "Legacy games" => "Jeux classiques",
         "Server queries are not available for {}." => {
             "La consultation des serveurs n’est pas disponible pour {}."
@@ -237,6 +238,14 @@ pub fn french(text: &str) -> Option<&'static str> {
         "About OpenASE" => "À propos d’OpenASE",
         "Refresh list\tF5" => "Actualiser la liste\tF5",
         "Join\tEnter" => "Rejoindre\tEntrée",
+        "Open server snapshot..." => "Ouvrir un relevé de serveurs…",
+        "Server snapshot" => "Relevé de serveurs",
+        "All identifiers" => "Tous les identifiants",
+        "Query port" => "Port de requête",
+        "Filter servers" => "Filtrer les serveurs",
+        "{} of {} servers · Recorded {} · Offline view" => {
+            "{} serveurs sur {} · Relevé du {} · Consultation hors ligne"
+        }
         "Copy address" => "Copier l’adresse",
         "Add server..." => "Ajouter un serveur…",
         "Find LAN servers" => "Chercher des serveurs LAN",

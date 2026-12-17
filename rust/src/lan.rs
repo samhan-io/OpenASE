@@ -56,6 +56,9 @@ pub fn guess_quake3_game(info: &BTreeMap<String, String>, port: u16) -> &'static
             .map(|value| value.to_lowercase())
             .unwrap_or_default()
     };
+    if let Some(game) = crate::quake3::additional_game(info) {
+        return game;
+    }
     if crate::quake3::is_et_map_test(info) {
         return crate::quake3::ET_MAP_TEST;
     }
@@ -122,6 +125,10 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     }
     let mut getinfo = OUT_OF_BAND_PREFIX.to_vec();
     getinfo.extend_from_slice(b"getinfo openase-lan");
+    let _ = socket.send_to(&getinfo, SocketAddrV4::new(broadcast, 26000));
+    for port in [44400, 30722] {
+        let _ = socket.send_to(&getinfo, SocketAddrV4::new(broadcast, port));
+    }
     for port in QUAKE3_PORTS {
         let _ = socket.send_to(&getinfo, SocketAddrV4::new(broadcast, port));
     }
@@ -378,6 +385,8 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             && crate::quake2::parse_qfusion(packet).is_ok()
         {
             Some("ase-qfusion")
+        } else if let Some(game) = crate::darkplaces::lan_game(packet) {
+            Some(game)
         } else if let Ok(info) = parse_info_response(packet) {
             Some(guess_quake3_game(&info, from.port()))
         } else if packet.starts_with(b"\\") || latin1(packet).contains("\\final\\") {

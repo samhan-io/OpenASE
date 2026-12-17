@@ -27,6 +27,9 @@ static CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
         target.filters.clone_from(&source.filters);
     }
     games.extend(legacy_games);
+    let additional: Vec<Game> = serde_json::from_str(include_str!("additional_games.json"))
+        .expect("additional_games.json is valid");
+    games.extend(additional);
     games
 });
 
@@ -45,6 +48,8 @@ pub enum Protocol {
     Directplay,
     /// DirectPlay 8 enumeration on the specified UDP session port.
     Directplay8,
+    /// Xonotic and classic Nexuiz.
+    Darkplaces,
     /// Medal of Honor demos have edition-specific request direction bytes.
     MohDemo,
     /// Original GoldSrc retail clients and the WON2 community network.
@@ -254,10 +259,15 @@ pub struct Game {
     pub id: String,
     pub name: String,
     pub short: String,
+    /// Directory identifiers for display in local server snapshots. They do not select a wire protocol.
+    #[serde(default)]
+    pub directory_ids: Vec<String>,
     #[serde(default)]
     pub color: String,
     #[serde(default)]
     pub protocol: Protocol,
+    /// Zero for catalog-only titles without a verified endpoint.
+    #[serde(default)]
     pub default_port: u16,
     #[serde(default)]
     pub steam_appid: Option<u32>,

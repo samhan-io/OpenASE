@@ -109,8 +109,15 @@ OpenASE 0.9.12 supports server queries or listings for 170 of 181 catalog entrie
 including demos and older editions. You can query 169 entries directly. Soldat
 uses its public lobby and shows entries without a ping.
 The other 11 appear under **Legacy games** in 0.9.12. The development build
-adds the Allied Assault multiplayer demo, bringing the total to 171 entries
-with server queries or listings. See the [roadmap](ROADMAP.md) for client tests.
+includes the Allied Assault multiplayer demo and [140 additional entries](CATALOG.md).
+Of 321 entries, 181 have server queries or listings, nine support direct launch,
+one uses the in-game LAN browser and 130 appear under **Catalog only**.
+
+Use **File → Open server snapshot...** to browse a local JSON file with a
+`servers` array (.json or .txt). Filter by game, hostname, map or IP address.
+Snapshot rows are historical and do not trigger network queries or game launches.
+See the [roadmap](ROADMAP.md) for client tests.
+
 "OpenSpy" means the OpenSpy master servers
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.

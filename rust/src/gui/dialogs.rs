@@ -100,6 +100,8 @@ pub struct SearchState {
 pub struct Dialogs {
     pub error: Option<String>,
     pub about: bool,
+    pub(super) snapshot: Option<super::snapshot::View>,
+    pub(super) snapshot_loading: bool,
     pub add: Option<(String, String, String)>,
     pub find: Option<String>,
     pub friends: Option<String>,
@@ -210,6 +212,7 @@ impl OpenAseApp {
         self.friends_window(ctx);
         self.password_window(ctx);
         self.about_window(ctx);
+        self.snapshot_window(ctx);
         self.notices(ctx);
         self.error_window(ctx);
     }

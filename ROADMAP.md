@@ -377,6 +377,19 @@ These games answered ASE's own query, so OpenASE can speak it too.
   Shogo listed 19, America's Army five and Giants one. No entries were returned
   for QFusion, Blood 2 or Battlezone II.
 
+### Additional games, 2026-12-17
+
+OpenASE received live status replies for [ten more titles](CATALOG.md).
+Directory checks returned 310 entries for Xonotic, 20 for Nexuiz, 23 for
+Warsow, nine for Smokin' Guns, three for POSTAL 2 and two for Undying.
+These counts include servers that may time out. Tremulous, Unvanquished,
+Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
+Client joins remain unverified for all ten games.
+
+The local snapshot reader loaded 55,871 rows with 22,374 reported players.
+For the 130 catalog-only entries, verify the edition, transport and response
+format before enabling live queries. Keep ambiguous directory tags separate.
+
 ## Not done yet
 
 - [ ] Steam server list checked with a real API key (code is unit-tested only)
