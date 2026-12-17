@@ -27,6 +27,7 @@ fn old_settings_files_load_with_defaults() {
     assert_eq!(settings.friends, ["Bob"]);
     assert_eq!(settings.game("qw").player_name, "Bob");
     assert!(settings.game("qw").extra_args.is_empty());
+    assert!(settings.game("qw").custom_icon.is_empty());
     assert_eq!(settings.toolbar, ToolbarSettings::default());
     assert_eq!(settings.colors, ColorSettings::default());
     assert!(settings.friend_sounds.is_empty());
@@ -44,6 +45,7 @@ fn partial_color_object_keeps_other_defaults() {
 #[test]
 fn round_trip_keeps_every_new_field() {
     let mut settings = Settings::default();
+    settings.games.entry("qw".into()).or_default().custom_icon = r"C:\icons\quake.png".into();
     settings.toolbar.items[0].visible = false;
     settings.toolbar.move_item(1, 1);
     settings.colors.list_bg = [10, 20, 30];
@@ -62,6 +64,7 @@ fn round_trip_keeps_every_new_field() {
     assert_eq!(back.colors, settings.colors);
     assert_eq!(back.friend_sounds, settings.friend_sounds);
     assert_eq!(back.game("qw").extra_args, settings.game("qw").extra_args);
+    assert_eq!(back.game("qw").custom_icon, settings.game("qw").custom_icon);
     assert!(back.game("q3").extra_args.is_empty());
     assert_eq!(
         back.friend_sound("BOB"),

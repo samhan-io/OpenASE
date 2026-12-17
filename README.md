@@ -113,6 +113,13 @@ includes the Allied Assault multiplayer demo and [140 additional entries](CATALO
 Of 321 entries, 188 have server queries or listings, nine support direct launch,
 one uses the in-game LAN browser and 123 appear under **Catalog only**.
 
+In development, the game tree, server list and favorites share 16 × 16
+icons. Set the game path in **Options → Games**. OpenASE checks the local
+executable or its matching image, then the Steam library cache for known app IDs.
+Use **Custom icon** to select a PNG, ICO or JPEG as a fallback. **Clear** removes
+the selection. If no image is usable, the initials remain. Images are read in
+the background and cached locally. Reapply the options after replacing a file.
+
 Use **File → Open server snapshot...** to browse a local JSON file with a
 `servers` array (.json or .txt). Filter by game, hostname, map or IP address.
 Snapshot rows are historical and do not trigger network queries or game launches.

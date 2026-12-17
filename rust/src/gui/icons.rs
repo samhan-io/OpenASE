@@ -1,7 +1,6 @@
 //! Hand-drawn icons for the toolbar, tree and server list.
 //!
-//! Everything is painted with egui shapes so the app ships no image assets
-//! and owes nothing to the original program's artwork.
+//! Game images come from local files. Other marks use egui shapes.
 
 use std::f32::consts::TAU;
 
@@ -209,8 +208,22 @@ fn friends(painter: &egui::Painter, r: Rect, back: Color32, front: Color32) {
     }
 }
 
-/// Small colored game badge with the game's short name.
-pub fn badge(painter: &egui::Painter, rect: Rect, game: &Game) {
+/// Center a square icon without moving the label, favorite star or lock.
+pub fn game_icon(
+    painter: &egui::Painter,
+    rect: Rect,
+    game: &Game,
+    artwork: &super::game_icons::GameIcons,
+) {
+    if let Some(texture) = artwork.get(&game.id) {
+        painter.image(
+            texture,
+            Rect::from_center_size(rect.center(), Vec2::splat(16.0)),
+            Rect::from_min_max(Pos2::ZERO, pos2(1.0, 1.0)),
+            Color32::WHITE,
+        );
+        return;
+    }
     let [r, g, b] = game.rgb();
     painter.rect_filled(rect, CornerRadius::same(2), Color32::from_rgb(r, g, b));
     painter.text(
@@ -245,7 +258,12 @@ pub enum TreeIcon<'a> {
     Funnel,
 }
 
-pub fn tree_icon(painter: &egui::Painter, rect: Rect, icon: TreeIcon<'_>) {
+pub fn tree_icon(
+    painter: &egui::Painter,
+    rect: Rect,
+    icon: TreeIcon<'_>,
+    artwork: &super::game_icons::GameIcons,
+) {
     let c = rect.center();
     match icon {
         TreeIcon::None => {}
@@ -278,7 +296,12 @@ pub fn tree_icon(painter: &egui::Painter, rect: Rect, icon: TreeIcon<'_>) {
                 ));
             }
         }
-        TreeIcon::Game(game) => badge(painter, Rect::from_center_size(c, vec2(16.0, 12.0)), game),
+        TreeIcon::Game(game) => game_icon(
+            painter,
+            Rect::from_center_size(c, vec2(16.0, 12.0)),
+            game,
+            artwork,
+        ),
         TreeIcon::Star => star(
             painter,
             c,

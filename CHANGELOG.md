@@ -5,6 +5,10 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Show local game icons in the tree, server list and favorites. Use executable
+  resources, Steam's local cache or a custom image in Options → Games.
+  Keep the initials when no image is available.
+
 - Add [140 catalog entries](CATALOG.md), including 17 games with server queries
   and seven with public server lists. Add DarkPlaces status queries for Xonotic
   and Nexuiz.

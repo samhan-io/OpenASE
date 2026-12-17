@@ -683,6 +683,7 @@ impl OpenAseApp {
             self.settings.language = new.language;
             let previous = std::mem::replace(&mut self.settings.games, new.games);
             self.invalidate_changed_masters(&previous);
+            self.game_icons.reload(ctx, &self.settings);
             self.mark_dirty();
             if self
                 .nav
@@ -1102,6 +1103,21 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
                     search = Some(game.id.clone());
                 }
             });
+            ui.label(tr("Custom icon"));
+            ui.horizontal(|ui| {
+                ui.add(egui::TextEdit::singleline(&mut entry.custom_icon).desired_width(155.0));
+                if ui.button(tr("Browse")).clicked()
+                    && let Some(path) = rfd::FileDialog::new()
+                        .set_title(tr("Select custom icon"))
+                        .add_filter(tr("Images"), &["png", "ico", "jpg", "jpeg"])
+                        .pick_file()
+                {
+                    entry.custom_icon = path.display().to_string();
+                }
+                if ui.button(tr("Clear")).clicked() {
+                    entry.custom_icon.clear();
+                }
+            }).response.on_hover_text(tr("OpenASE uses the game icon or Steam icon first, then your image. If none is available, it shows the initials."));
             ui.label(tr("Extra launch arguments"));
             ui.add(egui::TextEdit::singleline(&mut entry.extra_args).desired_width(300.0))
                 .on_hover_text(tr(

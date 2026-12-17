@@ -18,6 +18,8 @@ pub struct GameSettings {
     pub player_name: String,
     pub config_file: String,
     pub program_location: String,
+    /// User-selected fallback game icon path.
+    pub custom_icon: String,
     /// Optional arguments passed to the executable before the server join arguments.
     pub extra_args: String,
     /// None follows the catalog, including future updates. An explicit empty
@@ -35,6 +37,7 @@ impl Default for GameSettings {
             player_name: String::new(),
             config_file: String::new(),
             program_location: String::new(),
+            custom_icon: String::new(),
             extra_args: String::new(),
             master_servers: None,
             allow_invitations: true,

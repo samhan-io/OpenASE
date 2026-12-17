@@ -490,6 +490,13 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Cliquez sur OK pour enregistrer. Appuyez sur F5 pour actualiser la liste des serveurs du jeu."
         }
         "Config file" => "Fichier de configuration",
+        "Custom icon" => "Icône personnalisée",
+        "Select custom icon" => "Sélectionner une icône personnalisée",
+        "Images" => "Images",
+        "Clear" => "Effacer",
+        "OpenASE uses the game icon or Steam icon first, then your image. If none is available, it shows the initials." => {
+            "OpenASE utilise en priorité l’icône du jeu ou celle de Steam, puis votre image. À défaut, les initiales restent visibles."
+        }
         "Browse" => "Parcourir",
         "Browse..." => "Parcourir…",
         "Select config file" => "Choisir le fichier de configuration",

@@ -3,6 +3,7 @@
 
 mod dialogs;
 mod extra;
+mod game_icons;
 mod icons;
 mod snapshot;
 
@@ -226,6 +227,7 @@ enum Action {
 pub struct OpenAseApp {
     pub(crate) settings: Settings,
     settings_dirty: bool,
+    game_icons: game_icons::GameIcons,
     pub(crate) tx: Sender<Msg>,
     rx: Receiver<Msg>,
     pub(crate) store: BTreeMap<String, Vec<Server>>,
@@ -294,6 +296,7 @@ impl OpenAseApp {
         Self {
             settings,
             settings_dirty: true,
+            game_icons: Default::default(),
             tx,
             rx,
             store: BTreeMap::new(),
@@ -1505,7 +1508,8 @@ impl OpenAseApp {
                        selected: bool|
          -> bool {
             let open = path.map(|path| self.settings.open_nav.contains(path));
-            let (toggled, clicked) = tree_row(ui, depth, open, icon, label, selected);
+            let (toggled, clicked) =
+                tree_row(ui, depth, open, icon, label, selected, &self.game_icons);
             if toggled && let Some(path) = path {
                 toggles.push(path.to_string());
             }
@@ -2154,14 +2158,25 @@ impl OpenAseApp {
                                 Col::Icon => {
                                     let rect = ui.max_rect();
                                     if let Some(game) = game {
-                                        icons::badge(
+                                        icons::game_icon(
                                             ui.painter(),
                                             egui::Rect::from_min_size(
                                                 rect.left_center() + vec2(1.0, -6.0),
                                                 vec2(20.0, 12.0),
                                             ),
                                             game,
+                                            &self.game_icons,
                                         );
+                                        let hover = egui::Rect::from_center_size(
+                                            rect.left_center() + vec2(11.0, 0.0),
+                                            vec2(20.0, 16.0),
+                                        );
+                                        ui.interact(
+                                            hover,
+                                            ui.scope_id().with("game-name"),
+                                            Sense::hover(),
+                                        )
+                                        .on_hover_text(&game.name);
                                     }
                                     if server.password {
                                         icons::lock(
@@ -2513,7 +2528,9 @@ impl eframe::App for OpenAseApp {
                 .unwrap_or(self.settings.language),
         );
         self.drain_messages(&ctx);
+        self.game_icons.poll(&ctx);
         if !self.started {
+            self.game_icons.reload(&ctx, &self.settings);
             self.started = true;
             self.refresh(&ctx);
             if self.settings.geoip_disabled {
@@ -2767,6 +2784,7 @@ fn tree_row(
     icon: TreeIcon<'_>,
     label: &str,
     selected: bool,
+    artwork: &game_icons::GameIcons,
 ) -> (bool, bool) {
     let height = 18.0;
     let indent = 14.0 * depth as f32;
@@ -2803,7 +2821,7 @@ fn tree_row(
             )
             .clicked();
     }
-    icons::tree_icon(ui.painter(), icon_rect, icon);
+    icons::tree_icon(ui.painter(), icon_rect, icon, artwork);
 
     let response = ui.interact(
         label_rect.union(icon_rect),
