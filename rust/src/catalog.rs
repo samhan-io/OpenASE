@@ -68,6 +68,8 @@ pub enum Protocol {
     /// Directory previews only. No UDP packets are sent to these endpoints.
     Community,
     Redfaction,
+    Samp,
+    Vcmp,
     /// GameSpy version 2 query (Halo, SWAT 4).
     Gamespy2,
     /// GameSpy version 3 query, also called GameSpy 4 (Battlefield 2).
@@ -126,6 +128,12 @@ pub enum Master {
     },
     /// AAO285 public server directory with server details.
     Army {
+        url: String,
+    },
+    Samp {
+        url: String,
+    },
+    Vcmp {
         url: String,
     },
     /// Soldat lobby with game addresses and map previews.
@@ -268,6 +276,8 @@ impl Master {
             | Master::HttpList { url }
             | Master::Army { url }
             | Master::Community { url, .. }
+            | Master::Samp { url }
+            | Master::Vcmp { url }
             | Master::Soldat { url }
             | Master::Beamdog { url }
             | Master::FarCry { url }

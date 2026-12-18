@@ -622,9 +622,11 @@
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
     "registry": [
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Counter-Strike Source\\cstrike_win64.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Counter-Strike Source\\cstrike.exe" },
       { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Counter-Strike Source\\hl2.exe" }
     ],
-    "exe_names": ["hl2.exe", "hl2_linux", "hl2_osx"],
+    "exe_names": ["cstrike_win64.exe", "cstrike.exe", "hl2.exe", "hl2_linux", "hl2_osx"],
     "join": "-game cstrike [+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
   {
@@ -674,9 +676,11 @@
       { "name": "Maps", "key": "mapname", "dynamic": true }
     ],
     "registry": [
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Half-Life 2 Deathmatch\\hl2mp_win64.exe" },
+      { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Half-Life 2 Deathmatch\\hl2mp.exe" },
       { "key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Half-Life 2 Deathmatch\\hl2.exe" }
     ],
-    "exe_names": ["hl2.exe", "hl2_linux", "hl2_osx"],
+    "exe_names": ["hl2mp_win64.exe", "hl2mp.exe", "hl2.exe", "hl2_linux", "hl2_osx"],
     "join": "-game hl2mp [+name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
   {

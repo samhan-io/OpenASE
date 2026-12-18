@@ -121,7 +121,14 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "soaf",
             "soafd",
             "nwnee",
-            "redfaction"
+            "redfaction",
+            "cs2",
+            "csgo",
+            "hldms",
+            "blackmesa",
+            "svencoop",
+            "samp",
+            "vcmp"
         ]
     );
     for game in active {
@@ -133,11 +140,15 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "{} masters",
             game.id
         );
-        assert!(
-            game.join.contains("{address}") || game.join.contains("{ip}"),
-            "{} join template",
-            game.id
-        );
+        if matches!(game.protocol, Protocol::Samp | Protocol::Vcmp) {
+            assert!(game.join.is_empty());
+        } else {
+            assert!(
+                game.join.contains("{address}") || game.join.contains("{ip}"),
+                "{} join template",
+                game.id
+            );
+        }
         assert!(
             openase::colors::parse_hex(&game.color).is_some(),
             "{} color",

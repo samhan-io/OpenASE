@@ -49,6 +49,8 @@ fn web(game: &Game, url: String) -> Master {
             },
             Master::Army { .. } => Master::Army { url },
             Master::Community { feed, .. } => Master::Community { url, feed: *feed },
+            Master::Samp { .. } => Master::Samp { url },
+            Master::Vcmp { .. } => Master::Vcmp { url },
             Master::Soldat { .. } => Master::Soldat { url },
             Master::Beamdog { .. } => Master::Beamdog { url },
             Master::Giants { .. } => Master::Giants { url },

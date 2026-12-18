@@ -1,4 +1,4 @@
-# Additional games in development
+# Additional games in 0.9.13
 
 These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up

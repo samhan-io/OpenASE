@@ -145,19 +145,32 @@ fn resolve(paths: &[PathBuf], cache: &Path) -> Option<RgbaImage> {
 /// Callers keep the short-name badge while loading or if no artwork is usable.
 pub fn load(game: &crate::catalog::Game, program: &str, custom: &str) -> Option<RgbaImage> {
     let mut candidates = Vec::new();
+    let mut engine = None;
     if !program.trim().is_empty() {
         let exe = Path::new(program.trim().trim_matches('"'));
         if exe
             .extension()
             .is_some_and(|s| s.eq_ignore_ascii_case("exe"))
         {
-            candidates.push(exe.to_owned());
+            // Shared Valve launchers have the same artwork across multiple games.
+            if exe.file_name().and_then(|n| n.to_str()).is_some_and(|n| {
+                n.eq_ignore_ascii_case("hl.exe") || n.eq_ignore_ascii_case("hl2.exe")
+            }) && !game.base_mod.is_empty()
+            {
+                if let Some(dir) = exe.parent() {
+                    candidates.push(dir.join(&game.base_mod).join("resource/game.ico"));
+                }
+                engine = Some(exe.to_owned());
+            } else {
+                candidates.push(exe.to_owned());
+            }
         }
         candidates.extend(sources::installed_icons(exe));
     }
     if let Some(id) = game.steam_appid {
         candidates.extend(sources::steam_icons(id));
     }
+    candidates.extend(engine);
     if !custom.trim().is_empty() {
         candidates.push(PathBuf::from(custom.trim().trim_matches('"')));
     }

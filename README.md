@@ -91,7 +91,7 @@ from the original Yahoo program.
 | SDK test | EYE1 | Enter the game port (default 500). OpenASE queries UDP at that port + 123. Configure the executable manually. No LAN broadcasts. |
 | Freelancer | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
 | Half-Life 2: Source Mods | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
-| Medal of Honor: Allied Assault multiplayer demo (development) | MOH | LAN or direct on UDP 12203. Add queries the Windows demo from December 12, 2001. Join launches the client directly. |
+| Medal of Honor: Allied Assault multiplayer demo | MOH | LAN or direct on UDP 12203. Add queries the Windows demo from December 12, 2001. Join launches the client directly. |
 | Medal of Honor: Breakthrough Demo | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
 | Multi Theft Auto (classic) | ASE | LAN or game port 2003. The status query uses port 2126 by default. |
 | Multi Theft Auto: San Andreas | ASE (MTA) | master.multitheftauto.com |
@@ -105,14 +105,11 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE 0.9.12 supports server queries or listings for 170 of 181 catalog entries,
-including demos and older editions. You can query 169 entries directly. Soldat
-uses its public lobby and shows entries without a ping.
-The other 11 appear under **Legacy games** in 0.9.12. The development build
-includes the Allied Assault multiplayer demo, [140 directory entries](CATALOG.md)
-and [58 more multiplayer editions](MULTIPLAYER.md). Of 379 entries, 192 have
-server queries or listings, nine support direct launch, one uses the in-game
-LAN browser, 56 appear under **In-game multiplayer** and 121 under **Catalog only**.
+OpenASE 0.9.13 has [395 entries across 215 series](EDITIONS.md). Of these,
+199 have server queries or listings, nine support direct launch, one uses the
+in-game LAN browser, 65 appear under **In-game multiplayer** and 121 under
+**Catalog only**. See [directory entries](CATALOG.md) and
+[multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
 Choose **In-game multiplayer → Launch game** to start a configured executable
 or a linked Steam edition. Check the message for LAN and retired services.
@@ -120,7 +117,7 @@ For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
-In development, the game tree, server list and favorites share 16 × 16
+The game tree, server list and favorites share 16 × 16
 icons. Set the game path in **Options → Games**. OpenASE checks the local
 executable or its matching image, then the Steam library cache for known app IDs.
 Use **Custom icon** to select a PNG, ICO or JPEG as a fallback. **Clear** removes
@@ -147,8 +144,7 @@ the game and click **Join**. This starts the client without saving a favorite.
   demo, and the Medal of Honor demo. The latter three accept an optional password.
 
 Windows argument tests cover all ten entries. In-game verification is pending.
-In 0.9.12, Rise of Nations is listed for reference. In the development build,
-select **Legacy games → Rise of Nations → Launch game**, then choose a LAN
+For Rise of Nations, select **Legacy games → Rise of Nations → Launch game**, then choose a LAN
 session or enter the host address with **Join IP** in the game. OpenASE
 does not query the host or join automatically. See the [roadmap](ROADMAP.md).
 
@@ -225,7 +221,7 @@ press **F5** in the game's server list. **Cancel** discards your edits.
 
 ## Download
 
-Download [OpenASE v0.9.12](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.12)
+Download [OpenASE v0.9.13](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.13)
 for Windows, Linux or macOS. The release page includes installation packages,
 release notes and the checksums in `SHA256SUMS.txt`.
 
@@ -235,7 +231,7 @@ release notes and the checksums in `SHA256SUMS.txt`.
 | Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
 | macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
 
-The tag in each filename includes the leading `v`, for example `v0.9.12`.
+The tag in each filename includes the leading `v`, for example `v0.9.13`.
 
 The games themselves still need to run on your system: native Linux and macOS
 builds exist for ioquake3, Urban Terror, OpenArena, ET: Legacy, Jedi Outcast

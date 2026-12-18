@@ -72,8 +72,8 @@ impl<'a> Reader<'a> {
 /// Fields of an `A2S_INFO` answer (both the `I` and old GoldSrc `m` formats).
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Info {
-    /// Low 16 bits of the Steam application ID in a Source A2S_INFO reply.
-    pub app_id: u16,
+    /// Application ID from the extended GameID, or the legacy 16-bit field.
+    pub app_id: u32,
     pub protocol: Option<u8>,
     pub name: String,
     pub map: String,
@@ -109,6 +109,89 @@ pub(crate) fn is_source_mod(info: &Info) -> bool {
     info.app_id == 320 && source_mod_folder(&info.folder)
 }
 
+/// Read optional fields in wire order. Steam GameID stores the app in its
+/// low 24 bits. The preceding SteamID identifies the server, not the game.
+/// <https://developer.valvesoftware.com/wiki/Server_queries#A2S_INFO>
+fn extended_app(r: &mut Reader<'_>) -> io::Result<u32> {
+    let flags = r.u8()?;
+    if flags & 0x80 != 0 {
+        r.bytes::<2>()?;
+    }
+    if flags & 0x10 != 0 {
+        r.bytes::<8>()?;
+    }
+    if flags & 0x40 != 0 {
+        r.bytes::<2>()?;
+        r.string()?;
+    }
+    if flags & 0x20 != 0 {
+        r.string()?;
+    }
+    if flags & 1 == 0 {
+        return Ok(0);
+    }
+    Ok((u64::from_le_bytes(r.bytes()?) & 0xff_ffff) as u32)
+}
+
+/// CS:GO's legacy branch shares 730 and the csgo directory with CS2.
+/// CS2 already shipped as 1.39.4.8, while earlier beta versions overlap GO.
+/// <https://github.com/SteamTracking/GameTracking-CS2/blob/0b1b64630ba3997ac9a07743f40bd432e97fe9c5/game/csgo/steam.inf>
+fn shared_cs(info: &Info) -> Option<&'static str> {
+    if info.game.eq_ignore_ascii_case("Counter-Strike 2") {
+        return Some("cs2");
+    }
+    if info
+        .game
+        .eq_ignore_ascii_case("Counter-Strike: Global Offensive")
+        || info
+            .game
+            .eq_ignore_ascii_case("Counter-Strike:Global Offensive")
+        || info.version == "1.38.8.1"
+    {
+        return Some("csgo");
+    }
+    let mut parts = info.version.split('.');
+    match (parts.next()?, parts.next()?.parse::<u32>().ok()?) {
+        ("1", 39..) | ("2", _) => Some("cs2"),
+        _ => None,
+    }
+}
+
+/// Classify a complete reply, never a challenge. Older GoldSrc replies carry
+/// only the mod folder. Large IDs may be truncated when GameID is missing.
+pub fn lan_game(info: &Info) -> Option<&'static str> {
+    if is_source_mod(info) {
+        return Some(SOURCE_MODS);
+    }
+    let folder = info.folder.to_ascii_lowercase();
+    let app = info.app_id;
+    if folder == "csgo" && app == 730 {
+        return shared_cs(info);
+    }
+    let (id, expected) = match folder.as_str() {
+        "cstrike" if app == 240 => ("css", 240),
+        "cstrike" => ("cs16", 10),
+        "dod" if app == 300 => ("dods", 300),
+        "dod" => ("dod", 30),
+        "valve" => ("hl", 70),
+        "gearbox" => ("opfor", 50),
+        "czero" => ("cz", 80),
+        "tfc" => ("tfc", 20),
+        "ricochet" => ("ricochet", 60),
+        "dmc" => ("dmc", 40),
+        "hl2mp" => ("hl2dm", 320),
+        "hl1mp" => ("hldms", 360),
+        "csgo" => ("csgo", 4_465_480),
+        "svencoop" => ("svencoop", 225_840),
+        "bms" => ("blackmesa", 362_890),
+        _ => return None,
+    };
+    (app == expected
+        || app == expected & 0xffff
+        || (app == 0 && info.protocol.is_some() && expected < 100))
+        .then_some(id)
+}
+
 /// Parse an `A2S_INFO` body (starting at the type byte).
 pub fn parse_info(body: &[u8]) -> io::Result<Info> {
     parse_info_mode(body, false)
@@ -126,7 +209,7 @@ fn parse_info_mode(body: &[u8], won: bool) -> io::Result<Info> {
                 game: r.string()?,
                 ..Info::default()
             };
-            info.app_id = u16::from_le_bytes(r.bytes::<2>()?);
+            info.app_id = u16::from_le_bytes(r.bytes::<2>()?).into();
             info.players = r.u8()?;
             info.max_players = r.u8()?;
             info.bots = r.u8()?;
@@ -135,6 +218,12 @@ fn parse_info_mode(body: &[u8], won: bool) -> io::Result<Info> {
             info.password = r.u8()? != 0;
             info.vac = r.u8()? != 0;
             info.version = r.string().unwrap_or_default();
+            if !r.done() {
+                let app = extended_app(&mut r)?;
+                if app != 0 {
+                    info.app_id = app;
+                }
+            }
             Ok(info)
         }
         b'm' | b'C' if won || body[0] == b'm' => {
@@ -350,6 +439,11 @@ pub fn status(
     let info = parse_info(&body)?;
     if game == SOURCE_MODS && !is_source_mod(&info) {
         return Err(invalid("expected a Half-Life 2 multiplayer mod"));
+    }
+    if matches!(game, "cs2" | "csgo" | "hldms" | "svencoop" | "blackmesa")
+        && lan_game(&info) != Some(game)
+    {
+        return Err(invalid("wrong or unidentified A2S game edition"));
     }
     build_status(game, host, port, info, rtt, |kind| {
         connection.request(

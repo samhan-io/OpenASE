@@ -56,5 +56,21 @@
   {"id": "rfarmageddon", "name": "Red Faction: Armageddon", "short": "RA", "multiplayer": "in_game", "steam_appid": 55110},
   {"id": "nfsshift2", "name": "Shift 2: Unleashed", "short": "S2", "multiplayer": "retired", "steam_appid": 47920},
   {"id": "nfs1", "name": "The Need for Speed (PC)", "short": "N1", "multiplayer": "in_game"},
-  {"id": "nfsse", "name": "The Need for Speed: Special Edition", "short": "SE", "multiplayer": "lan"}
+  {"id": "nfsse", "name": "The Need for Speed: Special Edition", "short": "SE", "multiplayer": "lan"},
+  {"id": "cs2", "name": "Counter-Strike 2", "short": "CS2", "color": "#ad7329", "protocol": "a2s", "default_port": 27015, "steam_appid": 730, "masters": [{"kind": "steam_web", "filter": "\\appid\\730"}], "mod_key": "folder", "base_mod": "csgo", "exe_names": ["cs2.exe"], "join": "[+password \"{password}\" ]+connect {address}", "registry": [{"key": "HKEY_CURRENT_USER\\Software\\Valve\\Steam", "value": "SteamPath", "exe": "steamapps\\common\\Counter-Strike Global Offensive\\game\\bin\\win64\\cs2.exe"}]},
+  {"id": "csgo", "name": "Counter-Strike: Global Offensive", "short": "GO", "color": "#ad7329", "protocol": "a2s", "default_port": 27015, "steam_appid": 4465480, "masters": [{"kind": "steam_web", "filter": "\\appid\\4465480"}], "mod_key": "folder", "base_mod": "csgo", "exe_names": ["csgo.exe"], "join": "[+password \"{password}\" ]+connect {address}"},
+  {"id": "hldms", "name": "Half-Life Deathmatch: Source", "short": "DM:S", "color": "#ad7329", "protocol": "a2s", "default_port": 27015, "steam_appid": 360, "masters": [{"kind": "steam_web", "filter": "\\appid\\360"}], "mod_key": "folder", "base_mod": "hl1mp", "exe_names": ["hl2.exe"], "join": "-game hl1mp [+password \"{password}\" ]+connect {address}"},
+  {"id": "blackmesa", "name": "Black Mesa", "short": "BM", "color": "#ad7329", "protocol": "a2s", "default_port": 27015, "steam_appid": 362890, "masters": [{"kind": "steam_web", "filter": "\\appid\\362890"}], "mod_key": "folder", "base_mod": "bms", "exe_names": ["bms.exe"], "join": "[+password \"{password}\" ]+connect {address}"},
+  {"id": "svencoop", "name": "Sven Co-op", "short": "SC", "color": "#ad7329", "protocol": "a2s", "default_port": 27015, "steam_appid": 225840, "masters": [{"kind": "steam_web", "filter": "\\appid\\225840"}], "mod_key": "folder", "base_mod": "svencoop", "exe_names": ["svencoop.exe"], "join": "[+password \"{password}\" ]+connect {address}"},
+  {"id": "samp", "name": "Grand Theft Auto: San Andreas (SA-MP / open.mp)", "short": "SA", "color": "#377283", "protocol": "samp", "default_port": 7777, "masters": [{"kind": "samp", "url": "https://api.open.mp/servers"}]},
+  {"id": "vcmp", "name": "Grand Theft Auto: Vice City (VC:MP)", "short": "VC", "color": "#377283", "protocol": "vcmp", "default_port": 8192, "masters": [{"kind": "vcmp", "url": "https://master.vc-mp.org/servers/"}]},
+  {"id": "csnexon", "name": "Counter-Strike Nexon", "short": "CSN", "multiplayer": "in_game", "steam_appid": 273110},
+  {"id": "gta1", "name": "Grand Theft Auto", "short": "GTA", "multiplayer": "lan"},
+  {"id": "gta2", "name": "Grand Theft Auto 2", "short": "G2", "multiplayer": "lan"},
+  {"id": "gtaiv", "name": "Grand Theft Auto IV (original)", "short": "G4", "multiplayer": "retired"},
+  {"id": "gtaeflc", "name": "Grand Theft Auto: Episodes from Liberty City (original)", "short": "EF", "multiplayer": "retired"},
+  {"id": "gtavlegacy", "name": "Grand Theft Auto V Legacy", "short": "GV", "multiplayer": "in_game", "steam_appid": 271590},
+  {"id": "gtavenhanced", "name": "Grand Theft Auto V Enhanced", "short": "GVE", "multiplayer": "in_game", "steam_appid": 3240220},
+  {"id": "gtac", "name": "GTA Connected", "short": "GC", "multiplayer": "in_game"},
+  {"id": "fivem", "name": "FiveM", "short": "5M", "multiplayer": "in_game"}
 ]

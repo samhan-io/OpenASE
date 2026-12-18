@@ -10,7 +10,7 @@ use std::io::ErrorKind;
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
-    assert_eq!(manual.len(), 56);
+    assert_eq!(manual.len(), 65);
     for entry in manual {
         assert!(!entry.supports_queries() && !entry.allows_direct_join());
         assert!(entry.masters.is_empty() && entry.join.is_empty());

@@ -35,6 +35,8 @@ jobs:
         working-directory: rust
     steps:
       - uses: actions/checkout@v7
+      - name: Check edition inventory
+        run: python3 ../tools/check_editions.py --check
       - name: Install GUI libraries
         run: |
           sudo apt-get update

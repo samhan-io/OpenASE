@@ -241,6 +241,7 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
 
 fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServer>> {
     let deadline = Instant::now() + wait;
+    let mut challenged = HashSet::new();
     let mut seen = HashSet::new();
     let mut found = Vec::new();
     let mut buffer = [0u8; 4096];
@@ -438,13 +439,19 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         } else if packet.starts_with(&[0xff; 4])
             && matches!(packet.get(4), Some(b'I' | b'm' | b'A'))
         {
-            if crate::a2s::parse_info(&packet[4..])
-                .is_ok_and(|info| crate::a2s::is_source_mod(&info))
+            // Only answer a single challenge from each queried game socket.
+            if packet.len() == 9
+                && packet[4] == b'A'
+                && A2S_PORTS.contains(&from.port())
+                && challenged.insert(from)
             {
-                Some(crate::a2s::SOURCE_MODS)
-            } else {
-                Some("cs16")
+                let mut request = b"\xff\xff\xff\xffTSource Engine Query\0".to_vec();
+                request.extend_from_slice(&packet[5..]);
+                let _ = socket.send_to(&request, from);
             }
+            crate::a2s::parse_info(&packet[4..])
+                .ok()
+                .and_then(|info| crate::a2s::lan_game(&info))
         } else {
             None
         };

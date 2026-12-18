@@ -220,3 +220,16 @@ issue first.
 
 OpenASE is licensed under GPL-3.0. By sending a contribution you agree that it
 is licensed under the same terms. See [LICENSE](LICENSE).
+
+## Check multiplayer editions
+
+For each new title check the publisher's PC catalog, store listings and community
+server directories for sibling releases, expansions, remasters, demos and mods.
+Check whether they share a client, server protocol and launch arguments. Record
+evidence and limitations in MULTIPLAYER.md. Keep unverified candidates separate
+from playable entries. Verify the executable or Steam icon where possible.
+
+Assign each catalog ID to one series in tools/editions.json. Add Steam leads
+under review and remove any that are now integrated. Run
+`python tools/check_editions.py` and commit EDITIONS.md. Run
+`python tools/check_editions.py --check` to repeat the offline CI check.

@@ -1,9 +1,34 @@
-# Multiplayer games in development
+# Multiplayer games in 0.9.13
 
-OpenASE added 58 PC entries and updated two existing ones, Crysis and Hot
+The first group added 58 PC entries and updated two existing ones, Crysis and Hot
 Pursuit 2. Checks below were made on December 17, 2026. A listing shows
 what the directory reported at the time of the request. It does not confirm
 a successful in-game connection.
+
+## Edition checks on December 18, 2026
+
+- [SA-MP / open.mp](https://open.mp/docs/tutorials/QueryMechanism) and
+  [VC:MP](https://www.vc-mp.org/features.htm) use separate directories and UDP
+  protocols. Copy the address to the appropriate multiplayer client to join.
+  The directories returned 1,383 and 61 endpoints respectively during testing.
+- Direct server replies verified for [CS2](https://store.steampowered.com/app/730/),
+  [CS:GO](https://store.steampowered.com/app/4465480/),
+  [Half-Life Deathmatch: Source](https://store.steampowered.com/app/360/),
+  [Black Mesa](https://store.steampowered.com/app/362890/) and
+  [Sven Co-op](https://store.steampowered.com/app/225840/).
+  Steam directory queries require an API key. Joining these seven games in a
+  real client remains unverified.
+- Use the multiplayer menu for [Counter-Strike Nexon](https://store.steampowered.com/app/273110/),
+  [GTA V Legacy](https://store.steampowered.com/app/271590/),
+  [Enhanced](https://store.steampowered.com/app/3240220/),
+  [GTA Connected](https://wiki.gtaconnected.com/ClientManual) or
+  [FiveM](https://docs.fivem.net/). Original GTA and GTA 2 use local network play.
+  GTA IV and Episodes from Liberty City refer to historical clients.
+  [The Complete Edition](https://store.steampowered.com/app/12210/) removed multiplayer.
+- The single-player [Far Cry Primal](https://store.steampowered.com/app/371660/)
+  and [Blood Dragon](https://store.steampowered.com/app/233270/) have no separate
+  multiplayer entry. Review London expansions, RAGE Multiplayer and alt:V individually
+  before adding new clients. A shared executable alone does not establish compatibility.
 
 ## Four live lists
 
@@ -24,7 +49,7 @@ Choose a game in this folder, then **Launch game**. Set the executable under
 **Options → Games**. For linked Steam editions, leaving this path empty opens
 the game through Steam. An installed copy and any required accounts are still
 needed. The game or launcher handles multiplayer. OpenASE does not query these
-56 editions or join a server automatically.
+65 editions or join a server automatically.
 
 - **LAN** identifies a local network mode. Older releases may require IPX,
   DirectPlay, a patch or a compatible network provider.

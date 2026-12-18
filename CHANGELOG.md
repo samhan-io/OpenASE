@@ -5,10 +5,20 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+## 0.9.13 — 2026-12-18
+
+OpenASE now includes **395 catalog entries** in 215 series. **199** have
+server queries or listings. See the [edition inventory](https://github.com/samhan-io/OpenASE/blob/v0.9.13/EDITIONS.md).
+
+- Browse SA-MP/open.mp and VC:MP servers. Join manually with the appropriate client.
+- Identify Counter-Strike 2 and Global Offensive separately. Add server queries
+  for Half-Life Deathmatch: Source, Sven Co-op and Black Mesa.
+- Add in-game launch options for GTA editions, community clients and Counter-Strike Nexon.
+
 - Browse Red Faction servers, check live status and pass the server address to
   Dash Faction or Alpine Faction. Show public lobbies for Crysis, Crysis Wars
   and Need for Speed World.
-- Add [multiplayer editions](MULTIPLAYER.md) across seven series. Launch a
+- Add [multiplayer editions](https://github.com/samhan-io/OpenASE/blob/v0.9.13/MULTIPLAYER.md) across seven series. Launch a
   configured client or a linked Steam game and choose the session in-game.
   Distinguish original service closures from server availability.
 
@@ -16,7 +26,7 @@ All notable changes to OpenASE. Downloads for every version are on the
   resources, Steam's local cache or a custom image in Options → Games.
   Keep the initials when no image is available.
 
-- Add [140 catalog entries](CATALOG.md), including 17 games with direct server queries
+- Add [140 catalog entries](https://github.com/samhan-io/OpenASE/blob/v0.9.13/CATALOG.md), including 17 games with direct server queries
   and seven with public server lists. Add DarkPlaces status queries for Xonotic
   and Nexuiz.
 - Discover Alien Arena through both masters, launch the client and separate its status and player

@@ -237,7 +237,7 @@
     "ase_name": "dzwords",
     "query_port_offset": 123,
     "join": "+connect {address}[ +name \"{name}\"][ +config \"{config}\"][ +password \"{password}\"]"},
-  {"id": "ase-far-cry", "name": "Far Cry",
+  {"id": "ase-far-cry", "name": "Far Cry", "steam_appid": 13520,
     "short": "FC", "default_port": 49001, "exe_names": ["FarCry.exe"], "protocol": "ase", "query_port_offset": 123,
     "masters": [{"kind": "far_cry", "url": "https://joingameservers.com/far-cry-server"}]},
   {"id": "ase-fear-demo",

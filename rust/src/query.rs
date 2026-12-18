@@ -94,6 +94,13 @@ pub fn fetch_master(
                 total: None,
             });
         }
+        Master::Vcmp { url } => crate::vcmp::master_list(url, timeout * 10),
+        Master::Samp { url } => {
+            return Ok(MasterList {
+                servers: crate::samp::master_list(url, timeout * 10)?,
+                total: None,
+            });
+        }
         Master::Soldat { url } => {
             return Ok(MasterList {
                 servers: crate::soldat::master_list(url, timeout * 10)?,
@@ -623,6 +630,8 @@ fn status_once(
             let (raw, rtt) = Quake3Client::new(timeout).moh_status(&game.id, host, port)?;
             Ok((from_quake3(game, raw), rtt))
         }
+        Protocol::Samp => crate::samp::status(&game.id, host, port, timeout),
+        Protocol::Vcmp => crate::vcmp::status(&game.id, host, port, timeout),
         Protocol::A2s => a2s::status(&game.id, host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::status(game, host, port, timeout),
         Protocol::Doom3 => doom3::status(game, host, port, timeout),
@@ -691,6 +700,8 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
         Protocol::MohDemo => Quake3Client::new(timeout)
             .moh_status(&game.id, host, port)
             .map(|(_, rtt)| rtt),
+        Protocol::Samp => crate::samp::status(&game.id, host, port, timeout).map(|(_, rtt)| rtt),
+        Protocol::Vcmp => crate::vcmp::status(&game.id, host, port, timeout).map(|(_, rtt)| rtt),
         Protocol::A2s => a2s::ping(host, port, timeout),
         Protocol::Quake2 | Protocol::QuakeWorld => quake2::ping(game, host, port, timeout),
         Protocol::Doom3 => doom3::ping(game, host, port, timeout),

@@ -1,0 +1,923 @@
+{
+  "series": {
+    "Act of War": [
+      "actofwarhtd"
+    ],
+    "Age of Empires": [
+      "aoe",
+      "aoe2de",
+      "aoe2demo",
+      "aoe2hd",
+      "aoe3",
+      "aoe3ad",
+      "aoe3de",
+      "aoe3wc",
+      "aoe4",
+      "aoede",
+      "aoeo",
+      "aoeror",
+      "ase-age-of-empires-ii",
+      "ase-age-of-empires-ii-the-conquerors"
+    ],
+    "Age of Mythology": [
+      "aom",
+      "aomee",
+      "aomretold",
+      "aomtt"
+    ],
+    "Age of Wonders": [
+      "ase-age-of-wonders-shadow-magic"
+    ],
+    "Alien Arena": [
+      "alienarena"
+    ],
+    "Aliens vs. Predator": [
+      "ase-aliens-vs-predator-2",
+      "ase-aliens-vs-predator-2-demo"
+    ],
+    "America's Army": [
+      "ase-america-s-army"
+    ],
+    "Ankh": [
+      "ankhreversethecurs"
+    ],
+    "Aquanox": [
+      "aquanox"
+    ],
+    "Armored Fist": [
+      "armoredfist3"
+    ],
+    "Assult": [
+      "assultwii"
+    ],
+    "Axis & Allies": [
+      "axisallies"
+    ],
+    "Baldur's Gate": [
+      "ase-baldur-s-gate",
+      "ase-baldur-s-gate-2",
+      "ase-baldur-s-gate-2-throne-of-bhaal"
+    ],
+    "Baseball Mogul": [
+      "baseballmogul2010"
+    ],
+    "Battlecruiser": [
+      "ase-battlecruiser-millennium-gold"
+    ],
+    "Battlefield": [
+      "ase-battlefield-1942-demo",
+      "ase-battlefield-1942-secret-weapons-demo",
+      "ase-battlefield-2-demo",
+      "ase-battlefield-vietnam-ase-sdk-test",
+      "bf1942",
+      "bf2",
+      "bfv",
+      "stella"
+    ],
+    "Battlestations": [
+      "bsmidwaypc"
+    ],
+    "Battlezone": [
+      "ase-battlezone-ii"
+    ],
+    "Bet on Soldier": [
+      "betonsoldier"
+    ],
+    "BioShock": [
+      "bioshock2mp"
+    ],
+    "Blood": [
+      "ase-blood-2"
+    ],
+    "Call of Duty": [
+      "cod",
+      "cod2",
+      "cod4",
+      "codbigredps2",
+      "coduo",
+      "s-blackopsmultipla"
+    ],
+    "Carmageddon": [
+      "carma3",
+      "carmageddon",
+      "carmageddon2",
+      "carmamax",
+      "carmareincarnation"
+    ],
+    "Casino Tournament": [
+      "casinotourwiiam"
+    ],
+    "Chaser": [
+      "ase-chaser",
+      "ase-chaser-demo"
+    ],
+    "chess revolution mac": [
+      "chessrevmac"
+    ],
+    "Chrome": [
+      "ase-chrome"
+    ],
+    "Civilization": [
+      "civrevasiaps3"
+    ],
+    "Clive Barker's Undying": [
+      "undying"
+    ],
+    "Codename Eagle": [
+      "ase-codename-eagle"
+    ],
+    "Codename: Outbreak": [
+      "ase-codename-outbreak"
+    ],
+    "Command & Conquer": [
+      "ase-renegade-demo",
+      "cc3kwcdam",
+      "renegade"
+    ],
+    "Conflict": [
+      "conflictsopc",
+      "conflictsops2"
+    ],
+    "Cossacks": [
+      "ase-cossacks"
+    ],
+    "Counter-Strike": [
+      "ase-counter-strike-retail",
+      "cs16",
+      "cs2",
+      "csgo",
+      "csnexon",
+      "css",
+      "cz"
+    ],
+    "Cross Racing Championship": [
+      "ase-cross-racing-championship-2005",
+      "ase-cross-racing-championship-2005-demo"
+    ],
+    "Crysis": [
+      "crysis",
+      "crysis2",
+      "crysis3",
+      "crysiswars"
+    ],
+    "D-Day: 1944 Battle of the Bulge": [
+      "ddayxp1"
+    ],
+    "Daikatana": [
+      "daikatana"
+    ],
+    "Darkness Within": [
+      "dw2thedarklineage"
+    ],
+    "Dawn of Magic": [
+      "dawnofmagic2"
+    ],
+    "Day of Defeat": [
+      "ase-day-of-defeat-retail",
+      "dod",
+      "dods"
+    ],
+    "Death Track: Resurrection": [
+      "dtrackres"
+    ],
+    "Deathmatch Classic": [
+      "dmc"
+    ],
+    "Deca Sports": [
+      "decsprt3euwii"
+    ],
+    "Deer Hunter": [
+      "ase-deer-hunter-3",
+      "ase-deer-hunter-4",
+      "ase-deer-hunter-5",
+      "dh2004",
+      "dh2005"
+    ],
+    "Delta Force": [
+      "blkhwkdnps2"
+    ],
+    "Descent": [
+      "descent3"
+    ],
+    "Deus Ex": [
+      "deusex"
+    ],
+    "Devastation": [
+      "ase-devastation"
+    ],
+    "Digimon": [
+      "digichampds"
+    ],
+    "Dirt Track Racing": [
+      "dtr2"
+    ],
+    "Doom": [
+      "doom3"
+    ],
+    "Dragon Quest": [
+      "dqmonjoker2ds"
+    ],
+    "Drakan: Order of the Flame": [
+      "drakan"
+    ],
+    "DzWords": [
+      "ase-dzwords"
+    ],
+    "F.E.A.R.": [
+      "ase-fear-demo",
+      "fear",
+      "fearxp2",
+      "poriginpcjp"
+    ],
+    "F1 1999-2000 Compilation": [
+      "f1comp"
+    ],
+    "Faces of War": [
+      "facesofwar"
+    ],
+    "Fallen Earth": [
+      "fallenearth"
+    ],
+    "Far Cry": [
+      "ase-far-cry",
+      "farcry2",
+      "farcry3",
+      "farcry4",
+      "farcry5",
+      "farcry6",
+      "farcrynd"
+    ],
+    "FIFA Manager": [
+      "fifaman10"
+    ],
+    "Final Fantasy": [
+      "ffantasy3ds"
+    ],
+    "FlatOut": [
+      "flatout2pc"
+    ],
+    "Freelancer": [
+      "ase-freelancer"
+    ],
+    "FX Training DS": [
+      "fxtrainingds"
+    ],
+    "GameSpy Poker": [
+      "gspoker"
+    ],
+    "GameSpy Reversi": [
+      "gsreversi"
+    ],
+    "Gem Shop": [
+      "gemshop"
+    ],
+    "Ghost Recon": [
+      "ghostraw",
+      "ghostrecon",
+      "ghostrecond",
+      "greconawf2"
+    ],
+    "Giants: Citizen Kabuto": [
+      "ase-giants-citizen-kabuto"
+    ],
+    "Global Operations": [
+      "globalops"
+    ],
+    "Gore": [
+      "gore",
+      "gorese"
+    ],
+    "Grand Theft Auto": [
+      "ase-gta3-mta",
+      "ase-multi-theft-auto",
+      "fivem",
+      "gta1",
+      "gta2",
+      "gtac",
+      "gtaeflc",
+      "gtaiv",
+      "gtavenhanced",
+      "gtavlegacy",
+      "mta",
+      "samp",
+      "vcmp"
+    ],
+    "Greed: Black Border": [
+      "greedblackborder"
+    ],
+    "Gunman Chronicles": [
+      "ase-gunman-chronicles"
+    ],
+    "Half-Life": [
+      "ase-half-life",
+      "ase-half-life-2-source-mods",
+      "blackmesa",
+      "hl",
+      "hl2dm",
+      "hldms",
+      "opfor",
+      "svencoop"
+    ],
+    "Halo": [
+      "halo",
+      "haloce"
+    ],
+    "Hard Truck": [
+      "hardtruckapocalyps"
+    ],
+    "Hasbro's Rack-O": [
+      "racko"
+    ],
+    "Heretic": [
+      "heretic2"
+    ],
+    "Hidden & Dangerous": [
+      "ase-hidden-dangerous"
+    ],
+    "I.G.I.": [
+      "ase-igi2",
+      "ase-igi2-demo"
+    ],
+    "IL-2 Sturmovik": [
+      "ase-il-2-sturmovik",
+      "ase-il-2-sturmovik-forgotten-battles"
+    ],
+    "James Bond": [
+      "jbnightfire"
+    ],
+    "Juiced": [
+      "juicedpc"
+    ],
+    "Kane & Lynch": [
+      "knelynch2ddolam"
+    ],
+    "Kingpin": [
+      "kingpin"
+    ],
+    "KISS: Psycho Circus": [
+      "ase-kiss-psycho-circus"
+    ],
+    "Kohan": [
+      "kohan"
+    ],
+    "Laser Arena": [
+      "ase-laser-arena"
+    ],
+    "Leadfoot": [
+      "leadfoot"
+    ],
+    "Legends of Might and Magic": [
+      "legendsmm"
+    ],
+    "Line of Sight": [
+      "vietnamso",
+      "vietnamsod"
+    ],
+    "Lionheart": [
+      "lionheart"
+    ],
+    "Make Bouncy Bouncy": [
+      "makebouncybouncy"
+    ],
+    "Marvel Legends": [
+      "marvlegpcam"
+    ],
+    "Max Payne": [
+      "maxpayne3ps3d"
+    ],
+    "Medal of Honor": [
+      "ase-medal-of-honor-breakthrough-demo",
+      "ase-medal-of-honor-demo",
+      "ase-medal-of-honor-pacific-assault",
+      "ase-medal-of-honor-pacific-assault-demo",
+      "mohaa",
+      "mohaab",
+      "mohaas"
+    ],
+    "Metal Max": [
+      "metalmax3dsam"
+    ],
+    "Midnight Club": [
+      "mclub3ps2",
+      "mclub4ps3"
+    ],
+    "Midnight Outlaw Illegal Street Drag Nitro Edition": [
+      "moutlawned"
+    ],
+    "Minna de Aruku! Mii Walk": [
+      "mdamiiwalkds"
+    ],
+    "Mobile Forces": [
+      "mobileforces"
+    ],
+    "Monkey Island": [
+      "talesofmonkeyep2"
+    ],
+    "Monster Madness": [
+      "mmadexps3d"
+    ],
+    "Mortal Kombat": [
+      "mkdeceppalps2"
+    ],
+    "MotoGP": [
+      "ase-moto-gp-2",
+      "motogp08d2d"
+    ],
+    "My Pocket World": [
+      "pocketwrldds"
+    ],
+    "Nancy Drew": [
+      "nancydrewrtd"
+    ],
+    "Need for Speed": [
+      "nfs1",
+      "nfs2",
+      "nfs2015",
+      "nfs2se",
+      "nfs3",
+      "nfs4",
+      "nfs5",
+      "nfs6",
+      "nfsc",
+      "nfsheat",
+      "nfshp",
+      "nfshpr",
+      "nfsmw",
+      "nfsmw12",
+      "nfspayback",
+      "nfsps",
+      "nfsrivals",
+      "nfsse",
+      "nfsshift",
+      "nfsshift2",
+      "nfstr",
+      "nfsu",
+      "nfsu2",
+      "nfsuc",
+      "nfsunbound",
+      "nfsworld"
+    ],
+    "Nerf ArenaBlast": [
+      "ase-nerf-arenablast"
+    ],
+    "Neverwinter Nights": [
+      "ase-neverwinter-nights",
+      "nwnee"
+    ],
+    "New World Order": [
+      "ase-new-world-order"
+    ],
+    "Nexuiz": [
+      "nexuiz"
+    ],
+    "No One Lives Forever": [
+      "ase-no-one-lives-forever-2-demo",
+      "contractjack",
+      "nolf",
+      "nolf2"
+    ],
+    "Novawar": [
+      "ase-novawar"
+    ],
+    "OpenArena": [
+      "oa"
+    ],
+    "Operation Flashpoint": [
+      "ase-operation-flashpoint",
+      "ase-operation-flashpoint-resistance"
+    ],
+    "OutRun": [
+      "outrun06"
+    ],
+    "Painkiller": [
+      "ase-painkiller",
+      "pkodgermand",
+      "poverdose"
+    ],
+    "Panzer Tactics": [
+      "ptacticsds"
+    ],
+    "Picross": [
+      "picrossds"
+    ],
+    "Pipe Mania": [
+      "pipemania"
+    ],
+    "POSTAL": [
+      "postal2"
+    ],
+    "Praetorians": [
+      "ase-praetorians",
+      "ase-praetorians-demo"
+    ],
+    "Purge": [
+      "ase-purge-demo",
+      "ase-purge-jihad"
+    ],
+    "QFusion": [
+      "ase-qfusion"
+    ],
+    "Quake": [
+      "q2",
+      "q3",
+      "quake4",
+      "qw"
+    ],
+    "Race Driver": [
+      "rdriver3ps2"
+    ],
+    "Radiohitz: Guess That Song!": [
+      "radiohitzwii"
+    ],
+    "RalliSport Challenge": [
+      "ase-rallisport-challenge"
+    ],
+    "Rally Masters": [
+      "ase-rally-masters"
+    ],
+    "Razor Unit": [
+      "ase-razor-unit",
+      "ase-razor-unit-demo"
+    ],
+    "Real War": [
+      "ase-real-war",
+      "ase-real-war-rogue-states"
+    ],
+    "Red Ace Squadron": [
+      "ase-red-ace-squadron"
+    ],
+    "Red Faction": [
+      "redfaction",
+      "rfarmageddon",
+      "rfgrlaonliveam",
+      "rfguerrilla",
+      "rfremarstered"
+    ],
+    "Ricochet": [
+      "ricochet"
+    ],
+    "Rise of Nations": [
+      "ase-rise-of-nations"
+    ],
+    "Risk": [
+      "risk2"
+    ],
+    "Rocky Mountain Trophy Hunter": [
+      "rmth2003"
+    ],
+    "Runaway": [
+      "runawaytdott"
+    ],
+    "Rune": [
+      "rune"
+    ],
+    "S.C.S. Dangerous Waters": [
+      "scsdw"
+    ],
+    "Sacred": [
+      "ase-sacred-underworld"
+    ],
+    "Safecracker": [
+      "safecracker"
+    ],
+    "Saints Row": [
+      "srow2pc"
+    ],
+    "Saturday Night Speedway": [
+      "saturdayns"
+    ],
+    "Savage": [
+      "ase-savage-demo"
+    ],
+    "Savage: The Battle for Newerth": [
+      "savage"
+    ],
+    "SBK": [
+      "sbk09pcam"
+    ],
+    "Scorched3D": [
+      "ase-scorched3d"
+    ],
+    "Scrabble": [
+      "scrabble"
+    ],
+    "Scrapland": [
+      "ase-scrapland",
+      "ase-scrapland-demo"
+    ],
+    "SDK test": [
+      "ase-sdk-test"
+    ],
+    "Sega Rally": [
+      "srally2dmo"
+    ],
+    "Serious Sam": [
+      "ase-serious-sam-the-second-encounter-demo",
+      "sstfe",
+      "sstse"
+    ],
+    "Shogo: Mobile Armor Division": [
+      "ase-shogo"
+    ],
+    "SiN": [
+      "sin"
+    ],
+    "Smokin' Guns": [
+      "smokinguns"
+    ],
+    "Sniper Elite": [
+      "sniperelpc"
+    ],
+    "Soccer Jam": [
+      "soccerjamds"
+    ],
+    "Soldat": [
+      "ase-soldat"
+    ],
+    "Soldier of Fortune": [
+      "ase-soldier-of-fortune-2-mp-test",
+      "sof",
+      "sof2"
+    ],
+    "Soldiers: Heroes of WWII": [
+      "ase-soldiers-heroes-of-wwii"
+    ],
+    "Sonic": [
+      "sonicrushads"
+    ],
+    "SpellForce": [
+      "spellforce"
+    ],
+    "Star Trek": [
+      "bcommander",
+      "ef",
+      "ef2"
+    ],
+    "Star Wars Jedi Knight": [
+      "jk2",
+      "jka"
+    ],
+    "Star Wars: Battlefront": [
+      "swbf",
+      "swbfespsp"
+    ],
+    "Star Wars: Republic Commando": [
+      "swrcommando"
+    ],
+    "StarCraft": [
+      "starcraft"
+    ],
+    "Street Fighter": [
+      "sf3remixps3mb",
+      "sf3remixxboxam"
+    ],
+    "Stronghold": [
+      "strongholdl"
+    ],
+    "Supersonic Acrobatic Rocket-Powered Battle-Cars": [
+      "bballarenaps3"
+    ],
+    "SWAT": [
+      "swat4"
+    ],
+    "Table Game Stadium": [
+      "tablegamestds"
+    ],
+    "Tactical Ops": [
+      "ase-tactical-ops"
+    ],
+    "Team Fortress": [
+      "tfc"
+    ],
+    "Tecmo Bowl Kickoff": [
+      "tecmoblkickds"
+    ],
+    "Terminator": [
+      "terminator3"
+    ],
+    "Terminus": [
+      "ase-terminus"
+    ],
+    "Tesseract": [
+      "tesseract"
+    ],
+    "The Lord of the Rings Online": [
+      "lotro"
+    ],
+    "The Movies": [
+      "themovies"
+    ],
+    "The Sims": [
+      "sims3outdoorliving"
+    ],
+    "The Sum of All Fears": [
+      "soaf",
+      "soafd"
+    ],
+    "Tom Clancy's Rainbow Six": [
+      "ase-rogue-spear",
+      "ase-rogue-spear-black-thorn",
+      "ase-rogue-spear-urban-ops",
+      "ravenshield",
+      "rscovertops"
+    ],
+    "Tom Clancy's Splinter Cell": [
+      "ase-splinter-cell-chaos-theory-coop",
+      "ase-splinter-cell-chaos-theory-versus",
+      "ase-splinter-cell-pandora-tomorrow"
+    ],
+    "Tony Hawk": [
+      "thawpc",
+      "thps4pc",
+      "thugpro"
+    ],
+    "Tremulous": [
+      "tremulous"
+    ],
+    "Tribes": [
+      "ase-tribes-vengeance-demo",
+      "tribes",
+      "tribes2",
+      "tribesv"
+    ],
+    "Trophy Hunter": [
+      "ase-trophy-hunter-3"
+    ],
+    "Turok": [
+      "turok2"
+    ],
+    "Universal Combat": [
+      "ase-universal-combat",
+      "universalcombatsem"
+    ],
+    "UNO": [
+      "unowii"
+    ],
+    "Unreal": [
+      "ase-unreal-2-xmp",
+      "ase-unreal-2-xmp-demo",
+      "ase-unreal-tournament-2003-demo",
+      "ase-unreal-tournament-2004-demo",
+      "ase-unreal-tournament-2004-old",
+      "unreal",
+      "ut2003",
+      "ut2004",
+      "ut3pc",
+      "ut99",
+      "utdc"
+    ],
+    "Unvanquished": [
+      "unvanquished"
+    ],
+    "Urban Terror": [
+      "urt"
+    ],
+    "Vietcong": [
+      "vietcong",
+      "vietcong2"
+    ],
+    "Virtua Tennis": [
+      "virtuatennis4"
+    ],
+    "Warhammer 40,000: Dawn of War – Dark Crusade": [
+      "dow-dc"
+    ],
+    "Warmonger": [
+      "warmonger"
+    ],
+    "Warsow": [
+      "warsow"
+    ],
+    "Wheel of Time": [
+      "wot"
+    ],
+    "Wild Wings": [
+      "ase-wild-wings"
+    ],
+    "Wings of Prey": [
+      "wingsofpreyd"
+    ],
+    "Wolfenstein": [
+      "ase-wolfenstein-enemy-territory-test",
+      "et",
+      "rtcw"
+    ],
+    "Woody Two-Legs: Attack of the Zombie Pirates": [
+      "woodytwolegs"
+    ],
+    "World Series of Poker": [
+      "wsoppc"
+    ],
+    "Worms": [
+      "wormswiiware"
+    ],
+    "WWE": [
+      "smackdnps2r"
+    ],
+    "X-Men Legends": [
+      "xmenlegpc",
+      "xmenlegps2pals"
+    ],
+    "Xonotic": [
+      "xonotic"
+    ],
+    "Xpand Rally": [
+      "ase-xpand-rally",
+      "ase-xpand-rally-demo"
+    ]
+  },
+  "review": {
+    "Quake": {
+      "2310": "Quake",
+      "282440": "Quake Live",
+      "611500": "Quake Champions"
+    },
+    "Wolfenstein": {
+      "1056960": "Wolfenstein: Youngblood"
+    },
+    "Call of Duty": {
+      "311210": "Call of Duty®: Black Ops III",
+      "202970": "Call of Duty®: Black Ops II",
+      "1962663": "Call of Duty®: Warzone™"
+    },
+    "Star Wars Jedi Knight": {
+      "32380": "STAR WARS™ Jedi Knight: Dark Forces II",
+      "32390": "STAR WARS™ Jedi Knight - Mysteries of the Sith™"
+    },
+    "Team Fortress": {
+      "440": "Team Fortress 2"
+    },
+    "Star Trek": {
+      "9900": "Star Trek Online",
+      "364820": "Star Trek: Starfleet Command Gold Edition",
+      "364810": "Star Trek™: Starfleet Academy"
+    },
+    "Serious Sam": {
+      "564310": "Serious Sam Fusion",
+      "204340": "Serious Sam II",
+      "257420": "Serious Sam 4",
+      "41070": "Serious Sam 3: BFE",
+      "41000": "Serious Sam HD: The First Encounter"
+    },
+    "Medal of Honor": {
+      "47790": "Medal of Honor™"
+    },
+    "Battlefield": {
+      "2807960": "Battlefield™ 6",
+      "1238840": "Battlefield™ 1",
+      "1238810": "Battlefield™ V",
+      "1517290": "Battlefield™ 2042"
+    },
+    "Descent": {
+      "273570": "Descent",
+      "273580": "Descent 2"
+    },
+    "Halo": {
+      "976730": "Halo: The Master Chief Collection",
+      "1240440": "Halo Infinite",
+      "459220": "Halo Wars: Definitive Edition"
+    },
+    "Tribes": {
+      "2687970": "TRIBES 3: Rivals"
+    },
+    "F.E.A.R.": {
+      "16450": "F.E.A.R. 2: Project Origin",
+      "21100": "F.E.A.R. 3"
+    },
+    "Tom Clancy's Rainbow Six": {
+      "359550": "Tom Clancy's Rainbow Six Siege",
+      "15120": "Tom Clancy's Rainbow Six® Vegas 2",
+      "2379390": "Tom Clancy’s Rainbow Six® Extraction",
+      "13540": "Tom Clancy's Rainbow Six® Vegas",
+      "15000": "Tom Clancy's Rainbow Six Lockdown™"
+    },
+    "Age of Wonders": {
+      "61500": "Age of Wonders",
+      "1669000": "Age of Wonders 4",
+      "226840": "Age of Wonders III",
+      "718850": "Age of Wonders: Planetfall",
+      "61510": "Age of Wonders II: The Wizard's Throne"
+    },
+    "Aliens vs. Predator": {
+      "10680": "Aliens vs. Predator™"
+    },
+    "America's Army": {
+      "203290": "America's Army: Proving Grounds"
+    },
+    "Baldur's Gate": {
+      "1086940": "Baldur's Gate 3",
+      "228280": "Baldur's Gate: Enhanced Edition",
+      "257350": "Baldur's Gate II: Enhanced Edition"
+    },
+    "Battlezone": {
+      "624970": "Battlezone: Combat Commander",
+      "301650": "Battlezone 98 Redux"
+    },
+    "Cossacks": {
+      "333420": "Cossacks 3",
+      "4850": "Cossacks: Back to War",
+      "4890": "Cossacks II: Battle for Europe",
+      "115200": "Cossacks II: Napoleonic Wars"
+    }
+  }
+}
