@@ -411,16 +411,16 @@
       <h1 class="lead">OpenASE is an open-source server browser for classic multiplayer games.</h1>
       <p class="lead">Find Quake&nbsp;3, Call of Duty, Unreal Tournament, Battlefield and Counter-Strike servers. Check the ping, spot your friends and double-click to join.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.12">
+        <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.13">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
           Download · Windows · Linux · macOS
         </a>
         <a class="btn" href="#manual">Read the manual</a>
       </div>
-      <div class="sub-cta">OpenASE 0.9.12 · <time datetime="2026-12-17">December 17, 2026</time> · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.12">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
+      <div class="sub-cta">OpenASE 0.9.13 · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.13">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
       <div class="stats">
-        <div class="stat"><b data-count="181">181</b><span>catalog entries</span></div>
-        <div class="stat"><b data-count="170">170</b><span>games and editions with server lists or queries</span></div>
+        <div class="stat"><b data-count="395">395</b><span>catalog entries</span></div>
+        <div class="stat"><b data-count="199">199</b><span>games and editions with server lists or queries</span></div>
       </div>
     </div>
   </div>
@@ -457,13 +457,14 @@
       <h2>Supported <em>games.</em></h2>
       <p class="sub">Find servers through community masters, web directories, Steam and your LAN. Some games require a server address. The game sidebar, pickers and setup wizard list games A–Z within their groups.</p>
       <details class="catalog">
-        <summary>All 170 supported games and editions (A–Z)</summary>
-        <p>OpenASE 0.9.12 supports direct queries for 169 entries and public lobby listings for Soldat. Under Legacy games, ten entries support direct launch only. Rise of Nations is listed for reference.</p>
-        <!-- From rust/src/games.json and rust/src/legacy_games.json, sorted by lowercase display name. -->
+        <summary>All 199 games and editions with server lists or queries (A–Z)</summary>
+        <p>These entries have a protocol in the game catalog. Discovery and joining vary by game; some require a server address or a community client. See the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a> for details.</p>
+        <!-- Generated from all four game catalog JSON files. -->
         <ul class="catalog-list">
           <li>Age of Empires II</li>
           <li>Age of Empires II: The Conquerors</li>
           <li>Age of Wonders: Shadow Magic</li>
+          <li>Alien Arena</li>
           <li>Aliens vs. Predator 2</li>
           <li>Aliens vs. Predator 2 demo</li>
           <li>America's Army</li>
@@ -476,9 +477,11 @@
           <li>Battlefield 1942 Secret Weapons demo</li>
           <li>Battlefield 2</li>
           <li>Battlefield 2 Demo</li>
+          <li>Battlefield 2142</li>
           <li>Battlefield Vietnam</li>
           <li>Battlefield Vietnam ASE SDK Test</li>
           <li>Battlezone II</li>
+          <li>Black Mesa</li>
           <li>Blood 2</li>
           <li>Call of Duty</li>
           <li>Call of Duty 2</li>
@@ -487,21 +490,28 @@
           <li>Chaser</li>
           <li>Chaser demo</li>
           <li>Chrome</li>
+          <li>Clive Barker's Undying</li>
           <li>Codename Eagle</li>
           <li>Codename: Outbreak</li>
           <li>Command &amp; Conquer: Renegade</li>
+          <li>Contract Jack</li>
           <li>Cossacks</li>
           <li>Counter-Strike 1.6</li>
+          <li>Counter-Strike 2</li>
           <li>Counter-Strike retail</li>
           <li>Counter-Strike: Condition Zero</li>
+          <li>Counter-Strike: Global Offensive</li>
           <li>Counter-Strike: Source</li>
           <li>Cross Racing Championship 2005</li>
           <li>Cross Racing Championship 2005 DEMO</li>
+          <li>Crysis (PC)</li>
+          <li>Crysis Wars</li>
           <li>Daikatana</li>
           <li>Day of Defeat</li>
           <li>Day of Defeat retail</li>
           <li>Day of Defeat: Source</li>
           <li>Deathmatch Classic</li>
+          <li>Deer Hunter 2004</li>
           <li>Deer Hunter 3</li>
           <li>Deer Hunter 4</li>
           <li>Deer Hunter 5</li>
@@ -514,18 +524,22 @@
           <li>F.E.A.R.</li>
           <li>Far Cry</li>
           <li>FEAR demo</li>
+          <li>FEAR Perseus Mandate (PC)</li>
           <li>Freelancer</li>
           <li>Ghost Recon</li>
           <li>Ghost Recon Demo</li>
           <li>Giants: Citizen Kabuto</li>
           <li>Global Operations</li>
           <li>Gore</li>
+          <li>Grand Theft Auto: San Andreas (SA-MP / open.mp)</li>
+          <li>Grand Theft Auto: Vice City (VC:MP)</li>
           <li>GTA3:MTA</li>
           <li>Gunman Chronicles</li>
           <li>Half-Life</li>
           <li>Half-Life (retail)</li>
           <li>Half-Life 2: Deathmatch</li>
           <li>Half-Life 2: Source Mods</li>
+          <li>Half-Life Deathmatch: Source</li>
           <li>Half-Life: Opposing Force</li>
           <li>Halo: Combat Evolved</li>
           <li>Halo: Custom Edition</li>
@@ -534,10 +548,12 @@
           <li>IGI2 demo</li>
           <li>IL-2 Sturmovik</li>
           <li>IL-2 Sturmovik: Forgotten Battles / 1946</li>
+          <li>James Bond 007: Nightfire</li>
           <li>Kingpin</li>
           <li>KISS: Psycho Circus</li>
           <li>Laser Arena</li>
           <li>Medal Of Honor Breakthrough demo</li>
+          <li>Medal Of Honor demo</li>
           <li>Medal of Honor: Allied Assault</li>
           <li>Medal of Honor: Allied Assault Breakthrough</li>
           <li>Medal of Honor: Allied Assault Spearhead</li>
@@ -546,10 +562,12 @@
           <li>Mobile Forces</li>
           <li>Multi Theft Auto</li>
           <li>Multi Theft Auto: San Andreas</li>
+          <li>Need for Speed: World</li>
           <li>Nerf ArenaBlast</li>
           <li>Neverwinter Nights</li>
           <li>Neverwinter Nights: Enhanced Edition</li>
           <li>New World Order</li>
+          <li>Nexuiz (classic)</li>
           <li>No One Lives Forever</li>
           <li>No One Lives Forever 2</li>
           <li>No One Lives Forever 2 demo</li>
@@ -558,6 +576,7 @@
           <li>Operation Flashpoint</li>
           <li>Operation Flashpoint: Resistance</li>
           <li>Painkiller</li>
+          <li>POSTAL 2</li>
           <li>Praetorians</li>
           <li>Praetorians demo</li>
           <li>Purge demo</li>
@@ -571,9 +590,11 @@
           <li>RalliSport Challenge</li>
           <li>Rally Masters</li>
           <li>Red Ace Squadron</li>
+          <li>Red Faction</li>
           <li>Renegade demo</li>
           <li>Return to Castle Wolfenstein</li>
           <li>Ricochet</li>
+          <li>Rocky Mountain Trophy Hunter 2003</li>
           <li>Rune</li>
           <li>Sacred Underworld</li>
           <li>Savage demo</li>
@@ -587,6 +608,7 @@
           <li>Serious Sam: The Second Encounter demo</li>
           <li>Shogo</li>
           <li>SiN</li>
+          <li>Smokin' Guns</li>
           <li>Soldat</li>
           <li>Soldier of Fortune</li>
           <li>Soldier of Fortune 2 MP Test</li>
@@ -602,12 +624,14 @@
           <li>Star Wars Jedi Knight: Jedi Academy</li>
           <li>Star Wars: Battlefront</li>
           <li>Starsiege: Tribes</li>
+          <li>Sven Co-op</li>
           <li>SWAT 4</li>
           <li>Tactical Ops</li>
           <li>Team Fortress Classic</li>
           <li>Terminus</li>
           <li>The Sum of All Fears</li>
           <li>The Sum of All Fears Demo</li>
+          <li>Tremulous</li>
           <li>Tribes 2</li>
           <li>Tribes: Vengeance</li>
           <li>Tribes: Vengeance demo</li>
@@ -623,37 +647,32 @@
           <li>Unreal Tournament 2004</li>
           <li>Unreal Tournament 2004 demo</li>
           <li>Unreal Tournament 2004 old</li>
+          <li>Unreal Tournament 3 (PC)</li>
+          <li>Unvanquished</li>
           <li>Urban Terror</li>
           <li>Vietcong</li>
+          <li>Vietcong 2</li>
+          <li>Warsow</li>
           <li>Wheel of Time</li>
           <li>Wild Wings</li>
           <li>Wolfenstein: Enemy Territory</li>
           <li>Wolfenstein: Enemy Territory test</li>
+          <li>Xonotic</li>
           <li>Xpand Rally</li>
           <li>Xpand Rally demo</li>
         </ul>
-        <p>See the <a href="https://github.com/samhan-io/OpenASE/tree/v0.9.12#supported-games">0.9.12 game notes</a> for discovery sources and join compatibility.</p>
       </details>
       <details id="development">
-        <summary>In development · 192 games and editions with server lists or queries</summary>
-        <p>The game tree, server list and favorites now show local game icons. OpenASE checks the installed game and Steam first. Choose a fallback PNG, ICO or JPEG in Options → Games → Custom icon. Games without an image keep their initials.</p>
-        <p>Of 379 catalog entries, 192 have server lists or direct queries. Red Faction now supports server discovery and status checks. Select a server in Crysis, Crysis Wars or Need for Speed World to see how to join through the community client.</p>
-        <p>Under In-game multiplayer, choose Launch game to start one of 56 editions across Age of Empires, Age of Mythology, Carmageddon, Crysis, Far Cry, Need for Speed and Red Faction. Check the <a href="https://github.com/samhan-io/OpenASE/blob/main/MULTIPLAYER.md">edition list</a> for LAN requirements and closed services.</p>
-        <p>Among the <a href="https://github.com/samhan-io/OpenASE/blob/main/CATALOG.md">140 additions from game directories</a>, 121 appear under Catalog only. Use File → Open server snapshot... to search a local JSON list. Saved results do not indicate current availability.</p>
-        <p>OpenASE can query the original Windows multiplayer demo of Medal of Honor: Allied Assault on your LAN or by address. Use the game port (12203 by default). Choose Add to check server status or Join to launch directly.</p>
-        <p>In the development build, select Rise of Nations under Legacy games and click Launch game. Choose a LAN session or use Join IP in the game. Server queries remain unavailable. The nine other games under Legacy games have an Add Server button for direct launch.</p>
+        <summary>OpenASE 0.9.13 · release highlights</summary>
+        <p>Game icons appear in the tree, server list and favorites. OpenASE checks the installed game and Steam first; choose a fallback PNG, ICO or JPEG in Options → Games → Custom icon.</p>
+        <p>Browse SA-MP/open.mp and VC:MP servers. Query Counter-Strike 2, CS:GO, Half-Life Deathmatch: Source, Black Mesa and Sven Co-op separately.</p>
+        <p>Browse Red Faction servers and public lobbies for Crysis, Crysis Wars and Need for Speed World. The <a href="https://github.com/samhan-io/OpenASE/blob/main/MULTIPLAYER.md">multiplayer edition list</a> explains launch options and service availability.</p>
+        <p>Browse local server snapshots separately from live results. Saved results do not indicate current availability. The catalog also adds direct queries for games including Alien Arena, Xonotic, Nexuiz, Battlefield 2142 and Unreal Tournament 3.</p>
+        <p>The original Windows Medal of Honor: Allied Assault multiplayer demo can be queried on the LAN or by game address. Rise of Nations can be launched for in-game session selection.</p>
       </details>
       <details id="release-notes">
-        <summary>What’s new in OpenASE 0.9.12</summary>
-        <p>For SDK test, add the game address manually. The default game port is 500.</p>
-        <p>Ten editions can launch directly from Add Server without a status check. Enter an IPv4 address for Moto GP 2 and both Real War games. Include the game port for Hidden &amp; Dangerous, the Medal of Honor demo, both Razor Unit editions and the three Rogue Spear games. Click Join to start the client. In-game verification is pending.</p>
-        <p>Query Age of Empires II, The Conquerors, Cossacks, Praetorians and its demo by host address. For Age of Wonders: Shadow Magic, enter the session port too. These DirectPlay queries have been tested with simulated hosts. Join manually in the game.</p>
-        <p>Find Freelancer servers through FLServer and select the server in the game's LAN list after launch. Add classic Multi Theft Auto, Medal of Honor: Breakthrough Demo and Half-Life 2 multiplayer mods by address, or look for them on your LAN.</p>
-        <p>Unreal Tournament 2004 now has a separate GameSpy view for servers that support the older query protocol. It shares the UT2004 directory. Refresh a server to check compatibility.</p>
-        <p>Find the Wolfenstein: Enemy Territory Map Test and Savage demo on LAN or by address. For the Battlefield Vietnam SDK test, add the game port (15567 by default).</p>
-        <p>Tactical Ops now has its own list filtered from the 333networks Unreal Tournament directory. Add Medal of Honor: Pacific Assault or its d1.00 demo by address. For Sacred Underworld and Splinter Cell: Pandora Tomorrow, use LAN discovery or add the query address.</p>
-        <p>Soldier of Fortune 2 MP Test uses the 1fx master. Find the F.E.A.R., Tribes: Vengeance, No One Lives Forever 2 and Serious Sam: The Second Encounter demos on LAN or by address.</p>
-        <p>For Battlefield 2 Demo, add the query address and enter the reported game address manually in the client.</p>
+        <summary>OpenASE 0.9.13 release notes</summary>
+        <p>Read the <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.13">full release notes</a> and the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a> for compatibility details.</p>
       </details>
       <h3 class="fam">Featured games by protocol</h3>
       <h4 class="fam">Doom 3 engine</h4>
@@ -864,9 +883,9 @@
           <ol>
             <li>Download the package for your system, then run OpenASE to start the setup wizard.
               <ul>
-                <li>Windows x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.12/OpenASE-v0.9.12-windows-x64-setup.exe">Installer</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.12/OpenASE-v0.9.12-windows-x64.zip">portable ZIP</a></li>
-                <li>Linux x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.12/OpenASE-v0.9.12-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.12/OpenASE-v0.9.12-linux-x64.tar.gz">tar.gz archive</a></li>
-                <li>macOS · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.12/OpenASE-v0.9.12-macos-universal.zip">Universal ZIP</a></li>
+                <li>Windows x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.13/OpenASE-v0.9.13-windows-x64-setup.exe">Installer</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.13/OpenASE-v0.9.13-windows-x64.zip">portable ZIP</a></li>
+                <li>Linux x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.13/OpenASE-v0.9.13-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.13/OpenASE-v0.9.13-linux-x64.tar.gz">tar.gz archive</a></li>
+                <li>macOS · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.13/OpenASE-v0.9.13-macos-universal.zip">Universal ZIP</a></li>
               </ul>
             </li>
             <li>Click a game in the tree to load its server list. Select a server to query it for details.</li>
@@ -943,7 +962,7 @@
       <details class="reveal"><summary>Is it free? Any ads, accounts or tracking?</summary><p>Free software under the GPL-3.0. No ads, no account. OpenASE talks to game master servers and game servers, downloads the DB-IP country database once a month (can be turned off) and checks GitHub for a new release (can be turned off). That's it.</p></details>
       <details class="reveal"><summary>When do I need a Steam Web API key?</summary><p>OpenASE uses a free personal key to fetch server lists from Steam. You can add servers by address without a key. The retail editions of Half-Life, Counter-Strike, Day of Defeat and Gunman Chronicles use the separate WON2 network and work without a Steam key.</p></details>
       <details class="reveal"><summary>Linux? macOS?</summary><p>Yes. The Linux packages are for x64. The macOS package runs on Apple Silicon and Intel and requires macOS 11 or later. If macOS blocks the first launch because the app lacks notarization, see <a href="https://support.apple.com/en-us/102445">Apple's instructions</a>. Your games still need to run on your system. ioquake3, Urban Terror, OpenArena, ET: Legacy, UT99 (OldUnreal) and CS 1.6 have native versions. Call of Duty needs Windows or Wine / Proton.</p></details>
-      <details class="reveal"><summary>My game is missing.</summary><p>Open an issue on GitHub with the game name and edition. Include a working master server or a server address if you have one.</p></details>
+      <details class="reveal"><summary>My game is missing.</summary><p>Check the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a>, then open an issue on GitHub with the game name and edition. Include a working master server or a server address if you have one.</p></details>
     </div>
   </section>
 </main>
