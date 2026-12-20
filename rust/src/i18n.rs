@@ -443,8 +443,8 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Colors" => "Couleurs",
         "Language" => "Langue",
         "System" => "Système",
-        "Counter-Strike 1.6 server lists come from the Steam Web API, which needs your own free key." => {
-            "Les listes de serveurs de Counter-Strike 1.6 viennent de l’API Web Steam, qui demande votre propre clé gratuite."
+        "Steam server lists require your own free Web API key. Direct queries work without one." => {
+            "Les listes Steam nécessitent une clé API Web gratuite. Les requêtes directes fonctionnent sans clé."
         }
         "Steam Web API key" => "Clé de l’API Web Steam",
         "Get a key at steamcommunity.com/dev/apikey" => {
@@ -506,6 +506,9 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Cliquez sur OK pour enregistrer. Appuyez sur F5 pour actualiser la liste des serveurs du jeu."
         }
         "Config file" => "Fichier de configuration",
+        "Download missing game icons from Steam" => {
+            "Télécharger les icônes manquantes depuis Steam"
+        }
         "Custom icon" => "Icône personnalisée",
         "Select custom icon" => "Sélectionner une icône personnalisée",
         "Images" => "Images",

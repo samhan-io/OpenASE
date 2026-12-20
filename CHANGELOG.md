@@ -5,6 +5,12 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Add 52 Steam editions. Query Team Fortress 2 and Quake Live by address,
+  on the LAN or through Steam lists. Use the other 50 entries to launch
+  multiplayer clients, including legacy LAN games and retired services.
+- Offer optional downloads of missing game icons from Steam, with a local
+  cache. Enable the option under General. Local artwork still takes priority.
+
 ## 0.9.13 — 2026-12-18
 
 OpenASE now includes **395 catalog entries** in 215 series. **199** have

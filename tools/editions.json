@@ -26,6 +26,11 @@
       "aomtt"
     ],
     "Age of Wonders": [
+      "aow",
+      "aow2",
+      "aow3",
+      "aow4",
+      "aowplanetfall",
       "ase-age-of-wonders-shadow-magic"
     ],
     "Alien Arena": [
@@ -33,9 +38,11 @@
     ],
     "Aliens vs. Predator": [
       "ase-aliens-vs-predator-2",
-      "ase-aliens-vs-predator-2-demo"
+      "ase-aliens-vs-predator-2-demo",
+      "avp2010"
     ],
     "America's Army": [
+      "aapg",
       "ase-america-s-army"
     ],
     "Ankh": [
@@ -56,7 +63,10 @@
     "Baldur's Gate": [
       "ase-baldur-s-gate",
       "ase-baldur-s-gate-2",
-      "ase-baldur-s-gate-2-throne-of-bhaal"
+      "ase-baldur-s-gate-2-throne-of-bhaal",
+      "bg2ee",
+      "bg3",
+      "bgee"
     ],
     "Baseball Mogul": [
       "baseballmogul2010"
@@ -69,8 +79,12 @@
       "ase-battlefield-1942-secret-weapons-demo",
       "ase-battlefield-2-demo",
       "ase-battlefield-vietnam-ase-sdk-test",
+      "bf1",
       "bf1942",
       "bf2",
+      "bf2042",
+      "bf5",
+      "bf6",
       "bfv",
       "stella"
     ],
@@ -78,7 +92,9 @@
       "bsmidwaypc"
     ],
     "Battlezone": [
-      "ase-battlezone-ii"
+      "ase-battlezone-ii",
+      "bz98redux",
+      "bzcc"
     ],
     "Bet on Soldier": [
       "betonsoldier"
@@ -94,7 +110,10 @@
       "cod2",
       "cod4",
       "codbigredps2",
+      "codbo2",
+      "codbo3",
       "coduo",
+      "codwarzone",
       "s-blackopsmultipla"
     ],
     "Carmageddon": [
@@ -139,7 +158,11 @@
       "conflictsops2"
     ],
     "Cossacks": [
-      "ase-cossacks"
+      "ase-cossacks",
+      "cossacks2",
+      "cossacks2bfe",
+      "cossacks3",
+      "cossacksbtw"
     ],
     "Counter-Strike": [
       "ase-counter-strike-retail",
@@ -197,6 +220,8 @@
       "blkhwkdnps2"
     ],
     "Descent": [
+      "descent",
+      "descent2",
       "descent3"
     ],
     "Deus Ex": [
@@ -226,6 +251,8 @@
     "F.E.A.R.": [
       "ase-fear-demo",
       "fear",
+      "fear2",
+      "fear3",
       "fearxp2",
       "poriginpcjp"
     ],
@@ -320,7 +347,10 @@
     ],
     "Halo": [
       "halo",
-      "haloce"
+      "haloce",
+      "haloinfinite",
+      "halomcc",
+      "halowarsde"
     ],
     "Hard Truck": [
       "hardtruckapocalyps"
@@ -390,6 +420,7 @@
       "ase-medal-of-honor-demo",
       "ase-medal-of-honor-pacific-assault",
       "ase-medal-of-honor-pacific-assault-demo",
+      "moh2010",
       "mohaa",
       "mohaab",
       "mohaas"
@@ -520,7 +551,10 @@
     "Quake": [
       "q2",
       "q3",
+      "quake",
       "quake4",
+      "quakechampions",
+      "quakelive",
       "qw"
     ],
     "Race Driver": [
@@ -613,7 +647,12 @@
     ],
     "Serious Sam": [
       "ase-serious-sam-the-second-encounter-demo",
+      "ss2",
+      "ss3bfe",
+      "ss4",
+      "ssfusion",
       "sstfe",
+      "sstfehd",
       "sstse"
     ],
     "Shogo: Mobile Armor Division": [
@@ -651,11 +690,16 @@
     "Star Trek": [
       "bcommander",
       "ef",
-      "ef2"
+      "ef2",
+      "starfleetacademy",
+      "starfleetcommand",
+      "startrekonline"
     ],
     "Star Wars Jedi Knight": [
       "jk2",
-      "jka"
+      "jka",
+      "jkdf2",
+      "jkmots"
     ],
     "Star Wars: Battlefront": [
       "swbf",
@@ -687,6 +731,7 @@
       "ase-tactical-ops"
     ],
     "Team Fortress": [
+      "tf2",
       "tfc"
     ],
     "Tecmo Bowl Kickoff": [
@@ -718,6 +763,11 @@
       "ase-rogue-spear",
       "ase-rogue-spear-black-thorn",
       "ase-rogue-spear-urban-ops",
+      "r6extraction",
+      "r6lockdown",
+      "r6siege",
+      "r6vegas",
+      "r6vegas2",
       "ravenshield",
       "rscovertops"
     ],
@@ -738,6 +788,7 @@
       "ase-tribes-vengeance-demo",
       "tribes",
       "tribes2",
+      "tribes3",
       "tribesv"
     ],
     "Trophy Hunter": [
@@ -800,7 +851,8 @@
     "Wolfenstein": [
       "ase-wolfenstein-enemy-territory-test",
       "et",
-      "rtcw"
+      "rtcw",
+      "wolfyoungblood"
     ],
     "Woody Two-Legs: Attack of the Zombie Pirates": [
       "woodytwolegs"
@@ -826,98 +878,5 @@
       "ase-xpand-rally-demo"
     ]
   },
-  "review": {
-    "Quake": {
-      "2310": "Quake",
-      "282440": "Quake Live",
-      "611500": "Quake Champions"
-    },
-    "Wolfenstein": {
-      "1056960": "Wolfenstein: Youngblood"
-    },
-    "Call of Duty": {
-      "311210": "Call of Duty®: Black Ops III",
-      "202970": "Call of Duty®: Black Ops II",
-      "1962663": "Call of Duty®: Warzone™"
-    },
-    "Star Wars Jedi Knight": {
-      "32380": "STAR WARS™ Jedi Knight: Dark Forces II",
-      "32390": "STAR WARS™ Jedi Knight - Mysteries of the Sith™"
-    },
-    "Team Fortress": {
-      "440": "Team Fortress 2"
-    },
-    "Star Trek": {
-      "9900": "Star Trek Online",
-      "364820": "Star Trek: Starfleet Command Gold Edition",
-      "364810": "Star Trek™: Starfleet Academy"
-    },
-    "Serious Sam": {
-      "564310": "Serious Sam Fusion",
-      "204340": "Serious Sam II",
-      "257420": "Serious Sam 4",
-      "41070": "Serious Sam 3: BFE",
-      "41000": "Serious Sam HD: The First Encounter"
-    },
-    "Medal of Honor": {
-      "47790": "Medal of Honor™"
-    },
-    "Battlefield": {
-      "2807960": "Battlefield™ 6",
-      "1238840": "Battlefield™ 1",
-      "1238810": "Battlefield™ V",
-      "1517290": "Battlefield™ 2042"
-    },
-    "Descent": {
-      "273570": "Descent",
-      "273580": "Descent 2"
-    },
-    "Halo": {
-      "976730": "Halo: The Master Chief Collection",
-      "1240440": "Halo Infinite",
-      "459220": "Halo Wars: Definitive Edition"
-    },
-    "Tribes": {
-      "2687970": "TRIBES 3: Rivals"
-    },
-    "F.E.A.R.": {
-      "16450": "F.E.A.R. 2: Project Origin",
-      "21100": "F.E.A.R. 3"
-    },
-    "Tom Clancy's Rainbow Six": {
-      "359550": "Tom Clancy's Rainbow Six Siege",
-      "15120": "Tom Clancy's Rainbow Six® Vegas 2",
-      "2379390": "Tom Clancy’s Rainbow Six® Extraction",
-      "13540": "Tom Clancy's Rainbow Six® Vegas",
-      "15000": "Tom Clancy's Rainbow Six Lockdown™"
-    },
-    "Age of Wonders": {
-      "61500": "Age of Wonders",
-      "1669000": "Age of Wonders 4",
-      "226840": "Age of Wonders III",
-      "718850": "Age of Wonders: Planetfall",
-      "61510": "Age of Wonders II: The Wizard's Throne"
-    },
-    "Aliens vs. Predator": {
-      "10680": "Aliens vs. Predator™"
-    },
-    "America's Army": {
-      "203290": "America's Army: Proving Grounds"
-    },
-    "Baldur's Gate": {
-      "1086940": "Baldur's Gate 3",
-      "228280": "Baldur's Gate: Enhanced Edition",
-      "257350": "Baldur's Gate II: Enhanced Edition"
-    },
-    "Battlezone": {
-      "624970": "Battlezone: Combat Commander",
-      "301650": "Battlezone 98 Redux"
-    },
-    "Cossacks": {
-      "333420": "Cossacks 3",
-      "4850": "Cossacks: Back to War",
-      "4890": "Cossacks II: Battle for Europe",
-      "115200": "Cossacks II: Napoleonic Wars"
-    }
-  }
+  "review": {}
 }

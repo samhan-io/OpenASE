@@ -30,13 +30,36 @@ impl GameIcons {
         let (tx, rx) = mpsc::channel();
         self.pending = Some(rx);
         let ctx = ctx.clone();
+        let download = settings.download_steam_icons;
         std::thread::spawn(move || {
+            // Complete the local pass first, even when Steam is unreachable.
+            let mut missing = Vec::new();
             for (game, program, custom) in jobs {
                 let pixels = game_icons::load(game, &program, &custom).map(|rgba| {
                     let size = [rgba.width() as usize, rgba.height() as usize];
                     ColorImage::from_rgba_unmultiplied(size, rgba.as_raw())
                 });
+                if download
+                    && pixels.is_none()
+                    && let Some(app) = game.steam_appid
+                {
+                    missing.push((game.id.as_str(), app));
+                }
                 if tx.send((game.id.as_str(), pixels)).is_err() {
+                    return;
+                }
+                ctx.request_repaint();
+            }
+            if missing.is_empty() {
+                return;
+            }
+            let steam = game_icons::SteamArtwork::default();
+            for (id, app) in missing {
+                let pixels = steam.load(app).map(|rgba| {
+                    let size = [rgba.width() as usize, rgba.height() as usize];
+                    ColorImage::from_rgba_unmultiplied(size, rgba.as_raw())
+                });
+                if tx.send((id, pixels)).is_err() {
                     break;
                 }
                 ctx.request_repaint();

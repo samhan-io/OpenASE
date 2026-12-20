@@ -22,6 +22,18 @@ def support(game):
             None: "catalog only"}[game.get("multiplayer")]
 
 
+# Some store packages install a distinct multiplayer client or use a shared launcher.
+STORE_APP = {202990: 202970, 47830: 47790, 1938090: 1962663}
+
+
+def title_link(game):
+    name = game["name"]
+    app = game.get("steam_appid")
+    if not app:
+        return name
+    return f"[{name}](https://store.steampowered.com/app/{STORE_APP.get(app, app)}/)"
+
+
 def inventory(games, manifest):
     series = manifest["series"]
     review = manifest["review"]
@@ -34,6 +46,7 @@ def inventory(games, manifest):
     if review.keys() - series.keys() or not all(series.values()):
         raise SystemExit("Unknown or empty series")
     apps = {str(g["steam_appid"]) for g in games if g.get("steam_appid")}
+    apps.update(str(store) for client, store in STORE_APP.items() if str(client) in apps)
     by_id = {g["id"]: g for g in games}
     count = sum(map(len, review.values()))
     lines = [
@@ -45,7 +58,7 @@ def inventory(games, manifest):
         "Review started 2026-12-18 with title comparisons against",
         "[GameDig](https://github.com/gamedig/node-gamedig/blob/master/lib/games.js)",
         "and the [master server list](https://github.com/dgibbs64/Master-Server-List).",
-        "Steam multiplayer search covered a subset of the series. Store links are leads",
+        "Steam multiplayer search covered a subset of the series. Review links are leads",
         "for manual review of editions, aliases and service availability. A blank review",
         "column does not imply complete coverage. See [how to update](CONTRIBUTING.md).", "",
         "| Series | Catalog editions and support | To review |",
@@ -53,7 +66,7 @@ def inventory(games, manifest):
     ]
     for name in sorted(series, key=str.casefold):
         entries = sorted((by_id[i] for i in series[name]), key=lambda g: g["name"].casefold())
-        titles = [f"{g['name']} ({support(g)})" for g in entries]
+        titles = [f"{title_link(g)} ({support(g)})" for g in entries]
         links = []
         for app, title in review.get(name, {}).items():
             if not app.isdecimal() or app in apps:

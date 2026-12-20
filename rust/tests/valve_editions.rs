@@ -71,18 +71,20 @@ fn shared_directory_and_ambiguous_replies() {
 #[test]
 fn rejects_a_different_edition_before_requesting_players() {
     use std::{net::UdpSocket, time::Duration};
-    let timeout = Duration::from_secs(2);
-    let server = UdpSocket::bind("127.0.0.1:0").unwrap();
-    server.set_read_timeout(Some(timeout)).unwrap();
-    let port = server.local_addr().unwrap().port();
-    let responder = std::thread::spawn(move || {
-        let mut buf = [0; 128];
-        let (_, client) = server.recv_from(&mut buf).unwrap();
-        let mut reply = vec![0xff; 4];
-        reply.extend(info("csgo", "Counter-Strike 2", "1.42.0.2", 730));
-        server.send_to(&reply, client).unwrap();
-    });
-    let err = openase::a2s::status("csgo", "127.0.0.1", port, timeout).unwrap_err();
-    responder.join().unwrap();
-    assert_eq!(err.kind(), std::io::ErrorKind::InvalidData);
+    for game in ["csgo", "tf2", "quakelive"] {
+        let timeout = Duration::from_secs(2);
+        let server = UdpSocket::bind("127.0.0.1:0").unwrap();
+        server.set_read_timeout(Some(timeout)).unwrap();
+        let port = server.local_addr().unwrap().port();
+        let responder = std::thread::spawn(move || {
+            let mut buf = [0; 128];
+            let (_, client) = server.recv_from(&mut buf).unwrap();
+            let mut reply = vec![0xff; 4];
+            reply.extend(info("csgo", "Counter-Strike 2", "1.42.0.2", 730));
+            server.send_to(&reply, client).unwrap();
+        });
+        let err = openase::a2s::status(game, "127.0.0.1", port, timeout).unwrap_err();
+        responder.join().unwrap();
+        assert_eq!(err.kind(), std::io::ErrorKind::InvalidData);
+    }
 }

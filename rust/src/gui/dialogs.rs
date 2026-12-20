@@ -915,7 +915,13 @@ fn general_tab(ui: &mut egui::Ui, settings: &mut Settings, geoip_status: &str) {
         });
     ui.add_space(12.0);
     ui.strong("Steam");
-    ui.label(tr("Counter-Strike 1.6 server lists come from the Steam Web API, which needs your own free key."));
+    ui.checkbox(
+        &mut settings.download_steam_icons,
+        tr("Download missing game icons from Steam"),
+    );
+    ui.label(tr(
+        "Steam server lists require your own free Web API key. Direct queries work without one.",
+    ));
     ui.horizontal(|ui| {
         ui.label(tr("Steam Web API key"));
         ui.add(

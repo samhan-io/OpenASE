@@ -1,4 +1,32 @@
-# Multiplayer games in 0.9.13
+# Multiplayer games
+
+## Steam edition review on December 20, 2026
+
+The [development catalog](EDITIONS.md) now includes the 52 Steam titles
+previously marked for review. Each title links to its Steam listing there.
+The 0.9.13 packages predate these additions.
+
+- Team Fortress 2 and Quake Live support server queries and connection
+  arguments. A public server for each returned map, players and latency.
+  Steam Web API lists require a key. Adding an address works without one.
+- The other 50 launch a configured client or use Steam. Choose the session
+  in the client. The launch options cover 33 in-game entries, 15 LAN entries
+  and two games whose official services ended. Availability varies by edition.
+- [Black Ops II multiplayer](https://steamdb.info/app/202990/) uses 202990
+  instead of the campaign. [Warzone](https://store.steampowered.com/app/1962663/)
+  opens [Call of Duty](https://store.steampowered.com/app/1938090/).
+  For Battle.net, configure the official launcher under Options → Games.
+- [Medal of Honor](https://steamdb.info/sub/8988/info/) uses 47830 for
+  multiplayer. [EA](https://www.ea.com/legal/service-updates/i-q) closed
+  its original service. [America's Army: Proving Grounds](https://store.steampowered.com/oldnews/?appids=203290&feed=steam_community_announcements)
+  ended official service in 2022 and retained private server support at shutdown.
+- LAN options include [F.E.A.R. 2](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/16450/manuals/manual_8.pdf)
+  and the older [Rainbow Six titles](https://www.ubisoft.com/en-gb/help/connectivity-and-performance/article/decommissioning-of-online-services-for-older-legacy-ubisoft-games-n-to-z/000105855).
+  The Japanese F.E.A.R. 2 directory record remains separate.
+  Legacy games such as [Descent](https://cdn.steamstatic.com/steam/apps/273570/manuals/manual.pdf)
+  may require IPX or a compatible network provider.
+
+## OpenASE 0.9.13
 
 The first group added 58 PC entries and updated two existing ones, Crysis and Hot
 Pursuit 2. Checks below were made on December 17, 2026. A listing shows

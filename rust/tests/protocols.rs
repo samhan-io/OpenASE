@@ -128,7 +128,9 @@ fn catalog_has_every_game_with_masters_and_join_template() {
             "blackmesa",
             "svencoop",
             "samp",
-            "vcmp"
+            "vcmp",
+            "tf2",
+            "quakelive"
         ]
     );
     for game in active {

@@ -177,6 +177,9 @@ pub fn lan_game(info: &Info) -> Option<&'static str> {
         "gearbox" => ("opfor", 50),
         "czero" => ("cz", 80),
         "tfc" => ("tfc", 20),
+        "tf" => ("tf2", 440),
+        // Quake Live reports baseq3 and supplies its app ID in GameID.
+        "baseq3" => ("quakelive", 282_440),
         "ricochet" => ("ricochet", 60),
         "dmc" => ("dmc", 40),
         "hl2mp" => ("hl2dm", 320),
@@ -440,8 +443,10 @@ pub fn status(
     if game == SOURCE_MODS && !is_source_mod(&info) {
         return Err(invalid("expected a Half-Life 2 multiplayer mod"));
     }
-    if matches!(game, "cs2" | "csgo" | "hldms" | "svencoop" | "blackmesa")
-        && lan_game(&info) != Some(game)
+    if matches!(
+        game,
+        "cs2" | "csgo" | "hldms" | "svencoop" | "blackmesa" | "tf2" | "quakelive"
+    ) && lan_game(&info) != Some(game)
     {
         return Err(invalid("wrong or unidentified A2S game edition"));
     }

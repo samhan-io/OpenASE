@@ -228,6 +228,10 @@ server directories for sibling releases, expansions, remasters, demos and mods.
 Check whether they share a client, server protocol and launch arguments. Record
 evidence and limitations in MULTIPLAYER.md. Keep unverified candidates separate
 from playable entries. Verify the executable or Steam icon where possible.
+For Steam, check the multiplayer launch app ID against the store ID. Map any
+different store ID in tools/check_editions.py. Add the public Steam Community
+icon filename from the app's metadata (common.icon) to rust/src/game_icons/steam.json
+after verifying the JPEG on Steam's CDN. Do not include image files.
 
 Assign each catalog ID to one series in tools/editions.json. Add Steam leads
 under review and remove any that are now integrated. Run

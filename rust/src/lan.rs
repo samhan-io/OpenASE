@@ -13,7 +13,8 @@ const QUAKE3_PORTS: [u16; 9] = [
 ];
 const UT_PORTS: [u16; 3] = [7778, 7788, 7798];
 const SOF_PORTS: [u16; 2] = [28910, 28911];
-const A2S_PORTS: [u16; 4] = [27015, 27016, 27017, 27018];
+// Quake Live answers Steam queries on its game port.
+const A2S_PORTS: [u16; 5] = [27015, 27016, 27017, 27018, 27960];
 const QUAKE2_PORTS: [u16; 3] = [27910, 31510, 31511];
 const QUAKEWORLD_PORTS: [u16; 2] = [27500, 27501];
 /// Unreal Engine 2 query ports (game port + 1).

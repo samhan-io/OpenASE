@@ -1,5 +1,7 @@
-//! Local game artwork. Called on a worker thread, never from row painting.
-//! Executables are read as resources only. No icon requires a network request.
+//! Game artwork is resolved on a worker thread. Executables are only read as resources.
+//! Local resolution works offline. Steam downloads require a separate opt-in.
+mod download;
+pub use download::SteamArtwork;
 mod pe;
 mod sources;
 

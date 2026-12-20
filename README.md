@@ -105,9 +105,9 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE 0.9.13 has [395 entries across 215 series](EDITIONS.md). Of these,
-199 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 65 appear under **In-game multiplayer** and 121 under
+The development build has [447 entries across 215 series](EDITIONS.md).
+Of these, 201 have server queries or listings, nine support direct launch, one uses the
+in-game LAN browser, 115 appear under **In-game multiplayer** and 121 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -123,6 +123,11 @@ executable or its matching image, then the Steam library cache for known app IDs
 Use **Custom icon** to select a PNG, ICO or JPEG as a fallback. **Clear** removes
 the selection. If no image is usable, the initials remain. Images are read in
 the background and cached locally. Reapply the options after replacing a file.
+
+In the development build, enable **Options → General → Download missing game
+icons from Steam** to fetch missing artwork from Steam's public image server.
+Off by default. Requests include the app ID and icon filename. They use no
+Steam key. Local images take priority and downloads are cached on disk.
 
 Use **File → Open server snapshot...** to browse a local JSON file with a
 `servers` array (.json or .txt). Filter by game, hostname, map or IP address.
@@ -270,7 +275,7 @@ Settings are stored in `%APPDATA%\OpenASE\settings.json` on Windows
 The Steam editions include Counter-Strike 1.6,
 Team Fortress Classic, Day of Defeat, Half-Life, Condition Zero, Opposing
 Force, Deathmatch Classic, Ricochet, Counter-Strike: Source, Day of Defeat:
-Source and Half-Life 2: Deathmatch. Valve's old UDP master no longer answers,
+Source, Half-Life 2: Deathmatch, Team Fortress 2 and Quake Live. Valve's old UDP master no longer answers,
 so the list comes from the Steam Web API. Get a free key at https://steamcommunity.com/dev/apikey and paste it in
 Options > General. Servers added by hand work without a key.
 

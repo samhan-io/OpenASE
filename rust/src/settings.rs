@@ -250,6 +250,8 @@ pub struct Settings {
     pub recent: Vec<ServerRef>,
     pub friends: Vec<String>,
     pub steam_api_key: String,
+    /// Allow background requests for missing game artwork on Steam.
+    pub download_steam_icons: bool,
     pub network: NetworkSettings,
     pub events: EventSettings,
     pub filters: FilterSettings,
