@@ -59,7 +59,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Death Track: Resurrection | Death Track: Resurrection (catalog only) |  |
 | Deathmatch Classic | [Deathmatch Classic](https://store.steampowered.com/app/40/) (servers) |  |
 | Deca Sports | Deca Sports 3 (Europe) (Wii) (catalog only) |  |
-| Deer Hunter | Deer Hunter 2004 (servers)<br>Deer Hunter 2005 (catalog only)<br>Deer Hunter 3 (servers)<br>Deer Hunter 4 (servers)<br>Deer Hunter 5 (servers) |  |
+| Deer Hunter | Deer Hunter 2004 (servers)<br>Deer Hunter 2005 (LAN)<br>Deer Hunter 3 (servers)<br>Deer Hunter 4 (servers)<br>Deer Hunter 5 (servers) |  |
 | Delta Force | Delta Force: Black Hawk Down (PS2) (catalog only) |  |
 | Descent | [Descent](https://store.steampowered.com/app/273570/) (LAN)<br>[Descent 2](https://store.steampowered.com/app/273580/) (LAN)<br>Descent 3 (servers) |  |
 | Deus Ex | Deus Ex (servers) |  |
@@ -73,7 +73,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | F.E.A.R. | F.E.A.R. (servers)<br>[F.E.A.R. 2: Project Origin](https://store.steampowered.com/app/16450/) (LAN)<br>F.E.A.R. 2: Project Origin (PC, Japan) (catalog only)<br>[F.E.A.R. 3](https://store.steampowered.com/app/21100/) (in game)<br>FEAR demo (servers)<br>FEAR Perseus Mandate (PC) (servers) |  |
 | F1 1999-2000 Compilation | F1 1999-2000 Compilation (servers) |  |
 | Faces of War | [Faces of War](https://store.steampowered.com/app/289300/) (LAN) |  |
-| Fallen Earth | Fallen Earth (catalog only) |  |
+| Fallen Earth | Fallen Earth (in game) |  |
 | Far Cry | [Far Cry](https://store.steampowered.com/app/13520/) (servers)<br>[Far Cry 2](https://store.steampowered.com/app/19900/) (retired service)<br>[Far Cry 3](https://store.steampowered.com/app/220240/) (retired service)<br>[Far Cry 4](https://store.steampowered.com/app/298110/) (in game)<br>[Far Cry 5](https://store.steampowered.com/app/552520/) (in game)<br>[Far Cry 6](https://store.steampowered.com/app/2369390/) (in game)<br>[Far Cry New Dawn](https://store.steampowered.com/app/939960/) (in game) |  |
 | FIFA Manager | FIFA Manager 10 (catalog only) |  |
 | Final Fantasy | Final Fantasy III (DS) (catalog only) |  |
@@ -86,7 +86,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Ghost Recon | Ghost Recon (servers)<br>[Ghost Recon Advanced Warfighter](https://store.steampowered.com/app/13640/) (in game)<br>Ghost Recon Demo (servers)<br>[Ghost Recon: Advanced Warfighter 2](https://store.steampowered.com/app/13510/) (in game) |  |
 | Giants: Citizen Kabuto | Giants: Citizen Kabuto (servers) |  |
 | Global Operations | Global Operations (servers) |  |
-| Gore | Gore (servers)<br>Gore Special Edition (catalog only) |  |
+| Gore | Gore (servers)<br>Gore Special Edition (in game) |  |
 | Grand Theft Auto | FiveM (in game)<br>Grand Theft Auto (LAN)<br>Grand Theft Auto 2 (LAN)<br>Grand Theft Auto IV (original) (retired service)<br>[Grand Theft Auto V Enhanced](https://store.steampowered.com/app/3240220/) (in game)<br>[Grand Theft Auto V Legacy](https://store.steampowered.com/app/271590/) (in game)<br>Grand Theft Auto: Episodes from Liberty City (original) (retired service)<br>Grand Theft Auto: San Andreas (SA-MP / open.mp) (servers)<br>Grand Theft Auto: Vice City (VC:MP) (servers)<br>GTA Connected (in game)<br>GTA3:MTA (servers)<br>Multi Theft Auto (servers)<br>Multi Theft Auto: San Andreas (servers) |  |
 | Greed: Black Border | [Greed: Black Border](https://store.steampowered.com/app/46400/) (in game) |  |
 | Gunman Chronicles | Gunman Chronicles (servers) |  |
@@ -153,7 +153,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Red Faction | Red Faction (servers)<br>Red Faction Guerrilla ONLIVE (catalog only)<br>[Red Faction Guerrilla Re-Mars-tered](https://store.steampowered.com/app/667720/) (in game)<br>[Red Faction Guerrilla Steam Edition](https://store.steampowered.com/app/20500/) (in game)<br>[Red Faction: Armageddon](https://store.steampowered.com/app/55110/) (in game) |  |
 | Ricochet | [Ricochet](https://store.steampowered.com/app/60/) (servers) |  |
 | Rise of Nations | Rise of Nations (in game) |  |
-| Risk | Risk II (catalog only) |  |
+| Risk | Risk II (LAN) |  |
 | Rocky Mountain Trophy Hunter | Rocky Mountain Trophy Hunter 2003 (servers) |  |
 | Runaway | Runaway: The Dream of the Turtle (catalog only) |  |
 | Rune | Rune (servers) |  |
@@ -203,7 +203,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | The Sum of All Fears | The Sum of All Fears (servers)<br>The Sum of All Fears Demo (servers) |  |
 | Tom Clancy's Rainbow Six | Rainbow Six 3: Raven Shield (servers)<br>Rainbow Six: Covert Ops Essentials (catalog only)<br>Rogue Spear (direct launch)<br>Rogue Spear: Black Thorn (direct launch)<br>Rogue Spear: Urban Ops (direct launch)<br>[Tom Clancy's Rainbow Six Extraction](https://store.steampowered.com/app/2379390/) (in game)<br>[Tom Clancy's Rainbow Six Siege](https://store.steampowered.com/app/359550/) (in game)<br>[Tom Clancy's Rainbow Six: Lockdown](https://store.steampowered.com/app/15000/) (LAN)<br>[Tom Clancy's Rainbow Six: Vegas](https://store.steampowered.com/app/13540/) (LAN)<br>[Tom Clancy's Rainbow Six: Vegas 2](https://store.steampowered.com/app/15120/) (LAN) |  |
 | Tom Clancy's Splinter Cell | Splinter Cell Chaos Theory COOP (servers)<br>Splinter Cell Chaos Theory Versus (servers)<br>Splinter Cell: Pandora Tomorrow (servers) |  |
-| Tony Hawk | THUG Pro (servers)<br>Tony Hawk's American Wasteland (PC) (catalog only)<br>Tony Hawk's Pro Skater 4 (PC) (catalog only) |  |
+| Tony Hawk | THUG Pro (servers)<br>Tony Hawk's American Wasteland (PC) (in game)<br>Tony Hawk's Pro Skater 4 (PC) (in game) |  |
 | Tremulous | Tremulous (servers) |  |
 | Tribes | Starsiege: Tribes (servers)<br>Tribes 2 (servers)<br>[Tribes 3: Rivals](https://store.steampowered.com/app/2687970/) (in game)<br>Tribes: Vengeance (servers)<br>Tribes: Vengeance demo (servers) |  |
 | Trophy Hunter | Trophy Hunter 3 (servers) |  |

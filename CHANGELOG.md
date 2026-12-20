@@ -5,15 +5,23 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+## 0.9.15 — 2026-12-20
+
+OpenASE supports server queries or listings for **209 games and editions**.
+The [full catalog](https://github.com/samhan-io/OpenASE/blob/v0.9.15/EDITIONS.md)
+also includes 147 clients that use their own multiplayer menus.
+
 - Add GameSpy status by query address for AquaNox, Dirt Track Racing II,
   F1 1999-2000 Compilation and Line of Sight: Vietnam. Join displays the
   reported game address for manual connection.
 - Query Legends of Might and Magic, Star Wars: Republic Commando,
   Terminator 3 and THUG Pro by address. Use the advertised game port
   for Legends of Might and Magic instead of the query port.
-- Add 26 client launches, including FlatOut 2, Faces of War, Kohan,
-  StarCraft, Saints Row 2 and Sniper Elite.
-- Add a separate opt-in for 28 icons from game projects, GOG and Flathub.
+- Add 32 client launches, including FlatOut 2, Faces of War, Kohan,
+  StarCraft, Saints Row 2, Sniper Elite, Deer Hunter 2005 and Risk II.
+  Choose a session in the game. Online service availability varies.
+- Add a separate opt-in for artwork from game projects, GOG and Flathub.
+  The 40 images cover 51 entries. Local icons take priority.
 - Add Steam artwork for 146 more entries, including retail games and demos.
   Keep artwork separate from the Steam application used for launching.
 

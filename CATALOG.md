@@ -3,9 +3,9 @@
 These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
-identifier. The development build supports status queries for 25 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Another 27 entries support manual
-client launch. The other 87 entries remain catalog-only. A status reply does not
+identifier. OpenASE 0.9.15 supports status queries for 25 of them. Crysis uses the
+[CryMP directory](https://crymp.org/api/servers). Another 33 entries support manual
+client launch. The other 81 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -60,6 +60,24 @@ The availability of a Steam client does not guarantee a working online
 service. Delisted games may require an existing license or a configured
 executable. Faces of War, FlatOut 2 and Kohan also list LAN play on Steam.
 
+#### Six clients requiring a configured executable
+
+Choose the local PC executable in game settings. OpenASE launches it without
+a server address. The sources below document multiplayer modes. No live
+sessions were verified for these six clients on December 20, 2026.
+
+- The [Deer Hunter 2005 manual](https://ftpmirror.your.org/pub/misc/ftp.atari.com/manuals/pc/deer_hunter_2005/instruction_manual.pdf#page=7)
+  describes **Join → Local**. The [Risk II manual](https://ftpmirror.your.org/pub/misc/ftp.atari.com/manuals/pc/risk_2/manual.pdf#page=9)
+  documents LAN games.
+- [GamersFirst](https://www.gamersfirst.com/fallenearth/news/2021/10/27/classic-fallen-earth-mayhem-returns)
+  announced the return of Fallen Earth Classic servers on October 27, 2021.
+  The publisher [reported an outage on July 21, 2026](https://www.gamersfirst.com/fallenearth/news/2026/7/21/fallen-earth-servers).
+  Check availability before launching. The [Gore community](https://www.goreultimatesoldier.com/) documents
+  multiplayer updates for Special Edition.
+- PCGamingWiki lists multiplayer for the PC versions of
+  [American Wasteland](https://www.pcgamingwiki.com/wiki/Tony_Hawk%27s_American_Wasteland)
+  and [Pro Skater 4](https://www.pcgamingwiki.com/wiki/THPS4).
+
 #### PC editions checked on December 20, 2026
 
 - LAN play is documented for [Battlestations Midway](https://support.na.square-enix.com/document/manual/986/bsm_pc.pdf#page=17),
@@ -113,7 +131,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Death Track: Resurrection | `dtrackres` | Catalog only |
 | Deca Sports 3 (Europe) (Wii) | `decsprt3euwii` | Catalog only |
 | Deer Hunter 2004 | `dh2004` | Status by address |
-| Deer Hunter 2005 | `dh2005` | Catalog only |
+| Deer Hunter 2005 | `dh2005` | LAN |
 | Delta Force: Black Hawk Down (PS2) | `blkhwkdnps2` | Catalog only |
 | Digimon Championship (DS) | `digichampds` | Catalog only |
 | Dirt Track Racing II | `dtr2` | GameSpy by address (UDP 32140), manual join |
@@ -121,7 +139,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | F.E.A.R. 2: Project Origin (PC, Japan) | `poriginpcjp` | Catalog only |
 | F1 1999-2000 Compilation | `f1comp` | GameSpy by address (UDP 34297), manual join |
 | Faces of War | `facesofwar` | [LAN](https://store.steampowered.com/app/289300/) |
-| Fallen Earth | `fallenearth` | Catalog only |
+| Fallen Earth | `fallenearth` | In-game multiplayer |
 | FEAR Perseus Mandate (PC) | `fearxp2` | Status by address |
 | FIFA Manager 10 | `fifaman10` | Catalog only |
 | Final Fantasy III (DS) | `ffantasy3ds` | Catalog only |
@@ -132,7 +150,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Gem Shop | `gemshop` | Catalog only |
 | Ghost Recon Advanced Warfighter | `ghostraw` | [In-game multiplayer](https://store.steampowered.com/app/13640/) |
 | Ghost Recon: Advanced Warfighter 2 | `greconawf2` | [In-game multiplayer](https://store.steampowered.com/app/13510/) |
-| Gore Special Edition | `gorese` | Catalog only |
+| Gore Special Edition | `gorese` | In-game multiplayer |
 | Greed: Black Border | `greedblackborder` | [In-game multiplayer](https://store.steampowered.com/app/46400/) |
 | Hard Truck Apocalypse: Rise of Clans | `hardtruckapocalyps` | [In-game multiplayer](https://store.steampowered.com/app/286810/) |
 | Hasbro's Rack-O | `racko` | Catalog only |
@@ -171,7 +189,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Radiohitz: Guess That Song! (WiiWare) | `radiohitzwii` | Catalog only |
 | Rainbow Six: Covert Ops Essentials | `rscovertops` | Catalog only |
 | Red Faction Guerrilla ONLIVE | `rfgrlaonliveam` | Catalog only |
-| Risk II | `risk2` | Catalog only |
+| Risk II | `risk2` | LAN |
 | Rocky Mountain Trophy Hunter 2003 | `rmth2003` | Status by address |
 | Runaway: The Dream of the Turtle | `RunawayTDoTT` | Catalog only |
 | S.C.S. Dangerous Waters | `scsdw` | [In-game multiplayer](https://store.steampowered.com/app/1600/) |
@@ -202,8 +220,8 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | The Movies | `TheMovies` | Catalog only |
 | The Sims 3: Outdoor Living Stuff | `Sims3OutdoorLiving` | Catalog only |
 | THUG Pro | `thugpro` | GameSpy by address (UDP 5153), manual join |
-| Tony Hawk's American Wasteland (PC) | `thawpc` | Catalog only |
-| Tony Hawk's Pro Skater 4 (PC) | `thps4pc` | Catalog only |
+| Tony Hawk's American Wasteland (PC) | `thawpc` | In-game multiplayer |
+| Tony Hawk's Pro Skater 4 (PC) | `thps4pc` | In-game multiplayer |
 | Tremulous | `tremulous` | Status by address |
 | Universal Combat: Special Edition Multiplayer | `UniversalCombatSEM` | In game |
 | UNO (WiiWare) | `unowii` | Catalog only |

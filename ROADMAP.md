@@ -387,7 +387,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 87 remaining catalog-only entries, verify the edition, transport and response
+For the 81 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -551,6 +551,14 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   vs. Predator 2 and 23 Operation Flashpoint Resistance entries.
   These are listings, not successful joins. QFusion, Battlezone II and
   Blood 2 returned no listings in this pass.
+- [x] Rechecked 16 directories for issue #4. Thirteen returned entries.
+  These included Elite Force II (6), Daikatana (14), SiN (3), Descent 3
+  (29), Renegade (35), Codename Eagle (2), Giants (1), IL-2 Forgotten
+  Battles / 1946 (15) and Neverwinter Nights Enhanced Edition (323).
+  The original Neverwinter Nights directory is still unverified.
+- [ ] Retry Quake III Arena with a working local dedicated server. The
+  Windows executable exited with code 2 before binding its UDP port.
+- [ ] Test live sessions with [six additional clients](CATALOG.md#six-clients-requiring-a-configured-executable).
 - [ ] Verify sessions with the [nine new PC clients](CATALOG.md#pc-editions-checked-on-december-20-2026).
 
 ## v1.0 — Polished release

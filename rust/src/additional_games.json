@@ -117,7 +117,7 @@
     "default_port": 34567,
     "require_hostport": true
   },
-  {"id": "dh2005", "name": "Deer Hunter 2005", "short": "DH2005", "directory_ids": ["dh2005"]},
+  {"id": "dh2005", "name": "Deer Hunter 2005", "short": "DH2005", "directory_ids": ["dh2005"], "multiplayer": "lan"},
   {"id": "blkhwkdnps2", "name": "Delta Force: Black Hawk Down (PS2)", "short": "BLKHWK", "directory_ids": ["blkhwkdnps2"]},
   {"id": "digichampds", "name": "Digimon Championship (DS)", "short": "DIGICH", "directory_ids": ["digichampds"]},
   {
@@ -147,7 +147,7 @@
     "require_hostport": true
   },
   {"id": "facesofwar", "name": "Faces of War", "short": "FACESO", "directory_ids": ["facesofwar"], "multiplayer": "lan", "steam_appid": 289300},
-  {"id": "fallenearth", "name": "Fallen Earth", "short": "FALLEN", "directory_ids": ["fallenearth"]},
+  {"id": "fallenearth", "name": "Fallen Earth", "short": "FALLEN", "directory_ids": ["fallenearth"], "multiplayer": "in_game"},
   {
     "id": "fearxp2",
     "name": "FEAR Perseus Mandate (PC)",
@@ -168,7 +168,7 @@
   {"id": "gemshop", "name": "Gem Shop", "short": "GEMSHO", "directory_ids": ["gemshop"]},
   {"id": "ghostraw", "name": "Ghost Recon Advanced Warfighter", "short": "GHOSTR", "directory_ids": ["ghostraw"], "multiplayer": "in_game", "steam_appid": 13640},
   {"id": "greconawf2", "name": "Ghost Recon: Advanced Warfighter 2", "short": "GRECON", "directory_ids": ["greconawf2"], "multiplayer": "in_game", "steam_appid": 13510},
-  {"id": "gorese", "name": "Gore Special Edition", "short": "GORESE", "directory_ids": ["gorese"]},
+  {"id": "gorese", "name": "Gore Special Edition", "short": "GORESE", "directory_ids": ["gorese"], "multiplayer": "in_game"},
   {"id": "greedblackborder", "name": "Greed: Black Border", "short": "GREEDB", "directory_ids": ["greedblackborder"], "multiplayer": "in_game", "steam_appid": 46400},
   {"id": "hardtruckapocalyps", "name": "Hard Truck Apocalypse: Rise of Clans", "short": "HARDTR", "directory_ids": ["hardtruckapocalyps"], "multiplayer": "in_game", "steam_appid": 286810},
   {"id": "racko", "name": "Hasbro's Rack-O", "short": "RACKO", "directory_ids": ["racko"]},
@@ -266,7 +266,7 @@
   {"id": "radiohitzwii", "name": "Radiohitz: Guess That Song! (WiiWare)", "short": "RADIOH", "directory_ids": ["radiohitzwii"]},
   {"id": "rscovertops", "name": "Rainbow Six: Covert Ops Essentials", "short": "RSCOVE", "directory_ids": ["rscovertops"]},
   {"id": "rfgrlaonliveam", "name": "Red Faction Guerrilla ONLIVE", "short": "RFGRLA", "directory_ids": ["rfgrlaonliveam"]},
-  {"id": "risk2", "name": "Risk II", "short": "RISK2", "directory_ids": ["risk2"]},
+  {"id": "risk2", "name": "Risk II", "short": "RISK2", "directory_ids": ["risk2"], "multiplayer": "lan"},
   {
     "id": "rmth2003",
     "name": "Rocky Mountain Trophy Hunter 2003",
@@ -326,8 +326,8 @@
   {"id": "themovies", "name": "The Movies", "short": "THEMOV", "directory_ids": ["TheMovies"]},
   {"id": "sims3outdoorliving", "name": "The Sims 3: Outdoor Living Stuff", "short": "SIMS3O", "directory_ids": ["Sims3OutdoorLiving"]},
   {"id": "thugpro", "name": "THUG Pro", "short": "THUGPR", "directory_ids": ["thugpro"], "protocol": "gamespy", "default_port": 5153, "require_hostport": true},
-  {"id": "thawpc", "name": "Tony Hawk's American Wasteland (PC)", "short": "THAWPC", "directory_ids": ["thawpc"]},
-  {"id": "thps4pc", "name": "Tony Hawk's Pro Skater 4 (PC)", "short": "THPS4P", "directory_ids": ["thps4pc"]},
+  {"id": "thawpc", "name": "Tony Hawk's American Wasteland (PC)", "short": "THAWPC", "directory_ids": ["thawpc"], "multiplayer": "in_game"},
+  {"id": "thps4pc", "name": "Tony Hawk's Pro Skater 4 (PC)", "short": "THPS4P", "directory_ids": ["thps4pc"], "multiplayer": "in_game"},
   {
     "id": "tremulous",
     "name": "Tremulous",
