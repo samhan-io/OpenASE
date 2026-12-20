@@ -105,9 +105,9 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE 0.9.14 has [447 entries across 215 series](EDITIONS.md).
-Of these, 201 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 115 appear under **In-game multiplayer** and 121 under
+The development build has [447 entries across 215 series](EDITIONS.md).
+Of these, 205 have server queries or listings, nine support direct launch, one uses the
+in-game LAN browser, 115 appear under **In-game multiplayer** and 117 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -128,6 +128,9 @@ Enable **Options → General → Download missing game
 icons from Steam** to fetch missing artwork from Steam's public image server.
 Off by default. Requests include the app ID and icon filename. They use no
 Steam key. Local images take priority and downloads are cached on disk.
+The development build can use 207 Steam images across 232 catalog entries.
+Some editions and demos share artwork with their parent game. An artwork
+match does not change the selected client, launch method or server list.
 
 Use **File → Open server snapshot...** to browse a local JSON file with a
 `servers` array (.json or .txt). Filter by game, hostname, map or IP address.

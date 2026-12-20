@@ -5,6 +5,12 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Add GameSpy status by query address for AquaNox, Dirt Track Racing II,
+  F1 1999-2000 Compilation and Line of Sight: Vietnam. Join displays the
+  reported game address for manual connection.
+- Add Steam artwork for 124 more entries, including retail games and demos.
+  Keep artwork separate from the Steam application used for launching.
+
 ## 0.9.14 — 2026-12-20
 
 OpenASE now covers [447 entries across 215 series](https://github.com/samhan-io/OpenASE/blob/v0.9.14/EDITIONS.md).

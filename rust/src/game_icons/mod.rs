@@ -1,7 +1,7 @@
 //! Game artwork is resolved on a worker thread. Executables are only read as resources.
 //! Local resolution works offline. Steam downloads require a separate opt-in.
 mod download;
-pub use download::SteamArtwork;
+pub use download::{SteamArtwork, artwork_app};
 mod pe;
 mod sources;
 
@@ -169,7 +169,7 @@ pub fn load(game: &crate::catalog::Game, program: &str, custom: &str) -> Option<
         }
         candidates.extend(sources::installed_icons(exe));
     }
-    if let Some(id) = game.steam_appid {
+    if let Some(id) = artwork_app(game) {
         candidates.extend(sources::steam_icons(id));
     }
     candidates.extend(engine);

@@ -20,7 +20,10 @@ impl GameIcons {
                 let config = settings.games.get(&game.id);
                 let program = config.map_or("", |s| s.program_location.as_str());
                 let custom = config.map_or("", |s| s.custom_icon.as_str());
-                if program.is_empty() && custom.is_empty() && game.steam_appid.is_none() {
+                if program.is_empty()
+                    && custom.is_empty()
+                    && game_icons::artwork_app(game).is_none()
+                {
                     self.textures.remove(game.id.as_str());
                     return None;
                 }
@@ -41,7 +44,7 @@ impl GameIcons {
                 });
                 if download
                     && pixels.is_none()
-                    && let Some(app) = game.steam_appid
+                    && let Some(app) = game_icons::artwork_app(game)
                 {
                     missing.push((game.id.as_str(), app));
                 }

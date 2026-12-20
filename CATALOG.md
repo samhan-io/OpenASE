@@ -1,11 +1,11 @@
-# Additional games in 0.9.13
+# Additional games
 
 These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
-identifier. Seventeen have verified status queries. Crysis uses the
+identifier. The development build supports status queries for 21 of them. Crysis uses the
 [CryMP directory](https://crymp.org/api/servers). Hot Pursuit 2 has a
-manual client launch. The other 121 entries remain catalog-only. A status reply does not
+manual client launch. The other 117 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -29,6 +29,19 @@ Vietcong 2. Individual servers can use different ports. For Battlefield 2142,
 Deer Hunter 2004, UT3 and Vietcong 2, Join shows the reported game address
 for manual connection. Contract Jack and Perseus Mandate support status only.
 
+## GameSpy additions on December 20, 2026
+
+Use **Add Server** with the query port. On a successful refresh, **Join**
+shows the address to enter in the multiplayer client. OpenASE requires a
+matching game identifier and a valid game port reported by the server.
+There is no automatic server list or client launch for these four games.
+
+AquaNox answered on UDP 30510 and reported game port 30500. Dirt Track
+Racing II, F1 1999-2000 Compilation and Line of Sight: Vietnam did not
+answer the direct checks. [Local protocol tests](rust/tests/next_games.rs)
+cover their GameSpy rules from the December 17 snapshot, including
+mismatched editions and invalid game ports. The ports below are examples.
+
 See the [game definitions](rust/src/additional_games.json) for exact settings.
 
 | Game or edition | Directory identifiers | Server support |
@@ -37,7 +50,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Age of Empires II Trial | `aoe2demo` | Catalog only |
 | Alien Arena | `alienarena` | Public list and status |
 | Ankh: Reverse the Curse | `AnkhReversetheCurs` | Catalog only |
-| Aquanox | `aquanox` | Catalog only |
+| Aquanox | `aquanox` | GameSpy by address (UDP 30510), manual join |
 | Armored Fist 3 | `ArmoredFist3` | Catalog only |
 | Assult (Wii) | `assultwii` | Catalog only |
 | Axis & Allies | `axisallies` | Catalog only |
@@ -66,10 +79,10 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Deer Hunter 2005 | `dh2005` | Catalog only |
 | Delta Force: Black Hawk Down (PS2) | `blkhwkdnps2` | Catalog only |
 | Digimon Championship (DS) | `digichampds` | Catalog only |
-| Dirt Track Racing II | `dtr2` | Catalog only |
+| Dirt Track Racing II | `dtr2` | GameSpy by address (UDP 32140), manual join |
 | Dragon Quest Monsters: Joker 2 (DS) | `dqmonjoker2ds` | Catalog only |
 | F.E.A.R. 2: Project Origin (PC, Japan) | `poriginpcjp` | Catalog only |
-| F1 1999-2000 Compilation | `f1comp` | Catalog only |
+| F1 1999-2000 Compilation | `f1comp` | GameSpy by address (UDP 34297), manual join |
 | Faces of War | `facesofwar` | Catalog only |
 | Fallen Earth | `fallenearth` | Catalog only |
 | FEAR Perseus Mandate (PC) | `fearxp2` | Status by address |
@@ -92,7 +105,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Kohan: Immortal Sovereigns | `kohan` | Catalog only |
 | Leadfoot | `leadfoot` | Catalog only |
 | Legends of Might and Magic | `legendsmm` | Catalog only |
-| Line of Sight: Vietnam | `vietnamso` | Catalog only |
+| Line of Sight: Vietnam | `vietnamso` | GameSpy by address (UDP 13242), manual join |
 | Line of Sight: Vietnam Demo | `vietnamsod` | Catalog only |
 | Lionheart | `lionheart` | Catalog only |
 | Make Bouncy Bouncy | `makebouncybouncy` | Catalog only |

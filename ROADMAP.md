@@ -387,7 +387,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 121 catalog-only entries, verify the edition, transport and response
+For the 117 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -510,6 +510,22 @@ format before enabling live queries. Keep ambiguous directory tags separate.
     [Resistance](https://github.com/Poweruser/OFPMonitor/blob/d68960e17134785a4e8b00932c2a30527e9d2066/Unit2.cpp#L110-L125),
     [F.E.A.R.](https://github.com/jsj2008/lithtech/blob/0eab18289bed72879eddb648d3311075b108cf46/FEAR/ClientShellDLL/InterfaceMgr.cpp#L1495-L1506)
     and [Multi Theft Auto](https://github.com/multitheftauto/mtasa-blue/blob/c68c079a951994ef12bd9a5cbed20f010805a15a/Client/core/CCore.cpp#L1729-L1878).
+
+### December 20, 2026 checks
+
+- [x] Recheck [Join](https://github.com/samhan-io/OpenASE/issues/1) using the
+  Windows demos on loopback. UT2003 (DM-Antalus) and UT2004 (DM-Rankin)
+  admitted the test player on open and password-protected servers. Both
+  rejected an incorrect password. The Unreal II XMP demo loaded XMP-Garden
+  on a protected server and a subsequent query returned the test player's name.
+  Retail builds still need separate checks.
+- [x] Recheck 16 directories for the [community master request](https://github.com/samhan-io/OpenASE/issues/4).
+  Thirteen returned entries, including 87 for Aliens vs. Predator 2, 23 for
+  Operation Flashpoint: Resistance and 19 for Shogo. QFusion, Blood 2 and
+  Battlezone II returned none. A separate Blood 2 address and two Shogo
+  game ports timed out. Directory counts do not measure accessibility.
+- [ ] Confirm live replies from Dirt Track Racing II, F1 1999-2000 Compilation
+  and Line of Sight: Vietnam after [local GameSpy tests](rust/tests/next_games.rs).
 
 ## v1.0 — Polished release
 

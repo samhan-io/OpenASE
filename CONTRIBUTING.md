@@ -232,6 +232,9 @@ For Steam, check the multiplayer launch app ID against the store ID. Map any
 different store ID in tools/check_editions.py. Add the public Steam Community
 icon filename from the app's metadata (common.icon) to rust/src/game_icons/steam.json
 after verifying the JPEG on Steam's CDN. Do not include image files.
+For a retail edition or demo that only shares artwork, add the catalog ID
+and Steam artwork ID to rust/src/game_icons/aliases.json. Leave steam_appid
+unset unless the client actually supports the Steam launch path.
 
 Assign each catalog ID to one series in tools/editions.json. Add Steam leads
 under review and remove any that are now integrated. Run

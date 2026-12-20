@@ -22,7 +22,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Aliens vs. Predator | [Aliens vs. Predator (2010)](https://store.steampowered.com/app/10680/) (in game)<br>Aliens vs. Predator 2 (servers)<br>Aliens vs. Predator 2 demo (servers) |  |
 | America's Army | America's Army (servers)<br>[America's Army: Proving Grounds](https://store.steampowered.com/app/203290/) (retired service) |  |
 | Ankh | Ankh: Reverse the Curse (catalog only) |  |
-| Aquanox | Aquanox (catalog only) |  |
+| Aquanox | Aquanox (servers) |  |
 | Armored Fist | Armored Fist 3 (catalog only) |  |
 | Assult | Assult (Wii) (catalog only) |  |
 | Axis & Allies | Axis & Allies (catalog only) |  |
@@ -65,13 +65,13 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Deus Ex | Deus Ex (servers) |  |
 | Devastation | Devastation (servers) |  |
 | Digimon | Digimon Championship (DS) (catalog only) |  |
-| Dirt Track Racing | Dirt Track Racing II (catalog only) |  |
+| Dirt Track Racing | Dirt Track Racing II (servers) |  |
 | Doom | DOOM 3 (servers) |  |
 | Dragon Quest | Dragon Quest Monsters: Joker 2 (DS) (catalog only) |  |
 | Drakan: Order of the Flame | Drakan: Order of the Flame (servers) |  |
 | DzWords | DzWords (servers) |  |
 | F.E.A.R. | F.E.A.R. (servers)<br>[F.E.A.R. 2: Project Origin](https://store.steampowered.com/app/16450/) (LAN)<br>F.E.A.R. 2: Project Origin (PC, Japan) (catalog only)<br>[F.E.A.R. 3](https://store.steampowered.com/app/21100/) (in game)<br>FEAR demo (servers)<br>FEAR Perseus Mandate (PC) (servers) |  |
-| F1 1999-2000 Compilation | F1 1999-2000 Compilation (catalog only) |  |
+| F1 1999-2000 Compilation | F1 1999-2000 Compilation (servers) |  |
 | Faces of War | Faces of War (catalog only) |  |
 | Fallen Earth | Fallen Earth (catalog only) |  |
 | Far Cry | [Far Cry](https://store.steampowered.com/app/13520/) (servers)<br>[Far Cry 2](https://store.steampowered.com/app/19900/) (retired service)<br>[Far Cry 3](https://store.steampowered.com/app/220240/) (retired service)<br>[Far Cry 4](https://store.steampowered.com/app/298110/) (in game)<br>[Far Cry 5](https://store.steampowered.com/app/552520/) (in game)<br>[Far Cry 6](https://store.steampowered.com/app/2369390/) (in game)<br>[Far Cry New Dawn](https://store.steampowered.com/app/939960/) (in game) |  |
@@ -107,7 +107,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Laser Arena | Laser Arena (servers) |  |
 | Leadfoot | Leadfoot (catalog only) |  |
 | Legends of Might and Magic | Legends of Might and Magic (catalog only) |  |
-| Line of Sight | Line of Sight: Vietnam (catalog only)<br>Line of Sight: Vietnam Demo (catalog only) |  |
+| Line of Sight | Line of Sight: Vietnam (servers)<br>Line of Sight: Vietnam Demo (catalog only) |  |
 | Lionheart | Lionheart (catalog only) |  |
 | Make Bouncy Bouncy | Make Bouncy Bouncy (catalog only) |  |
 | Marvel Legends | Marvel Legends (PC) (catalog only) |  |

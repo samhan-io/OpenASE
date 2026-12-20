@@ -5,6 +5,16 @@ use std::{collections::BTreeMap, fs, path::Path, sync::LazyLock, time::Duration}
 
 static ICONS: LazyLock<BTreeMap<u32, String>> =
     LazyLock::new(|| serde_json::from_str(include_str!("steam.json")).expect("Steam icon index"));
+static ALIASES: LazyLock<BTreeMap<String, u32>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("aliases.json")).expect("Steam artwork aliases")
+});
+
+/// Demos, retail editions and non-Steam clients can share the title's artwork.
+/// Keep this mapping independent of Steam launch IDs and server filters.
+pub fn artwork_app(game: &crate::catalog::Game) -> Option<u32> {
+    game.steam_appid.or_else(|| ALIASES.get(&game.id).copied())
+}
+
 const LIMIT: u64 = 64 * 1024;
 
 fn artwork(app: u32, dir: &Path, fetch: impl FnOnce(&str) -> Option<Vec<u8>>) -> Option<RgbaImage> {
@@ -62,9 +72,28 @@ impl SteamArtwork {
 mod tests {
     use super::*;
     #[test]
+    fn artwork_aliases_do_not_enable_steam_launch() {
+        for (id, app) in ALIASES.iter() {
+            let game = crate::catalog::game(id).expect("unknown artwork alias");
+            assert!(
+                game.steam_appid.is_none(),
+                "redundant artwork alias for {id}"
+            );
+            assert_eq!(artwork_app(game), Some(*app));
+        }
+        for (id, app) in [
+            ("ase-half-life", 70),
+            ("ase-unreal-tournament-2004-demo", 13230),
+            ("aquanox", 39630),
+        ] {
+            assert_eq!(artwork_app(crate::catalog::game(id).unwrap()), Some(app));
+        }
+    }
+
+    #[test]
     fn catalog_has_steam_artwork() {
         for g in crate::catalog::games() {
-            if let Some(app) = g.steam_appid {
+            if let Some(app) = artwork_app(g) {
                 let hash = &ICONS[&app];
                 assert_eq!(hash.len(), 40);
                 assert!(hash.bytes().all(|b| b.is_ascii_hexdigit()));

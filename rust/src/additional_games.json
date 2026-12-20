@@ -27,7 +27,18 @@
     "join": "[+set name \"{name}\" ][+set password \"{password}\" ]+connect {address}"
   },
   {"id": "ankhreversethecurs", "name": "Ankh: Reverse the Curse", "short": "ANKHRE", "directory_ids": ["AnkhReversetheCurs"]},
-  {"id": "aquanox", "name": "Aquanox", "short": "AQUANO", "directory_ids": ["aquanox"]},
+  {
+    "id": "aquanox",
+    "name": "Aquanox",
+    "short": "AQUANO",
+    "directory_ids": [
+      "aquanox"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "aquanox",
+    "default_port": 30510,
+    "require_hostport": true
+  },
   {"id": "armoredfist3", "name": "Armored Fist 3", "short": "ARMORE", "directory_ids": ["ArmoredFist3"]},
   {"id": "assultwii", "name": "Assult (Wii)", "short": "ASSULT", "directory_ids": ["assultwii"]},
   {"id": "axisallies", "name": "Axis & Allies", "short": "AXISAL", "directory_ids": ["axisallies"]},
@@ -109,10 +120,32 @@
   {"id": "dh2005", "name": "Deer Hunter 2005", "short": "DH2005", "directory_ids": ["dh2005"]},
   {"id": "blkhwkdnps2", "name": "Delta Force: Black Hawk Down (PS2)", "short": "BLKHWK", "directory_ids": ["blkhwkdnps2"]},
   {"id": "digichampds", "name": "Digimon Championship (DS)", "short": "DIGICH", "directory_ids": ["digichampds"]},
-  {"id": "dtr2", "name": "Dirt Track Racing II", "short": "DTR2", "directory_ids": ["dtr2"]},
+  {
+    "id": "dtr2",
+    "name": "Dirt Track Racing II",
+    "short": "DTR2",
+    "directory_ids": [
+      "dtr2"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "dtr2",
+    "default_port": 32140,
+    "require_hostport": true
+  },
   {"id": "dqmonjoker2ds", "name": "Dragon Quest Monsters: Joker 2 (DS)", "short": "DQMONJ", "directory_ids": ["dqmonjoker2ds"]},
   {"id": "poriginpcjp", "name": "F.E.A.R. 2: Project Origin (PC, Japan)", "short": "PORIGI", "directory_ids": ["poriginpcjp"]},
-  {"id": "f1comp", "name": "F1 1999-2000 Compilation", "short": "F1COMP", "directory_ids": ["f1comp"]},
+  {
+    "id": "f1comp",
+    "name": "F1 1999-2000 Compilation",
+    "short": "F1COMP",
+    "directory_ids": [
+      "f1comp"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "f1comp",
+    "default_port": 34297,
+    "require_hostport": true
+  },
   {"id": "facesofwar", "name": "Faces of War", "short": "FACESO", "directory_ids": ["facesofwar"]},
   {"id": "fallenearth", "name": "Fallen Earth", "short": "FALLEN", "directory_ids": ["fallenearth"]},
   {
@@ -156,7 +189,18 @@
   {"id": "kohan", "name": "Kohan: Immortal Sovereigns", "short": "KOHAN", "directory_ids": ["kohan"]},
   {"id": "leadfoot", "name": "Leadfoot", "short": "LEADFO", "directory_ids": ["leadfoot"]},
   {"id": "legendsmm", "name": "Legends of Might and Magic", "short": "LEGEND", "directory_ids": ["legendsmm"]},
-  {"id": "vietnamso", "name": "Line of Sight: Vietnam", "short": "VIETNA", "directory_ids": ["vietnamso"]},
+  {
+    "id": "vietnamso",
+    "name": "Line of Sight: Vietnam",
+    "short": "VIETNA",
+    "directory_ids": [
+      "vietnamso"
+    ],
+    "protocol": "gamespy",
+    "gamespy_name": "vietnamso",
+    "default_port": 13242,
+    "require_hostport": true
+  },
   {"id": "vietnamsod", "name": "Line of Sight: Vietnam Demo", "short": "VIETNA", "directory_ids": ["vietnamsod"]},
   {"id": "lionheart", "name": "Lionheart", "short": "LIONHE", "directory_ids": ["lionheart"]},
   {"id": "makebouncybouncy", "name": "Make Bouncy Bouncy", "short": "MAKEBO", "directory_ids": ["makebouncybouncy"]},
