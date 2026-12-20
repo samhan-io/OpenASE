@@ -508,16 +508,18 @@ fn check_gamespy_identity(game: &Game, server: &Server) -> io::Result<()> {
             format!("expected {} status", game.gamespy_name),
         ));
     }
-    // A missing hostport can produce a fallback based on the query port.
+    // A missing game port can produce a fallback based on the query port.
     // Never present that fallback as the address for manual connection.
     // Older text clients keep partial results visible and validate at launch.
     if game.require_hostport
         && (game.protocol != Protocol::Gamespy || game.join.is_empty())
-        && !server.rule("hostport").is_some_and(|p| {
-            p.trim()
-                .parse::<u16>()
-                .is_ok_and(|p| p > 0 && p == server.join_port)
-        })
+        && !server
+            .rule(gamespy::game_port_key(&game.id))
+            .is_some_and(|p| {
+                p.trim()
+                    .parse::<u16>()
+                    .is_ok_and(|p| p > 0 && p == server.join_port)
+            })
     {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,

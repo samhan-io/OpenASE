@@ -8,7 +8,11 @@ All notable changes to OpenASE. Downloads for every version are on the
 - Add GameSpy status by query address for AquaNox, Dirt Track Racing II,
   F1 1999-2000 Compilation and Line of Sight: Vietnam. Join displays the
   reported game address for manual connection.
-- Add Steam artwork for 124 more entries, including retail games and demos.
+- Query Legends of Might and Magic, Star Wars: Republic Commando,
+  Terminator 3 and THUG Pro by address. Use the advertised game port
+  for Legends of Might and Magic instead of the query port.
+- Add 17 client launches, including FlatOut 2, Faces of War and Kohan.
+- Add Steam artwork for 146 more entries, including retail games and demos.
   Keep artwork separate from the Steam application used for launching.
 
 ## 0.9.14 — 2026-12-20

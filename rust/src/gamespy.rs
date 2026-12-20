@@ -318,7 +318,7 @@ pub fn server_from_status(
     server.password = rules
         .get("password")
         .is_some_and(|value| value == "1" || value.eq_ignore_ascii_case("true"));
-    server.join_port = parse_count(rules.get("hostport"))
+    server.join_port = parse_count(rules.get(game_port_key(game)))
         .and_then(|port| u16::try_from(port).ok())
         .filter(|&port| port != 0)
         .unwrap_or_else(|| fallback_join_port(game, port));
@@ -326,6 +326,16 @@ pub fn server_from_status(
     server.players = players;
     server.rules = rules;
     server
+}
+
+/// Legends advertises its query socket as hostport. The playable port
+/// comes from gameport, including when both fields are present.
+pub(crate) fn game_port_key(game: &str) -> &'static str {
+    if game == "legendsmm" {
+        "gameport"
+    } else {
+        "hostport"
+    }
 }
 
 /// These games accept game addresses directly. Do not silently subtract one
@@ -358,6 +368,36 @@ pub(crate) fn matches_mode<'a>(id: &str, rule: impl Fn(&str) -> &'a str) -> bool
         // a conflicting explicit tag, including replies on reused query ports.
         "contractjack" | "fearxp2" => rule("gsgamename").eq_ignore_ascii_case(id),
         "fear" => !rule("gsgamename").eq_ignore_ascii_case("fearxp2"),
+        // These status packets can omit gamename. Require the observed
+        // version or group and its companion fields before showing an address.
+        "thugpro" | "terminator3" | "swrcommando" => {
+            if ["gamename", "gsgamename"]
+                .iter()
+                .any(|key| !rule(key).is_empty() && !rule(key).eq_ignore_ascii_case(id))
+            {
+                return false;
+            }
+            match id {
+                "thugpro" => {
+                    rule("groupid") == "2386"
+                        && !rule("hostmode").is_empty()
+                        && rule("numobservers").parse::<u16>().is_ok()
+                        && rule("maxobservers").parse::<u16>().is_ok()
+                }
+                "terminator3" => {
+                    rule("gamever") == "1121"
+                        && matches!(rule("isdedicated"), "0" | "1")
+                        && rule("gametype").parse::<u8>().is_ok()
+                }
+                _ => {
+                    rule("gamever") == "2226"
+                        && matches!(rule("dedicatedserver"), "0" | "1")
+                        && rule("numteams").parse::<u16>().is_ok()
+                        && rule("friendlyfire").parse::<u16>().is_ok()
+                        && rule("fraglimit").parse::<u16>().is_ok()
+                }
+            }
+        }
         "dh2004" => {
             (rule("gamename").is_empty() || rule("gamename").eq_ignore_ascii_case(id))
                 && matches!(rule("gamever"), "1.0" | "1.1")

@@ -387,7 +387,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 117 remaining catalog-only entries, verify the edition, transport and response
+For the 96 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -526,6 +526,16 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   game ports timed out. Directory counts do not measure accessibility.
 - [ ] Confirm live replies from Dirt Track Racing II, F1 1999-2000 Compilation
   and Line of Sight: Vietnam after [local GameSpy tests](rust/tests/next_games.rs).
+
+- [x] Three Legends of Might and Magic servers answered UDP status queries.
+  Each advertised the game on port 29800 and status on port 29801.
+- [ ] Verify live status for Republic Commando, Terminator 3 and THUG Pro.
+  Keep Deer Hunter 2005 separate until its replies can be distinguished
+  reliably from Deer Hunter 2004.
+- [ ] Find an active original Neverwinter Nights directory. The direct
+  [Victorian Nordock](https://victoriannordock.com/) check on UDP 5121
+  did not return server information. No new master was confirmed for
+  QFusion, Blood 2 or classic Battlezone II.
 
 ## v1.0 — Polished release
 

@@ -3,9 +3,9 @@
 These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
-identifier. The development build supports status queries for 21 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Hot Pursuit 2 has a
-manual client launch. The other 117 entries remain catalog-only. A status reply does not
+identifier. The development build supports status queries for 25 of them. Crysis uses the
+[CryMP directory](https://crymp.org/api/servers). Another 18 entries support manual
+client launch. The other 96 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -42,6 +42,24 @@ answer the direct checks. [Local protocol tests](rust/tests/next_games.rs)
 cover their GameSpy rules from the December 17 snapshot, including
 mismatched editions and invalid game ports. The ports below are examples.
 
+### Four further query profiles
+
+All three Legends of Might and Magic servers checked on December 20 returned
+UDP 29801 in `hostport` and 29800 in `gameport`. OpenASE uses the latter
+for manual connection. Star Wars: Republic Commando, Terminator 3 and THUG Pro
+did not answer the live checks. Their [tests](rust/tests/next_games.rs) use
+fields from the December 17 snapshot. Replies without an explicit game name
+must match the recorded version or group and game-specific fields.
+
+### Launching multiplayer clients
+
+The Steam links in the table identify the newly supported clients. Choose
+**In-game multiplayer → Launch game**. Select the session in the client.
+Use the original BioShock 2 multiplayer component, not the remaster.
+The availability of a Steam client does not guarantee a working online
+service. Delisted games may require an existing license or a configured
+executable. Faces of War, FlatOut 2 and Kohan also list LAN play on Steam.
+
 See the [game definitions](rust/src/additional_games.json) for exact settings.
 
 | Game or edition | Directory identifiers | Server support |
@@ -51,21 +69,21 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Alien Arena | `alienarena` | Public list and status |
 | Ankh: Reverse the Curse | `AnkhReversetheCurs` | Catalog only |
 | Aquanox | `aquanox` | GameSpy by address (UDP 30510), manual join |
-| Armored Fist 3 | `ArmoredFist3` | Catalog only |
+| Armored Fist 3 | `ArmoredFist3` | [In-game multiplayer](https://store.steampowered.com/app/32710/) |
 | Assult (Wii) | `assultwii` | Catalog only |
 | Axis & Allies | `axisallies` | Catalog only |
 | Baseball Mogul 2010 | `baseballmogul2010` | Catalog only |
 | Battlefield 2142 | `stella` | Status by address |
 | Battlestations Midway PC | `bsmidwaypc` | Catalog only |
 | Bet on Soldier | `betonsoldier` | Catalog only |
-| BioShock 2 Multiplayer | `bioshock2mp` | Catalog only |
+| BioShock 2 Multiplayer | `bioshock2mp` | [In-game multiplayer](https://store.steampowered.com/app/8850/) |
 | Call of Duty 2: Big Red One (PS2) | `codbigredps2` | Catalog only |
-| Call of Duty: Black Ops Multiplayer | `s_BlackOpsMultipla` | Catalog only |
+| Call of Duty: Black Ops Multiplayer | `s_BlackOpsMultipla` | [In-game multiplayer](https://store.steampowered.com/app/42710/) |
 | Casino Tournament (Wii) | `casinotourwiiam` | Catalog only |
 | chess revolution mac | `chessrevmac` | Catalog only |
 | Civilization Revolution (Asia) (PS3) | `civrevasiaps3` | Catalog only |
 | Clive Barker's Undying | `undying` | Public list and status |
-| Command & Conquer 3: Kane’s Wrath | `cc3kwcdam` | Catalog only |
+| Command & Conquer 3: Kane’s Wrath | `cc3kwcdam` | [In-game multiplayer](https://store.steampowered.com/app/24810/) |
 | Conflict: Global Storm PS2 | `conflictsops2` | Catalog only |
 | Conflict: Special Ops PC | `conflictsopc` | Catalog only |
 | Contract Jack | `contractjack` | Status by address |
@@ -83,28 +101,28 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Dragon Quest Monsters: Joker 2 (DS) | `dqmonjoker2ds` | Catalog only |
 | F.E.A.R. 2: Project Origin (PC, Japan) | `poriginpcjp` | Catalog only |
 | F1 1999-2000 Compilation | `f1comp` | GameSpy by address (UDP 34297), manual join |
-| Faces of War | `facesofwar` | Catalog only |
+| Faces of War | `facesofwar` | [LAN](https://store.steampowered.com/app/289300/) |
 | Fallen Earth | `fallenearth` | Catalog only |
 | FEAR Perseus Mandate (PC) | `fearxp2` | Status by address |
 | FIFA Manager 10 | `fifaman10` | Catalog only |
 | Final Fantasy III (DS) | `ffantasy3ds` | Catalog only |
-| FlatOut 2 (PC) | `flatout2pc` | Catalog only |
+| FlatOut 2 (PC) | `flatout2pc` | [LAN](https://store.steampowered.com/app/2990/) |
 | FX Training DS (DS) | `fxtrainingds` | Catalog only |
 | GameSpy Poker | `gspoker` | Catalog only |
 | GameSpy Reversi | `gsreversi` | Catalog only |
 | Gem Shop | `gemshop` | Catalog only |
-| Ghost Recon Advanced Warfighter | `ghostraw` | Catalog only |
-| Ghost Recon: Advanced Warfighter 2 | `greconawf2` | Catalog only |
+| Ghost Recon Advanced Warfighter | `ghostraw` | [In-game multiplayer](https://store.steampowered.com/app/13640/) |
+| Ghost Recon: Advanced Warfighter 2 | `greconawf2` | [In-game multiplayer](https://store.steampowered.com/app/13510/) |
 | Gore Special Edition | `gorese` | Catalog only |
-| Greed: Black Border | `greedblackborder` | Catalog only |
-| Hard Truck Apocalypse: Rise of Clans | `hardtruckapocalyps` | Catalog only |
+| Greed: Black Border | `greedblackborder` | [In-game multiplayer](https://store.steampowered.com/app/46400/) |
+| Hard Truck Apocalypse: Rise of Clans | `hardtruckapocalyps` | [In-game multiplayer](https://store.steampowered.com/app/286810/) |
 | Hasbro's Rack-O | `racko` | Catalog only |
 | James Bond 007: Nightfire | `jbnightfire` | Status by address |
 | Juiced (PC) | `juicedpc` | Catalog only |
 | Kane & Lynch 2: Dog Days (OnLive) | `knelynch2ddolam` | Catalog only |
-| Kohan: Immortal Sovereigns | `kohan` | Catalog only |
+| Kohan: Immortal Sovereigns | `kohan` | [LAN](https://store.steampowered.com/app/97110/) |
 | Leadfoot | `leadfoot` | Catalog only |
-| Legends of Might and Magic | `legendsmm` | Catalog only |
+| Legends of Might and Magic | `legendsmm` | GameSpy by address (UDP 29801), manual join |
 | Line of Sight: Vietnam | `vietnamso` | GameSpy by address (UDP 13242), manual join |
 | Line of Sight: Vietnam Demo | `vietnamsod` | Catalog only |
 | Lionheart | `lionheart` | Catalog only |
@@ -124,7 +142,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Need for Speed: Hot Pursuit 2 | `nfs6` | In-game multiplayer |
 | Nexuiz (classic) | `nexuiz` | Public list and status |
 | OutRun2006 Coast 2 Coast | `outrun06` | Catalog only |
-| Painkiller Overdose | `poverdose`, `painkillerod` | Catalog only |
+| Painkiller Overdose | `poverdose`, `painkillerod` | [In-game multiplayer](https://store.steampowered.com/app/3270/) |
 | Painkiller Overdose Demo (German) | `pkodgermand` | Catalog only |
 | Panzer Tactics (DS) | `ptacticsds` | Catalog only |
 | Picross (DS) | `picrossds` | Catalog only |
@@ -137,7 +155,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Risk II | `risk2` | Catalog only |
 | Rocky Mountain Trophy Hunter 2003 | `rmth2003` | Status by address |
 | Runaway: The Dream of the Turtle | `RunawayTDoTT` | Catalog only |
-| S.C.S. Dangerous Waters | `scsdw` | Catalog only |
+| S.C.S. Dangerous Waters | `scsdw` | [In-game multiplayer](https://store.steampowered.com/app/1600/) |
 | Safecracker | `safecracker` | Catalog only |
 | Saints Row 2 (PC) | `srow2pc` | Catalog only |
 | Saturday Night Speedway | `saturdayns` | Catalog only |
@@ -150,21 +168,21 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Sonic Rush Adventure (DS) | `sonicrushads` | Catalog only |
 | Spellforce: The Order of Dawn | `spellforce` | Catalog only |
 | Star Wars: Battlefront - Elite Squadron (PSP) | `swbfespsp` | Catalog only |
-| Star Wars: Republic Commando | `swrcommando` | Catalog only |
+| Star Wars: Republic Commando | `swrcommando` | GameSpy by address (UDP 11138), manual join |
 | StarCraft | `starcraft` | Catalog only |
 | Street Fighter 3 Remix (PS3) | `SF3RemixPS3mb` | Catalog only |
 | Street Fighter 3 Remix (Xbox360) | `SF3RemixXboxam` | Catalog only |
-| Stronghold Legends | `strongholdl` | Catalog only |
+| Stronghold Legends | `strongholdl` | [In-game multiplayer](https://store.steampowered.com/app/40980/) |
 | Supersonic Acrobatic Rocket-Powered Battle-Cars (PS3) | `bballarenaps3` | Catalog only |
 | Table Game Stadium (D3-Yuki) (Wii) | `tablegamestds` | Catalog only |
 | Tales of Monkey Island: Chapter 2 - The Siege of Spin | `TalesOfMonkeyEp2` | Catalog only |
 | Tecmo Bowl Kickoff (DS) | `tecmoblkickds` | Catalog only |
-| Terminator 3: The War of the Machines | `terminator3` | Catalog only |
+| Terminator 3: The War of the Machines | `terminator3` | GameSpy by address (UDP 60007), manual join |
 | Tesseract | `tesseract` | Catalog only |
-| The Lord of the Rings Online | `lotro` | Catalog only |
+| The Lord of the Rings Online | `lotro` | [In-game multiplayer](https://store.steampowered.com/app/212500/) |
 | The Movies | `TheMovies` | Catalog only |
 | The Sims 3: Outdoor Living Stuff | `Sims3OutdoorLiving` | Catalog only |
-| THUG Pro | `thugpro` | Catalog only |
+| THUG Pro | `thugpro` | GameSpy by address (UDP 5153), manual join |
 | Tony Hawk's American Wasteland (PC) | `thawpc` | Catalog only |
 | Tony Hawk's Pro Skater 4 (PC) | `thps4pc` | Catalog only |
 | Tremulous | `tremulous` | Status by address |
@@ -174,8 +192,8 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Unreal Tournament: Dreamcast | `utdc` | Catalog only |
 | Unvanquished | `unvanquished` | Status by address |
 | Vietcong 2 | `vietcong2` | Status by address |
-| Virtua Tennis 4 | `virtuatennis4` | Catalog only |
-| Warhammer 40,000: Dawn of War – Dark Crusade | `dow_dc` | Catalog only |
+| Virtua Tennis 4 | `virtuatennis4` | [In-game multiplayer](https://store.steampowered.com/app/71390/) |
+| Warhammer 40,000: Dawn of War – Dark Crusade | `dow_dc` | [In-game multiplayer](https://store.steampowered.com/app/4580/) |
 | Warmonger | `warmonger` | Catalog only |
 | Warsow | `warsow` | Public list and status |
 | Wings of Prey Demo | `wingsofpreyd` | Catalog only |

@@ -21,7 +21,7 @@ fn additional_titles_preserve_platforms_and_aliases() {
             assert_eq!(g.default_port, 0);
         }
     }
-    assert_eq!(active, 22);
+    assert_eq!(active, 26);
     assert_eq!(
         game("poverdose").unwrap().directory_ids,
         ["poverdose", "painkillerod"]

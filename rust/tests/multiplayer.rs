@@ -10,12 +10,15 @@ use std::io::ErrorKind;
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
-    assert_eq!(manual.len(), 115);
+    assert_eq!(manual.len(), 132);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
         ("codbo2", 202990),
         ("moh2010", 47830),
         ("codwarzone", 1938090),
+        ("s-blackopsmultipla", 42710),
+        ("bioshock2mp", 8850),
+        ("cc3kwcdam", 24810),
     ] {
         assert_eq!(game(id).unwrap().steam_appid, Some(app));
     }
@@ -24,7 +27,16 @@ fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
         assert!(entry.masters.is_empty() && entry.join.is_empty());
         assert_eq!(entry.default_port, 0);
     }
-    for id in ["aoe", "aom", "carmageddon", "nfsu2", "nfs6"] {
+    for id in [
+        "aoe",
+        "aom",
+        "carmageddon",
+        "nfsu2",
+        "nfs6",
+        "facesofwar",
+        "flatout2pc",
+        "kohan",
+    ] {
         assert_eq!(game(id).unwrap().multiplayer, Some(Multiplayer::Lan));
     }
     for id in ["nfsu", "crysis3", "farcry3"] {

@@ -106,8 +106,8 @@ from the original Yahoo program.
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
 The development build has [447 entries across 215 series](EDITIONS.md).
-Of these, 205 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 115 appear under **In-game multiplayer** and 117 under
+Of these, 209 have server queries or listings, nine support direct launch, one uses the
+in-game LAN browser, 132 appear under **In-game multiplayer** and 96 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -128,8 +128,8 @@ Enable **Options → General → Download missing game
 icons from Steam** to fetch missing artwork from Steam's public image server.
 Off by default. Requests include the app ID and icon filename. They use no
 Steam key. Local images take priority and downloads are cached on disk.
-The development build can use 207 Steam images across 232 catalog entries.
-Some editions and demos share artwork with their parent game. An artwork
+The development build can use 214 Steam images across 254 catalog entries.
+Some demos, expansions and original releases share artwork with the base game or a later edition. An artwork
 match does not change the selected client, launch method or server list.
 
 Use **File → Open server snapshot...** to browse a local JSON file with a

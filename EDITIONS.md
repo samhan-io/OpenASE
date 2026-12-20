@@ -23,7 +23,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | America's Army | America's Army (servers)<br>[America's Army: Proving Grounds](https://store.steampowered.com/app/203290/) (retired service) |  |
 | Ankh | Ankh: Reverse the Curse (catalog only) |  |
 | Aquanox | Aquanox (servers) |  |
-| Armored Fist | Armored Fist 3 (catalog only) |  |
+| Armored Fist | [Armored Fist 3](https://store.steampowered.com/app/32710/) (in game) |  |
 | Assult | Assult (Wii) (catalog only) |  |
 | Axis & Allies | Axis & Allies (catalog only) |  |
 | Baldur's Gate | Baldur's Gate (servers)<br>Baldur's Gate 2 (servers)<br>Baldur's Gate 2: Throne of Bhaal (servers)<br>[Baldur's Gate 3](https://store.steampowered.com/app/1086940/) (in game)<br>[Baldur's Gate II: Enhanced Edition](https://store.steampowered.com/app/257350/) (in game)<br>[Baldur's Gate: Enhanced Edition](https://store.steampowered.com/app/228280/) (in game) |  |
@@ -33,9 +33,9 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Battlestations | Battlestations Midway PC (catalog only) |  |
 | Battlezone | [Battlezone 98 Redux](https://store.steampowered.com/app/301650/) (in game)<br>Battlezone II (servers)<br>[Battlezone: Combat Commander](https://store.steampowered.com/app/624970/) (in game) |  |
 | Bet on Soldier | Bet on Soldier (catalog only) |  |
-| BioShock | BioShock 2 Multiplayer (catalog only) |  |
+| BioShock | [BioShock 2 Multiplayer](https://store.steampowered.com/app/8850/) (in game) |  |
 | Blood | Blood 2 (servers) |  |
-| Call of Duty | Call of Duty (servers)<br>Call of Duty 2 (servers)<br>Call of Duty 2: Big Red One (PS2) (catalog only)<br>Call of Duty 4: Modern Warfare (servers)<br>[Call of Duty: Black Ops II](https://store.steampowered.com/app/202970/) (in game)<br>[Call of Duty: Black Ops III](https://store.steampowered.com/app/311210/) (in game)<br>Call of Duty: Black Ops Multiplayer (catalog only)<br>Call of Duty: United Offensive (servers)<br>[Call of Duty: Warzone](https://store.steampowered.com/app/1962663/) (in game) |  |
+| Call of Duty | Call of Duty (servers)<br>Call of Duty 2 (servers)<br>Call of Duty 2: Big Red One (PS2) (catalog only)<br>Call of Duty 4: Modern Warfare (servers)<br>[Call of Duty: Black Ops II](https://store.steampowered.com/app/202970/) (in game)<br>[Call of Duty: Black Ops III](https://store.steampowered.com/app/311210/) (in game)<br>[Call of Duty: Black Ops Multiplayer](https://store.steampowered.com/app/42710/) (in game)<br>Call of Duty: United Offensive (servers)<br>[Call of Duty: Warzone](https://store.steampowered.com/app/1962663/) (in game) |  |
 | Carmageddon | [Carmageddon](https://store.steampowered.com/app/282010/) (LAN)<br>[Carmageddon II: Carpocalypse Now](https://store.steampowered.com/app/282030/) (LAN)<br>[Carmageddon TDR 2000](https://store.steampowered.com/app/331650/) (in game)<br>[Carmageddon: Max Damage](https://store.steampowered.com/app/505170/) (in game)<br>Carmageddon: Reincarnation (LAN) |  |
 | Casino Tournament | Casino Tournament (Wii) (catalog only) |  |
 | Chaser | Chaser (servers)<br>Chaser demo (servers) |  |
@@ -45,7 +45,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Clive Barker's Undying | Clive Barker's Undying (servers) |  |
 | Codename Eagle | Codename Eagle (servers) |  |
 | Codename: Outbreak | Codename: Outbreak (servers) |  |
-| Command & Conquer | Command & Conquer 3: Kane’s Wrath (catalog only)<br>Command & Conquer: Renegade (servers)<br>Renegade demo (servers) |  |
+| Command & Conquer | [Command & Conquer 3: Kane’s Wrath](https://store.steampowered.com/app/24810/) (in game)<br>Command & Conquer: Renegade (servers)<br>Renegade demo (servers) |  |
 | Conflict | Conflict: Global Storm PS2 (catalog only)<br>Conflict: Special Ops PC (catalog only) |  |
 | Cossacks | Cossacks (servers)<br>[Cossacks 3](https://store.steampowered.com/app/333420/) (in game)<br>[Cossacks II: Battle for Europe](https://store.steampowered.com/app/4890/) (LAN)<br>[Cossacks II: Napoleonic Wars](https://store.steampowered.com/app/115200/) (LAN)<br>[Cossacks: Back to War](https://store.steampowered.com/app/4850/) (LAN) |  |
 | Counter-Strike | [Counter-Strike 1.6](https://store.steampowered.com/app/10/) (servers)<br>[Counter-Strike 2](https://store.steampowered.com/app/730/) (servers)<br>[Counter-Strike Nexon](https://store.steampowered.com/app/273110/) (in game)<br>Counter-Strike retail (servers)<br>[Counter-Strike: Condition Zero](https://store.steampowered.com/app/80/) (servers)<br>[Counter-Strike: Global Offensive](https://store.steampowered.com/app/4465480/) (servers)<br>[Counter-Strike: Source](https://store.steampowered.com/app/240/) (servers) |  |
@@ -72,27 +72,27 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | DzWords | DzWords (servers) |  |
 | F.E.A.R. | F.E.A.R. (servers)<br>[F.E.A.R. 2: Project Origin](https://store.steampowered.com/app/16450/) (LAN)<br>F.E.A.R. 2: Project Origin (PC, Japan) (catalog only)<br>[F.E.A.R. 3](https://store.steampowered.com/app/21100/) (in game)<br>FEAR demo (servers)<br>FEAR Perseus Mandate (PC) (servers) |  |
 | F1 1999-2000 Compilation | F1 1999-2000 Compilation (servers) |  |
-| Faces of War | Faces of War (catalog only) |  |
+| Faces of War | [Faces of War](https://store.steampowered.com/app/289300/) (LAN) |  |
 | Fallen Earth | Fallen Earth (catalog only) |  |
 | Far Cry | [Far Cry](https://store.steampowered.com/app/13520/) (servers)<br>[Far Cry 2](https://store.steampowered.com/app/19900/) (retired service)<br>[Far Cry 3](https://store.steampowered.com/app/220240/) (retired service)<br>[Far Cry 4](https://store.steampowered.com/app/298110/) (in game)<br>[Far Cry 5](https://store.steampowered.com/app/552520/) (in game)<br>[Far Cry 6](https://store.steampowered.com/app/2369390/) (in game)<br>[Far Cry New Dawn](https://store.steampowered.com/app/939960/) (in game) |  |
 | FIFA Manager | FIFA Manager 10 (catalog only) |  |
 | Final Fantasy | Final Fantasy III (DS) (catalog only) |  |
-| FlatOut | FlatOut 2 (PC) (catalog only) |  |
+| FlatOut | [FlatOut 2 (PC)](https://store.steampowered.com/app/2990/) (LAN) |  |
 | Freelancer | Freelancer (servers) |  |
 | FX Training DS | FX Training DS (DS) (catalog only) |  |
 | GameSpy Poker | GameSpy Poker (catalog only) |  |
 | GameSpy Reversi | GameSpy Reversi (catalog only) |  |
 | Gem Shop | Gem Shop (catalog only) |  |
-| Ghost Recon | Ghost Recon (servers)<br>Ghost Recon Advanced Warfighter (catalog only)<br>Ghost Recon Demo (servers)<br>Ghost Recon: Advanced Warfighter 2 (catalog only) |  |
+| Ghost Recon | Ghost Recon (servers)<br>[Ghost Recon Advanced Warfighter](https://store.steampowered.com/app/13640/) (in game)<br>Ghost Recon Demo (servers)<br>[Ghost Recon: Advanced Warfighter 2](https://store.steampowered.com/app/13510/) (in game) |  |
 | Giants: Citizen Kabuto | Giants: Citizen Kabuto (servers) |  |
 | Global Operations | Global Operations (servers) |  |
 | Gore | Gore (servers)<br>Gore Special Edition (catalog only) |  |
 | Grand Theft Auto | FiveM (in game)<br>Grand Theft Auto (LAN)<br>Grand Theft Auto 2 (LAN)<br>Grand Theft Auto IV (original) (retired service)<br>[Grand Theft Auto V Enhanced](https://store.steampowered.com/app/3240220/) (in game)<br>[Grand Theft Auto V Legacy](https://store.steampowered.com/app/271590/) (in game)<br>Grand Theft Auto: Episodes from Liberty City (original) (retired service)<br>Grand Theft Auto: San Andreas (SA-MP / open.mp) (servers)<br>Grand Theft Auto: Vice City (VC:MP) (servers)<br>GTA Connected (in game)<br>GTA3:MTA (servers)<br>Multi Theft Auto (servers)<br>Multi Theft Auto: San Andreas (servers) |  |
-| Greed: Black Border | Greed: Black Border (catalog only) |  |
+| Greed: Black Border | [Greed: Black Border](https://store.steampowered.com/app/46400/) (in game) |  |
 | Gunman Chronicles | Gunman Chronicles (servers) |  |
 | Half-Life | [Black Mesa](https://store.steampowered.com/app/362890/) (servers)<br>[Half-Life](https://store.steampowered.com/app/70/) (servers)<br>Half-Life (retail) (servers)<br>[Half-Life 2: Deathmatch](https://store.steampowered.com/app/320/) (servers)<br>[Half-Life 2: Source Mods](https://store.steampowered.com/app/320/) (servers)<br>[Half-Life Deathmatch: Source](https://store.steampowered.com/app/360/) (servers)<br>[Half-Life: Opposing Force](https://store.steampowered.com/app/50/) (servers)<br>[Sven Co-op](https://store.steampowered.com/app/225840/) (servers) |  |
 | Halo | [Halo Infinite](https://store.steampowered.com/app/1240440/) (in game)<br>[Halo Wars: Definitive Edition](https://store.steampowered.com/app/459220/) (in game)<br>Halo: Combat Evolved (servers)<br>Halo: Custom Edition (servers)<br>[Halo: The Master Chief Collection](https://store.steampowered.com/app/976730/) (in game) |  |
-| Hard Truck | Hard Truck Apocalypse: Rise of Clans (catalog only) |  |
+| Hard Truck | [Hard Truck Apocalypse: Rise of Clans](https://store.steampowered.com/app/286810/) (in game) |  |
 | Hasbro's Rack-O | Hasbro's Rack-O (catalog only) |  |
 | Heretic | Heretic II (servers) |  |
 | Hidden & Dangerous | Hidden & Dangerous (direct launch) |  |
@@ -103,10 +103,10 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Kane & Lynch | Kane & Lynch 2: Dog Days (OnLive) (catalog only) |  |
 | Kingpin | Kingpin (servers) |  |
 | KISS: Psycho Circus | KISS: Psycho Circus (servers) |  |
-| Kohan | Kohan: Immortal Sovereigns (catalog only) |  |
+| Kohan | [Kohan: Immortal Sovereigns](https://store.steampowered.com/app/97110/) (LAN) |  |
 | Laser Arena | Laser Arena (servers) |  |
 | Leadfoot | Leadfoot (catalog only) |  |
-| Legends of Might and Magic | Legends of Might and Magic (catalog only) |  |
+| Legends of Might and Magic | Legends of Might and Magic (servers) |  |
 | Line of Sight | Line of Sight: Vietnam (servers)<br>Line of Sight: Vietnam Demo (catalog only) |  |
 | Lionheart | Lionheart (catalog only) |  |
 | Make Bouncy Bouncy | Make Bouncy Bouncy (catalog only) |  |
@@ -134,7 +134,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | OpenArena | OpenArena (servers) |  |
 | Operation Flashpoint | Operation Flashpoint (servers)<br>Operation Flashpoint: Resistance (servers) |  |
 | OutRun | OutRun2006 Coast 2 Coast (catalog only) |  |
-| Painkiller | Painkiller (servers)<br>Painkiller Overdose (catalog only)<br>Painkiller Overdose Demo (German) (catalog only) |  |
+| Painkiller | Painkiller (servers)<br>[Painkiller Overdose](https://store.steampowered.com/app/3270/) (in game)<br>Painkiller Overdose Demo (German) (catalog only) |  |
 | Panzer Tactics | Panzer Tactics (DS) (catalog only) |  |
 | Picross | Picross (DS) (catalog only) |  |
 | Pipe Mania | Pipe Mania (catalog only) |  |
@@ -157,7 +157,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Rocky Mountain Trophy Hunter | Rocky Mountain Trophy Hunter 2003 (servers) |  |
 | Runaway | Runaway: The Dream of the Turtle (catalog only) |  |
 | Rune | Rune (servers) |  |
-| S.C.S. Dangerous Waters | S.C.S. Dangerous Waters (catalog only) |  |
+| S.C.S. Dangerous Waters | [S.C.S. Dangerous Waters](https://store.steampowered.com/app/1600/) (in game) |  |
 | Sacred | Sacred Underworld (servers) |  |
 | Safecracker | Safecracker (catalog only) |  |
 | Saints Row | Saints Row 2 (PC) (catalog only) |  |
@@ -184,26 +184,26 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Star Trek | [Star Trek Online](https://store.steampowered.com/app/9900/) (in game)<br>Star Trek: Bridge Commander (servers)<br>Star Trek: Elite Force II (servers)<br>[Star Trek: Starfleet Academy](https://store.steampowered.com/app/364810/) (LAN)<br>[Star Trek: Starfleet Command Gold Edition](https://store.steampowered.com/app/364820/) (LAN)<br>Star Trek: Voyager Elite Force (servers) |  |
 | Star Wars Jedi Knight | Star Wars Jedi Knight II: Jedi Outcast (servers)<br>[Star Wars Jedi Knight: Dark Forces II](https://store.steampowered.com/app/32380/) (LAN)<br>Star Wars Jedi Knight: Jedi Academy (servers)<br>[Star Wars Jedi Knight: Mysteries of the Sith](https://store.steampowered.com/app/32390/) (LAN) |  |
 | Star Wars: Battlefront | Star Wars: Battlefront (servers)<br>Star Wars: Battlefront - Elite Squadron (PSP) (catalog only) |  |
-| Star Wars: Republic Commando | Star Wars: Republic Commando (catalog only) |  |
+| Star Wars: Republic Commando | Star Wars: Republic Commando (servers) |  |
 | StarCraft | StarCraft (catalog only) |  |
 | Street Fighter | Street Fighter 3 Remix (PS3) (catalog only)<br>Street Fighter 3 Remix (Xbox360) (catalog only) |  |
-| Stronghold | Stronghold Legends (catalog only) |  |
+| Stronghold | [Stronghold Legends](https://store.steampowered.com/app/40980/) (in game) |  |
 | Supersonic Acrobatic Rocket-Powered Battle-Cars | Supersonic Acrobatic Rocket-Powered Battle-Cars (PS3) (catalog only) |  |
 | SWAT | SWAT 4 (servers) |  |
 | Table Game Stadium | Table Game Stadium (D3-Yuki) (Wii) (catalog only) |  |
 | Tactical Ops | Tactical Ops (servers) |  |
 | Team Fortress | [Team Fortress 2](https://store.steampowered.com/app/440/) (servers)<br>[Team Fortress Classic](https://store.steampowered.com/app/20/) (servers) |  |
 | Tecmo Bowl Kickoff | Tecmo Bowl Kickoff (DS) (catalog only) |  |
-| Terminator | Terminator 3: The War of the Machines (catalog only) |  |
+| Terminator | Terminator 3: The War of the Machines (servers) |  |
 | Terminus | Terminus (servers) |  |
 | Tesseract | Tesseract (catalog only) |  |
-| The Lord of the Rings Online | The Lord of the Rings Online (catalog only) |  |
+| The Lord of the Rings Online | [The Lord of the Rings Online](https://store.steampowered.com/app/212500/) (in game) |  |
 | The Movies | The Movies (catalog only) |  |
 | The Sims | The Sims 3: Outdoor Living Stuff (catalog only) |  |
 | The Sum of All Fears | The Sum of All Fears (servers)<br>The Sum of All Fears Demo (servers) |  |
 | Tom Clancy's Rainbow Six | Rainbow Six 3: Raven Shield (servers)<br>Rainbow Six: Covert Ops Essentials (catalog only)<br>Rogue Spear (direct launch)<br>Rogue Spear: Black Thorn (direct launch)<br>Rogue Spear: Urban Ops (direct launch)<br>[Tom Clancy's Rainbow Six Extraction](https://store.steampowered.com/app/2379390/) (in game)<br>[Tom Clancy's Rainbow Six Siege](https://store.steampowered.com/app/359550/) (in game)<br>[Tom Clancy's Rainbow Six: Lockdown](https://store.steampowered.com/app/15000/) (LAN)<br>[Tom Clancy's Rainbow Six: Vegas](https://store.steampowered.com/app/13540/) (LAN)<br>[Tom Clancy's Rainbow Six: Vegas 2](https://store.steampowered.com/app/15120/) (LAN) |  |
 | Tom Clancy's Splinter Cell | Splinter Cell Chaos Theory COOP (servers)<br>Splinter Cell Chaos Theory Versus (servers)<br>Splinter Cell: Pandora Tomorrow (servers) |  |
-| Tony Hawk | THUG Pro (catalog only)<br>Tony Hawk's American Wasteland (PC) (catalog only)<br>Tony Hawk's Pro Skater 4 (PC) (catalog only) |  |
+| Tony Hawk | THUG Pro (servers)<br>Tony Hawk's American Wasteland (PC) (catalog only)<br>Tony Hawk's Pro Skater 4 (PC) (catalog only) |  |
 | Tremulous | Tremulous (servers) |  |
 | Tribes | Starsiege: Tribes (servers)<br>Tribes 2 (servers)<br>[Tribes 3: Rivals](https://store.steampowered.com/app/2687970/) (in game)<br>Tribes: Vengeance (servers)<br>Tribes: Vengeance demo (servers) |  |
 | Trophy Hunter | Trophy Hunter 3 (servers) |  |
@@ -214,8 +214,8 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Unvanquished | Unvanquished (servers) |  |
 | Urban Terror | Urban Terror (servers) |  |
 | Vietcong | Vietcong (servers)<br>Vietcong 2 (servers) |  |
-| Virtua Tennis | Virtua Tennis 4 (catalog only) |  |
-| Warhammer 40,000: Dawn of War – Dark Crusade | Warhammer 40,000: Dawn of War – Dark Crusade (catalog only) |  |
+| Virtua Tennis | [Virtua Tennis 4](https://store.steampowered.com/app/71390/) (in game) |  |
+| Warhammer 40,000: Dawn of War – Dark Crusade | [Warhammer 40,000: Dawn of War – Dark Crusade](https://store.steampowered.com/app/4580/) (in game) |  |
 | Warmonger | Warmonger (catalog only) |  |
 | Warsow | Warsow (servers) |  |
 | Wheel of Time | Wheel of Time (servers) |  |

@@ -85,6 +85,8 @@ mod tests {
             ("ase-half-life", 70),
             ("ase-unreal-tournament-2004-demo", 13230),
             ("aquanox", 39630),
+            ("ase-battlezone-ii", 624970),
+            ("ase-neverwinter-nights", 704450),
         ] {
             assert_eq!(artwork_app(crate::catalog::game(id).unwrap()), Some(app));
         }
