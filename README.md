@@ -105,7 +105,7 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-The development build has [447 entries across 215 series](EDITIONS.md).
+OpenASE 0.9.14 has [447 entries across 215 series](EDITIONS.md).
 Of these, 201 have server queries or listings, nine support direct launch, one uses the
 in-game LAN browser, 115 appear under **In-game multiplayer** and 121 under
 **Catalog only**. See [directory entries](CATALOG.md) and
@@ -124,7 +124,7 @@ Use **Custom icon** to select a PNG, ICO or JPEG as a fallback. **Clear** remove
 the selection. If no image is usable, the initials remain. Images are read in
 the background and cached locally. Reapply the options after replacing a file.
 
-In the development build, enable **Options → General → Download missing game
+Enable **Options → General → Download missing game
 icons from Steam** to fetch missing artwork from Steam's public image server.
 Off by default. Requests include the app ID and icon filename. They use no
 Steam key. Local images take priority and downloads are cached on disk.
@@ -226,7 +226,7 @@ press **F5** in the game's server list. **Cancel** discards your edits.
 
 ## Download
 
-Download [OpenASE v0.9.13](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.13)
+Download [OpenASE v0.9.14](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.14)
 for Windows, Linux or macOS. The release page includes installation packages,
 release notes and the checksums in `SHA256SUMS.txt`.
 
@@ -236,7 +236,7 @@ release notes and the checksums in `SHA256SUMS.txt`.
 | Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
 | macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
 
-The tag in each filename includes the leading `v`, for example `v0.9.13`.
+The tag in each filename includes the leading `v`, for example `v0.9.14`.
 
 The games themselves still need to run on your system: native Linux and macOS
 builds exist for ioquake3, Urban Terror, OpenArena, ET: Legacy, Jedi Outcast

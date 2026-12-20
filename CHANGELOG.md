@@ -5,11 +5,21 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+## 0.9.14 — 2026-12-20
+
+OpenASE now covers [447 entries across 215 series](https://github.com/samhan-io/OpenASE/blob/v0.9.14/EDITIONS.md).
+Of these, **201** support server queries or listings.
+
 - Add 52 Steam editions. Query Team Fortress 2 and Quake Live by address,
   on the LAN or through Steam lists. Use the other 50 entries to launch
   multiplayer clients, including legacy LAN games and retired services.
 - Offer optional downloads of missing game icons from Steam, with a local
-  cache. Enable the option under General. Local artwork still takes priority.
+  cache. Enable **Options → General → Download missing game icons from Steam**.
+  Local artwork still takes priority.
+
+Steam server lists need a Web API key. Direct queries work without one.
+See the [multiplayer notes](https://github.com/samhan-io/OpenASE/blob/v0.9.14/MULTIPLAYER.md)
+for LAN requirements and retired services.
 
 ## 0.9.13 — 2026-12-18
 

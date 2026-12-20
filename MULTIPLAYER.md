@@ -2,9 +2,8 @@
 
 ## Steam edition review on December 20, 2026
 
-The [development catalog](EDITIONS.md) now includes the 52 Steam titles
+The [OpenASE 0.9.14 catalog](EDITIONS.md) now includes the 52 Steam titles
 previously marked for review. Each title links to its Steam listing there.
-The 0.9.13 packages predate these additions.
 
 - Team Fortress 2 and Quake Live support server queries and connection
   arguments. A public server for each returned map, players and latency.
