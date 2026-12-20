@@ -509,6 +509,9 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Download missing icons from game projects, GOG and Flathub" => {
             "Télécharger les icônes manquantes depuis les sites des jeux, GOG et Flathub"
         }
+        "Download missing game icons from Lutris" => {
+            "Télécharger les icônes manquantes depuis Lutris"
+        }
         "Download missing game icons from Steam" => {
             "Télécharger les icônes manquantes depuis Steam"
         }

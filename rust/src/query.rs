@@ -163,6 +163,7 @@ pub fn fetch_master(
             gamename,
             key,
         } => gamespy_sb::master_list(address, gamename, key, timeout * 3),
+        Master::Tesseract { address } => crate::tesseract::master_list(address, timeout * 3),
         Master::Tribes { address } => tribes::t1_master_list(address, timeout * 3),
         Master::HttpList { url } => tribes::http_master_list(url, timeout * 10),
         Master::Doom3 { address, version } => doom3::master_list(address, version, timeout * 3),
@@ -644,6 +645,7 @@ fn status_once(
         Protocol::Ghostrecon => ghostrecon::status(&game.id, host, port, timeout),
         Protocol::Descent3 => descent3::status(game, host, port, timeout),
         Protocol::Giants => crate::giants::status(game, host, port, timeout),
+        Protocol::Tesseract => crate::tesseract::status(host, port, timeout),
         Protocol::Nwn => crate::nwn::status(game, host, port, timeout),
         Protocol::Gamespy2 | Protocol::Gamespy3 => {
             let (response, rtt) = if game.protocol == Protocol::Gamespy2 {
@@ -718,6 +720,7 @@ fn ping_once(game: &Game, host: &str, port: u16, timeout: Duration) -> io::Resul
         Protocol::Ghostrecon => ghostrecon::ping(host, port, timeout),
         Protocol::Descent3 => descent3::status(game, host, port, timeout).map(|(_, rtt)| rtt),
         Protocol::Giants => crate::giants::status(game, host, port, timeout).map(|(_, rtt)| rtt),
+        Protocol::Tesseract => crate::tesseract::status(host, port, timeout).map(|(_, rtt)| rtt),
         Protocol::Nwn => crate::nwn::ping(game, host, port, timeout),
     }
 }

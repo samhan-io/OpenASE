@@ -92,12 +92,18 @@ pub enum Protocol {
     Giants,
     /// Neverwinter Nights native server information on the game port.
     Nwn,
+    /// Tesseract protocol 2 on the game port.
+    Tesseract,
 }
 
 /// Where a game's server list comes from.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Master {
+    /// Tesseract TCP list terminated by a NUL byte.
+    Tesseract {
+        address: String,
+    },
     /// Quake 3 style UDP master; `query` is the raw request, e.g. `getservers 68 empty full`.
     Quake3 {
         address: String,
@@ -261,6 +267,7 @@ impl Master {
             | Master::Quake2 { address, .. }
             | Master::Doom3 { address, .. }
             | Master::Won { address, .. }
+            | Master::Tesseract { address }
             | Master::Quakeworld { address }
             | Master::Unreal2 { address, .. }
             | Master::GamespySb { address, .. }

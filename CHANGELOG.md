@@ -5,6 +5,14 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Discover Tesseract servers and show live status, including map, game mode,
+  capacity and password protection. Join displays the game address.
+- Launch seven more PC clients, including Axis & Allies, Bet on Soldier,
+  Leadfoot, Rainbow Six: Covert Ops Essentials, Warmonger, SBK '09 and
+  FIFA Manager 10. The official FIFA Manager 10 service has retired.
+- Add optional artwork for 22 more entries. Lutris downloads have a
+  separate setting and are disabled by default.
+
 ## 0.9.15 — 2026-12-20
 
 OpenASE supports server queries or listings for **209 games and editions**.

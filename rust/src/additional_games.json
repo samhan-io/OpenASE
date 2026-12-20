@@ -41,7 +41,7 @@
   },
   {"id": "armoredfist3", "name": "Armored Fist 3", "short": "ARMORE", "directory_ids": ["ArmoredFist3"], "multiplayer": "in_game", "steam_appid": 32710},
   {"id": "assultwii", "name": "Assult (Wii)", "short": "ASSULT", "directory_ids": ["assultwii"]},
-  {"id": "axisallies", "name": "Axis & Allies", "short": "AXISAL", "directory_ids": ["axisallies"]},
+  {"id": "axisallies", "name": "Axis & Allies", "short": "AXISAL", "directory_ids": ["axisallies"], "multiplayer": "lan"},
   {"id": "baseballmogul2010", "name": "Baseball Mogul 2010", "short": "BASEBA", "directory_ids": ["baseballmogul2010"]},
   {
     "id": "stella",
@@ -58,7 +58,7 @@
     "base_mod": "bf2142"
   },
   {"id": "bsmidwaypc", "name": "Battlestations Midway PC", "short": "BSMIDW", "directory_ids": ["bsmidwaypc"], "multiplayer": "lan", "steam_appid": 6870},
-  {"id": "betonsoldier", "name": "Bet on Soldier", "short": "BETONS", "directory_ids": ["betonsoldier"]},
+  {"id": "betonsoldier", "name": "Bet on Soldier", "short": "BETONS", "directory_ids": ["betonsoldier"], "multiplayer": "lan"},
   {"id": "bioshock2mp", "name": "BioShock 2 Multiplayer", "short": "BIOSHO", "directory_ids": ["bioshock2mp"], "multiplayer": "in_game", "steam_appid": 8850},
   {"id": "codbigredps2", "name": "Call of Duty 2: Big Red One (PS2)", "short": "CODBIG", "directory_ids": ["codbigredps2"]},
   {"id": "s-blackopsmultipla", "name": "Call of Duty: Black Ops Multiplayer", "short": "S_BLAC", "directory_ids": ["s_BlackOpsMultipla"], "multiplayer": "in_game", "steam_appid": 42710},
@@ -159,7 +159,7 @@
     "default_port": 27890,
     "gamespy_name": "fearxp2"
   },
-  {"id": "fifaman10", "name": "FIFA Manager 10", "short": "FIFAMA", "directory_ids": ["fifaman10"]},
+  {"id": "fifaman10", "name": "FIFA Manager 10", "short": "FIFAMA", "directory_ids": ["fifaman10"], "multiplayer": "retired"},
   {"id": "ffantasy3ds", "name": "Final Fantasy III (DS)", "short": "FFANTA", "directory_ids": ["ffantasy3ds"]},
   {"id": "flatout2pc", "name": "FlatOut 2 (PC)", "short": "FLATOU", "directory_ids": ["flatout2pc"], "multiplayer": "lan", "steam_appid": 2990},
   {"id": "fxtrainingds", "name": "FX Training DS (DS)", "short": "FXTRAI", "directory_ids": ["fxtrainingds"]},
@@ -187,7 +187,7 @@
   {"id": "juicedpc", "name": "Juiced (PC)", "short": "JUICED", "directory_ids": ["juicedpc"], "multiplayer": "retired"},
   {"id": "knelynch2ddolam", "name": "Kane & Lynch 2: Dog Days (OnLive)", "short": "KNELYN", "directory_ids": ["knelynch2ddolam"]},
   {"id": "kohan", "name": "Kohan: Immortal Sovereigns", "short": "KOHAN", "directory_ids": ["kohan"], "multiplayer": "lan", "steam_appid": 97110},
-  {"id": "leadfoot", "name": "Leadfoot", "short": "LEADFO", "directory_ids": ["leadfoot"]},
+  {"id": "leadfoot", "name": "Leadfoot", "short": "LEADFO", "directory_ids": ["leadfoot"], "multiplayer": "lan"},
   {"id": "legendsmm", "name": "Legends of Might and Magic", "short": "LEGEND", "directory_ids": ["legendsmm"], "protocol": "gamespy", "default_port": 29801, "require_hostport": true, "gamespy_name": "legendsmm"},
   {
     "id": "vietnamso",
@@ -264,7 +264,7 @@
   },
   {"id": "rdriver3ps2", "name": "Race Driver 3 (PS2)", "short": "RDRIVE", "directory_ids": ["rdriver3ps2"]},
   {"id": "radiohitzwii", "name": "Radiohitz: Guess That Song! (WiiWare)", "short": "RADIOH", "directory_ids": ["radiohitzwii"]},
-  {"id": "rscovertops", "name": "Rainbow Six: Covert Ops Essentials", "short": "RSCOVE", "directory_ids": ["rscovertops"]},
+  {"id": "rscovertops", "name": "Rainbow Six: Covert Ops Essentials", "short": "RSCOVE", "directory_ids": ["rscovertops"], "multiplayer": "lan"},
   {"id": "rfgrlaonliveam", "name": "Red Faction Guerrilla ONLIVE", "short": "RFGRLA", "directory_ids": ["rfgrlaonliveam"]},
   {"id": "risk2", "name": "Risk II", "short": "RISK2", "directory_ids": ["risk2"], "multiplayer": "lan"},
   {
@@ -284,7 +284,7 @@
   {"id": "safecracker", "name": "Safecracker", "short": "SAFECR", "directory_ids": ["safecracker"]},
   {"id": "srow2pc", "name": "Saints Row 2 (PC)", "short": "SROW2P", "directory_ids": ["srow2pc"], "multiplayer": "lan", "steam_appid": 9480},
   {"id": "saturdayns", "name": "Saturday Night Speedway", "short": "SATURD", "directory_ids": ["saturdayns"]},
-  {"id": "sbk09pcam", "name": "SBK '09 (PC)", "short": "SBK09P", "directory_ids": ["sbk09pcam"]},
+  {"id": "sbk09pcam", "name": "SBK '09 (PC)", "short": "SBK09P", "directory_ids": ["sbk09pcam"], "multiplayer": "in_game"},
   {"id": "scrabble", "name": "Scrabble v2.0", "short": "SCRABB", "directory_ids": ["scrabble"]},
   {"id": "srally2dmo", "name": "Sega Rally 2 PC Demo", "short": "SRALLY", "directory_ids": ["srally2dmo"]},
   {
@@ -321,7 +321,52 @@
   {"id": "talesofmonkeyep2", "name": "Tales of Monkey Island: Chapter 2 - The Siege of Spin", "short": "TALESO", "directory_ids": ["TalesOfMonkeyEp2"]},
   {"id": "tecmoblkickds", "name": "Tecmo Bowl Kickoff (DS)", "short": "TECMOB", "directory_ids": ["tecmoblkickds"]},
   {"id": "terminator3", "name": "Terminator 3: The War of the Machines", "short": "TERMIN", "directory_ids": ["terminator3"], "protocol": "gamespy", "default_port": 60007, "require_hostport": true},
-  {"id": "tesseract", "name": "Tesseract", "short": "TESSER", "directory_ids": ["tesseract"]},
+  {
+    "id": "tesseract",
+    "name": "Tesseract",
+    "short": "TESSER",
+    "directory_ids": [
+      "tesseract"
+    ],
+    "protocol": "tesseract",
+    "default_port": 42000,
+    "masters": [
+      {
+        "kind": "tesseract",
+        "address": "master.tesseract.gg:41999"
+      }
+    ],
+    "game_types": [
+      {
+        "value": "0",
+        "name": "Edit"
+      },
+      {
+        "value": "1",
+        "name": "Railgun Deathmatch"
+      },
+      {
+        "value": "2",
+        "name": "Pulse Rifle Deathmatch"
+      },
+      {
+        "value": "3",
+        "name": "Railgun Team Deathmatch"
+      },
+      {
+        "value": "4",
+        "name": "Pulse Rifle Team Deathmatch"
+      },
+      {
+        "value": "5",
+        "name": "Railgun Capture the Flag"
+      },
+      {
+        "value": "6",
+        "name": "Pulse Rifle Capture the Flag"
+      }
+    ]
+  },
   {"id": "lotro", "name": "The Lord of the Rings Online", "short": "LOTRO", "directory_ids": ["lotro"], "multiplayer": "in_game", "steam_appid": 212500},
   {"id": "themovies", "name": "The Movies", "short": "THEMOV", "directory_ids": ["TheMovies"]},
   {"id": "sims3outdoorliving", "name": "The Sims 3: Outdoor Living Stuff", "short": "SIMS3O", "directory_ids": ["Sims3OutdoorLiving"]},
@@ -379,7 +424,7 @@
   },
   {"id": "virtuatennis4", "name": "Virtua Tennis 4", "short": "VIRTUA", "directory_ids": ["virtuatennis4"], "multiplayer": "in_game", "steam_appid": 71390},
   {"id": "dow-dc", "name": "Warhammer 40,000: Dawn of War – Dark Crusade", "short": "DOW_DC", "directory_ids": ["dow_dc"], "multiplayer": "in_game", "steam_appid": 4580},
-  {"id": "warmonger", "name": "Warmonger", "short": "WARMON", "directory_ids": ["warmonger"]},
+  {"id": "warmonger", "name": "Warmonger", "short": "WARMON", "directory_ids": ["warmonger"], "multiplayer": "lan"},
   {
     "id": "warsow",
     "name": "Warsow",

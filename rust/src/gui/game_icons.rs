@@ -11,25 +11,37 @@ pub(super) struct GameIcons {
     pending: Option<Receiver<(&'static str, Option<ColorImage>)>>,
 }
 
+// Resolve the opt-in before queueing work, even for games with a configured
+// executable whose local icon might turn out to be missing.
+fn allow_external_icon(id: &str, settings: &Settings) -> bool {
+    game_icons::project_url(id).is_some_and(|url| {
+        if url.starts_with("https://lutris.net/") {
+            settings.download_lutris_icons
+        } else {
+            settings.download_project_icons
+        }
+    })
+}
+
 impl GameIcons {
     /// Replacing the receiver discards stale results if options change mid-load.
     pub fn reload(&mut self, ctx: &Context, settings: &Settings) {
-        let projects = settings.download_project_icons;
         let jobs: Vec<_> = catalog::games()
             .iter()
             .filter_map(|game| {
                 let config = settings.games.get(&game.id);
                 let program = config.map_or("", |s| s.program_location.as_str());
                 let custom = config.map_or("", |s| s.custom_icon.as_str());
+                let external = allow_external_icon(&game.id, settings);
                 if program.is_empty()
                     && custom.is_empty()
                     && game_icons::artwork_app(game).is_none()
-                    && (!projects || game_icons::project_url(&game.id).is_none())
+                    && !external
                 {
                     self.textures.remove(game.id.as_str());
                     return None;
                 }
-                Some((game, program.to_owned(), custom.to_owned()))
+                Some((game, program.to_owned(), custom.to_owned(), external))
             })
             .collect();
         let (tx, rx) = mpsc::channel();
@@ -39,14 +51,14 @@ impl GameIcons {
         std::thread::spawn(move || {
             // Complete the local pass first, even when Steam is unreachable.
             let mut missing = Vec::new();
-            for (game, program, custom) in jobs {
+            for (game, program, custom, external) in jobs {
                 let pixels = game_icons::load(game, &program, &custom).map(|rgba| {
                     let size = [rgba.width() as usize, rgba.height() as usize];
                     ColorImage::from_rgba_unmultiplied(size, rgba.as_raw())
                 });
                 if pixels.is_none() {
                     let app = game_icons::artwork_app(game).filter(|_| download);
-                    if app.is_some() || (projects && game_icons::project_url(&game.id).is_some()) {
+                    if app.is_some() || external {
                         missing.push((game.id.as_str(), app));
                     }
                 }
@@ -99,6 +111,20 @@ mod tests {
     use crate::gui::{Nav, OpenAseApp, ServerKey};
     use eframe::egui::{self, Color32, Pos2, RawInput, Rect, Vec2};
     use openase::model::Server;
+
+    #[test]
+    fn lutris_and_game_projects_have_separate_permissions() {
+        let mut settings: Settings =
+            serde_json::from_str(r#"{"download_project_icons":true,"download_steam_icons":true}"#)
+                .unwrap();
+        assert!(!allow_external_icon("ut2003", &settings));
+        assert!(allow_external_icon("xonotic", &settings));
+        settings.download_project_icons = false;
+        settings.download_lutris_icons = true;
+        assert!(allow_external_icon("ut2003", &settings));
+        assert!(!allow_external_icon("xonotic", &settings));
+        assert!(!allow_external_icon("unknown", &settings));
+    }
 
     #[test]
     fn tree_servers_and_favorites_share_a_square_texture() {

@@ -3,9 +3,9 @@
 These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
-identifier. OpenASE 0.9.15 supports status queries for 25 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Another 33 entries support manual
-client launch. The other 81 entries remain catalog-only. A status reply does not
+identifier. The development build supports status queries for 26 of them. Crysis uses the
+[CryMP directory](https://crymp.org/api/servers). Another 40 entries support manual
+client launch. The other 73 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -28,6 +28,24 @@ Deer Hunter 2004, 27890 for Perseus Mandate, 6500 for UT3 and 19967 for
 Vietcong 2. Individual servers can use different ports. For Battlefield 2142,
 Deer Hunter 2004, UT3 and Vietcong 2, Join shows the reported game address
 for manual connection. Contract Jack and Perseus Mandate support status only.
+
+## Tesseract
+
+OpenASE requests the server list from `master.tesseract.gg:41999` over TCP.
+It reads only the IPv4 address and port in each `addserver` record.
+The [game protocol](https://github.com/metasolders-lab/Tesseract/blob/aa942cee76ce333838b990ed2ecdea1a6ed97c15/src/game/server.cpp#L3699-L3729)
+uses the game port for UDP status. Double-click a refreshed row to see
+the address for manual connection. On December 20, 2026 all four listed
+servers answered, including three sharing one IP on ports 42000–42002.
+Joining with the client remains unverified.
+
+## Manual launches verified against documentation on December 20, 2026
+
+Configure the Windows executable for each game. The MobyGames and PCGamingWiki
+links in the table document the original modes for Axis & Allies, Bet on Soldier,
+Leadfoot, Rainbow Six: Covert Ops Essentials, Warmonger, SBK '09 and FIFA Manager 10.
+The Axis & Allies tag does not distinguish the two Windows releases. Both support LAN.
+These profiles do not establish current service availability or client compatibility.
 
 ## GameSpy additions on December 20, 2026
 
@@ -108,11 +126,11 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Aquanox | `aquanox` | GameSpy by address (UDP 30510), manual join |
 | Armored Fist 3 | `ArmoredFist3` | [In-game multiplayer](https://store.steampowered.com/app/32710/) |
 | Assult (Wii) | `assultwii` | Catalog only |
-| Axis & Allies | `axisallies` | Catalog only |
+| Axis & Allies | `axisallies` | [LAN (1998)](https://www.mobygames.com/game/1918/axis-allies/) and [LAN (2004)](https://www.mobygames.com/game/17638/axis-allies/) |
 | Baseball Mogul 2010 | `baseballmogul2010` | Catalog only |
 | Battlefield 2142 | `stella` | Status by address |
 | Battlestations Midway PC | `bsmidwaypc` | [LAN](https://store.steampowered.com/app/6870/) |
-| Bet on Soldier | `betonsoldier` | Catalog only |
+| Bet on Soldier | `betonsoldier` | [LAN](https://www.mobygames.com/game/19391/bet-on-soldier-blood-sport/) |
 | BioShock 2 Multiplayer | `bioshock2mp` | [In-game multiplayer](https://store.steampowered.com/app/8850/) |
 | Call of Duty 2: Big Red One (PS2) | `codbigredps2` | Catalog only |
 | Call of Duty: Black Ops Multiplayer | `s_BlackOpsMultipla` | [In-game multiplayer](https://store.steampowered.com/app/42710/) |
@@ -141,7 +159,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Faces of War | `facesofwar` | [LAN](https://store.steampowered.com/app/289300/) |
 | Fallen Earth | `fallenearth` | In-game multiplayer |
 | FEAR Perseus Mandate (PC) | `fearxp2` | Status by address |
-| FIFA Manager 10 | `fifaman10` | Catalog only |
+| FIFA Manager 10 | `fifaman10` | [Official service retired](https://www.pcgamingwiki.com/wiki/FIFA_Manager_10) |
 | Final Fantasy III (DS) | `ffantasy3ds` | Catalog only |
 | FlatOut 2 (PC) | `flatout2pc` | [LAN](https://store.steampowered.com/app/2990/) |
 | FX Training DS (DS) | `fxtrainingds` | Catalog only |
@@ -158,7 +176,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Juiced (PC) | `juicedpc` | Retired service |
 | Kane & Lynch 2: Dog Days (OnLive) | `knelynch2ddolam` | Catalog only |
 | Kohan: Immortal Sovereigns | `kohan` | [LAN](https://store.steampowered.com/app/97110/) |
-| Leadfoot | `leadfoot` | Catalog only |
+| Leadfoot | `leadfoot` | [LAN](https://www.mobygames.com/game/4300/leadfoot-stadium-off-road-racing/) |
 | Legends of Might and Magic | `legendsmm` | GameSpy by address (UDP 29801), manual join |
 | Line of Sight: Vietnam | `vietnamso` | GameSpy by address (UDP 13242), manual join |
 | Line of Sight: Vietnam Demo | `vietnamsod` | Catalog only |
@@ -187,7 +205,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | POSTAL 2 | `postal2` | Public list and status |
 | Race Driver 3 (PS2) | `rdriver3ps2` | Catalog only |
 | Radiohitz: Guess That Song! (WiiWare) | `radiohitzwii` | Catalog only |
-| Rainbow Six: Covert Ops Essentials | `rscovertops` | Catalog only |
+| Rainbow Six: Covert Ops Essentials | `rscovertops` | [LAN](https://www.mobygames.com/game/2759/tom-clancys-rainbow-six-covert-ops-essentials/) |
 | Red Faction Guerrilla ONLIVE | `rfgrlaonliveam` | Catalog only |
 | Risk II | `risk2` | LAN |
 | Rocky Mountain Trophy Hunter 2003 | `rmth2003` | Status by address |
@@ -196,7 +214,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Safecracker | `safecracker` | Catalog only |
 | Saints Row 2 (PC) | `srow2pc` | [LAN](https://store.steampowered.com/app/9480/) |
 | Saturday Night Speedway | `saturdayns` | Catalog only |
-| SBK '09 (PC) | `sbk09pcam` | Catalog only |
+| SBK '09 (PC) | `sbk09pcam` | [In-game multiplayer](https://www.mobygames.com/game/46549/sbk-09-superbike-world-championship/) |
 | Scrabble v2.0 | `scrabble` | Catalog only |
 | Sega Rally 2 PC Demo | `srally2dmo` | Catalog only |
 | Smokin' Guns | `smokinguns` | Public list and status |
@@ -215,7 +233,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Tales of Monkey Island: Chapter 2 - The Siege of Spin | `TalesOfMonkeyEp2` | Catalog only |
 | Tecmo Bowl Kickoff (DS) | `tecmoblkickds` | Catalog only |
 | Terminator 3: The War of the Machines | `terminator3` | GameSpy by address (UDP 60007), manual join |
-| Tesseract | `tesseract` | Catalog only |
+| Tesseract | `tesseract` | [Master and UDP status](#tesseract), manual connection |
 | The Lord of the Rings Online | `lotro` | [In-game multiplayer](https://store.steampowered.com/app/212500/) |
 | The Movies | `TheMovies` | Catalog only |
 | The Sims 3: Outdoor Living Stuff | `Sims3OutdoorLiving` | Catalog only |
@@ -231,7 +249,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Vietcong 2 | `vietcong2` | Status by address |
 | Virtua Tennis 4 | `virtuatennis4` | [In-game multiplayer](https://store.steampowered.com/app/71390/) |
 | Warhammer 40,000: Dawn of War – Dark Crusade | `dow_dc` | [In-game multiplayer](https://store.steampowered.com/app/4580/) |
-| Warmonger | `warmonger` | Catalog only |
+| Warmonger | `warmonger` | [LAN](https://www.mobygames.com/game/32163/warmonger-operation-downtown-destruction/) |
 | Warsow | `warsow` | Public list and status |
 | Wings of Prey Demo | `wingsofpreyd` | Catalog only |
 | Woody Two-Legs: Attack of the Zombie Pirates | `WoodyTwoLegs` | Catalog only |

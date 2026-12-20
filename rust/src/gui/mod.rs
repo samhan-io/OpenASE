@@ -1146,9 +1146,11 @@ impl OpenAseApp {
             };
             return;
         }
-        // Query-only games with a verified hostport can still show the
-        // connection address without asking for an executable or a password.
-        if catalog::game(&key.game).is_some_and(|g| g.require_hostport && g.join.is_empty()) {
+        // Show the verified game address for manual connection. Tesseract
+        // replies directly on that port, including for non-default ports.
+        if catalog::game(&key.game).is_some_and(|g| {
+            (g.require_hostport || g.protocol == Protocol::Tesseract) && g.join.is_empty()
+        }) {
             self.status = if server.online && server.join_port != 0 {
                 fill(
                     tr("Enter {} in the game's multiplayer browser."),

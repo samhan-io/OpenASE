@@ -21,7 +21,7 @@ fn additional_titles_preserve_platforms_and_aliases() {
             assert_eq!(g.default_port, 0);
         }
     }
-    assert_eq!(active, 26);
+    assert_eq!(active, 27);
     assert_eq!(
         game("poverdose").unwrap().directory_ids,
         ["poverdose", "painkillerod"]
@@ -162,4 +162,66 @@ fn ut3_extracts_session_properties_and_preserves_wire_rules() {
     let bf = packet("Suez_Canal\0gamename\0stella");
     assert!(exchange("stella", &request, &bf).online);
     assert!(!exchange("ut3pc", &request, &bf).online);
+}
+
+#[test]
+fn tesseract_master_treats_the_list_as_data_only() {
+    use openase::{catalog::Master, query::fetch_master};
+    use std::{
+        io::{Read, Write},
+        net::TcpListener,
+    };
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let master = Master::Tesseract {
+        address: listener.local_addr().unwrap().to_string(),
+    };
+    let timeout = Duration::from_secs(3);
+    thread::scope(|scope| {
+        scope.spawn(|| {
+            let (mut client,_)=listener.accept().unwrap();
+            client.set_read_timeout(Some(timeout)).unwrap();
+            let mut command=[0;5];
+            client.read_exact(&mut command).unwrap();
+            assert_eq!(&command,b"list\n");
+            client.write_all(b"addserver 192.0.2.1 420").unwrap();
+            client.write_all(b"00\naddserver 192.0.2.1 42000\naddserver 127.0.0.1 42000\naddserver bad.host 1\naddserver 192.0.2.2 0\naddserver 192.0.2.3 1 extra\nexec file\naddserver 192.0.2.1 42001\n\0").unwrap();
+        });
+        let result = fetch_master(&master, timeout, "", 50).unwrap();
+        assert_eq!(
+            result
+                .servers
+                .iter()
+                .map(|s| s.address.as_str())
+                .collect::<Vec<_>>(),
+            ["192.0.2.1:42000", "192.0.2.1:42001"]
+        );
+    })
+}
+
+#[test]
+fn tesseract_reads_the_game_port_and_both_attribute_layouts() {
+    let check = |reply: &[u8]| exchange("tesseract", b"\xff\xff\x2a", reply);
+    let s = check(b"*\x02\x00\x08\x03\x06\x2f\x00test_ctf\0Public\0");
+    assert!(s.online && !s.password);
+    assert_eq!((s.map.as_str(), s.game_type.as_str()), ("test_ctf", "6"));
+    assert_eq!(s.join_port, s.port);
+    let s = check(b"*\x02\x01\x08\x05\x00\x80\x2c\x01\x04\x01\x64\0\x0c3Caf\x8b\0");
+    assert!(s.online && s.password);
+    assert_eq!((s.num_players, s.max_players), (1, Some(8)));
+    assert_eq!(s.name, "Café");
+    assert_eq!(s.rule("seconds_left"), Some("300"));
+    assert_eq!(s.rule("paused"), Some("1"));
+}
+
+#[test]
+fn tesseract_rejects_mismatched_truncated_and_impossible_replies() {
+    let valid = b"*\x02\x00\x08\x03\x00\x00\x00map\0Server\0";
+    for (index, value) in [(0, 41), (1, 1), (2, 9), (3, 0), (4, 4), (7, 5)] {
+        let mut reply = *valid;
+        reply[index] = value;
+        assert!(!exchange("tesseract", b"\xff\xff\x2a", &reply).online);
+    }
+    for reply in [&valid[..valid.len() - 1], b"*\x02\x00\x08\x03\x00\x81\x00"] {
+        assert!(!exchange("tesseract", b"\xff\xff\x2a", reply).online);
+    }
 }

@@ -254,6 +254,8 @@ pub struct Settings {
     pub download_steam_icons: bool,
     /// Independent of existing permission to contact Steam.
     pub download_project_icons: bool,
+    /// Keep Lutris opt-in independent of permissions from earlier releases.
+    pub download_lutris_icons: bool,
     pub network: NetworkSettings,
     pub events: EventSettings,
     pub filters: FilterSettings,

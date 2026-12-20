@@ -105,9 +105,9 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE 0.9.15 has [447 entries across 215 series](EDITIONS.md).
-Of these, 209 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 147 appear under **In-game multiplayer** and 81 under
+The development build has [447 entries across 215 series](EDITIONS.md).
+Of these, 210 have server queries or listings, nine support direct launch, one uses the
+in-game LAN browser, 154 appear under **In-game multiplayer** and 73 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -129,9 +129,10 @@ icons from Steam** to fetch missing artwork from Steam's public image server.
 Off by default. Requests include the app ID and icon filename. They use no
 Steam key. Local images take priority and downloads are cached on disk.
 OpenASE can use 214 Steam images across 254 catalog entries.
-A separate option in **General** enables [40 more images for 51 entries](rust/src/game_icons/projects.json)
-from game sites, GitHub, GOG and Flathub. It is off by default, even with
-Steam downloads enabled. OpenASE checks local artwork first and caches
+The development build offers [two more image sources](rust/src/game_icons/projects.json)
+in **General**. Game projects, GitHub, GOG and Flathub cover 64 entries.
+Lutris covers nine more. Each option is off by default. Enabling Steam
+or project downloads leaves Lutris disabled. OpenASE checks local artwork first and caches
 valid downloads. The SA-MP / open.mp entry uses the open.mp icon.
 Some demos, expansions and original releases share artwork with the base game or a later edition. An artwork
 match does not change the selected client, launch method or server list.

@@ -45,6 +45,7 @@ pub mod settings;
 pub mod snapshot;
 mod soldat;
 pub mod steam;
+mod tesseract;
 pub mod text;
 pub mod tribes;
 pub mod unreal2;
