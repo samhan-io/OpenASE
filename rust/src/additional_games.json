@@ -57,7 +57,7 @@
     "mod_key": "gamevariant",
     "base_mod": "bf2142"
   },
-  {"id": "bsmidwaypc", "name": "Battlestations Midway PC", "short": "BSMIDW", "directory_ids": ["bsmidwaypc"]},
+  {"id": "bsmidwaypc", "name": "Battlestations Midway PC", "short": "BSMIDW", "directory_ids": ["bsmidwaypc"], "multiplayer": "lan", "steam_appid": 6870},
   {"id": "betonsoldier", "name": "Bet on Soldier", "short": "BETONS", "directory_ids": ["betonsoldier"]},
   {"id": "bioshock2mp", "name": "BioShock 2 Multiplayer", "short": "BIOSHO", "directory_ids": ["bioshock2mp"], "multiplayer": "in_game", "steam_appid": 8850},
   {"id": "codbigredps2", "name": "Call of Duty 2: Big Red One (PS2)", "short": "CODBIG", "directory_ids": ["codbigredps2"]},
@@ -184,7 +184,7 @@
     "default_port": 6550,
     "require_hostport": true
   },
-  {"id": "juicedpc", "name": "Juiced (PC)", "short": "JUICED", "directory_ids": ["juicedpc"]},
+  {"id": "juicedpc", "name": "Juiced (PC)", "short": "JUICED", "directory_ids": ["juicedpc"], "multiplayer": "retired"},
   {"id": "knelynch2ddolam", "name": "Kane & Lynch 2: Dog Days (OnLive)", "short": "KNELYN", "directory_ids": ["knelynch2ddolam"]},
   {"id": "kohan", "name": "Kohan: Immortal Sovereigns", "short": "KOHAN", "directory_ids": ["kohan"], "multiplayer": "lan", "steam_appid": 97110},
   {"id": "leadfoot", "name": "Leadfoot", "short": "LEADFO", "directory_ids": ["leadfoot"]},
@@ -213,7 +213,7 @@
   {"id": "mdamiiwalkds", "name": "Minna de Aruku! Mii Walk (DS)", "short": "MDAMII", "directory_ids": ["mdamiiwalkds"]},
   {"id": "mmadexps3d", "name": "Monster Madness EX Demo (PS3)", "short": "MMADEX", "directory_ids": ["mmadexps3d"]},
   {"id": "mkdeceppalps2", "name": "Mortal Kombat Deception PAL (PS2)", "short": "MKDECE", "directory_ids": ["mkdeceppalps2"]},
-  {"id": "motogp08d2d", "name": "MotoGP 08", "short": "MOTOGP", "directory_ids": ["motogp08d2d"]},
+  {"id": "motogp08d2d", "name": "MotoGP 08", "short": "MOTOGP", "directory_ids": ["motogp08d2d"], "multiplayer": "retired", "steam_appid": 21610},
   {"id": "pocketwrldds", "name": "My Pocket World (DS)", "short": "POCKET", "directory_ids": ["pocketwrldds"]},
   {"id": "nancydrewrtd", "name": "Nancy Drew Dossier Resorting To Danger", "short": "NANCYD", "directory_ids": ["nancydrewrtd"]},
   {"id": "nfs6", "name": "Need for Speed: Hot Pursuit 2", "short": "NFS6", "directory_ids": ["nfs6"], "multiplayer": "lan"},
@@ -236,7 +236,7 @@
       }
     ]
   },
-  {"id": "outrun06", "name": "OutRun2006 Coast 2 Coast", "short": "OUTRUN", "directory_ids": ["outrun06"]},
+  {"id": "outrun06", "name": "OutRun2006 Coast 2 Coast", "short": "OUTRUN", "directory_ids": ["outrun06"], "multiplayer": "lan"},
   {"id": "poverdose", "name": "Painkiller Overdose", "short": "POVERD", "directory_ids": ["poverdose", "painkillerod"], "multiplayer": "in_game", "steam_appid": 3270},
   {"id": "pkodgermand", "name": "Painkiller Overdose Demo (German)", "short": "PKODGE", "directory_ids": ["pkodgermand"]},
   {"id": "ptacticsds", "name": "Panzer Tactics (DS)", "short": "PTACTI", "directory_ids": ["ptacticsds"]},
@@ -282,7 +282,7 @@
   {"id": "runawaytdott", "name": "Runaway: The Dream of the Turtle", "short": "RUNAWA", "directory_ids": ["RunawayTDoTT"]},
   {"id": "scsdw", "name": "S.C.S. Dangerous Waters", "short": "SCSDW", "directory_ids": ["scsdw"], "multiplayer": "in_game", "steam_appid": 1600},
   {"id": "safecracker", "name": "Safecracker", "short": "SAFECR", "directory_ids": ["safecracker"]},
-  {"id": "srow2pc", "name": "Saints Row 2 (PC)", "short": "SROW2P", "directory_ids": ["srow2pc"]},
+  {"id": "srow2pc", "name": "Saints Row 2 (PC)", "short": "SROW2P", "directory_ids": ["srow2pc"], "multiplayer": "lan", "steam_appid": 9480},
   {"id": "saturdayns", "name": "Saturday Night Speedway", "short": "SATURD", "directory_ids": ["saturdayns"]},
   {"id": "sbk09pcam", "name": "SBK '09 (PC)", "short": "SBK09P", "directory_ids": ["sbk09pcam"]},
   {"id": "scrabble", "name": "Scrabble v2.0", "short": "SCRABB", "directory_ids": ["scrabble"]},
@@ -306,13 +306,13 @@
       }
     ]
   },
-  {"id": "sniperelpc", "name": "Sniper Elite (PC)", "short": "SNIPER", "directory_ids": ["sniperelpc"]},
+  {"id": "sniperelpc", "name": "Sniper Elite (PC)", "short": "SNIPER", "directory_ids": ["sniperelpc"], "multiplayer": "lan", "steam_appid": 3700},
   {"id": "soccerjamds", "name": "Soccer Jam (DS)", "short": "SOCCER", "directory_ids": ["soccerjamds"]},
   {"id": "sonicrushads", "name": "Sonic Rush Adventure (DS)", "short": "SONICR", "directory_ids": ["sonicrushads"]},
-  {"id": "spellforce", "name": "Spellforce: The Order of Dawn", "short": "SPELLF", "directory_ids": ["spellforce"]},
+  {"id": "spellforce", "name": "Spellforce: The Order of Dawn", "short": "SPELLF", "directory_ids": ["spellforce"], "multiplayer": "lan"},
   {"id": "swbfespsp", "name": "Star Wars: Battlefront - Elite Squadron (PSP)", "short": "SWBFES", "directory_ids": ["swbfespsp"]},
   {"id": "swrcommando", "name": "Star Wars: Republic Commando", "short": "SWRCOM", "directory_ids": ["swrcommando"], "protocol": "gamespy", "default_port": 11138, "require_hostport": true},
-  {"id": "starcraft", "name": "StarCraft", "short": "STARCR", "directory_ids": ["starcraft"]},
+  {"id": "starcraft", "name": "StarCraft", "short": "STARCR", "directory_ids": ["starcraft"], "multiplayer": "lan"},
   {"id": "sf3remixps3mb", "name": "Street Fighter 3 Remix (PS3)", "short": "SF3REM", "directory_ids": ["SF3RemixPS3mb"]},
   {"id": "sf3remixxboxam", "name": "Street Fighter 3 Remix (Xbox360)", "short": "SF3REM", "directory_ids": ["SF3RemixXboxam"]},
   {"id": "strongholdl", "name": "Stronghold Legends", "short": "STRONG", "directory_ids": ["strongholdl"], "multiplayer": "in_game", "steam_appid": 40980},
@@ -340,7 +340,7 @@
     "join": "+connect {address}",
     "game_type_key": "g_gametype"
   },
-  {"id": "universalcombatsem", "name": "Universal Combat: Special Edition Multiplayer", "short": "UNIVER", "directory_ids": ["UniversalCombatSEM"]},
+  {"id": "universalcombatsem", "name": "Universal Combat: Special Edition Multiplayer", "short": "UNIVER", "directory_ids": ["UniversalCombatSEM"], "multiplayer": "in_game"},
   {"id": "unowii", "name": "UNO (WiiWare)", "short": "UNOWII", "directory_ids": ["unowii"]},
   {
     "id": "ut3pc",

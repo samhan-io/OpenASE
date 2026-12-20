@@ -252,6 +252,8 @@ pub struct Settings {
     pub steam_api_key: String,
     /// Allow background requests for missing game artwork on Steam.
     pub download_steam_icons: bool,
+    /// Independent of existing permission to contact Steam.
+    pub download_project_icons: bool,
     pub network: NetworkSettings,
     pub events: EventSettings,
     pub filters: FilterSettings,

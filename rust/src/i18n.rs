@@ -506,6 +506,9 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Cliquez sur OK pour enregistrer. Appuyez sur F5 pour actualiser la liste des serveurs du jeu."
         }
         "Config file" => "Fichier de configuration",
+        "Download missing icons from game projects, GOG and Flathub" => {
+            "Télécharger les icônes manquantes depuis les sites des jeux, GOG et Flathub"
+        }
         "Download missing game icons from Steam" => {
             "Télécharger les icônes manquantes depuis Steam"
         }

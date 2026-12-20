@@ -4,8 +4,8 @@ These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
 identifier. The development build supports status queries for 25 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Another 18 entries support manual
-client launch. The other 96 entries remain catalog-only. A status reply does not
+[CryMP directory](https://crymp.org/api/servers). Another 27 entries support manual
+client launch. The other 87 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -60,6 +60,25 @@ The availability of a Steam client does not guarantee a working online
 service. Delisted games may require an existing license or a configured
 executable. Faces of War, FlatOut 2 and Kohan also list LAN play on Steam.
 
+#### PC editions checked on December 20, 2026
+
+- LAN play is documented for [Battlestations Midway](https://support.na.square-enix.com/document/manual/986/bsm_pc.pdf#page=17),
+  [OutRun2006](https://db.hfsplay.fr/files/2023/08/26/Outrun_2006-_Coast_2_Coast_USA_i4GXHOg.pdf#page=11),
+  [Saints Row 2](https://www.gog.com/en/game/saints_row_2),
+  [Sniper Elite](https://www.gog.com/en/game/sniper_elite_berlin_1945),
+  [SpellForce](https://www.mobygames.com/game/11742/spellforce-the-order-of-dawn/)
+  and [StarCraft](https://news.blizzard.com/en-us/article/20674424/starcraft-brood-war-patch-1-18-patch-notes).
+  The Saints Row 2 and Sniper Elite notices cover the GOG editions.
+- For [Universal Combat Special Edition](https://3000ad.com/faq/uc/),
+  select `UCSEMP.EXE`. Configure the original SpellForce executable
+  separately from the Platinum bundle.
+- [Juiced](https://www.pcgamingwiki.com/wiki/Juiced) and
+  [MotoGP 08](https://www.pcgamingwiki.com/wiki/MotoGP_08) used the retired
+  GameSpy service. Launching the client does not restore matchmaking.
+
+All nine launch paths were tested with a substitute executable. Joining
+a session with these editions still needs verification.
+
 See the [game definitions](rust/src/additional_games.json) for exact settings.
 
 | Game or edition | Directory identifiers | Server support |
@@ -74,7 +93,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Axis & Allies | `axisallies` | Catalog only |
 | Baseball Mogul 2010 | `baseballmogul2010` | Catalog only |
 | Battlefield 2142 | `stella` | Status by address |
-| Battlestations Midway PC | `bsmidwaypc` | Catalog only |
+| Battlestations Midway PC | `bsmidwaypc` | [LAN](https://store.steampowered.com/app/6870/) |
 | Bet on Soldier | `betonsoldier` | Catalog only |
 | BioShock 2 Multiplayer | `bioshock2mp` | [In-game multiplayer](https://store.steampowered.com/app/8850/) |
 | Call of Duty 2: Big Red One (PS2) | `codbigredps2` | Catalog only |
@@ -118,7 +137,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Hard Truck Apocalypse: Rise of Clans | `hardtruckapocalyps` | [In-game multiplayer](https://store.steampowered.com/app/286810/) |
 | Hasbro's Rack-O | `racko` | Catalog only |
 | James Bond 007: Nightfire | `jbnightfire` | Status by address |
-| Juiced (PC) | `juicedpc` | Catalog only |
+| Juiced (PC) | `juicedpc` | Retired service |
 | Kane & Lynch 2: Dog Days (OnLive) | `knelynch2ddolam` | Catalog only |
 | Kohan: Immortal Sovereigns | `kohan` | [LAN](https://store.steampowered.com/app/97110/) |
 | Leadfoot | `leadfoot` | Catalog only |
@@ -136,12 +155,12 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Minna de Aruku! Mii Walk (DS) | `mdamiiwalkds` | Catalog only |
 | Monster Madness EX Demo (PS3) | `mmadexps3d` | Catalog only |
 | Mortal Kombat Deception PAL (PS2) | `mkdeceppalps2` | Catalog only |
-| MotoGP 08 | `motogp08d2d` | Catalog only |
+| MotoGP 08 | `motogp08d2d` | [Retired service](https://store.steampowered.com/app/21610/) |
 | My Pocket World (DS) | `pocketwrldds` | Catalog only |
 | Nancy Drew Dossier Resorting To Danger | `nancydrewrtd` | Catalog only |
 | Need for Speed: Hot Pursuit 2 | `nfs6` | In-game multiplayer |
 | Nexuiz (classic) | `nexuiz` | Public list and status |
-| OutRun2006 Coast 2 Coast | `outrun06` | Catalog only |
+| OutRun2006 Coast 2 Coast | `outrun06` | LAN |
 | Painkiller Overdose | `poverdose`, `painkillerod` | [In-game multiplayer](https://store.steampowered.com/app/3270/) |
 | Painkiller Overdose Demo (German) | `pkodgermand` | Catalog only |
 | Panzer Tactics (DS) | `ptacticsds` | Catalog only |
@@ -157,19 +176,19 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Runaway: The Dream of the Turtle | `RunawayTDoTT` | Catalog only |
 | S.C.S. Dangerous Waters | `scsdw` | [In-game multiplayer](https://store.steampowered.com/app/1600/) |
 | Safecracker | `safecracker` | Catalog only |
-| Saints Row 2 (PC) | `srow2pc` | Catalog only |
+| Saints Row 2 (PC) | `srow2pc` | [LAN](https://store.steampowered.com/app/9480/) |
 | Saturday Night Speedway | `saturdayns` | Catalog only |
 | SBK '09 (PC) | `sbk09pcam` | Catalog only |
 | Scrabble v2.0 | `scrabble` | Catalog only |
 | Sega Rally 2 PC Demo | `srally2dmo` | Catalog only |
 | Smokin' Guns | `smokinguns` | Public list and status |
-| Sniper Elite (PC) | `sniperelpc` | Catalog only |
+| Sniper Elite (PC) | `sniperelpc` | [LAN](https://store.steampowered.com/app/3700/) |
 | Soccer Jam (DS) | `soccerjamds` | Catalog only |
 | Sonic Rush Adventure (DS) | `sonicrushads` | Catalog only |
-| Spellforce: The Order of Dawn | `spellforce` | Catalog only |
+| Spellforce: The Order of Dawn | `spellforce` | LAN |
 | Star Wars: Battlefront - Elite Squadron (PSP) | `swbfespsp` | Catalog only |
 | Star Wars: Republic Commando | `swrcommando` | GameSpy by address (UDP 11138), manual join |
-| StarCraft | `starcraft` | Catalog only |
+| StarCraft | `starcraft` | LAN |
 | Street Fighter 3 Remix (PS3) | `SF3RemixPS3mb` | Catalog only |
 | Street Fighter 3 Remix (Xbox360) | `SF3RemixXboxam` | Catalog only |
 | Stronghold Legends | `strongholdl` | [In-game multiplayer](https://store.steampowered.com/app/40980/) |
@@ -186,7 +205,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Tony Hawk's American Wasteland (PC) | `thawpc` | Catalog only |
 | Tony Hawk's Pro Skater 4 (PC) | `thps4pc` | Catalog only |
 | Tremulous | `tremulous` | Status by address |
-| Universal Combat: Special Edition Multiplayer | `UniversalCombatSEM` | Catalog only |
+| Universal Combat: Special Edition Multiplayer | `UniversalCombatSEM` | In game |
 | UNO (WiiWare) | `unowii` | Catalog only |
 | Unreal Tournament 3 (PC) | `ut3pc` | Status by address |
 | Unreal Tournament: Dreamcast | `utdc` | Catalog only |

@@ -10,7 +10,7 @@ use std::io::ErrorKind;
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
-    assert_eq!(manual.len(), 132);
+    assert_eq!(manual.len(), 141);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
         ("codbo2", 202990),
@@ -22,6 +22,12 @@ fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     ] {
         assert_eq!(game(id).unwrap().steam_appid, Some(app));
     }
+    assert_eq!(
+        game("universalcombatsem").unwrap().multiplayer,
+        Some(Multiplayer::InGame)
+    );
+    // The Platinum bundle supplies artwork only for the original edition.
+    assert_eq!(game("spellforce").unwrap().steam_appid, None);
     for entry in manual {
         assert!(!entry.supports_queries() && !entry.allows_direct_join());
         assert!(entry.masters.is_empty() && entry.join.is_empty());
@@ -36,10 +42,16 @@ fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
         "facesofwar",
         "flatout2pc",
         "kohan",
+        "bsmidwaypc",
+        "outrun06",
+        "srow2pc",
+        "sniperelpc",
+        "spellforce",
+        "starcraft",
     ] {
         assert_eq!(game(id).unwrap().multiplayer, Some(Multiplayer::Lan));
     }
-    for id in ["nfsu", "crysis3", "farcry3"] {
+    for id in ["nfsu", "crysis3", "farcry3", "motogp08d2d", "juicedpc"] {
         assert_eq!(game(id).unwrap().multiplayer, Some(Multiplayer::Retired));
     }
     assert_eq!(game("farcry5").unwrap().steam_appid, Some(552520));

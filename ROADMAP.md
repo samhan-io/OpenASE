@@ -387,7 +387,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 96 remaining catalog-only entries, verify the edition, transport and response
+For the 87 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -536,6 +536,22 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   [Victorian Nordock](https://victoriannordock.com/) check on UDP 5121
   did not return server information. No new master was confirmed for
   QFusion, Blood 2 or classic Battlezone II.
+
+### Client and directory checks, 2026-12-20
+
+- [x] The UT2003 and UT2004 Windows demos joined open and protected
+  local servers on DM-Antalus and DM-Rankin. Neither admitted the
+  incorrect password. UT2003 needed a longer wait to confirm the
+  protected map load in the client log.
+- [x] Alien Arena connected to a public server. A new status request
+  showed the test player on dm-dynamo. The client reported a missing
+  lightmap. The protected Unreal II XMP demo server on XMP-Garden
+  also reported the test player.
+- [x] Directory results included 19 Shogo, 5 America's Army, 87 Aliens
+  vs. Predator 2 and 23 Operation Flashpoint Resistance entries.
+  These are listings, not successful joins. QFusion, Battlezone II and
+  Blood 2 returned no listings in this pass.
+- [ ] Verify sessions with the [nine new PC clients](CATALOG.md#pc-editions-checked-on-december-20-2026).
 
 ## v1.0 — Polished release
 

@@ -1,7 +1,9 @@
 //! Game artwork is resolved on a worker thread. Executables are only read as resources.
-//! Local resolution works offline. Steam downloads require a separate opt-in.
+//! Local resolution works offline. Network sources require separate opt-ins.
 mod download;
-pub use download::{SteamArtwork, artwork_app};
+/// Compatibility name for callers using Steam artwork only.
+pub use download::ArtworkDownloader as SteamArtwork;
+pub use download::{ArtworkDownloader, artwork_app, project_url};
 mod pe;
 mod sources;
 

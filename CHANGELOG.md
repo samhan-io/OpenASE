@@ -11,7 +11,9 @@ All notable changes to OpenASE. Downloads for every version are on the
 - Query Legends of Might and Magic, Star Wars: Republic Commando,
   Terminator 3 and THUG Pro by address. Use the advertised game port
   for Legends of Might and Magic instead of the query port.
-- Add 17 client launches, including FlatOut 2, Faces of War and Kohan.
+- Add 26 client launches, including FlatOut 2, Faces of War, Kohan,
+  StarCraft, Saints Row 2 and Sniper Elite.
+- Add a separate opt-in for 28 icons from game projects, GOG and Flathub.
 - Add Steam artwork for 146 more entries, including retail games and demos.
   Keep artwork separate from the Steam application used for launching.
 

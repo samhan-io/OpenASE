@@ -30,7 +30,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Baseball Mogul | Baseball Mogul 2010 (catalog only) |  |
 | Battlecruiser | Battlecruiser Millennium Gold (servers) |  |
 | Battlefield | [Battlefield 1](https://store.steampowered.com/app/1238840/) (in game)<br>Battlefield 1942 (servers)<br>Battlefield 1942 demo (servers)<br>Battlefield 1942 Secret Weapons demo (servers)<br>Battlefield 2 (servers)<br>Battlefield 2 Demo (servers)<br>[Battlefield 2042](https://store.steampowered.com/app/1517290/) (in game)<br>Battlefield 2142 (servers)<br>[Battlefield 6](https://store.steampowered.com/app/2807960/) (in game)<br>[Battlefield V](https://store.steampowered.com/app/1238810/) (in game)<br>Battlefield Vietnam (servers)<br>Battlefield Vietnam ASE SDK Test (servers) |  |
-| Battlestations | Battlestations Midway PC (catalog only) |  |
+| Battlestations | [Battlestations Midway PC](https://store.steampowered.com/app/6870/) (LAN) |  |
 | Battlezone | [Battlezone 98 Redux](https://store.steampowered.com/app/301650/) (in game)<br>Battlezone II (servers)<br>[Battlezone: Combat Commander](https://store.steampowered.com/app/624970/) (in game) |  |
 | Bet on Soldier | Bet on Soldier (catalog only) |  |
 | BioShock | [BioShock 2 Multiplayer](https://store.steampowered.com/app/8850/) (in game) |  |
@@ -99,7 +99,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | I.G.I. | IGI2 (servers)<br>IGI2 demo (servers) |  |
 | IL-2 Sturmovik | IL-2 Sturmovik (servers)<br>IL-2 Sturmovik: Forgotten Battles / 1946 (servers) |  |
 | James Bond | James Bond 007: Nightfire (servers) |  |
-| Juiced | Juiced (PC) (catalog only) |  |
+| Juiced | Juiced (PC) (retired service) |  |
 | Kane & Lynch | Kane & Lynch 2: Dog Days (OnLive) (catalog only) |  |
 | Kingpin | Kingpin (servers) |  |
 | KISS: Psycho Circus | KISS: Psycho Circus (servers) |  |
@@ -121,7 +121,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Monkey Island | Tales of Monkey Island: Chapter 2 - The Siege of Spin (catalog only) |  |
 | Monster Madness | Monster Madness EX Demo (PS3) (catalog only) |  |
 | Mortal Kombat | Mortal Kombat Deception PAL (PS2) (catalog only) |  |
-| MotoGP | Moto GP 2 (direct launch)<br>MotoGP 08 (catalog only) |  |
+| MotoGP | Moto GP 2 (direct launch)<br>[MotoGP 08](https://store.steampowered.com/app/21610/) (retired service) |  |
 | My Pocket World | My Pocket World (DS) (catalog only) |  |
 | Nancy Drew | Nancy Drew Dossier Resorting To Danger (catalog only) |  |
 | Need for Speed | [Need for Speed (2015)](https://store.steampowered.com/app/1262540/) (in game)<br>[Need for Speed Heat](https://store.steampowered.com/app/1222680/) (in game)<br>Need for Speed II (LAN)<br>Need for Speed II: Special Edition (LAN)<br>Need for Speed III: Hot Pursuit (LAN)<br>[Need for Speed Payback](https://store.steampowered.com/app/1262580/) (in game)<br>[Need for Speed Unbound](https://store.steampowered.com/app/1846380/) (in game)<br>Need for Speed: Carbon (retired service)<br>Need for Speed: High Stakes (LAN)<br>[Need for Speed: Hot Pursuit (2010)](https://store.steampowered.com/app/47870/) (in game)<br>Need for Speed: Hot Pursuit 2 (LAN)<br>[Need for Speed: Hot Pursuit Remastered](https://store.steampowered.com/app/1328660/) (in game)<br>Need for Speed: Most Wanted (2005) (LAN)<br>[Need for Speed: Most Wanted (2012)](https://store.steampowered.com/app/1262560/) (in game)<br>Need for Speed: Porsche Unleashed (LAN)<br>Need for Speed: ProStreet (LAN)<br>[Need for Speed: Rivals](https://store.steampowered.com/app/1262600/) (retired service)<br>[Need for Speed: Shift](https://store.steampowered.com/app/24870/) (LAN)<br>Need for Speed: The Run (retired service)<br>[Need for Speed: Undercover](https://store.steampowered.com/app/17430/) (retired service)<br>Need for Speed: Underground (retired service)<br>Need for Speed: Underground 2 (LAN)<br>Need for Speed: World (servers)<br>[Shift 2: Unleashed](https://store.steampowered.com/app/47920/) (retired service)<br>The Need for Speed (PC) (in game)<br>The Need for Speed: Special Edition (LAN) |  |
@@ -133,7 +133,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Novawar | Novawar (servers) |  |
 | OpenArena | OpenArena (servers) |  |
 | Operation Flashpoint | Operation Flashpoint (servers)<br>Operation Flashpoint: Resistance (servers) |  |
-| OutRun | OutRun2006 Coast 2 Coast (catalog only) |  |
+| OutRun | OutRun2006 Coast 2 Coast (LAN) |  |
 | Painkiller | Painkiller (servers)<br>[Painkiller Overdose](https://store.steampowered.com/app/3270/) (in game)<br>Painkiller Overdose Demo (German) (catalog only) |  |
 | Panzer Tactics | Panzer Tactics (DS) (catalog only) |  |
 | Picross | Picross (DS) (catalog only) |  |
@@ -160,7 +160,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | S.C.S. Dangerous Waters | [S.C.S. Dangerous Waters](https://store.steampowered.com/app/1600/) (in game) |  |
 | Sacred | Sacred Underworld (servers) |  |
 | Safecracker | Safecracker (catalog only) |  |
-| Saints Row | Saints Row 2 (PC) (catalog only) |  |
+| Saints Row | [Saints Row 2 (PC)](https://store.steampowered.com/app/9480/) (LAN) |  |
 | Saturday Night Speedway | Saturday Night Speedway (catalog only) |  |
 | Savage | Savage demo (servers) |  |
 | Savage: The Battle for Newerth | Savage: The Battle for Newerth (servers) |  |
@@ -174,18 +174,18 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Shogo: Mobile Armor Division | Shogo (servers) |  |
 | SiN | SiN (servers) |  |
 | Smokin' Guns | Smokin' Guns (servers) |  |
-| Sniper Elite | Sniper Elite (PC) (catalog only) |  |
+| Sniper Elite | [Sniper Elite (PC)](https://store.steampowered.com/app/3700/) (LAN) |  |
 | Soccer Jam | Soccer Jam (DS) (catalog only) |  |
 | Soldat | Soldat (servers) |  |
 | Soldier of Fortune | Soldier of Fortune (servers)<br>Soldier of Fortune 2 MP Test (servers)<br>Soldier of Fortune II: Double Helix (servers) |  |
 | Soldiers: Heroes of WWII | Soldiers: Heroes of WWII (servers) |  |
 | Sonic | Sonic Rush Adventure (DS) (catalog only) |  |
-| SpellForce | Spellforce: The Order of Dawn (catalog only) |  |
+| SpellForce | Spellforce: The Order of Dawn (LAN) |  |
 | Star Trek | [Star Trek Online](https://store.steampowered.com/app/9900/) (in game)<br>Star Trek: Bridge Commander (servers)<br>Star Trek: Elite Force II (servers)<br>[Star Trek: Starfleet Academy](https://store.steampowered.com/app/364810/) (LAN)<br>[Star Trek: Starfleet Command Gold Edition](https://store.steampowered.com/app/364820/) (LAN)<br>Star Trek: Voyager Elite Force (servers) |  |
 | Star Wars Jedi Knight | Star Wars Jedi Knight II: Jedi Outcast (servers)<br>[Star Wars Jedi Knight: Dark Forces II](https://store.steampowered.com/app/32380/) (LAN)<br>Star Wars Jedi Knight: Jedi Academy (servers)<br>[Star Wars Jedi Knight: Mysteries of the Sith](https://store.steampowered.com/app/32390/) (LAN) |  |
 | Star Wars: Battlefront | Star Wars: Battlefront (servers)<br>Star Wars: Battlefront - Elite Squadron (PSP) (catalog only) |  |
 | Star Wars: Republic Commando | Star Wars: Republic Commando (servers) |  |
-| StarCraft | StarCraft (catalog only) |  |
+| StarCraft | StarCraft (LAN) |  |
 | Street Fighter | Street Fighter 3 Remix (PS3) (catalog only)<br>Street Fighter 3 Remix (Xbox360) (catalog only) |  |
 | Stronghold | [Stronghold Legends](https://store.steampowered.com/app/40980/) (in game) |  |
 | Supersonic Acrobatic Rocket-Powered Battle-Cars | Supersonic Acrobatic Rocket-Powered Battle-Cars (PS3) (catalog only) |  |
@@ -208,7 +208,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Tribes | Starsiege: Tribes (servers)<br>Tribes 2 (servers)<br>[Tribes 3: Rivals](https://store.steampowered.com/app/2687970/) (in game)<br>Tribes: Vengeance (servers)<br>Tribes: Vengeance demo (servers) |  |
 | Trophy Hunter | Trophy Hunter 3 (servers) |  |
 | Turok | Turok 2: Seeds of Evil (servers) |  |
-| Universal Combat | Universal Combat (servers)<br>Universal Combat: Special Edition Multiplayer (catalog only) |  |
+| Universal Combat | Universal Combat (servers)<br>Universal Combat: Special Edition Multiplayer (in game) |  |
 | UNO | UNO (WiiWare) (catalog only) |  |
 | Unreal | Unreal (servers)<br>Unreal 2 XMP (servers)<br>Unreal 2 XMP demo (servers)<br>Unreal Tournament (servers)<br>Unreal Tournament 2003 (servers)<br>Unreal Tournament 2003 demo (servers)<br>Unreal Tournament 2004 (servers)<br>Unreal Tournament 2004 demo (servers)<br>Unreal Tournament 2004 old (servers)<br>Unreal Tournament 3 (PC) (servers)<br>Unreal Tournament: Dreamcast (catalog only) |  |
 | Unvanquished | Unvanquished (servers) |  |

@@ -14,6 +14,7 @@ pub(super) struct GameIcons {
 impl GameIcons {
     /// Replacing the receiver discards stale results if options change mid-load.
     pub fn reload(&mut self, ctx: &Context, settings: &Settings) {
+        let projects = settings.download_project_icons;
         let jobs: Vec<_> = catalog::games()
             .iter()
             .filter_map(|game| {
@@ -23,6 +24,7 @@ impl GameIcons {
                 if program.is_empty()
                     && custom.is_empty()
                     && game_icons::artwork_app(game).is_none()
+                    && (!projects || game_icons::project_url(&game.id).is_none())
                 {
                     self.textures.remove(game.id.as_str());
                     return None;
@@ -42,11 +44,11 @@ impl GameIcons {
                     let size = [rgba.width() as usize, rgba.height() as usize];
                     ColorImage::from_rgba_unmultiplied(size, rgba.as_raw())
                 });
-                if download
-                    && pixels.is_none()
-                    && let Some(app) = game_icons::artwork_app(game)
-                {
-                    missing.push((game.id.as_str(), app));
+                if pixels.is_none() {
+                    let app = game_icons::artwork_app(game).filter(|_| download);
+                    if app.is_some() || (projects && game_icons::project_url(&game.id).is_some()) {
+                        missing.push((game.id.as_str(), app));
+                    }
                 }
                 if tx.send((game.id.as_str(), pixels)).is_err() {
                     return;
@@ -56,9 +58,13 @@ impl GameIcons {
             if missing.is_empty() {
                 return;
             }
-            let steam = game_icons::SteamArtwork::default();
+            let downloader = game_icons::ArtworkDownloader::default();
             for (id, app) in missing {
-                let pixels = steam.load(app).map(|rgba| {
+                let pixels = match app {
+                    Some(app) => downloader.load(app),
+                    None => downloader.load_project(id),
+                }
+                .map(|rgba| {
                     let size = [rgba.width() as usize, rgba.height() as usize];
                     ColorImage::from_rgba_unmultiplied(size, rgba.as_raw())
                 });

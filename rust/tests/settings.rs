@@ -34,6 +34,13 @@ fn old_settings_files_load_with_defaults() {
 }
 
 #[test]
+fn existing_steam_permission_does_not_enable_other_sources() {
+    let settings: Settings = serde_json::from_str(r#"{"download_steam_icons":true}"#).unwrap();
+    assert!(settings.download_steam_icons);
+    assert!(!settings.download_project_icons);
+}
+
+#[test]
 fn partial_color_object_keeps_other_defaults() {
     let settings: Settings =
         serde_json::from_str(r#"{"colors":{"selection":[1,2,3]}}"#).expect("loads");

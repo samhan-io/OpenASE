@@ -914,6 +914,11 @@ fn general_tab(ui: &mut egui::Ui, settings: &mut Settings, geoip_status: &str) {
             }
         });
     ui.add_space(12.0);
+    ui.checkbox(
+        &mut settings.download_project_icons,
+        tr("Download missing icons from game projects, GOG and Flathub"),
+    );
+    ui.add_space(12.0);
     ui.strong("Steam");
     ui.checkbox(
         &mut settings.download_steam_icons,

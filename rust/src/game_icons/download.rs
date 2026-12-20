@@ -1,5 +1,5 @@
-//! Opt-in artwork from Steam's public CDN. Only catalog IDs and fixed
-//! Steam icon filenames are sent. No API key or account is required.
+//! Independent opt-ins for Steam and other artwork. All URLs are built in.
+//! No user-supplied paths, credentials or server addresses are sent.
 use super::{RgbaImage, decode, square};
 use std::{collections::BTreeMap, fs, path::Path, sync::LazyLock, time::Duration};
 
@@ -15,32 +15,63 @@ pub fn artwork_app(game: &crate::catalog::Game) -> Option<u32> {
     game.steam_appid.or_else(|| ALIASES.get(&game.id).copied())
 }
 
-const LIMIT: u64 = 64 * 1024;
+static PROJECTS: LazyLock<BTreeMap<String, String>> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("projects.json")).expect("project icon index")
+});
+
+/// Never derive network destinations from game settings or server replies.
+pub fn project_url(id: &str) -> Option<&'static str> {
+    PROJECTS.get(id).map(String::as_str)
+}
+
+const STEAM_LIMIT: u64 = 64 * 1024;
+const PROJECT_LIMIT: u64 = 256 * 1024;
+
+fn project_icon(
+    id: &str,
+    dir: &Path,
+    fetch: impl FnOnce(&str) -> Option<Vec<u8>>,
+) -> Option<RgbaImage> {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let url = project_url(id)?;
+    // A changed source invalidates the cache without using a URL as a path.
+    let mut key = DefaultHasher::new();
+    url.hash(&mut key);
+    let path = dir.join(format!("{:016x}.img", key.finish()));
+    cached(&path, || {
+        let bytes = fetch(url)?;
+        (bytes.len() as u64 <= PROJECT_LIMIT).then_some(bytes)
+    })
+}
 
 fn artwork(app: u32, dir: &Path, fetch: impl FnOnce(&str) -> Option<Vec<u8>>) -> Option<RgbaImage> {
     let hash = ICONS.get(&app)?;
     let path = dir.join(format!("{app}-{hash}.jpg"));
-    if let Some(icon) = super::read_icon(&path).and_then(square) {
-        return Some(icon);
-    }
     let url = format!(
         "https://shared.akamai.steamstatic.com/community_assets/images/apps/{app}/{hash}.jpg"
     );
-    let bytes = fetch(&url)?;
-    if bytes.len() as u64 > LIMIT || !bytes.starts_with(b"\xff\xd8") {
-        return None;
+    cached(&path, || {
+        let bytes = fetch(&url)?;
+        (bytes.len() as u64 <= STEAM_LIMIT && bytes.starts_with(b"\xff\xd8")).then_some(bytes)
+    })
+}
+
+fn cached(path: &Path, download: impl FnOnce() -> Option<Vec<u8>>) -> Option<RgbaImage> {
+    if let Some(icon) = super::read_icon(path).and_then(square) {
+        return Some(icon);
     }
+    let bytes = download()?;
     let icon = decode(&bytes).and_then(square)?;
-    if fs::create_dir_all(dir).is_ok() {
+    if fs::create_dir_all(path.parent()?).is_ok() {
         let _ = fs::write(path, bytes);
     }
     Some(icon)
 }
 
 /// Use a single HTTP client for the worker's entire batch of missing icons.
-pub struct SteamArtwork(ureq::Agent);
+pub struct ArtworkDownloader(ureq::Agent);
 
-impl Default for SteamArtwork {
+impl Default for ArtworkDownloader {
     fn default() -> Self {
         Self(
             ureq::Agent::config_builder()
@@ -51,26 +82,64 @@ impl Default for SteamArtwork {
         )
     }
 }
-impl SteamArtwork {
+impl ArtworkDownloader {
     pub fn load(&self, app: u32) -> Option<RgbaImage> {
         let dir = crate::settings::config_dir().join("cache/steam-icons");
-        artwork(app, &dir, |url| {
-            self.0
-                .get(url)
-                .call()
-                .ok()?
-                .body_mut()
-                .with_config()
-                .limit(LIMIT)
-                .read_to_vec()
-                .ok()
-        })
+        artwork(app, &dir, |url| self.fetch(url, STEAM_LIMIT))
+    }
+
+    pub fn load_project(&self, id: &str) -> Option<RgbaImage> {
+        let dir = crate::settings::config_dir().join("cache/project-icons");
+        project_icon(id, &dir, |url| self.fetch(url, PROJECT_LIMIT))
+    }
+
+    fn fetch(&self, url: &str, limit: u64) -> Option<Vec<u8>> {
+        self.0
+            .get(url)
+            .call()
+            .ok()?
+            .body_mut()
+            .with_config()
+            .limit(limit)
+            .read_to_vec()
+            .ok()
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn project_icons_have_separate_sources_and_cache() {
+        for (id, url) in PROJECTS.iter() {
+            let game = crate::catalog::game(id).unwrap();
+            assert!(artwork_app(game).is_none());
+            assert!(url.starts_with("https://"));
+        }
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path();
+        assert!(project_icon("unknown", path, |_| panic!("unexpected fetch")).is_none());
+        assert!(
+            project_icon("xonotic", path, |_| Some(vec![
+                1;
+                PROJECT_LIMIT as usize + 1
+            ]))
+            .is_none()
+        );
+        assert!(project_icon("xonotic", path, |_| Some(vec![1])).is_none());
+        assert_eq!(fs::read_dir(path).unwrap().count(), 0);
+        let mut bytes = std::io::Cursor::new(Vec::new());
+        RgbaImage::from_pixel(1, 1, image::Rgba([1, 2, 3, 255]))
+            .write_to(&mut bytes, image::ImageFormat::Png)
+            .unwrap();
+        let icon = project_icon("xonotic", path, |_| Some(bytes.into_inner())).unwrap();
+        assert_eq!(
+            project_icon("xonotic", path, |_| panic!("cache miss")).unwrap(),
+            icon
+        );
+        assert!(project_icon("urt", path, |_| None).is_none());
+    }
+
     #[test]
     fn artwork_aliases_do_not_enable_steam_launch() {
         for (id, app) in ALIASES.iter() {
