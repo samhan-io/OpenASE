@@ -411,16 +411,16 @@
       <h1 class="lead">OpenASE is an open-source server browser for classic multiplayer games.</h1>
       <p class="lead">Find Quake&nbsp;3, Call of Duty, Unreal Tournament, Battlefield and Counter-Strike servers. Check the ping, spot your friends and double-click to join.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.14">
+        <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.15">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
           Download · Windows · Linux · macOS
         </a>
         <a class="btn" href="#manual">Read the manual</a>
       </div>
-      <div class="sub-cta">OpenASE 0.9.14 · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.14">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
+      <div class="sub-cta">OpenASE 0.9.15 · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.15">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
       <div class="stats">
         <div class="stat"><b data-count="447">447</b><span>catalog entries</span></div>
-        <div class="stat"><b data-count="201">201</b><span>games and editions with server lists or queries</span></div>
+        <div class="stat"><b data-count="209">209</b><span>games and editions with server lists or queries</span></div>
       </div>
     </div>
   </div>
@@ -456,15 +456,9 @@
       <p class="eyebrow">Pick your poison</p>
       <h2>Supported <em>games.</em></h2>
       <p class="sub">Find servers through community masters, web directories, Steam and your LAN. Some games require a server address. The game sidebar, pickers and setup wizard list games A–Z within their groups.</p>
-      <details id="development-preview">
-        <summary>In development · 8 more queries and 26 more client launches</summary>
-        <p>Since 0.9.14, the <a href="https://github.com/samhan-io/OpenASE/blob/main/CATALOG.md">development build</a> has added queries by address for eight games. AquaNox and Legends of Might and Magic responded live. Checks for the other six used saved server data. OpenASE shows the game address for manual connection.</p>
-        <p>Launch 26 more multiplayer clients, including FlatOut 2, StarCraft, Sniper Elite and Saints Row 2. Choose a session in the game. Online service availability varies by edition.</p>
-        <p>Optional Steam artwork now covers 254 entries. A separate option adds 28 more icons from game projects, GOG and Flathub. Both downloads are off by default. Some original releases and demos share artwork with another edition. These changes are available <a href="#install">from source</a> and are not in the 0.9.14 downloads.</p>
-      </details>
       <details class="catalog">
-        <summary>OpenASE 0.9.14 · All 201 games and editions with server lists or queries (A–Z)</summary>
-        <p>These entries have a protocol in the game catalog. Discovery and joining vary by game. Some require a server address or a community client. See the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.14/EDITIONS.md">editions audit</a> for details.</p>
+        <summary>OpenASE 0.9.15 · All 209 games and editions with server lists or queries (A–Z)</summary>
+        <p>These entries have a protocol in the game catalog. Discovery and joining vary by game. Some require a server address or a community client. See the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.15/EDITIONS.md">editions audit</a> for details.</p>
         <!-- Generated from all four game catalog JSON files. -->
         <ul class="catalog-list">
           <li>Age of Empires II</li>
@@ -474,6 +468,7 @@
           <li>Aliens vs. Predator 2</li>
           <li>Aliens vs. Predator 2 demo</li>
           <li>America's Army</li>
+          <li>Aquanox</li>
           <li>Baldur's Gate</li>
           <li>Baldur's Gate 2</li>
           <li>Baldur's Gate 2: Throne of Bhaal</li>
@@ -524,10 +519,12 @@
           <li>Descent 3</li>
           <li>Deus Ex</li>
           <li>Devastation</li>
+          <li>Dirt Track Racing II</li>
           <li>DOOM 3</li>
           <li>Drakan: Order of the Flame</li>
           <li>DzWords</li>
           <li>F.E.A.R.</li>
+          <li>F1 1999-2000 Compilation</li>
           <li>Far Cry</li>
           <li>FEAR demo</li>
           <li>FEAR Perseus Mandate (PC)</li>
@@ -558,6 +555,8 @@
           <li>Kingpin</li>
           <li>KISS: Psycho Circus</li>
           <li>Laser Arena</li>
+          <li>Legends of Might and Magic</li>
+          <li>Line of Sight: Vietnam</li>
           <li>Medal Of Honor Breakthrough demo</li>
           <li>Medal Of Honor demo</li>
           <li>Medal of Honor: Allied Assault</li>
@@ -630,15 +629,18 @@
           <li>Star Wars Jedi Knight II: Jedi Outcast</li>
           <li>Star Wars Jedi Knight: Jedi Academy</li>
           <li>Star Wars: Battlefront</li>
+          <li>Star Wars: Republic Commando</li>
           <li>Starsiege: Tribes</li>
           <li>Sven Co-op</li>
           <li>SWAT 4</li>
           <li>Tactical Ops</li>
           <li>Team Fortress 2</li>
           <li>Team Fortress Classic</li>
+          <li>Terminator 3: The War of the Machines</li>
           <li>Terminus</li>
           <li>The Sum of All Fears</li>
           <li>The Sum of All Fears Demo</li>
+          <li>THUG Pro</li>
           <li>Tremulous</li>
           <li>Tribes 2</li>
           <li>Tribes: Vengeance</li>
@@ -671,13 +673,14 @@
         </ul>
       </details>
       <details id="development">
-        <summary>OpenASE 0.9.14 · release highlights</summary>
-        <p>OpenASE 0.9.14 adds 52 Steam editions. Team Fortress 2 and Quake Live support server queries. The other 50 entries launch the client for in-game selection, including LAN games and retired services.</p>
-        <p>To fetch missing icons, enable <strong>Download missing game icons from Steam</strong> in Options → General. Local artwork takes priority.</p>
+        <summary>OpenASE 0.9.15 · release highlights</summary>
+        <p>OpenASE 0.9.15 adds eight server queries by address, including AquaNox and Legends of Might and Magic. See the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.15/CATALOG.md">game catalog</a> for ports and test results.</p>
+        <p>Launch 32 more multiplayer clients, including StarCraft, FlatOut 2, Deer Hunter 2005 and Risk II. Choose a session in the game. Online service availability varies by edition.</p>
+        <p>In <strong>Options → General</strong>, enable downloads from Steam for 254 entries or from game projects, GOG and Flathub for 51 more. Both options are off by default. Local images take priority. Some editions share an icon.</p>
       </details>
       <details id="release-notes">
-        <summary>OpenASE 0.9.14 release notes</summary>
-        <p>Read the <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.14">full release notes</a> and the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a> for compatibility details.</p>
+        <summary>OpenASE 0.9.15 release notes</summary>
+        <p>Read the <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.15">full release notes</a> and the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a> for compatibility details.</p>
       </details>
       <h3 class="fam">Featured games by protocol</h3>
       <h4 class="fam">Doom 3 engine</h4>
@@ -888,9 +891,9 @@
           <ol>
             <li>Download the package for your system, then run OpenASE to start the setup wizard.
               <ul>
-                <li>Windows x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.14/OpenASE-v0.9.14-windows-x64-setup.exe">Installer</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.14/OpenASE-v0.9.14-windows-x64.zip">portable ZIP</a></li>
-                <li>Linux x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.14/OpenASE-v0.9.14-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.14/OpenASE-v0.9.14-linux-x64.tar.gz">tar.gz archive</a></li>
-                <li>macOS · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.14/OpenASE-v0.9.14-macos-universal.zip">Universal ZIP</a></li>
+                <li>Windows x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.15/OpenASE-v0.9.15-windows-x64-setup.exe">Installer</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.15/OpenASE-v0.9.15-windows-x64.zip">portable ZIP</a></li>
+                <li>Linux x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.15/OpenASE-v0.9.15-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.15/OpenASE-v0.9.15-linux-x64.tar.gz">tar.gz archive</a></li>
+                <li>macOS · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.15/OpenASE-v0.9.15-macos-universal.zip">Universal ZIP</a></li>
               </ul>
             </li>
             <li>Click a game in the tree to load its server list. Select a server to query it for details.</li>
