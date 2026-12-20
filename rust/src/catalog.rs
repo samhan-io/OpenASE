@@ -158,6 +158,10 @@ pub enum Master {
     Freelancer {
         url: String,
     },
+    /// Unreal II XMP Community XML directory.
+    Xmp {
+        url: String,
+    },
     /// NetworkDLS Shogo server directory with game addresses and map previews.
     Shogo {
         url: String,
@@ -290,6 +294,7 @@ impl Master {
             | Master::FarCry { url }
             | Master::Il2 { url }
             | Master::CodenameEagle { url }
+            | Master::Xmp { url }
             | Master::Shogo { url }
             | Master::Freelancer { url }
             | Master::Giants { url } => url,

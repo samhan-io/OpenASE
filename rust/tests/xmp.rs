@@ -10,6 +10,15 @@ use openase::unreal2::{parse_players, ping, server_from_packets, status};
 const XMP: &str = "ase-unreal-2-xmp";
 const DEMO: &str = "ase-unreal-2-xmp-demo";
 
+#[test]
+fn community_directory_only_applies_to_the_full_game() {
+    use openase::catalog::{Master, game};
+    assert!(
+        matches!(game(XMP).unwrap().masters.as_slice(), [Master::Xmp{url}] if url == "https://xmpcommunity.com/ms/serverlist.xml")
+    );
+    assert!(game(DEMO).unwrap().masters.is_empty());
+}
+
 // Datagrams captured from the dedicated XMP demo server on localhost.
 const DEMO_INFO: &[u8] = b"\x7e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x71\xc2\x00\x00\x00\x00\x00\x00\x1bAnother U2:XMP Demo Server\x00\x0bXMP-Garden\x00\x0cXMPGameDemo\x00\x00\x00\x00\x00\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00";
 const DEMO_RULES: &[u8] = b"\x7e\x00\x00\x00\x01\x0bservermode\x00\x0adedicated\x00\x0aadminname\x00\x00\x0badminemail\x00\x00\x0eServerVersion\x00\x051001\x00\x0agamestats\x00\x06false\x00\x0cautobalance\x00\x05True\x00\x0bteamdamage\x00\x0450%\x00\x0crespawntime\x00\x0b25 seconds\x00\x0dprematchwait\x00\x0b60 seconds\x00\x0cvehiclemode\x00\x0asvehicles\x00";

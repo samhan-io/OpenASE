@@ -703,6 +703,7 @@
     "query_port_offset": 123,
     "join": "+connect {address}[ +name \"{name}\"][ +password \"{password}\"]"},
   {"id": "ase-unreal-2-xmp", "name": "Unreal 2 XMP",
+    "masters": [{"kind": "xmp", "url": "https://xmpcommunity.com/ms/serverlist.xml"}],
     "short": "U2X", "default_port": 7778, "protocol": "unreal2", "game_port_query_offset": 1,
     "exe_names": ["U2XMP.exe"], "join": "{address}[?Name={name}][?Password={password}]"},
   {"id": "ase-unreal-2-xmp-demo", "name": "Unreal 2 XMP demo",

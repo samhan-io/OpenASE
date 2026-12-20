@@ -120,6 +120,7 @@ pub fn fetch_master(
                 total: None,
             });
         }
+        Master::Xmp { url } => unreal2::xmp_master_list(url, timeout * 10),
         Master::Shogo { url } => {
             return Ok(MasterList {
                 servers: crate::lithtech::shogo_master_list(url, timeout * 10)?,

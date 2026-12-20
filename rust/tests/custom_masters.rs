@@ -294,6 +294,38 @@ fn local_directory(
 }
 
 #[test]
+fn xmp_custom_xml_uses_query_ports_and_keeps_plain_lists() {
+    let game = game("ase-unreal-2-xmp").unwrap();
+    let (base, server) = local_directory(&[
+        r#"<servers xmlns:s="http://ms.aybab2u.com/xmlns/server"><s:server><s:ip>192.0.2.3</s:ip><s:port>7737</s:port><s:queryport>7738</s:queryport></s:server></servers>"#,
+    ]);
+    let mut profile = GameSettings {
+        master_servers: Some(Vec::new()),
+        ..Default::default()
+    };
+    add(
+        game,
+        &mut profile,
+        &format!("{base}/serverlist.xml?view=full"),
+    )
+    .unwrap();
+    let configured = configured_game(game, &profile);
+    assert!(matches!(
+        configured.masters.as_slice(),
+        [Master::Xmp { .. }]
+    ));
+    let scan = fetch_all_masters(&configured, Duration::from_secs(2), "", 100);
+    assert!(scan.errors.is_empty(), "{:?}", scan.errors);
+    assert_eq!(scan.servers[0].address, "192.0.2.3:7738");
+    assert_eq!(server.join().unwrap().len(), 1);
+    add(game, &mut profile, &format!("{base}/servers.txt")).unwrap();
+    assert!(matches!(
+        configured_game(game, &profile).masters[1],
+        Master::HttpList { .. }
+    ));
+}
+
+#[test]
 fn custom_http_list_never_receives_the_steam_key() {
     let cs16 = game("cs16").unwrap();
     let (base, server) = local_directory(&["127.0.0.1:27015\n"]);

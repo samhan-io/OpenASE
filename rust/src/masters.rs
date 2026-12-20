@@ -56,6 +56,13 @@ fn web(game: &Game, url: String) -> Master {
             Master::Beamdog { .. } => Master::Beamdog { url },
             Master::Giants { .. } => Master::Giants { url },
             Master::Freelancer { .. } => Master::Freelancer { url },
+            // Preserve existing plain address lists for XMP profiles.
+            Master::Xmp { .. }
+                if url::Url::parse(&url)
+                    .is_ok_and(|u| u.path().to_ascii_lowercase().ends_with(".xml")) =>
+            {
+                Master::Xmp { url }
+            }
             Master::Shogo { .. } => Master::Shogo { url },
             Master::FarCry { .. } => Master::FarCry { url },
             Master::Il2 { .. } => Master::Il2 { url },
@@ -70,6 +77,9 @@ fn web(game: &Game, url: String) -> Master {
 }
 
 pub fn url_hint(game: &Game) -> &'static str {
+    if game.masters.iter().any(|m| matches!(m, Master::Xmp { .. })) {
+        return "XMPMS .xml URL or plain text address list";
+    }
     match web(game, String::new()) {
         Master::TacticalOps { .. } | Master::Networks333 { .. } => "333networks API base URL",
         Master::HttpList { .. } => "Plain text URL (one host:port per line)",

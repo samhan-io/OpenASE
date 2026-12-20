@@ -7,7 +7,7 @@
 //! index length (negative for UTF-16) that includes the trailing NUL.
 //! Text may contain `1B r g b` color codes.
 //!
-//! Server lists come from Epic's binary master protocol (TCP 28902), now run
+//! XMP uses the community XML directory. UT server lists come from Epic's binary master protocol (TCP 28902), now run
 //! by community masters such as 333networks and OpenSpy. Every packet has a
 //! 4-byte little-endian length prefix. The masters do not check the CD key
 //! hash, so OpenASE sends an all-zero placeholder instead of a real key.
@@ -27,6 +27,71 @@ pub const XMP_VERSION: u8 = 0x7e;
 
 const XMP_GAME: &str = "ase-unreal-2-xmp";
 const XMP_DEMO: &str = "ase-unreal-2-xmp-demo";
+
+/// XMPMS publishes game and query ports separately. Only enqueue query
+/// endpoints, then let the regular UDP exchange verify the edition and status.
+/// See https://xmpcommunity.com/ms/serverlist.xml
+pub(crate) fn xmp_master_list(url: &str, timeout: Duration) -> io::Result<Vec<String>> {
+    let agent: ureq::Agent = ureq::Agent::config_builder()
+        .timeout_global(Some(timeout))
+        .build()
+        .into();
+    let xml = agent
+        .get(url)
+        .call()
+        .map_err(io::Error::other)?
+        .body_mut()
+        .with_config()
+        .limit(2 * 1024 * 1024)
+        .read_to_string()
+        .map_err(io::Error::other)?;
+    xmp_addresses(&xml)
+}
+
+fn xmp_addresses(xml: &str) -> io::Result<Vec<String>> {
+    const NS: &str = "http://ms.aybab2u.com/xmlns/server";
+    let document = roxmltree::Document::parse_with_options(
+        xml,
+        roxmltree::ParsingOptions {
+            nodes_limit: 100_000,
+            allow_dtd: false,
+            ..Default::default()
+        },
+    )
+    .map_err(|_| invalid("invalid XMPMS XML"))?;
+    let root = document.root_element();
+    if !root.has_tag_name("servers") {
+        return Err(invalid("unexpected XMPMS root"));
+    }
+    let mut endpoints = std::collections::BTreeSet::new();
+    for row in root.children().filter(|n| n.has_tag_name((NS, "server"))) {
+        let field = |key: &str| {
+            row.children()
+                .find(|n| n.has_tag_name((NS, key)))
+                .and_then(|n| n.text())
+                .map(str::trim)
+        };
+        let Some(ip) = field("ip").and_then(|s| s.parse::<Ipv4Addr>().ok()) else {
+            continue;
+        };
+        let Some(query) = field("queryport").and_then(|s| s.parse::<u16>().ok()) else {
+            continue;
+        };
+        if query == 0
+            || ip.is_private()
+            || ip.is_loopback()
+            || ip.is_link_local()
+            || ip.is_unspecified()
+            || ip.is_multicast()
+            || ip.is_broadcast()
+            || field("gametype").is_some_and(|s| s.eq_ignore_ascii_case("XMPGameDemo"))
+        {
+            continue;
+        }
+        endpoints.insert(format!("{ip}:{query}"));
+    }
+    Ok(endpoints.into_iter().collect())
+}
 
 fn invalid(message: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, message.to_string())
@@ -491,4 +556,33 @@ pub fn master_list(
         }
     }
     Ok(addresses)
+}
+
+#[cfg(test)]
+mod xmp_directory_tests {
+    use super::*;
+    #[test]
+    fn only_query_ports_from_full_game_rows_are_listed() {
+        let xml = r#"<servers xmlns:x="http://ms.aybab2u.com/xmlns/server">
+        <x:server><x:ip>192.0.2.1</x:ip><x:port>8888</x:port><x:queryport>8889</x:queryport><x:gametype>ConquestGame</x:gametype></x:server>
+        <x:server><x:ip>192.0.2.1</x:ip><x:queryport>8889</x:queryport></x:server>
+        <x:server><x:ip>192.0.2.1</x:ip><x:queryport>7778</x:queryport></x:server>
+        <x:server><x:ip>192.0.2.1</x:ip><x:queryport>7738</x:queryport><x:gametype>XMPGameDemo</x:gametype></x:server>
+        <x:server><x:ip>192.0.2.2</x:ip><x:port>7777</x:port></x:server>
+        <x:server><x:ip>192.0.2.3</x:ip><x:queryport>0</x:queryport></x:server>
+        <x:server><x:ip>127.0.0.1</x:ip><x:queryport>7778</x:queryport></x:server>
+        </servers>"#;
+        assert_eq!(
+            xmp_addresses(xml).unwrap(),
+            ["192.0.2.1:7778", "192.0.2.1:8889"]
+        );
+    }
+
+    #[test]
+    fn invalid_documents_are_distinct_from_an_empty_directory() {
+        assert!(xmp_addresses("<servers/>").unwrap().is_empty());
+        for body in ["<servers>", "<html/>"] {
+            assert!(xmp_addresses(body).is_err());
+        }
+    }
 }

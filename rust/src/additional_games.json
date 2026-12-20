@@ -1,6 +1,6 @@
 [
-  {"id": "actofwarhtd", "name": "Act of War: High Treason Demo", "short": "ACTOFW", "directory_ids": ["actofwarhtd"]},
-  {"id": "aoe2demo", "name": "Age of Empires II Trial", "short": "AOE2DE", "directory_ids": ["aoe2demo"]},
+  {"id": "actofwarhtd", "name": "Act of War: High Treason Demo", "short": "ACTOFW", "directory_ids": ["actofwarhtd"], "multiplayer": "lan"},
+  {"id": "aoe2demo", "name": "Age of Empires II Trial", "short": "AOE2DE", "directory_ids": ["aoe2demo"], "multiplayer": "in_game"},
   {
     "id": "alienarena",
     "name": "Alien Arena",
@@ -201,7 +201,7 @@
     "default_port": 13242,
     "require_hostport": true
   },
-  {"id": "vietnamsod", "name": "Line of Sight: Vietnam Demo", "short": "VIETNA", "directory_ids": ["vietnamsod"]},
+  {"id": "vietnamsod", "name": "Line of Sight: Vietnam Demo", "short": "VIETNA", "directory_ids": ["vietnamsod"], "multiplayer": "in_game"},
   {"id": "lionheart", "name": "Lionheart", "short": "LIONHE", "directory_ids": ["lionheart"]},
   {"id": "makebouncybouncy", "name": "Make Bouncy Bouncy", "short": "MAKEBO", "directory_ids": ["makebouncybouncy"]},
   {"id": "marvlegpcam", "name": "Marvel Legends (PC)", "short": "MARVLE", "directory_ids": ["marvlegpcam"]},
@@ -283,7 +283,7 @@
   {"id": "scsdw", "name": "S.C.S. Dangerous Waters", "short": "SCSDW", "directory_ids": ["scsdw"], "multiplayer": "in_game", "steam_appid": 1600},
   {"id": "safecracker", "name": "Safecracker", "short": "SAFECR", "directory_ids": ["safecracker"]},
   {"id": "srow2pc", "name": "Saints Row 2 (PC)", "short": "SROW2P", "directory_ids": ["srow2pc"], "multiplayer": "lan", "steam_appid": 9480},
-  {"id": "saturdayns", "name": "Saturday Night Speedway", "short": "SATURD", "directory_ids": ["saturdayns"]},
+  {"id": "saturdayns", "name": "Saturday Night Speedway", "short": "SATURD", "directory_ids": ["saturdayns"], "multiplayer": "lan"},
   {"id": "sbk09pcam", "name": "SBK '09 (PC)", "short": "SBK09P", "directory_ids": ["sbk09pcam"], "multiplayer": "in_game"},
   {"id": "scrabble", "name": "Scrabble v2.0", "short": "SCRABB", "directory_ids": ["scrabble"]},
   {"id": "srally2dmo", "name": "Sega Rally 2 PC Demo", "short": "SRALLY", "directory_ids": ["srally2dmo"]},

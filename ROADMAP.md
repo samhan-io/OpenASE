@@ -237,7 +237,11 @@ still need verification, including demos and older editions.
 - [x] Unreal II XMP and demo by address and LAN. The server answers on
   [game port + 1](https://wiki.unrealadmin.org/Setting_Up_A_Server_%28XMP%29).
   Match XMPGameDemo separately and decode the extra player properties.
-- [ ] Find a live XMP directory and confirm joining with the full client.
+- [x] On December 20, 2026 the [XMP Community directory](https://xmpcommunity.com/ms/)
+  returned four full-game servers. All answered UDP queries. OpenASE
+  resolved query ports 7738, 7778 and 8889 to game ports 7737, 7777 and
+  8888, keeping two servers on the same host distinct.
+- [ ] Confirm joining with the full XMP client.
 - [x] Unreal Tournament 2003 (and demo)
 - [x] Unreal Tournament 2004 and demo. The legacy GameSpy view uses the
   [UT2004 directory](https://ut2004master.333networks.com/json/ut2004).
@@ -387,7 +391,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 73 remaining catalog-only entries, verify the edition, transport and response
+For the 69 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -579,6 +583,18 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   324 Enhanced Edition entries do not establish classic NWN support.
   Victorian Nordock did not answer the original NWN query on UDP 5121.
 - [ ] Verify manual joins for Tesseract and the seven new PC launch profiles.
+
+### Directory and client retests, December 20, 2026
+
+- [x] With Unreal II XMP included, 14 of 17 directory checks returned
+  entries. QFusion, Blood 2 and classic Battlezone II still returned none.
+  The Enhanced Edition directory does not cover original Neverwinter Nights.
+- [x] Urban Terror 4.3 joined a protected local game on ut4_casa. The
+  server logged ClientBegin and OpenASE listed the test player. The XMP
+  demo also joined the protected XMP-Garden server on port 30777.
+- [ ] Verify sessions with the Act of War: High Treason demo, Age of
+  Empires II Trial, Line of Sight: Vietnam demo and Saturday Night Speedway.
+  Only the configured launch paths have been tested.
 
 ## v1.0 — Polished release
 

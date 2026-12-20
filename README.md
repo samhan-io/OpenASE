@@ -62,7 +62,7 @@ from the original Yahoo program.
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
 | Shogo | GameSpy | [ShogoServers](https://www.shogoservers.com/), Add server |
-| Unreal II XMP and its demo | Unreal Engine 2 | LAN or Add server by game or query address. Select the matching edition. |
+| Unreal II XMP and its demo | Unreal Engine 2 | [XMP Community directory](https://xmpcommunity.com/ms/) for the full game. Both editions support LAN and manual game or query addresses. |
 | Unreal Tournament 2003 and 2004 demos | Unreal Engine 2 | Add a compatible demo server by address |
 | Unreal Tournament 2004 | Unreal Engine 2 | 333networks, OpenSpy |
 | Unreal Tournament 2003 | Unreal Engine 2 | OpenSpy |
@@ -107,7 +107,7 @@ from the original Yahoo program.
 
 The development build has [447 entries across 215 series](EDITIONS.md).
 Of these, 210 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 154 appear under **In-game multiplayer** and 73 under
+in-game LAN browser, 158 appear under **In-game multiplayer** and 69 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -130,8 +130,8 @@ Off by default. Requests include the app ID and icon filename. They use no
 Steam key. Local images take priority and downloads are cached on disk.
 OpenASE can use 214 Steam images across 254 catalog entries.
 The development build offers [two more image sources](rust/src/game_icons/projects.json)
-in **General**. Game projects, GitHub, GOG and Flathub cover 64 entries.
-Lutris covers nine more. Each option is off by default. Enabling Steam
+in **General**. Game projects, GitHub, GOG and Flathub cover 66 entries.
+Lutris covers 13 more. Each option is off by default. Enabling Steam
 or project downloads leaves Lutris disabled. OpenASE checks local artwork first and caches
 valid downloads. The SA-MP / open.mp entry uses the open.mp icon.
 Some demos, expansions and original releases share artwork with the base game or a later edition. An artwork
@@ -299,6 +299,8 @@ Joining a WON2 server may require a [compatible client patch](https://v5.steamle
 - GameSpy master protocol: 333networks, https://333networks.com/
 - GameSpy v2 / v3 and server browsing (Battlefield, Halo, F.E.A.R., SWAT 4):
   OpenSpy, https://github.com/openspy
+- Unreal II XMP uses the [community XML list](https://xmpcommunity.com/ms/serverlist.xml).
+  For custom directories, use an XMPMS URL ending in `.xml` or a text list of query addresses.
 - Unreal Engine 2 master (UT2003, UT2004): 333networks and OpenSpy, as above.
 - Multi Theft Auto master list: mtasa-blue source,
   https://github.com/multitheftauto/mtasa-blue

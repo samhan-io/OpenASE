@@ -5,6 +5,14 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## Unreleased
 
+- Discover full-game Unreal II XMP servers using the community directory.
+  Keep demo sessions separate and query each listed UDP port.
+- Launch the Act of War: High Treason demo, Age of Empires II Trial,
+  Line of Sight: Vietnam demo and Saturday Night Speedway. Select a
+  session in the installed client where available.
+- Add optional artwork for six more entries, including Drakan and
+  Age of Empires: The Rise of Rome.
+
 - Discover Tesseract servers and show live status, including map, game mode,
   capacity and password protection. Join displays the game address.
 - Launch seven more PC clients, including Axis & Allies, Bet on Soldier,

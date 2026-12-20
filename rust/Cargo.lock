@@ -2456,6 +2456,7 @@ dependencies = [
  "pelite",
  "regex",
  "rfd",
+ "roxmltree",
  "serde",
  "serde_json",
  "tempfile",

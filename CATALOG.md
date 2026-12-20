@@ -4,8 +4,8 @@ These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
 identifier. The development build supports status queries for 26 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Another 40 entries support manual
-client launch. The other 73 entries remain catalog-only. A status reply does not
+[CryMP directory](https://crymp.org/api/servers). Another 44 entries support manual
+client launch. The other 69 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -119,8 +119,8 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 
 | Game or edition | Directory identifiers | Server support |
 | --- | --- | --- |
-| Act of War: High Treason Demo | `actofwarhtd` | Catalog only |
-| Age of Empires II Trial | `aoe2demo` | Catalog only |
+| Act of War: High Treason Demo | `actofwarhtd` | [LAN (Rainier, WorthPlaying, 2006-03-09)](https://worthplaying.com/article/2006/3/9/news/31648-act-of-war-high-treason-demo-available-now/) |
+| Age of Empires II Trial | `aoe2demo` | [In-game, originally MSN Gaming Zone (Tweakers, 1999-10-28)](https://tweakers.net/nieuws/6417/age-of-empires-ii-demo-released.html) |
 | Alien Arena | `alienarena` | Public list and status |
 | Ankh: Reverse the Curse | `AnkhReversetheCurs` | Catalog only |
 | Aquanox | `aquanox` | GameSpy by address (UDP 30510), manual join |
@@ -179,7 +179,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Leadfoot | `leadfoot` | [LAN](https://www.mobygames.com/game/4300/leadfoot-stadium-off-road-racing/) |
 | Legends of Might and Magic | `legendsmm` | GameSpy by address (UDP 29801), manual join |
 | Line of Sight: Vietnam | `vietnamso` | GameSpy by address (UDP 13242), manual join |
-| Line of Sight: Vietnam Demo | `vietnamsod` | Catalog only |
+| Line of Sight: Vietnam Demo | `vietnamsod` | [In-game, multiplayer demo (Rainier, WorthPlaying, 2003-03-19)](https://worthplaying.com/article/2003/3/19/news/8916-line-of-sight-vietnam-mp-demo-available-now/) |
 | Lionheart | `lionheart` | Catalog only |
 | Make Bouncy Bouncy | `makebouncybouncy` | Catalog only |
 | Marvel Legends (PC) | `marvlegpcam` | Catalog only |
@@ -213,7 +213,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | S.C.S. Dangerous Waters | `scsdw` | [In-game multiplayer](https://store.steampowered.com/app/1600/) |
 | Safecracker | `safecracker` | Catalog only |
 | Saints Row 2 (PC) | `srow2pc` | [LAN](https://store.steampowered.com/app/9480/) |
-| Saturday Night Speedway | `saturdayns` | Catalog only |
+| Saturday Night Speedway | `saturdayns` | [LAN, six players (PCGamingWiki)](https://www.pcgamingwiki.com/wiki/Saturday_Night_Speedway) |
 | SBK '09 (PC) | `sbk09pcam` | [In-game multiplayer](https://www.mobygames.com/game/46549/sbk-09-superbike-world-championship/) |
 | Scrabble v2.0 | `scrabble` | Catalog only |
 | Sega Rally 2 PC Demo | `srally2dmo` | Catalog only |

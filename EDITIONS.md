@@ -14,8 +14,8 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 
 | Series | Catalog editions and support | To review |
 | --- | --- | --- |
-| Act of War | Act of War: High Treason Demo (catalog only) |  |
-| Age of Empires | Age of Empires (LAN)<br>Age of Empires II (servers)<br>Age of Empires II Trial (catalog only)<br>[Age of Empires II: Definitive Edition](https://store.steampowered.com/app/813780/) (LAN)<br>[Age of Empires II: HD Edition](https://store.steampowered.com/app/221380/) (in game)<br>Age of Empires II: The Conquerors (servers)<br>[Age of Empires III (2005)](https://store.steampowered.com/app/105450/) (LAN)<br>[Age of Empires III: Definitive Edition](https://store.steampowered.com/app/933110/) (LAN)<br>Age of Empires III: The Asian Dynasties (LAN)<br>Age of Empires III: The WarChiefs (LAN)<br>[Age of Empires IV: Anniversary Edition](https://store.steampowered.com/app/1466860/) (in game)<br>Age of Empires Online (retired service)<br>[Age of Empires: Definitive Edition](https://store.steampowered.com/app/1017900/) (LAN)<br>Age of Empires: The Rise of Rome (LAN) |  |
+| Act of War | Act of War: High Treason Demo (LAN) |  |
+| Age of Empires | Age of Empires (LAN)<br>Age of Empires II (servers)<br>Age of Empires II Trial (in game)<br>[Age of Empires II: Definitive Edition](https://store.steampowered.com/app/813780/) (LAN)<br>[Age of Empires II: HD Edition](https://store.steampowered.com/app/221380/) (in game)<br>Age of Empires II: The Conquerors (servers)<br>[Age of Empires III (2005)](https://store.steampowered.com/app/105450/) (LAN)<br>[Age of Empires III: Definitive Edition](https://store.steampowered.com/app/933110/) (LAN)<br>Age of Empires III: The Asian Dynasties (LAN)<br>Age of Empires III: The WarChiefs (LAN)<br>[Age of Empires IV: Anniversary Edition](https://store.steampowered.com/app/1466860/) (in game)<br>Age of Empires Online (retired service)<br>[Age of Empires: Definitive Edition](https://store.steampowered.com/app/1017900/) (LAN)<br>Age of Empires: The Rise of Rome (LAN) |  |
 | Age of Mythology | Age of Mythology (LAN)<br>[Age of Mythology: Extended Edition](https://store.steampowered.com/app/266840/) (in game)<br>[Age of Mythology: Retold](https://store.steampowered.com/app/1934680/) (in game)<br>Age of Mythology: The Titans (LAN) |  |
 | Age of Wonders | [Age of Wonders](https://store.steampowered.com/app/61500/) (LAN)<br>[Age of Wonders 4](https://store.steampowered.com/app/1669000/) (in game)<br>[Age of Wonders II: The Wizard's Throne](https://store.steampowered.com/app/61510/) (LAN)<br>[Age of Wonders III](https://store.steampowered.com/app/226840/) (in game)<br>[Age of Wonders: Planetfall](https://store.steampowered.com/app/718850/) (in game)<br>Age of Wonders: Shadow Magic (servers) |  |
 | Alien Arena | Alien Arena (servers) |  |
@@ -107,7 +107,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Laser Arena | Laser Arena (servers) |  |
 | Leadfoot | Leadfoot (LAN) |  |
 | Legends of Might and Magic | Legends of Might and Magic (servers) |  |
-| Line of Sight | Line of Sight: Vietnam (servers)<br>Line of Sight: Vietnam Demo (catalog only) |  |
+| Line of Sight | Line of Sight: Vietnam (servers)<br>Line of Sight: Vietnam Demo (in game) |  |
 | Lionheart | Lionheart (catalog only) |  |
 | Make Bouncy Bouncy | Make Bouncy Bouncy (catalog only) |  |
 | Marvel Legends | Marvel Legends (PC) (catalog only) |  |
@@ -161,7 +161,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Sacred | Sacred Underworld (servers) |  |
 | Safecracker | Safecracker (catalog only) |  |
 | Saints Row | [Saints Row 2 (PC)](https://store.steampowered.com/app/9480/) (LAN) |  |
-| Saturday Night Speedway | Saturday Night Speedway (catalog only) |  |
+| Saturday Night Speedway | Saturday Night Speedway (LAN) |  |
 | Savage | Savage demo (servers) |  |
 | Savage: The Battle for Newerth | Savage: The Battle for Newerth (servers) |  |
 | SBK | SBK '09 (PC) (in game) |  |
