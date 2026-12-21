@@ -1,9 +1,7 @@
 //! Game artwork is resolved on a worker thread. Executables are only read as resources.
-//! Local resolution works offline. Network sources require separate opt-ins.
-mod download;
-/// Compatibility name for callers using Steam artwork only.
-pub use download::ArtworkDownloader as SteamArtwork;
-pub use download::{ArtworkDownloader, artwork_app, project_url};
+//! Installed and custom images take precedence over offline catalog artwork.
+mod bundled;
+pub use bundled::{artwork_app, bundled};
 mod pe;
 mod sources;
 
@@ -145,7 +143,7 @@ fn resolve(paths: &[PathBuf], cache: &Path) -> Option<RgbaImage> {
     Some(icon)
 }
 
-/// Resolve configured executable, Steam library artwork, then custom image.
+/// Resolve configured executable, Steam library artwork, custom image, then built-in artwork.
 /// Callers keep the short-name badge while loading or if no artwork is usable.
 pub fn load(game: &crate::catalog::Game, program: &str, custom: &str) -> Option<RgbaImage> {
     let mut candidates = Vec::new();
@@ -186,7 +184,7 @@ pub fn load(game: &crate::catalog::Game, program: &str, custom: &str) -> Option<
             game.id.hash(&mut h);
             h.finish()
         }));
-    resolve(&candidates, &cache)
+    resolve(&candidates, &cache).or_else(|| decode(bundled(game)?).and_then(square))
 }
 
 #[cfg(test)]

@@ -914,20 +914,7 @@ fn general_tab(ui: &mut egui::Ui, settings: &mut Settings, geoip_status: &str) {
             }
         });
     ui.add_space(12.0);
-    ui.checkbox(
-        &mut settings.download_project_icons,
-        tr("Download missing icons from game projects, GOG and Flathub"),
-    );
-    ui.checkbox(
-        &mut settings.download_lutris_icons,
-        tr("Download missing game icons from Lutris"),
-    );
-    ui.add_space(12.0);
     ui.strong("Steam");
-    ui.checkbox(
-        &mut settings.download_steam_icons,
-        tr("Download missing game icons from Steam"),
-    );
     ui.label(tr(
         "Steam server lists require your own free Web API key. Direct queries work without one.",
     ));

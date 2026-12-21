@@ -231,7 +231,18 @@ from playable entries. Verify the executable or Steam icon where possible.
 For Steam, check the multiplayer launch app ID against the store ID. Map any
 different store ID in tools/check_editions.py. Add the public Steam Community
 icon filename from the app's metadata (common.icon) to rust/src/game_icons/steam.json
-after verifying the JPEG on Steam's CDN. Do not include image files.
+after verifying the JPEG on Steam's CDN. Commit the JPEG as
+`rust/assets/game-icons/steam/<appid>.jpg`. The source URL is
+`https://shared.akamai.steamstatic.com/community_assets/images/apps/<appid>/<hash>.jpg`.
+
+For other artwork, record the source URL for each game ID in
+[rust/src/game_icons/projects.json](rust/src/game_icons/projects.json).
+Commit one image per URL under `rust/assets/game-icons/projects/`, named
+after one of the matching IDs with a PNG, JPEG or ICO extension. Check
+redistribution terms before adding images. Third-party artwork and trademarks
+belong to their respective owners. The build reads local files only.
+Update the coverage count in `bundled.rs` and run `cargo test --locked game_icons`.
+
 For a retail edition or demo that only shares artwork, add the catalog ID
 and Steam artwork ID to rust/src/game_icons/aliases.json. Leave steam_appid
 unset unless the client actually supports the Steam launch path.

@@ -34,10 +34,16 @@ fn old_settings_files_load_with_defaults() {
 }
 
 #[test]
-fn existing_steam_permission_does_not_enable_other_sources() {
-    let settings: Settings = serde_json::from_str(r#"{"download_steam_icons":true}"#).unwrap();
-    assert!(settings.download_steam_icons);
-    assert!(!settings.download_project_icons);
+fn obsolete_icon_settings_are_ignored() {
+    let settings: Settings = serde_json::from_str(r#"{"download_steam_icons":true,"download_project_icons":true,"download_lutris_icons":true}"#).unwrap();
+    let value = serde_json::to_value(settings).unwrap();
+    for key in [
+        "download_steam_icons",
+        "download_project_icons",
+        "download_lutris_icons",
+    ] {
+        assert!(value.get(key).is_none());
+    }
 }
 
 #[test]

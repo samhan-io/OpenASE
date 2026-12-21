@@ -54,7 +54,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | D-Day: 1944 Battle of the Bulge | D-Day: 1944 Battle of the Bulge (catalog only) |  |
 | Daikatana | Daikatana (servers) |  |
 | Darkness Within | Darkness Within 2: The Dark Lineage (catalog only) |  |
-| Dawn of Magic | Dawn Of Magic 2 (catalog only) |  |
+| Dawn of Magic | Dawn Of Magic 2 (retired service) |  |
 | Day of Defeat | [Day of Defeat](https://store.steampowered.com/app/30/) (servers)<br>Day of Defeat retail (servers)<br>[Day of Defeat: Source](https://store.steampowered.com/app/300/) (servers) |  |
 | Death Track: Resurrection | Death Track: Resurrection (catalog only) |  |
 | Deathmatch Classic | [Deathmatch Classic](https://store.steampowered.com/app/40/) (servers) |  |
@@ -70,7 +70,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Dragon Quest | Dragon Quest Monsters: Joker 2 (DS) (catalog only) |  |
 | Drakan: Order of the Flame | Drakan: Order of the Flame (servers) |  |
 | DzWords | DzWords (servers) |  |
-| F.E.A.R. | F.E.A.R. (servers)<br>[F.E.A.R. 2: Project Origin](https://store.steampowered.com/app/16450/) (LAN)<br>F.E.A.R. 2: Project Origin (PC, Japan) (catalog only)<br>[F.E.A.R. 3](https://store.steampowered.com/app/21100/) (in game)<br>FEAR demo (servers)<br>FEAR Perseus Mandate (PC) (servers) |  |
+| F.E.A.R. | F.E.A.R. (servers)<br>[F.E.A.R. 2: Project Origin](https://store.steampowered.com/app/16450/) (LAN)<br>F.E.A.R. 2: Project Origin (PC, Japan) (in game)<br>[F.E.A.R. 3](https://store.steampowered.com/app/21100/) (in game)<br>FEAR demo (servers)<br>FEAR Perseus Mandate (PC) (servers) |  |
 | F1 1999-2000 Compilation | F1 1999-2000 Compilation (servers) |  |
 | Faces of War | [Faces of War](https://store.steampowered.com/app/289300/) (LAN) |  |
 | Fallen Earth | Fallen Earth (in game) |  |
@@ -108,7 +108,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Leadfoot | Leadfoot (LAN) |  |
 | Legends of Might and Magic | Legends of Might and Magic (servers) |  |
 | Line of Sight | Line of Sight: Vietnam (servers)<br>Line of Sight: Vietnam Demo (in game) |  |
-| Lionheart | Lionheart (catalog only) |  |
+| Lionheart | Lionheart (LAN) |  |
 | Make Bouncy Bouncy | Make Bouncy Bouncy (catalog only) |  |
 | Marvel Legends | Marvel Legends (PC) (catalog only) |  |
 | Max Payne | Max Payne 3 Demo (PS3) (catalog only) |  |
@@ -166,7 +166,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Savage: The Battle for Newerth | Savage: The Battle for Newerth (servers) |  |
 | SBK | SBK '09 (PC) (in game) |  |
 | Scorched3D | Scorched3D (servers) |  |
-| Scrabble | Scrabble v2.0 (catalog only) |  |
+| Scrabble | Scrabble v2.0 (in game) |  |
 | Scrapland | Scrapland (servers)<br>Scrapland demo (servers) |  |
 | SDK test | SDK test (servers) |  |
 | Sega Rally | Sega Rally 2 PC Demo (catalog only) |  |

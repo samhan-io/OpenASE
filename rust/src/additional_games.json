@@ -103,7 +103,7 @@
   {"id": "crysis", "name": "Crysis (PC)", "short": "CRYSIS", "directory_ids": ["crysis"], "protocol": "community", "default_port": 64087, "steam_appid": 17300, "masters": [{"kind": "community", "feed": "crymp", "url": "https://crymp.org/api/servers"}]},
   {"id": "ddayxp1", "name": "D-Day: 1944 Battle of the Bulge", "short": "DDAYXP", "directory_ids": ["ddayxp1"]},
   {"id": "dw2thedarklineage", "name": "Darkness Within 2: The Dark Lineage", "short": "DW2THE", "directory_ids": ["DW2TheDarkLineage"]},
-  {"id": "dawnofmagic2", "name": "Dawn Of Magic 2", "short": "DAWNOF", "directory_ids": ["DawnOfMagic2"]},
+  {"id": "dawnofmagic2", "name": "Dawn Of Magic 2", "short": "DAWNOF", "directory_ids": ["DawnOfMagic2"], "multiplayer": "retired"},
   {"id": "dtrackres", "name": "Death Track: Resurrection", "short": "DTRACK", "directory_ids": ["dtrackres"]},
   {"id": "decsprt3euwii", "name": "Deca Sports 3 (Europe) (Wii)", "short": "DECSPR", "directory_ids": ["decsprt3euwii"]},
   {
@@ -133,7 +133,7 @@
     "require_hostport": true
   },
   {"id": "dqmonjoker2ds", "name": "Dragon Quest Monsters: Joker 2 (DS)", "short": "DQMONJ", "directory_ids": ["dqmonjoker2ds"]},
-  {"id": "poriginpcjp", "name": "F.E.A.R. 2: Project Origin (PC, Japan)", "short": "PORIGI", "directory_ids": ["poriginpcjp"]},
+  {"id": "poriginpcjp", "name": "F.E.A.R. 2: Project Origin (PC, Japan)", "short": "PORIGI", "directory_ids": ["poriginpcjp"], "multiplayer": "in_game"},
   {
     "id": "f1comp",
     "name": "F1 1999-2000 Compilation",
@@ -202,7 +202,7 @@
     "require_hostport": true
   },
   {"id": "vietnamsod", "name": "Line of Sight: Vietnam Demo", "short": "VIETNA", "directory_ids": ["vietnamsod"], "multiplayer": "in_game"},
-  {"id": "lionheart", "name": "Lionheart", "short": "LIONHE", "directory_ids": ["lionheart"]},
+  {"id": "lionheart", "name": "Lionheart", "short": "LIONHE", "directory_ids": ["lionheart"], "multiplayer": "lan"},
   {"id": "makebouncybouncy", "name": "Make Bouncy Bouncy", "short": "MAKEBO", "directory_ids": ["makebouncybouncy"]},
   {"id": "marvlegpcam", "name": "Marvel Legends (PC)", "short": "MARVLE", "directory_ids": ["marvlegpcam"]},
   {"id": "maxpayne3ps3d", "name": "Max Payne 3 Demo (PS3)", "short": "MAXPAY", "directory_ids": ["maxpayne3ps3d"]},
@@ -285,7 +285,7 @@
   {"id": "srow2pc", "name": "Saints Row 2 (PC)", "short": "SROW2P", "directory_ids": ["srow2pc"], "multiplayer": "lan", "steam_appid": 9480},
   {"id": "saturdayns", "name": "Saturday Night Speedway", "short": "SATURD", "directory_ids": ["saturdayns"], "multiplayer": "lan"},
   {"id": "sbk09pcam", "name": "SBK '09 (PC)", "short": "SBK09P", "directory_ids": ["sbk09pcam"], "multiplayer": "in_game"},
-  {"id": "scrabble", "name": "Scrabble v2.0", "short": "SCRABB", "directory_ids": ["scrabble"]},
+  {"id": "scrabble", "name": "Scrabble v2.0", "short": "SCRABB", "directory_ids": ["scrabble"], "multiplayer": "in_game"},
   {"id": "srally2dmo", "name": "Sega Rally 2 PC Demo", "short": "SRALLY", "directory_ids": ["srally2dmo"]},
   {
     "id": "smokinguns",

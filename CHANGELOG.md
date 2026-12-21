@@ -10,16 +10,17 @@ All notable changes to OpenASE. Downloads for every version are on the
 - Launch the Act of War: High Treason demo, Age of Empires II Trial,
   Line of Sight: Vietnam demo and Saturday Night Speedway. Select a
   session in the installed client where available.
-- Add optional artwork for six more entries, including Drakan and
-  Age of Empires: The Rise of Rome.
+- Launch Lionheart, Scrabble v2.0, the Japanese PC edition of F.E.A.R. 2
+  and Dawn of Magic 2. The original Dawn of Magic 2 servers have closed.
+- Bundle 281 images for 340 entries, including Battlefield 1942, Vietnam,
+  2142 and IL-2 Sturmovik. Icons work offline on first launch.
+  Local artwork keeps priority. Remove the icon download settings.
 
 - Discover Tesseract servers and show live status, including map, game mode,
   capacity and password protection. Join displays the game address.
 - Launch seven more PC clients, including Axis & Allies, Bet on Soldier,
   Leadfoot, Rainbow Six: Covert Ops Essentials, Warmonger, SBK '09 and
   FIFA Manager 10. The official FIFA Manager 10 service has retired.
-- Add optional artwork for 22 more entries. Lutris downloads have a
-  separate setting and are disabled by default.
 
 ## 0.9.15 — 2026-12-20
 

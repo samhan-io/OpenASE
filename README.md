@@ -107,7 +107,7 @@ from the original Yahoo program.
 
 The development build has [447 entries across 215 series](EDITIONS.md).
 Of these, 210 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 158 appear under **In-game multiplayer** and 69 under
+in-game LAN browser, 162 appear under **In-game multiplayer** and 65 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -117,23 +117,16 @@ For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
-The game tree, server list and favorites share 16 × 16
-icons. Set the game path in **Options → Games**. OpenASE checks the local
-executable or its matching image, then the Steam library cache for known app IDs.
-Use **Custom icon** to select a PNG, ICO or JPEG as a fallback. **Clear** removes
-the selection. If no image is usable, the initials remain. Images are read in
-the background and cached locally. Reapply the options after replacing a file.
+The game tree, server list and favorites share 16 × 16 icons. The development
+build includes [281 images](rust/assets/game-icons) for 340 entries. They work
+offline from the first launch. OpenASE never downloads game icons.
 
-Enable **Options → General → Download missing game
-icons from Steam** to fetch missing artwork from Steam's public image server.
-Off by default. Requests include the app ID and icon filename. They use no
-Steam key. Local images take priority and downloads are cached on disk.
-OpenASE can use 214 Steam images across 254 catalog entries.
-The development build offers [two more image sources](rust/src/game_icons/projects.json)
-in **General**. Game projects, GitHub, GOG and Flathub cover 66 entries.
-Lutris covers 13 more. Each option is off by default. Enabling Steam
-or project downloads leaves Lutris disabled. OpenASE checks local artwork first and caches
-valid downloads. The SA-MP / open.mp entry uses the open.mp icon.
+Set a game path in **Options → Games**. OpenASE checks the executable or
+matching image, local Steam artwork, then the **Custom icon** (PNG, ICO or
+JPEG) before using the built-in image. **Clear** removes a custom selection.
+Reapply the options after replacing a local file. Initials appear while loading
+or when no image is available.
+
 Some demos, expansions and original releases share artwork with the base game or a later edition. An artwork
 match does not change the selected client, launch method or server list.
 

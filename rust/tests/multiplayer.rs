@@ -10,6 +10,10 @@ use std::io::ErrorKind;
 #[test]
 fn configured_pc_clients_require_an_executable() {
     for (id, mode) in [
+        ("dawnofmagic2", Multiplayer::Retired),
+        ("lionheart", Multiplayer::Lan),
+        ("poriginpcjp", Multiplayer::InGame),
+        ("scrabble", Multiplayer::InGame),
         ("actofwarhtd", Multiplayer::Lan),
         ("aoe2demo", Multiplayer::InGame),
         ("vietnamsod", Multiplayer::InGame),
@@ -43,7 +47,7 @@ fn configured_pc_clients_require_an_executable() {
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
-    assert_eq!(manual.len(), 158);
+    assert_eq!(manual.len(), 162);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
         ("codbo2", 202990),

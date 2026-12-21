@@ -391,7 +391,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 69 remaining catalog-only entries, verify the edition, transport and response
+For the 65 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -595,6 +595,18 @@ format before enabling live queries. Keep ambiguous directory tags separate.
 - [ ] Verify sessions with the Act of War: High Treason demo, Age of
   Empires II Trial, Line of Sight: Vietnam demo and Saturday Night Speedway.
   Only the configured launch paths have been tested.
+
+### Directory and client retests, December 21, 2026
+
+- [x] Joined password-protected local sessions with Urban Terror 4.3,
+  Unreal II XMP demo and OpenMOHAA for Allied Assault, Spearhead and
+  Breakthrough. The servers recorded the players entering the sessions.
+- [x] 14 of 17 directory checks returned addresses, including four for
+  Unreal II XMP. Battlezone II, Blood 2 and QFusion returned empty lists.
+- [x] Verified 162 configured client launches with a test executable.
+  Decoded embedded artwork for 340 entries offline.
+- [ ] Test Lionheart, Scrabble v2.0 and F.E.A.R. 2 (PC, Japan) with installed
+  clients. Check what remains playable in Dawn of Magic 2 after shutdown.
 
 ## v1.0 — Polished release
 
