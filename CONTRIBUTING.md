@@ -241,7 +241,9 @@ Commit one image per URL under `rust/assets/game-icons/projects/`, named
 after one of the matching IDs with a PNG, JPEG or ICO extension. Check
 redistribution terms before adding images. Third-party artwork and trademarks
 belong to their respective owners. The build reads local files only.
-Update the coverage count in `bundled.rs` and run `cargo test --locked game_icons`.
+Run `cargo test --locked game_icons`. Every catalog entry must have a decodable
+image. Document thematic substitutes and credit their creators in
+[rust/assets/game-icons/README.md](rust/assets/game-icons/README.md).
 
 For a retail edition or demo that only shares artwork, add the catalog ID
 and Steam artwork ID to rust/src/game_icons/aliases.json. Leave steam_appid

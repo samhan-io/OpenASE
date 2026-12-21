@@ -30,12 +30,11 @@ mod tests {
             assert!(url.starts_with("https://"));
             assert!(crate::catalog::game(&id).is_some(), "{id}");
         }
-        let mut count = 0;
         for g in crate::catalog::games() {
             if artwork_app(g).is_some() {
                 assert!(project(&g.id).is_none());
-            } else if project(&g.id).is_none() {
-                continue;
+            } else {
+                assert!(project(&g.id).is_some(), "no bundled icon for {}", g.id);
             }
             let icon = bundled(g)
                 .and_then(super::super::decode)
@@ -43,9 +42,7 @@ mod tests {
                 .unwrap_or_else(|| panic!("missing or invalid icon for {}", g.id));
             assert_eq!(icon.dimensions(), (64, 64));
             assert!(icon.pixels().any(|p| p[3] != 0), "{}", g.id);
-            count += 1;
         }
-        assert_eq!(count, 340);
         assert!(project("unknown").is_none());
     }
     #[test]

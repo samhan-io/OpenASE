@@ -77,8 +77,8 @@ mod tests {
         let mut icons = GameIcons::default();
         icons.reload(&Context::default(), &Settings::default());
         let images: HashMap<_, _> = icons.pending.take().unwrap().into_iter().collect();
-        for id in ["q3", "xonotic", "bf1942", "ut2003"] {
-            assert_eq!(images[id].as_ref().unwrap().size, [64, 64]);
+        for game in catalog::games() {
+            assert_eq!(images[game.id.as_str()].as_ref().unwrap().size, [64, 64]);
         }
     }
 

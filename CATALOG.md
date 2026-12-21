@@ -4,8 +4,8 @@ These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
 identifier. The development build supports status queries for 26 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Another 48 entries support manual
-client launch. The other 65 entries remain catalog-only. A status reply does not
+[CryMP directory](https://crymp.org/api/servers). Another 49 entries support manual
+client launch. The other 64 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -127,7 +127,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Armored Fist 3 | `ArmoredFist3` | [In-game multiplayer](https://store.steampowered.com/app/32710/) |
 | Assult (Wii) | `assultwii` | Catalog only |
 | Axis & Allies | `axisallies` | [LAN (1998)](https://www.mobygames.com/game/1918/axis-allies/) and [LAN (2004)](https://www.mobygames.com/game/17638/axis-allies/) |
-| Baseball Mogul 2010 | `baseballmogul2010` | Catalog only |
+| Baseball Mogul 2010 | `baseballmogul2010` | [In-game multiplayer leagues (Windows, March 2009, publisher description archived by MobyGames)](https://www.mobygames.com/game/157126/baseball-mogul-2010/) |
 | Battlefield 2142 | `stella` | Status by address |
 | Battlestations Midway PC | `bsmidwaypc` | [LAN](https://store.steampowered.com/app/6870/) |
 | Bet on Soldier | `betonsoldier` | [LAN](https://www.mobygames.com/game/19391/bet-on-soldier-blood-sport/) |

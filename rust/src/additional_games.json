@@ -42,7 +42,7 @@
   {"id": "armoredfist3", "name": "Armored Fist 3", "short": "ARMORE", "directory_ids": ["ArmoredFist3"], "multiplayer": "in_game", "steam_appid": 32710},
   {"id": "assultwii", "name": "Assult (Wii)", "short": "ASSULT", "directory_ids": ["assultwii"]},
   {"id": "axisallies", "name": "Axis & Allies", "short": "AXISAL", "directory_ids": ["axisallies"], "multiplayer": "lan"},
-  {"id": "baseballmogul2010", "name": "Baseball Mogul 2010", "short": "BASEBA", "directory_ids": ["baseballmogul2010"]},
+  {"id": "baseballmogul2010", "name": "Baseball Mogul 2010", "short": "BASEBA", "directory_ids": ["baseballmogul2010"], "multiplayer": "in_game"},
   {
     "id": "stella",
     "name": "Battlefield 2142",

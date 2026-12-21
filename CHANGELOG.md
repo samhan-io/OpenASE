@@ -12,8 +12,9 @@ All notable changes to OpenASE. Downloads for every version are on the
   session in the installed client where available.
 - Launch Lionheart, Scrabble v2.0, the Japanese PC edition of F.E.A.R. 2
   and Dawn of Magic 2. The original Dawn of Magic 2 servers have closed.
-- Bundle 281 images for 340 entries, including Battlefield 1942, Vietnam,
-  2142 and IL-2 Sturmovik. Icons work offline on first launch.
+- Launch Baseball Mogul 2010 for multiplayer leagues from the installed client.
+- Bundle 386 images for all 447 entries. 424 use game or series artwork
+  and 23 use thematic symbols. Icons work offline on first launch.
   Local artwork keeps priority. Remove the icon download settings.
 
 - Discover Tesseract servers and show live status, including map, game mode,

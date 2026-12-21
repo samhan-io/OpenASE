@@ -107,7 +107,7 @@ from the original Yahoo program.
 
 The development build has [447 entries across 215 series](EDITIONS.md).
 Of these, 210 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 162 appear under **In-game multiplayer** and 65 under
+in-game LAN browser, 163 appear under **In-game multiplayer** and 64 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
 
@@ -118,7 +118,9 @@ Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
 The game tree, server list and favorites share 16 × 16 icons. The development
-build includes [281 images](rust/assets/game-icons) for 340 entries. They work
+build includes [386 images](rust/assets/game-icons) for all 447 entries.
+424 entries use game or series artwork, including covers. The other 23 use
+[thematic symbols](rust/assets/game-icons/README.md#thematic-icons). All work
 offline from the first launch. OpenASE never downloads game icons.
 
 Set a game path in **Options → Games**. OpenASE checks the executable or

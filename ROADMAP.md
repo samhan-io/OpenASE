@@ -391,7 +391,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 65 remaining catalog-only entries, verify the edition, transport and response
+For the 64 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -607,6 +607,21 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   Decoded embedded artwork for 340 entries offline.
 - [ ] Test Lionheart, Scrabble v2.0 and F.E.A.R. 2 (PC, Japan) with installed
   clients. Check what remains playable in Dawn of Magic 2 after shutdown.
+
+### Catalog and client follow-up, December 21, 2026
+
+- [x] Repeated five password-protected local joins. Urban Terror 4.3
+  registered the player on ut4_casa. OpenMOHAA reported active players on
+  mohdm6 (Allied Assault), MP_Malta_DM (Spearhead) and mp_palermo_obj
+  (Breakthrough). The Unreal II XMP demo loaded XMP-Garden and its server
+  returned the player's name.
+- [x] 14 of 17 directory checks returned listings. Classic Battlezone II,
+  Blood 2 and QFusion were still empty. KISS: Psycho Circus and the original
+  Neverwinter Nights still require a manual address.
+- [x] Cover every catalog entry with embedded artwork. Replace the remaining
+  [23 thematic icons](rust/assets/game-icons/README.md#thematic-icons) as
+  verified game artwork becomes available.
+- [ ] Verify a multiplayer league with an installed copy of Baseball Mogul 2010.
 
 ## v1.0 — Polished release
 

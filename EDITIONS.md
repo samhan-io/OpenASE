@@ -27,7 +27,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Assult | Assult (Wii) (catalog only) |  |
 | Axis & Allies | Axis & Allies (LAN) |  |
 | Baldur's Gate | Baldur's Gate (servers)<br>Baldur's Gate 2 (servers)<br>Baldur's Gate 2: Throne of Bhaal (servers)<br>[Baldur's Gate 3](https://store.steampowered.com/app/1086940/) (in game)<br>[Baldur's Gate II: Enhanced Edition](https://store.steampowered.com/app/257350/) (in game)<br>[Baldur's Gate: Enhanced Edition](https://store.steampowered.com/app/228280/) (in game) |  |
-| Baseball Mogul | Baseball Mogul 2010 (catalog only) |  |
+| Baseball Mogul | Baseball Mogul 2010 (in game) |  |
 | Battlecruiser | Battlecruiser Millennium Gold (servers) |  |
 | Battlefield | [Battlefield 1](https://store.steampowered.com/app/1238840/) (in game)<br>Battlefield 1942 (servers)<br>Battlefield 1942 demo (servers)<br>Battlefield 1942 Secret Weapons demo (servers)<br>Battlefield 2 (servers)<br>Battlefield 2 Demo (servers)<br>[Battlefield 2042](https://store.steampowered.com/app/1517290/) (in game)<br>Battlefield 2142 (servers)<br>[Battlefield 6](https://store.steampowered.com/app/2807960/) (in game)<br>[Battlefield V](https://store.steampowered.com/app/1238810/) (in game)<br>Battlefield Vietnam (servers)<br>Battlefield Vietnam ASE SDK Test (servers) |  |
 | Battlestations | [Battlestations Midway PC](https://store.steampowered.com/app/6870/) (LAN) |  |

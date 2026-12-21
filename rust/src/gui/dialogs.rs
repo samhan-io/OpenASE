@@ -250,6 +250,10 @@ impl OpenAseApp {
             ui.label(tr(
                 "Server lists from 333networks, OpenSpy, dpmaster and the other community master servers.",
             ));
+            ui.hyperlink_to(
+                "Game-icons.net · Delapouite, Lorc, Quoting, Skoll · CC BY 3.0",
+                "https://github.com/samhan-io/OpenASE/blob/main/rust/assets/game-icons/README.md",
+            );
             ui.hyperlink_to("333networks.com", "https://333networks.com/");
             ui.hyperlink_to(openase::geoip::ATTRIBUTION, openase::geoip::ATTRIBUTION_URL);
             ui.hyperlink_to("openase.org", "https://openase.org/");
