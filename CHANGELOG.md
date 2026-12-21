@@ -3,6 +3,14 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
+## Unreleased
+
+- Distinguish empty directories, failed master requests and unanswered
+  server queries. Explain missing client paths and launch errors in English
+  and French.
+- Scan release packages with ClamAV before publication and support optional
+  Windows signing when an Azure signing profile is configured.
+
 ## 0.9.16 — 2026-12-21
 
 OpenASE now covers 447 catalog entries across 215 series. 210 entries

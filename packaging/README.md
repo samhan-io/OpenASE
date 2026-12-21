@@ -12,6 +12,56 @@ automatically**. Nothing in this folder is submitted anywhere by CI.
 
 Each release carries a `SHA256SUMS.txt` with the checksum of every package.
 
+## Windows signing
+
+The [release workflow](../.github/workflows/release.yml) supports Microsoft
+Artifact Signing. The executable is signed before archiving and packaging,
+then the installer is signed. Both signatures and timestamps must validate.
+Previews are unsigned. With all three signing settings absent, the workflow
+warns and continues unsigned. An incomplete signing configuration fails.
+
+1. Follow the [Microsoft quickstart](https://learn.microsoft.com/azure/artifact-signing/quickstart)
+   to register Microsoft.CodeSigning, create an account, validate the publisher
+   and create a **Public Trust** certificate profile. Record the account URI,
+   account name and profile name.
+2. In GitHub, protect the `windows-signing` environment. Allow only release
+   tags matching `v*`, restrict who can create those tags and require a release
+   reviewer. Keep credentials out of the unsigned `windows-build` environment.
+3. Register a single-tenant app in Microsoft Entra ID. Give its service
+   principal the [Artifact Signing Certificate Profile Signer role](https://learn.microsoft.com/azure/artifact-signing/tutorial-assign-roles)
+   scoped to that profile. Add a federated credential with issuer
+   `https://token.actions.githubusercontent.com`, audience
+   `api://AzureADTokenExchange` and subject
+   `repo:samhan-io@363999233/OpenASE@1448402637:environment:windows-signing`.
+   This repository uses [immutable GitHub OIDC subjects](https://docs.github.com/actions/reference/security/oidc).
+   Confirm the prefix with `gh api repos/samhan-io/OpenASE/actions/oidc/customization/sub`
+   after a transfer or a change to OIDC settings.
+4. Add these **repository variables** in GitHub Settings → Secrets and variables
+   → Actions → Variables. The account name selects the environment before the
+   job starts. No client secret or certificate file is required.
+
+   | Variable | Value |
+   | --- | --- |
+   | `AZURE_CLIENT_ID` | Application (client) ID |
+   | `AZURE_TENANT_ID` | Directory (tenant) ID |
+   | `AZURE_SUBSCRIPTION_ID` | Subscription containing the signing account |
+   | `AZURE_SIGNING_ENDPOINT` | Regional account URI from the Azure portal |
+   | `AZURE_SIGNING_PROFILE` | Public Trust certificate profile name |
+   | `AZURE_SIGNING_ACCOUNT` | Signing account name |
+
+5. To test signing without publishing, run **Release** from a reviewed tag
+   containing this workflow, supply the same tag as input and uncheck both
+   **preview** and **publish**. Verify the subject and timestamp of both
+   downloaded executables with `Get-AuthenticodeSignature`.
+
+## Package checks
+
+The release workflow scans the five packages and the binaries extracted from
+the portable archives with ClamAV on a GitHub runner. Missing packages, a
+failed signature update, a detection or a scanner error block publication.
+Use **Scan release packages** to recheck a published tag. A clean result
+does not guarantee acceptance by Windows Defender or SmartScreen.
+
 ## winget
 
 1. Publish the release, then download its `SHA256SUMS.txt` (the setup URL must be live).

@@ -363,6 +363,20 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Aucune liste de serveurs n’a pu être téléchargée :\n\n{}"
         }
         "Some masters failed: {}" => "Certains serveurs maîtres ont échoué : {}",
+        "Could not retrieve the server directory." => {
+            "Impossible de récupérer l’annuaire des serveurs."
+        }
+        "The available directories listed no usable servers. Some masters failed: {}" => {
+            "Les annuaires disponibles n’ont fourni aucun serveur utilisable. Certains serveurs maîtres ont échoué : {}"
+        }
+        "The server directory is empty." => "L’annuaire des serveurs est vide.",
+        "The directory returned no usable server addresses." => {
+            "L’annuaire n’a renvoyé aucune adresse de serveur utilisable."
+        }
+        "No server query succeeded ({} attempted)." => {
+            "Aucune requête de serveur n’a abouti ({} tentatives)."
+        }
+        "{} of {} server queries failed." => "{} requêtes de serveur sur {} ont échoué.",
         "Scan stopped" => "Analyse arrêtée",
         "Scan complete" => "Analyse terminée",
         "Refreshed {}" => "{} actualisé",
@@ -407,6 +421,18 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Cannot read {}: {}" => "Impossible de lire {} : {}",
         "Set the program location of {} in Options > Games first." => {
             "Indiquez d’abord l’emplacement du programme de {} dans Options > Jeux."
+        }
+        "No client is configured for {}. Set its program location in Options > Games." => {
+            "Aucun client n’est configuré pour {}. Indiquez l’emplacement du programme dans Options > Jeux."
+        }
+        "The executable for {} could not be found. Check the program location in Options > Games." => {
+            "L’exécutable de {} est introuvable. Vérifiez l’emplacement du programme dans Options > Jeux."
+        }
+        "Could not start the client for {}. Check the program location in Options > Games.\n\n{}" => {
+            "Impossible de démarrer le client de {}. Vérifiez l’emplacement du programme dans Options > Jeux.\n\n{}"
+        }
+        "Could not open Steam for {}. Check that Steam can open steam:// links.\n\n{}" => {
+            "Impossible d’ouvrir Steam pour {}. Vérifiez que Steam peut ouvrir les liens steam://.\n\n{}"
         }
 
         // Dialogs: About, Add server, password, friends, find player.

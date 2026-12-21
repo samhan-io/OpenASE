@@ -31,6 +31,15 @@ env:
 jobs:
   windows:
     runs-on: windows-latest
+    # Keep unsigned builds outside the production OIDC subject.
+    environment: ${{ vars.AZURE_SIGNING_ACCOUNT && !inputs.preview && 'windows-signing' || 'windows-build' }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+      SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+      SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,11 +51,35 @@ jobs:
       - name: Build
         working-directory: rust
         run: cargo build --release
-      # Code signing is not set up yet (no certificate). To add it, sign
-      # rust/target/release/openase.exe here, before it is zipped and wrapped
-      # in the installer. SignPath is free for open source projects:
-      # https://signpath.org/ (use the signpath/github-action-submit-signing-request
-      # action, or call signtool). Keep the exe unsigned until then.
+      - name: Check signing configuration
+        if: ${{ !inputs.preview }}
+        shell: pwsh
+        run: |
+          if (!$env:SIGNING_ACCOUNT -and !$env:SIGNING_ENDPOINT -and !$env:SIGNING_PROFILE) {
+            Write-Output "::warning::Windows signing is not configured."
+          } elseif (!$env:SIGNING_ACCOUNT -or !$env:SIGNING_ENDPOINT -or !$env:SIGNING_PROFILE) {
+            throw "Incomplete Windows signing configuration"
+          } elseif ($env:GITHUB_REF -ne "refs/tags/$env:TAG") {
+            throw "Select the release tag as the workflow ref for a signed build"
+          }
+      - name: Authenticate to Azure using OIDC
+        if: env.SIGNING_ACCOUNT != '' && !inputs.preview
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign Windows executable
+        if: env.SIGNING_ACCOUNT != '' && !inputs.preview
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ env.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ env.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ env.SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\rust\target\release\openase.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
       - name: Package zip
         shell: pwsh
         run: |
@@ -65,8 +98,27 @@ jobs:
           }
           & $iscc "/DAppVersion=$($env:TAG.TrimStart('v'))" "/DOutputName=OpenASE-$env:TAG-windows-x64-setup" "/DOutputDir=$PWD" packaging/windows/openase.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
-      # To sign the installer, add a signing step here for OpenASE-*-setup.exe
-      # (same SignPath setup as above), before it is uploaded.
+      - name: Sign Windows installer
+        if: env.SIGNING_ACCOUNT != '' && !inputs.preview
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
+        with:
+          endpoint: ${{ env.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ env.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ env.SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\OpenASE-${{ env.TAG }}-windows-x64-setup.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - name: Verify Authenticode signatures
+        if: env.SIGNING_ACCOUNT != '' && !inputs.preview
+        shell: pwsh
+        run: |
+          foreach ($file in "rust/target/release/openase.exe", "OpenASE-$env:TAG-windows-x64-setup.exe") {
+            $signature = Get-AuthenticodeSignature -LiteralPath $file
+            if ($signature.Status -ne 'Valid' -or !$signature.TimeStamperCertificate) {
+              throw "Missing or invalid timestamped signature on $file"
+            }
+          }
       - uses: actions/upload-artifact@v7
         with:
           name: windows
@@ -208,8 +260,17 @@ jobs:
           name: macos
           path: OpenASE-*.zip
 
-  publish:
+  antivirus:
     needs: [windows, linux, macos]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/scan-packages.yml
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      use_artifacts: true
+
+  publish:
+    needs: antivirus
     # Tag pushes have no inputs (and null == false in expressions), so test the event.
     if: ${{ github.event_name == 'push' || (inputs.publish && !inputs.preview) }}
     runs-on: ubuntu-latest

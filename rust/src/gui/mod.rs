@@ -152,6 +152,7 @@ pub enum Msg {
         /// Listed servers; those with a preview are not queried by the scan.
         servers: Vec<Listed>,
         errors: Vec<String>,
+        master_count: usize,
         /// Size of the largest paginated master list.
         paged_total: Option<usize>,
     },
@@ -190,6 +191,35 @@ struct Scan {
     done: Arc<AtomicUsize>,
     total: usize,
     label: String,
+    directory_status: Option<String>,
+    server_results: usize,
+    failed_queries: usize,
+}
+
+impl Scan {
+    fn completion_message(self) -> String {
+        if self.stop.load(Ordering::Relaxed) {
+            return tr("Scan stopped").to_owned();
+        }
+        let query_status = if self.failed_queries == 0 {
+            None
+        } else if self.failed_queries == self.server_results {
+            Some(fill(
+                tr("No server query succeeded ({} attempted)."),
+                &[&self.server_results],
+            ))
+        } else {
+            Some(fill(
+                tr("{} of {} server queries failed."),
+                &[&self.failed_queries, &self.server_results],
+            ))
+        };
+        match (self.directory_status, query_status) {
+            (Some(directory), Some(queries)) => format!("{queries} {directory}"),
+            (Some(message), None) | (None, Some(message)) => message,
+            (None, None) => tr("Scan complete").to_owned(),
+        }
+    }
 }
 
 /// Pages loaded of a game's 333networks list.
@@ -583,6 +613,9 @@ impl OpenAseApp {
             done: done.clone(),
             total: 0,
             label,
+            directory_status: None,
+            server_results: 0,
+            failed_queries: 0,
         });
         (self.generation, stop, done)
     }
@@ -651,6 +684,7 @@ impl OpenAseApp {
                 game: game.id.clone(),
                 servers: list.servers,
                 errors: list.errors,
+                master_count: game.masters.len(),
                 paged_total: list.paged_total,
             });
             ctx.request_repaint();
@@ -770,8 +804,10 @@ impl OpenAseApp {
                     game,
                     servers,
                     errors,
+                    master_count,
                     paged_total,
                 } if Some(generation) == current => {
+                    let directory_empty = servers.is_empty() && paged_total.unwrap_or(0) == 0;
                     let mut list = Vec::with_capacity(servers.len());
                     let old = self.store.remove(&game).unwrap_or_default();
                     let mut old: HashMap<String, Server> = old
@@ -823,16 +859,39 @@ impl OpenAseApp {
                     if let Some(key) = self.selected.clone().filter(|key| key.game == game) {
                         self.query_if_listed(ctx, &key);
                     }
-                    if empty && !errors.is_empty() {
+                    let directory_status = if errors.len() == master_count && master_count > 0 {
                         self.dialogs.error = Some(fill(
                             tr("No server list could be downloaded:\n\n{}"),
                             &[&errors.join("\n")],
                         ));
+                        Some(tr("Could not retrieve the server directory.").to_owned())
+                    } else if empty && !errors.is_empty() {
+                        Some(fill(
+                            tr(
+                                "The available directories listed no usable servers. Some masters failed: {}",
+                            ),
+                            &[&errors.join("; ")],
+                        ))
+                    } else if directory_empty {
+                        Some(tr("The server directory is empty.").to_owned())
+                    } else if empty {
+                        Some(tr("The directory returned no usable server addresses.").to_owned())
                     } else if !errors.is_empty() {
-                        self.status = fill(tr("Some masters failed: {}"), &[&errors.join("; ")]);
+                        Some(fill(tr("Some masters failed: {}"), &[&errors.join("; ")]))
+                    } else {
+                        None
+                    };
+                    if let Some(scan) = &mut self.scan {
+                        scan.directory_status = directory_status;
                     }
                 }
                 Msg::Server { generation, server } if Some(generation) == current => {
+                    if let Some(scan) = &mut self.scan {
+                        scan.server_results += 1;
+                        if !server.has_info() {
+                            scan.failed_queries += 1;
+                        }
+                    }
                     self.upsert(server)
                 }
                 Msg::MorePage {
@@ -877,16 +936,9 @@ impl OpenAseApp {
                     }
                 }
                 Msg::ScanDone { generation } if Some(generation) == current => {
-                    let stopped = self
-                        .scan
-                        .as_ref()
-                        .is_some_and(|scan| scan.stop.load(Ordering::Relaxed));
-                    self.scan = None;
-                    self.status = if stopped {
-                        tr("Scan stopped").to_string()
-                    } else {
-                        tr("Scan complete").to_string()
-                    };
+                    if let Some(scan) = self.scan.take() {
+                        self.status = scan.completion_message();
+                    }
                 }
                 Msg::Single(server, sources) => {
                     self.single_in_flight = false;
@@ -1184,7 +1236,7 @@ impl OpenAseApp {
                     openase::launch::Launched::SteamUrl(url) => fill(tr("Opened {}"), &[&url]),
                 };
             }
-            Err(error) => self.dialogs.error = Some(error.to_string()),
+            Err(error) => self.dialogs.error = Some(client_launch_error(game, &settings, error)),
         }
     }
 
@@ -1986,18 +2038,20 @@ impl OpenAseApp {
         if game.manual_lan {
             return self.launch_lan(game);
         }
-        openase::launch::launch_multiplayer(game, &self.settings.game(&game.id))
+        let settings = self.settings.game(&game.id);
+        openase::launch::launch_multiplayer(game, &settings)
             .map(|_| self.status = fill(tr("Launched {}"), &[&game.name]))
-            .map_err(|error| error.to_string())
+            .map_err(|error| client_launch_error(game, &settings, error))
     }
 
     fn launch_lan(&mut self, game: &Game) -> Result<(), String> {
-        openase::launch::launch_lan(game, &self.settings.game(&game.id))
+        let settings = self.settings.game(&game.id);
+        openase::launch::launch_lan(game, &settings)
             .map(|_| {
                 self.status =
                     tr("Choose Multiplayer → Local Area Network or Join IP in the game.").to_owned()
             })
-            .map_err(|error| error.to_string())
+            .map_err(|error| client_launch_error(game, &settings, error))
     }
 
     fn server_list(&mut self, ui: &mut egui::Ui) {
@@ -2744,6 +2798,41 @@ fn run_queries(
 
 // ----- helpers -----------------------------------------------------------------
 
+/// Keep address/protocol validation messages and add setup guidance to client
+/// launch failures. A successful OS handoff does not verify client installation.
+fn client_launch_error(game: &Game, settings: &GameSettings, error: std::io::Error) -> String {
+    let program = settings.program_location.trim();
+    if error.kind() == std::io::ErrorKind::NotFound && error.raw_os_error().is_none() {
+        if program.is_empty() {
+            return fill(
+                tr("No client is configured for {}. Set its program location in Options > Games."),
+                &[&game.name],
+            );
+        }
+        return fill(
+            tr(
+                "The executable for {} could not be found. Check the program location in Options > Games.",
+            ),
+            &[&game.name],
+        );
+    }
+    if error.raw_os_error().is_some() && !program.is_empty() {
+        return fill(
+            tr(
+                "Could not start the client for {}. Check the program location in Options > Games.\n\n{}",
+            ),
+            &[&game.name, &error],
+        );
+    }
+    if error.raw_os_error().is_some() && game.steam_appid.is_some() {
+        return fill(
+            tr("Could not open Steam for {}. Check that Steam can open steam:// links.\n\n{}"),
+            &[&game.name, &error],
+        );
+    }
+    error.to_string()
+}
+
 fn setup_style(ctx: &egui::Context) {
     ctx.set_theme(egui::ThemePreference::Light);
     ctx.all_styles_mut(|style| {
@@ -3379,5 +3468,111 @@ mod tests {
         app.scan_game(&egui::Context::default(), "q2");
         assert!(app.scan.is_none());
         assert_eq!(app.generation, 0);
+    }
+
+    #[test]
+    fn scan_reports_empty_unavailable_and_partially_available_directories() {
+        let ctx = egui::Context::default();
+        let mut app = OpenAseApp::from_settings(Settings::default());
+        let cases = [
+            (
+                1,
+                vec![],
+                tr("The server directory is empty.").to_owned(),
+                false,
+            ),
+            (
+                1,
+                vec!["master timed out".to_owned()],
+                tr("Could not retrieve the server directory.").to_owned(),
+                true,
+            ),
+            (
+                2,
+                vec!["master timed out".to_owned()],
+                fill(
+                    tr(
+                        "The available directories listed no usable servers. Some masters failed: {}",
+                    ),
+                    &[&"master timed out"],
+                ),
+                false,
+            ),
+        ];
+        for (master_count, errors, expected, has_error_dialog) in cases {
+            let (generation, _, _) = app.start_scan("Q2".into(), BTreeSet::from(["q2".into()]));
+            app.tx
+                .send(Msg::MasterList {
+                    generation,
+                    game: "q2".into(),
+                    servers: vec![],
+                    errors,
+                    master_count,
+                    paged_total: None,
+                })
+                .unwrap();
+            app.tx.send(Msg::ScanDone { generation }).unwrap();
+            app.drain_messages(&ctx);
+            assert_eq!(app.status, expected);
+            assert_eq!(app.dialogs.error.take().is_some(), has_error_dialog);
+        }
+    }
+
+    #[test]
+    fn scan_reports_failed_queries_even_when_offline_rows_are_hidden() {
+        let ctx = egui::Context::default();
+        let mut app = OpenAseApp::from_settings(Settings {
+            last_game: "q2".into(),
+            ..Settings::default()
+        });
+        app.settings.filters.hide_offline = true;
+        let (generation, _, _) = app.start_scan("Q2".into(), BTreeSet::from(["q2".into()]));
+        app.tx
+            .send(Msg::Server {
+                generation,
+                server: Server::offline("q2", "127.0.0.1", 27910, "timed out"),
+            })
+            .unwrap();
+        app.tx.send(Msg::ScanDone { generation }).unwrap();
+        app.drain_messages(&ctx);
+        assert!(app.visible_rows().is_empty());
+        assert_eq!(
+            app.status,
+            fill(tr("No server query succeeded ({} attempted)."), &[&1]),
+        );
+    }
+
+    #[test]
+    fn join_distinguishes_an_unconfigured_client_from_a_missing_executable() {
+        let mut app = OpenAseApp::from_settings(Settings::default());
+        let game = catalog::game("q2").unwrap();
+        let server = Server::new("q2", "127.0.0.1", 27910);
+        let key = ServerKey::of(&server);
+        app.upsert(server);
+        app.join_with_password(&key, "");
+        assert_eq!(
+            app.dialogs.error.take().unwrap(),
+            fill(
+                tr("No client is configured for {}. Set its program location in Options > Games."),
+                &[&game.name],
+            ),
+        );
+
+        let directory = tempfile::tempdir().unwrap();
+        app.settings
+            .games
+            .entry("q2".into())
+            .or_default()
+            .program_location = directory.path().join("missing.exe").display().to_string();
+        app.join_with_password(&key, "");
+        assert_eq!(
+            app.dialogs.error.take().unwrap(),
+            fill(
+                tr(
+                    "The executable for {} could not be found. Check the program location in Options > Games."
+                ),
+                &[&game.name],
+            ),
+        );
     }
 }

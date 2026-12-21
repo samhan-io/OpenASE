@@ -1,0 +1,67 @@
+name: Scan release packages
+
+on:
+  workflow_call:
+    inputs:
+      use_artifacts:
+        type: boolean
+        required: true
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release to recheck (e.g. v0.9.16)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Validate release tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]
+      - uses: actions/download-artifact@v8
+        if: inputs.use_artifacts
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Download published packages
+        if: ${{ !inputs.use_artifacts }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -D dist -p 'OpenASE-*'
+      - name: Update ClamAV signatures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clamav
+          if systemctl is-active --quiet clamav-freshclam.service; then
+            sudo systemctl stop clamav-freshclam.service
+          fi
+          sudo freshclam
+          clamscan --version
+      - name: Scan packages and unpacked binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="OpenASE-$TAG"
+          win="$base-windows-x64"
+          mac="$base-macos-universal"
+          linux="$base-linux-x64"
+          for file in "$win.zip" "$win-setup.exe" "$mac.zip" "$linux.tar.gz" "$base-linux-x86_64.AppImage"; do
+            test -s "dist/$file"
+          done
+          mkdir binaries
+          unzip -p "dist/$win.zip" "$win/OpenASE.exe" > binaries/OpenASE.exe
+          unzip -p "dist/$mac.zip" "$mac/OpenASE.app/Contents/MacOS/OpenASE" > binaries/macos
+          tar -xOzf "dist/$linux.tar.gz" "$linux/openase" > binaries/linux
+          for file in binaries/*; do test -s "$file"; done
+          clamscan --recursive --alert-exceeds-max=yes --max-filesize=256M --max-scansize=512M dist binaries

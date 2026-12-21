@@ -377,12 +377,14 @@ impl OpenAseApp {
             let result = if let Some(entry) = manual_game {
                 self.launch_from_menu(entry)
             } else if let Some(entry) = direct.filter(|_| !add_by_address) {
+                let settings = self.settings.game(&game);
                 openase::launch::direct_target(entry, &address)
+                    .map_err(|error| error.to_string())
                     .and_then(|target| {
-                        openase::launch::join(entry, &self.settings.game(&game), &target, &password)
+                        openase::launch::join(entry, &settings, &target, &password)
+                            .map_err(|error| super::client_launch_error(entry, &settings, error))
                     })
                     .map(|_| self.status = fill(tr("Launched {}"), &[&entry.name]))
-                    .map_err(|error| error.to_string())
             } else {
                 self.add_server(ctx, &game, &address)
             };
