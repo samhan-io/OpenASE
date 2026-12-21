@@ -391,7 +391,7 @@ Nightfire and Rocky Mountain Trophy Hunter 2003 replied by address.
 Client joins remain unverified for all ten games.
 
 The local snapshot reader loaded 55,871 rows with 22,374 reported players.
-For the 64 remaining catalog-only entries, verify the edition, transport and response
+For the 63 remaining catalog-only entries, verify the edition, transport and response
 format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Live checks, 2026-12-17
@@ -619,9 +619,23 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   Blood 2 and QFusion were still empty. KISS: Psycho Circus and the original
   Neverwinter Nights still require a manual address.
 - [x] Cover every catalog entry with embedded artwork. Replace the remaining
-  [23 thematic icons](rust/assets/game-icons/README.md#thematic-icons) as
+  [19 thematic icons](rust/assets/game-icons/README.md#thematic-icons) as
   verified game artwork becomes available.
 - [ ] Verify a multiplayer league with an installed copy of Baseball Mogul 2010.
+
+### 0.9.16 checks, December 21, 2026
+
+- [x] Repeated password-protected local joins with Urban Terror 4.3,
+  Unreal II XMP demo and the three OpenMOHAA demo profiles. Server logs
+  confirmed entry for Urban Terror and all three Medal of Honor editions.
+  XMP reported the client in the player list on XMP-Garden.
+- [x] 14 of 17 directory checks returned addresses, including four Unreal II
+  XMP servers. Classic Battlezone II, Blood 2 and QFusion returned none.
+- [x] Reviewed 48 catalog-only entries. Show notes for 36 console editions,
+  four PC demos, six Steam listings and two titles with local play in
+  some editions. These notes do not enable server queries.
+- [ ] Verify manual launch with the original 2006 Marvel: Ultimate Alliance
+  client. The GameSpy shutdown limits online testing.
 
 ## v1.0 — Polished release
 

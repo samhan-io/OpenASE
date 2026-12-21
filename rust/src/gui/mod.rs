@@ -2034,10 +2034,13 @@ impl OpenAseApp {
                 Some(game) if game.direct_join_only() => {
                     tr("Use Add Server to join directly by IPv4 address.").to_owned()
                 }
-                Some(game) if !game.supports_queries() => fill(
-                    tr("Server queries are not available for {}."),
-                    &[&game.name],
-                ),
+                Some(game) if !game.supports_queries() => match game.catalog_note {
+                    Some(catalog::CatalogNote::Console) => tr("This console edition is listed for reference. Open a snapshot to see saved servers.").to_owned(),
+                    Some(catalog::CatalogNote::Demo) => tr("Network play has not been verified for this demo. The full game may differ.").to_owned(),
+                    Some(catalog::CatalogNote::LocalPlay) => tr("Some editions support play on one computer. Network play is unverified for this entry.").to_owned(),
+                    Some(catalog::CatalogNote::SteamSinglePlayer) => tr("Steam lists single-player for this title. Network play is unverified for this entry.").to_owned(),
+                    None => fill(tr("Server queries are not available for {}."), &[&game.name]),
+                },
                 Some(game)
                     if self
                         .settings

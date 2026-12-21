@@ -110,7 +110,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Line of Sight | Line of Sight: Vietnam (servers)<br>Line of Sight: Vietnam Demo (in game) |  |
 | Lionheart | Lionheart (LAN) |  |
 | Make Bouncy Bouncy | Make Bouncy Bouncy (catalog only) |  |
-| Marvel Legends | Marvel Legends (PC) (catalog only) |  |
+| Marvel: Ultimate Alliance | Marvel: Ultimate Alliance (PC, 2006) (retired service) |  |
 | Max Payne | Max Payne 3 Demo (PS3) (catalog only) |  |
 | Medal of Honor | [Medal of Honor (2010)](https://store.steampowered.com/app/47790/) (retired service)<br>Medal Of Honor Breakthrough demo (servers)<br>Medal Of Honor demo (servers)<br>Medal of Honor: Allied Assault (servers)<br>Medal of Honor: Allied Assault Breakthrough (servers)<br>Medal of Honor: Allied Assault Spearhead (servers)<br>Medal of Honor: Pacific Assault (servers)<br>Medal of Honor: Pacific Assault demo (servers) |  |
 | Metal Max | Metal Max 3 (DS) (catalog only) |  |

@@ -6,6 +6,32 @@ use openase::{
 use std::{collections::HashSet, net::UdpSocket, thread, time::Duration};
 
 #[test]
+fn catalog_notes_only_describe_entries_without_launch_or_query_support() {
+    use openase::catalog::CatalogNote::*;
+    for (id, note) in [
+        ("codbigredps2", Console),
+        ("wingsofpreyd", Demo),
+        ("racko", LocalPlay),
+        ("safecracker", SteamSinglePlayer),
+    ] {
+        assert_eq!(game(id).unwrap().catalog_note, Some(note));
+    }
+    for g in games().iter().filter(|g| g.catalog_note.is_some()) {
+        assert!(!g.directory_ids.is_empty());
+        assert!(
+            !g.supports_queries() && !g.manual_lan && !g.direct_join_only(),
+            "{}",
+            g.id
+        );
+        assert!(
+            g.multiplayer.is_none() && g.steam_appid.is_none(),
+            "{}",
+            g.id
+        );
+    }
+}
+
+#[test]
 fn additional_titles_preserve_platforms_and_aliases() {
     let mut seen = HashSet::new();
     let mut active = 0;

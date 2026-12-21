@@ -219,6 +219,18 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Le service en ligne d’origine a fermé. Le lancement du jeu ne rétablit pas la recherche de parties."
         }
         "Legacy games" => "Jeux classiques",
+        "This console edition is listed for reference. Open a snapshot to see saved servers." => {
+            "Cette édition console est répertoriée pour référence. Ouvrez un instantané pour voir les serveurs enregistrés."
+        }
+        "Network play has not been verified for this demo. The full game may differ." => {
+            "Le jeu en réseau n’a pas été vérifié pour cette démo. La version complète peut être différente."
+        }
+        "Some editions support play on one computer. Network play is unverified for this entry." => {
+            "Certaines éditions permettent de jouer à plusieurs sur le même ordinateur. Le jeu en réseau reste à vérifier pour cette fiche."
+        }
+        "Steam lists single-player for this title. Network play is unverified for this entry." => {
+            "Steam indique un mode solo pour ce titre. Le jeu en réseau reste à vérifier pour cette fiche."
+        }
         "Server queries are not available for {}." => {
             "La consultation des serveurs n’est pas disponible pour {}."
         }

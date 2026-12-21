@@ -4,8 +4,8 @@ These 140 entries supplement the original 181 entries. See also the
 [58 further multiplayer editions](MULTIPLAYER.md). All can be looked up
 by directory identifier in a local server snapshot if the file contains that
 identifier. The development build supports status queries for 26 of them. Crysis uses the
-[CryMP directory](https://crymp.org/api/servers). Another 49 entries support manual
-client launch. The other 64 entries remain catalog-only. A status reply does not
+[CryMP directory](https://crymp.org/api/servers). Another 50 entries support manual
+client launch. The other 63 entries remain catalog-only. A status reply does not
 confirm that a client can join.
 
 The December 17, 2026 comparison used a 100-record game directory sample and
@@ -46,6 +46,43 @@ links in the table document the original modes for Axis & Allies, Bet on Soldier
 Leadfoot, Rainbow Six: Covert Ops Essentials, Warmonger, SBK '09 and FIFA Manager 10.
 The Axis & Allies tag does not distinguish the two Windows releases. Both support LAN.
 These profiles do not establish current service availability or client compatibility.
+
+## PC editions reviewed on December 21, 2026
+
+The [GameSpy directory](https://network-memories.com/projects/openspy/marvlegpcam)
+uses the earlier name Marvel Legends. [John Scalzo, Gaming Target, April 27, 2006](https://gamingtarget.com/article.php?artid=5279)
+documents its release title, Marvel: Ultimate Alliance. Configure the 2006
+Windows client for manual launch. The 2016 reissue is a separate edition.
+
+The following Steam listings describe single-player Windows games. Their
+feature lists document no network mode. The years below are the release
+years shown on Steam.
+
+| Game | Publisher and Steam listing |
+| --- | --- |
+| Darkness Within 2: The Dark Lineage | [Iceberg Interactive, 2010](https://store.steampowered.com/app/298950/) |
+| Death Track: Resurrection | [Fulqrum Publishing, 2009](https://store.steampowered.com/app/7840/) |
+| Nancy Drew Dossier: Resorting to Danger! | [HeR Interactive, 2009](https://store.steampowered.com/app/42200/) |
+| Runaway: The Dream of the Turtle | [Focus Entertainment, 2007](https://store.steampowered.com/app/7220/) |
+| Safecracker: The Ultimate Puzzle Adventure | [THQ Nordic Mobile, 2006](https://store.steampowered.com/app/3260/) |
+| Woody Two-Legs: Attack of the Zombie Pirates | [Nitro Games, 2010](https://store.steampowered.com/app/49320/) |
+
+Two demo identifiers also remain catalog-only. [Gaijin Entertainment](https://store.steampowered.com/app/45300/)
+reports that multiplayer support ended for Wings of Prey. The listing does
+not establish whether the demo ever supported multiplayer. [Prime Matter](https://store.steampowered.com/app/3270/)
+describes multiplayer in Painkiller Overdose without specifying which modes
+shipped in the German demo. The full game's launch profile applies only to
+the retail identifiers.
+
+Two listings document play on one computer. Neither source identifies the
+directory tag or verifies a network mode for it.
+
+- [PCGamingWiki, June 21, 2026](https://www.pcgamingwiki.com/wiki/Pipe_Mania)
+  lists two-player local co-op and versus play for the 2008 Windows release
+  of Pipe Mania. The `PipeMania` entry omits the release year.
+- [Atari, Parker Brothers Classic Card Games, 2004, pp. 8–9](https://ftpmirror.your.org/pub/misc/ftp.atari.com/manuals/pc/classic_games_galore/ccg_manual_enu.pdf#page=5)
+  shows a multiplayer option in Rack-O and explains hot-seat play for the
+  collection. The `racko` entry does not specify the collection.
 
 ## GameSpy additions on December 20, 2026
 
@@ -182,7 +219,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Line of Sight: Vietnam Demo | `vietnamsod` | [In-game, multiplayer demo (Rainier, WorthPlaying, 2003-03-19)](https://worthplaying.com/article/2003/3/19/news/8916-line-of-sight-vietnam-mp-demo-available-now/) |
 | Lionheart | `lionheart` | [LAN](https://www.mobygames.com/game/8635/lionheart-legacy-of-the-crusader/) |
 | Make Bouncy Bouncy | `makebouncybouncy` | Catalog only |
-| Marvel Legends (PC) | `marvlegpcam` | Catalog only |
+| Marvel: Ultimate Alliance (PC, 2006) | `marvlegpcam` | [Original GameSpy service retired](https://www.pcgamingwiki.com/wiki/Marvel%3A_Ultimate_Alliance) |
 | Max Payne 3 Demo (PS3) | `maxpayne3ps3d` | Catalog only |
 | Metal Max 3 (DS) | `metalmax3dsam` | Catalog only |
 | Midnight Club 3 DUB Edition (PS2) | `mclub3ps2` | Catalog only |

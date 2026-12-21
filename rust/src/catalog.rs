@@ -348,8 +348,20 @@ pub enum Multiplayer {
     Retired,
 }
 
+/// Evidence about a directory entry, independent of launch and query support.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum CatalogNote {
+    Console,
+    Demo,
+    LocalPlay,
+    SteamSinglePlayer,
+}
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct Game {
+    #[serde(default)]
+    pub catalog_note: Option<CatalogNote>,
     #[serde(default)]
     pub multiplayer: Option<Multiplayer>,
     pub id: String,
