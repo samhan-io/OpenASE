@@ -975,6 +975,24 @@
       <details class="reveal"><summary>My game is missing.</summary><p>Check the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a>, then open an issue on GitHub with the game name and edition. Include a working master server or a server address if you have one.</p></details>
     </div>
   </section>
+  <section id="privacy" style="padding-top:20px">
+    <div class="wrap">
+      <p class="eyebrow">Desktop application · December 21, 2026</p>
+      <h2>Privacy <em>policy.</em></h2>
+      <p class="sub">OpenASE stores your profile on this computer. Finding servers and checking for updates involve network requests.</p>
+      <details>
+        <summary>What stays on my computer?</summary>
+        <p>Settings include game paths, player names, friends, favorites, recent servers and any Steam Web API key you enter. Profile exports contain these settings too. Keep them private. Game icons are built in or loaded from local files.</p>
+        <p>To remove saved data, close OpenASE and remove the OpenASE settings folder under %APPDATA% on Windows, ~/.config on Linux (or $XDG_CONFIG_HOME if set) or ~/Library/Application Support on macOS. Delete exported profiles separately.</p>
+      </details>
+      <details>
+        <summary>Which services can OpenASE contact?</summary>
+        <p>At startup, OpenASE refreshes the selected view and can check GitHub Releases for updates, check saved Unreal server ports and download a country database from DB-IP. Country lookups then run locally. Turn off automatic update checks in the File menu and disable server countries in Options.</p>
+        <p>Browsing can contact master servers, web directories, game servers and devices on your local network. These services can see your network address and the requests they receive. Steam server list requests use your configured Steam Web API key. Joining can pass the server address, player name and password to the game client.</p>
+        <p>Third-party services and game clients have their own data practices. For public questions, use the <a href="https://github.com/samhan-io/OpenASE/issues">issue tracker</a>. Never post a profile, password or API key there.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -982,7 +1000,7 @@
     <div>
       <p><b style="color:var(--text)">OpenASE</b> © 2026 Thomas Sautier. Free software under the <a href="https://github.com/samhan-io/OpenASE/blob/main/LICENSE">GNU GPL v3</a>.</p>
       <p>Not affiliated with Yahoo or the original All-Seeing Eye authors. Game names are trademarks of their owners.</p>
-      <p><a href="https://db-ip.com">IP Geolocation by DB-IP</a></p>
+      <p><a href="https://db-ip.com">IP Geolocation by DB-IP</a> · <a href="#privacy">Privacy policy</a></p>
     </div>
     <div>
       <p><a href="https://github.com/samhan-io/OpenASE">Source</a> · <a href="https://github.com/samhan-io/OpenASE/releases">Releases</a> · <a href="https://github.com/samhan-io/OpenASE/issues">Issues</a></p>
