@@ -235,7 +235,7 @@ release notes and the checksums in `SHA256SUMS.txt`.
 
 | System | Package | How to run |
 | --- | --- | --- |
-| Windows 10/11 (x64) | `OpenASE-<tag>-windows-x64-setup.exe` or `OpenASE-<tag>-windows-x64.zip` | Run the installer, or unzip the portable package and run `OpenASE.exe`. |
+| Windows 10/11 (x64) | [Installer](https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-windows-x64-setup.exe) or [portable ZIP](https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-windows-x64.zip) | Microsoft Defender has flagged some installations of 0.9.15 and 0.9.16. The cause is unconfirmed. If you see an alert, leave the file in quarantine. |
 | Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
 | macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
 
