@@ -209,6 +209,10 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust
+      # A tag can reach this job while the branch's macOS check is still queued.
+      - name: Test the tagged source on macOS
+        working-directory: rust
+        run: cargo test --locked
       - name: Build (Apple Silicon and Intel)
         working-directory: rust
         run: |

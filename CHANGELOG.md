@@ -3,6 +3,22 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
+## 0.9.18 — 2026-12-26
+
+OpenASE now covers [759 entries across 353 series](https://github.com/samhan-io/OpenASE/blob/v0.9.18/EDITIONS.md).
+The [134 new profiles](https://github.com/samhan-io/OpenASE/blob/v0.9.18/PUBLISHERS-REVIEW.md)
+include Borderlands, Civilization, F1, LEGO and X-COM editions.
+
+- Choose **In-game multiplayer → Launch game** for 59 local, 22 LAN and
+  53 other in-game multiplayer profiles. Select the session inside the game.
+  The number of profiles with server lists or queries remains 210.
+- Launch 126 of the new profiles through Steam. The other eight require
+  an executable path in **Options → Games**.
+- Use 134 additional bundled images offline, bringing the total to 696.
+- Check the working directory and arguments of every configured multiplayer
+  profile with a test executable. Live sessions for the new titles remain
+  unverified.
+
 ## 0.9.17 — 2026-12-26
 
 OpenASE now covers [625 entries across 309 series](https://github.com/samhan-io/OpenASE/blob/v0.9.17/EDITIONS.md).
