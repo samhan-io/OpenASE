@@ -49,7 +49,8 @@ jobs:
 
   rust-macos:
     name: Rust (macOS)
-    runs-on: macos-latest
+    # Exercise Intel here and Apple Silicon in the default universal build.
+    runs-on: macos-26-intel
     defaults:
       run:
         working-directory: rust

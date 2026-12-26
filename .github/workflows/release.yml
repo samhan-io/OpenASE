@@ -19,6 +19,10 @@ on:
         description: "Publish the packages to the GitHub release (untick to only test the builds)"
         type: boolean
         default: true
+      macos_intel:
+        description: "Build and test on Intel when Apple Silicon runners are unavailable"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -198,7 +202,7 @@ jobs:
             OpenASE-*.AppImage
 
   macos:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.macos_intel && 'macos-26-intel' || 'macos-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
