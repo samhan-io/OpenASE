@@ -106,12 +106,12 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE has [625 entries across 309 series](EDITIONS.md).
+OpenASE has [759 entries across 353 series](EDITIONS.md).
 Of these, 210 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 342 appear under **In-game multiplayer** and 63 under
+in-game LAN browser, 476 appear under **In-game multiplayer** and 63 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
-See the [178 additions by publisher](PUBLISHERS.md) for individual launch modes.
+See the [first 178 additions](PUBLISHERS.md) and [134 further profiles by publisher](PUBLISHERS-REVIEW.md) for individual launch modes.
 
 For the original Windows versions of Allied Assault, Spearhead and Breakthrough,
 Add server checks the usual GameSpy port (game port + 97) and switches only
@@ -128,8 +128,8 @@ Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
 The game tree, server list and favorites share 16 × 16 icons. OpenASE
-includes [562 images](rust/assets/game-icons) for all 625 entries.
-606 entries use game or series artwork, including covers. The other 19 use
+includes [696 images](rust/assets/game-icons) for all 759 entries.
+740 entries use game or series artwork, including covers. The other 19 use
 [thematic symbols](rust/assets/game-icons/README.md#thematic-icons). All work
 offline from the first launch. OpenASE never downloads game icons.
 

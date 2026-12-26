@@ -9,7 +9,7 @@ use openase::{
 /// game installation. The recorder never contacts a server.
 #[test]
 fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
-    use openase::launch::{join, launch_lan};
+    use openase::launch::{join, launch_lan, launch_multiplayer};
     use std::{
         env, fs,
         process::Command,
@@ -40,10 +40,14 @@ fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
     };
     for game in games()
         .iter()
-        .filter(|g| g.allows_direct_join() || g.manual_lan)
+        .filter(|g| g.allows_direct_join() || g.manual_lan || g.multiplayer.is_some())
     {
-        let expected = if game.manual_lan {
-            launch_lan(game, &settings).unwrap();
+        let expected = if game.manual_lan || game.multiplayer.is_some() {
+            if game.manual_lan {
+                launch_lan(game, &settings).unwrap();
+            } else {
+                launch_multiplayer(game, &settings).unwrap();
+            }
             vec!["-profile".to_owned(), "My profile".to_owned()]
         } else {
             let address = if game.join_needs_port() {

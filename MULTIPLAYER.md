@@ -1,5 +1,12 @@
 # Multiplayer games
 
+## Second publisher review on December 26, 2026
+
+The [134 additional profiles](PUBLISHERS-REVIEW.md) include 59 local, 22 LAN and
+53 in-game options. Launch 126 through Steam or configure their executable.
+The remaining eight require an executable path. The review also lists three
+pending games and the evidence needed to classify them.
+
 ## Publisher review on December 26, 2026
 
 The [178 new profiles](PUBLISHERS.md) include 143 in-game selections, 13 LAN

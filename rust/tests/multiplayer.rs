@@ -35,6 +35,14 @@ fn configured_pc_clients_require_an_executable() {
         ("gorese", Multiplayer::InGame),
         ("thawpc", Multiplayer::InGame),
         ("thps4pc", Multiplayer::InGame),
+        ("asterixobelix96", Multiplayer::Local),
+        ("asterixmaxi", Multiplayer::Local),
+        ("gp4", Multiplayer::Lan),
+        ("monopolytycoon", Multiplayer::Lan),
+        ("robotarena", Multiplayer::Lan),
+        ("robotarena2", Multiplayer::Lan),
+        ("testdrive2002", Multiplayer::Local),
+        ("vrally99", Multiplayer::Local),
     ] {
         let entry = game(id).unwrap();
         assert_eq!(entry.multiplayer, Some(mode));
@@ -51,7 +59,7 @@ fn configured_pc_clients_require_an_executable() {
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
-    assert_eq!(manual.len(), 342);
+    assert_eq!(manual.len(), 476);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
         ("codbo2", 202990),
@@ -143,6 +151,14 @@ fn publisher_editions_preserve_launch_ids_and_local_modes() {
         (594650, Multiplayer::InGame),
         (1151340, Multiplayer::InGame),
         (2221490, Multiplayer::InGame),
+        (389900, Multiplayer::Local),
+        (359630, Multiplayer::Lan),
+        (410990, Multiplayer::Lan),
+        (2315690, Multiplayer::Local),
+        (7770, Multiplayer::Lan),
+        (204100, Multiplayer::InGame),
+        (12830, Multiplayer::Lan),
+        (21000, Multiplayer::Local),
     ] {
         let entry = game(&format!("steam{app}")).unwrap();
         assert_eq!(entry.steam_appid, Some(app));
