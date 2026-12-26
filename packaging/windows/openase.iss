@@ -5,6 +5,7 @@
 ; Optional defines: /DSourceExe=<path to the exe>  /DOutputDir=<folder>
 ;                   /DOutputName=<setup file name without .exe>
 
+#define AppGuid "5C725B6E-FEF6-47EC-94BB-279FCFB8786D"
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif
@@ -20,7 +21,7 @@
 
 [Setup]
 ; Fixed forever: this GUID is what makes a new setup upgrade an older install.
-AppId={{5C725B6E-FEF6-47EC-94BB-279FCFB8786D}
+AppId={{{#AppGuid}}
 AppName=OpenASE
 AppVersion={#AppVersion}
 AppVerName=OpenASE {#AppVersion}
@@ -52,6 +53,12 @@ RestartApplications=no
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 
+[CustomMessages]
+english.SameVersion=OpenASE %1 is already installed. Do you want to reinstall it?
+french.SameVersion=OpenASE %1 est déjà installé. Voulez-vous le réinstaller ?
+english.OtherScope=OpenASE %1 is already installed in a different installation mode. Do you want to install a second copy?
+french.OtherScope=OpenASE %1 est déjà installé avec un autre mode d’installation. Voulez-vous installer une seconde copie ?
+
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
@@ -69,3 +76,32 @@ Filename: "{app}\OpenASE.exe"; Description: "{cm:LaunchProgram,OpenASE}"; Flags:
 
 ; Settings live in %APPDATA%\OpenASE. There is deliberately no [UninstallDelete]
 ; entry for it: uninstalling or upgrading keeps the user's settings.
+
+[Code]
+function SameVersionInstalled(Root: Integer): Boolean;
+var
+  Version: String;
+begin
+  Result := RegQueryStringValue(Root,
+    'Software\Microsoft\Windows\CurrentVersion\Uninstall\{{#AppGuid}}_is1',
+    'DisplayVersion', Version) and (Version = '{#AppVersion}');
+end;
+
+function InitializeSetup(): Boolean;
+var
+  Prompt: String;
+begin
+  Result := True;
+  { Keep unattended deployments non-interactive. HKA follows the installation
+    mode selected at startup. A different scope creates a separate copy. }
+  if WizardSilent then
+    Exit;
+  if SameVersionInstalled(HKA) then
+    Prompt := CustomMessage('SameVersion')
+  else if SameVersionInstalled(HKCU64) or SameVersionInstalled(HKLM64) then
+    Prompt := CustomMessage('OtherScope')
+  else
+    Exit;
+  Result := MsgBox(FmtMessage(Prompt, ['{#AppVersion}']),
+    mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
+end;

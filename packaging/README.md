@@ -7,6 +7,9 @@ automatically**. Nothing in this folder is submitted anywhere by CI.
   `OpenASE-<tag>-windows-x64-setup.exe` from it. Locally:
   `iscc /DAppVersion=0.9.1 packaging\windows\openase.iss` (after `cargo build --release`
   in `rust/`); the setup lands in `dist/`.
+  Interactive setup asks before reinstalling the same version or installing it
+  in a second scope (current user or all users). The default answer is No.
+  Other versions and unattended installations keep the usual setup flow.
 - `scoop/openase.json`: Scoop manifest (portable zip).
 - `make-manifests.mjs`: writes the winget manifests.
 
