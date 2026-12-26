@@ -435,7 +435,7 @@ format before enabling live queries. Keep ambiguous directory tags separate.
 ## Not done yet
 
 - [ ] Steam server list checked with a real API key (code is unit-tested only)
-- [ ] Join commands of many newer games tested with the games installed ([issue #1](https://github.com/tsautier/OpenASE/issues/1))
+- [ ] Join commands of many newer games tested with the games installed ([issue #1](https://github.com/samhan-io/OpenASE/issues/1))
   - [x] Keep extra flags after the server URL as required by
     [SWAT 4](https://induktio.net/wiki/Command_line_parameters).
     On 2026-12-14 three sampled servers answered direct queries.
@@ -636,6 +636,33 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   some editions. These notes do not enable server queries.
 - [ ] Verify manual launch with the original 2006 Marvel: Ultimate Alliance
   client. The GameSpy shutdown limits online testing.
+
+### Client and directory checks, December 26, 2026
+
+- [x] The Windows UT2003 and UT2004 demo servers each logged a new player.
+  UT2003 loaded DM-Antalus. The UT2004 client log ended before it could
+  confirm that DM-Rankin had finished loading.
+  The Unreal II XMP demo joined a protected XMP-Garden session on game port
+  30777. A query on 30778 returned the new player after 52 seconds.
+  A second check with the same name correctly refused to launch another client.
+- [ ] Repeat the Windows retail Medal of Honor tests through map load.
+  Allied Assault and Spearhead reached `CS_PRIMED` and disconnected.
+  Spearhead started without the earlier elevation error and its player briefly
+  appeared in the list. Breakthrough resolved the address but its server
+  recorded no connection.
+  These partial results leave the December 14 successes to be reproduced.
+- [x] Recheck the 18 games in [issue #4](https://github.com/samhan-io/OpenASE/issues/4).
+  Eleven directories returned entries. Battlezone II, Blood 2 and QFusion
+  returned empty lists. KISS, original Neverwinter Nights, original IL-2
+  Sturmovik and original Operation Flashpoint require a manual address.
+  Three additional directories returned entries for Enhanced Edition,
+  Forgotten Battles / 1946 and Resistance, bringing the wider sample to 14 of 17.
+
+To repeat a local test, start a loopback server that reports player names.
+From `rust/`, run `cargo run --locked --example verify_join -- <game-id> <game-port> <exe> <unique-name> [extra-args]`.
+Use a disposable `OPENASE_TEST_PASSWORD` for protected sessions. Check the
+server log if the game hides player names, then close the test client and server.
+For a directory-only check, run `cargo run --locked --example scan -- <game-id> 0`.
 
 ## v1.0 — Polished release
 

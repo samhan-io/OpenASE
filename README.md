@@ -156,8 +156,9 @@ For Rise of Nations, select **Legacy games → Rise of Nations → Launch game**
 session or enter the host address with **Join IP** in the game. OpenASE
 does not query the host or join automatically. See the [roadmap](ROADMAP.md).
 
-The Join command of many of the newer games has not been tested with the game
-installed, see [issue #1](https://github.com/samhan-io/OpenASE/issues/1).
+See [tested game clients](https://github.com/samhan-io/OpenASE/issues/1) for
+confirmed connections and [server directories](https://github.com/samhan-io/OpenASE/issues/4)
+for games that still need a working server list. Demo and retail builds can differ.
 
 Missing a game? See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-game): most
 games are a single entry in the catalog.
