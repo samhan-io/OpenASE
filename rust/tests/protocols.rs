@@ -765,7 +765,9 @@ fn lithtech_fallback_uses_only_the_matching_game_port() {
 fn flashpoint_editions_use_separate_servers_and_query_the_next_port() {
     let classic = game("ase-operation-flashpoint").unwrap();
     let resistance = game("ase-operation-flashpoint-resistance").unwrap();
-    assert!(classic.masters.is_empty());
+    assert!(
+        matches!(classic.masters.as_slice(), [Master::Networks333 { gamename, .. }] if gamename == "opflash")
+    );
     assert_eq!(classic.default_port, 2234);
     assert!(
         matches!(resistance.masters.as_slice(), [Master::HttpList { url }]
@@ -847,12 +849,55 @@ fn joins_use_the_game_port_and_omit_empty_options() {
 }
 
 #[test]
+fn medal_of_honor_checks_the_advertised_port_before_switching_sockets() {
+    let timeout = Duration::from_secs(2);
+    for id in ["mohaa", "mohaas", "mohaab"] {
+        let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+        socket.set_read_timeout(Some(timeout)).unwrap();
+        let query = socket.local_addr().unwrap().port();
+        let port = query - 97;
+        for advertised in [port, port + 1] {
+            std::thread::scope(|scope| {
+                scope.spawn(|| {
+                    let (_, peer) = socket.recv_from(&mut [0; 128]).unwrap();
+                    let reply = format!(r"\gamename\{id}\hostport\{advertised}\final\");
+                    socket.send_to(reply.as_bytes(), peer).unwrap();
+                });
+                let resolved = openase::query::resolve_query_port(
+                    game(id).unwrap(),
+                    "127.0.0.1",
+                    port,
+                    timeout,
+                );
+                assert_eq!(resolved, if advertised == port { query } else { port });
+            });
+        }
+    }
+}
+
+#[test]
 fn medal_of_honor_sets_optional_password_before_the_connect_command() {
     let settings = GameSettings::default();
     for id in ["mohaa", "mohaas", "mohaab"] {
         let definition = game(id).unwrap();
         let mut server = Server::new(id, "127.0.0.1", 12300);
         server.join_port = 12203;
+        let named = GameSettings {
+            player_name: "Test Player".into(),
+            ..Default::default()
+        };
+        assert_eq!(
+            join_args(definition, &named, &server, "pw"),
+            [
+                "+set",
+                "name",
+                "Test Player",
+                "+password",
+                "pw",
+                "+connect",
+                "127.0.0.1:12203"
+            ]
+        );
         assert_eq!(
             join_args(definition, &settings, &server, ""),
             ["+connect", "127.0.0.1:12203"]
@@ -1203,7 +1248,11 @@ fn game_to_query_port_offsets() {
             1
         } else if matches!(
             game.id.as_str(),
-            "ase-medal-of-honor-pacific-assault" | "ase-medal-of-honor-pacific-assault-demo"
+            "mohaa"
+                | "mohaas"
+                | "mohaab"
+                | "ase-medal-of-honor-pacific-assault"
+                | "ase-medal-of-honor-pacific-assault-demo"
         ) {
             97
         } else if game.id == "ase-unreal-tournament-2004-old" {

@@ -38,8 +38,9 @@ from the original Yahoo program.
 | Codename Eagle | GameSpy | [CEServers](https://ceservers.net/), Add server by game address |
 | IL-2 Sturmovik: Forgotten Battles / 1946 | GameSpy | [JoinGameServers](https://joingameservers.com/il2-sturmovik-server), check the server version before joining |
 | Neverwinter Nights: Enhanced Edition | NWN1 | [Beamdog](https://nwn.beamdog.net/), Add server by game address |
-| Neverwinter Nights | NWN1 | Add server by game address, default port 5121 |
-| IL-2 Sturmovik (original), Renegade demo, Terminus | GameSpy | LAN or query address. Renegade demo and Terminus require a reported game port. |
+| Neverwinter Nights | NWN1 | [333networks](https://master.333networks.com/s/nwn) or game address, default port 5121 |
+| IL-2 Sturmovik (original) | GameSpy | [333networks](https://master.333networks.com/s/il2sturmovik), LAN or query address |
+| Renegade demo, Terminus | GameSpy | LAN or query address. Both require a reported game port. |
 | IGI2, Xpand Rally, Scrapland, Cross Racing Championship 2005 and their demos | ASE | LAN or game address. Xpand Rally launches by IP only. |
 | Purge Jihad and Purge demo | ASE | LAN or query address (27777). Join uses the advertised game port. |
 | Baldur's Gate, Baldur's Gate 2, Throne of Bhaal, Deer Hunter 3–5, Trophy Hunter 3, Wild Wings, Rally Masters, RalliSport Challenge | GameSpy | LAN or query address. Join requires a reported game port. |
@@ -49,7 +50,7 @@ from the original Yahoo program.
 | GTA3:MTA, Splinter Cell Chaos Theory Coop and Versus, Soldiers: Heroes of WWII, Novawar, DzWords | ASE | LAN or game address. Legacy builds only. These entries have been tested with simulated replies. |
 | Descent 3 | Descent 3 direct IP | api.tsetsefly.de, LAN |
 | Giants: Citizen Kabuto 1.5 | DirectPlay 8 | [Giants community directory](https://giants.azurewebsites.net/api/servers) |
-| Operation Flashpoint (classic) | GameSpy | LAN or Add server by game address (default 2234) |
+| Operation Flashpoint (classic) | GameSpy | [333networks](https://master.333networks.com/s/opflash), LAN or game address (default 2234) |
 | QFusion (historical releases) | Quake 2 status and QFusion getinfo | LAN, Add server (27910 or 27911), dpmaster for protocols 42 and 43 |
 | Operation Flashpoint: Resistance | GameSpy | [OFP is not dead](https://master.ofpisnotdead.com/servers.txt) |
 | Aliens vs. Predator 2 | GameSpy | AVPUNKNOWN community master |
@@ -57,7 +58,7 @@ from the original Yahoo program.
 | Chaser and demo, Chrome, Painkiller, Scorched3D | ASE | LAN or Add server by game address |
 | Soldat | [Public lobby](https://api.soldat.pl/v0/servers) | Listed without ping |
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
-| KISS: Psycho Circus | GameSpy | Add server by game or query address. |
+| KISS: Psycho Circus | GameSpy | [333networks](https://master.333networks.com/s/kiss) or a manual address using the game or query port |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
@@ -105,11 +106,20 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE has [447 entries across 215 series](EDITIONS.md).
+OpenASE has [625 entries across 309 series](EDITIONS.md).
 Of these, 210 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 164 appear under **In-game multiplayer** and 63 under
+in-game LAN browser, 342 appear under **In-game multiplayer** and 63 under
 **Catalog only**. See [directory entries](CATALOG.md) and
 [multiplayer editions](MULTIPLAYER.md) for availability and connection details.
+See the [178 additions by publisher](PUBLISHERS.md) for individual launch modes.
+
+For the original Windows versions of Allied Assault, Spearhead and Breakthrough,
+Add server checks the usual GameSpy port (game port + 97) and switches only
+when the server reports the requested game port. For custom ports, enter
+the query address. If the game disconnects while loading the map, check
+the installation's sound drivers and remove any `+set r_allowExtensions 0`
+override. The [Windows retest](ROADMAP.md#client-and-directory-checks-december-26-2026)
+used `+set r_allowExtensions 1` and allowed over a minute for Breakthrough.
 
 Choose **In-game multiplayer → Launch game** to start a configured executable
 or a linked Steam edition. Check the message for LAN and retired services.
@@ -118,8 +128,8 @@ Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
 The game tree, server list and favorites share 16 × 16 icons. OpenASE
-includes [386 images](rust/assets/game-icons) for all 447 entries.
-428 entries use game or series artwork, including covers. The other 19 use
+includes [562 images](rust/assets/game-icons) for all 625 entries.
+606 entries use game or series artwork, including covers. The other 19 use
 [thematic symbols](rust/assets/game-icons/README.md#thematic-icons). All work
 offline from the first launch. OpenASE never downloads game icons.
 

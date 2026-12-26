@@ -3,6 +3,7 @@
 //! Run with a dedicated test client and a unique name. Close the game afterwards.
 //! Usage: cargo run --example verify_join -- <game-id> <game-port> <exe> <name> [extra-args]
 //! OPENASE_TEST_PASSWORD is for disposable local passwords only. Games can log them.
+//! Set OPENASE_TEST_QUERY_PORT when the server uses a separate custom query port.
 
 use openase::{
     catalog::game,
@@ -25,7 +26,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let port = args[1].parse::<std::num::NonZeroU16>()?.get();
     let options = QueryOptions::default();
     let host = "127.0.0.1";
-    let query_port = resolve_query_port(game, host, port, options.timeout);
+    let query_port = match env::var("OPENASE_TEST_QUERY_PORT") {
+        Ok(value) => value.parse::<std::num::NonZeroU16>()?.get(),
+        Err(env::VarError::NotPresent) => resolve_query_port(game, host, port, options.timeout),
+        Err(error) => return Err(error.into()),
+    };
     let query = || query_server(game, host, query_port, &options);
     let server = query();
     if !server.online || server.join_port != port {

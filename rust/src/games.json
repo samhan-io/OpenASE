@@ -1418,6 +1418,7 @@
     "color": "#6e7a3c",
     "protocol": "gamespy",
     "default_port": 12300,
+    "game_port_query_offset": 97,
     "masters": [
       {
         "kind": "networks333",
@@ -1453,7 +1454,7 @@
       "mohaa.exe",
       "MOHAA.exe"
     ],
-    "join": "[+password \"{password}\" ]+connect {address}"
+    "join": "[+set name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
   {
     "id": "mohaas",
@@ -1462,6 +1463,7 @@
     "color": "#7a6e3c",
     "protocol": "gamespy",
     "default_port": 12300,
+    "game_port_query_offset": 97,
     "masters": [
       {
         "kind": "networks333",
@@ -1495,7 +1497,7 @@
       "moh_spearhead.exe",
       "mohaas.exe"
     ],
-    "join": "[+password \"{password}\" ]+connect {address}"
+    "join": "[+set name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
   {
     "id": "mohaab",
@@ -1504,6 +1506,7 @@
     "color": "#6e6e46",
     "protocol": "gamespy",
     "default_port": 12300,
+    "game_port_query_offset": 97,
     "masters": [
       {
         "kind": "networks333",
@@ -1536,7 +1539,7 @@
       "moh_breakthrough.exe",
       "mohaab.exe"
     ],
-    "join": "[+password \"{password}\" ]+connect {address}"
+    "join": "[+set name \"{name}\" ][+password \"{password}\" ]+connect {address}"
   },
   {
     "id": "bf1942",

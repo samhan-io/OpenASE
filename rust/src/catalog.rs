@@ -344,6 +344,8 @@ pub struct RegistryEntry {
 #[serde(rename_all = "snake_case")]
 pub enum Multiplayer {
     Lan,
+    /// Shared or split-screen play advertised for this client.
+    Local,
     InGame,
     Retired,
 }

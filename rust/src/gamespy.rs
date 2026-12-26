@@ -348,7 +348,11 @@ pub(crate) fn fallback_join_port(game: &str, port: u16) -> u16 {
         }
         "ase-aliens-vs-predator-2" | "ase-aliens-vs-predator-2-demo" => port,
         "ase-codename-eagle" | "cneagle" => 24711,
-        "ase-il-2-sturmovik" | "ase-il-2-sturmovik-forgotten-battles" | "il2sturmovikfb" => port,
+        "ase-il-2-sturmovik"
+        | "ase-il-2-sturmovik-forgotten-battles"
+        | "il2sturmovikfb"
+        | "il2sturmovik"
+        | "nwn" => port,
         "contractjack" | "ase-shogo" | "ase-blood-2" | "ase-battlezone-ii" | "shogo" | "blood2"
         | "bz2" => port,
         _ => port.saturating_sub(1),

@@ -1,5 +1,14 @@
 # Multiplayer games
 
+## Publisher review on December 26, 2026
+
+The [178 new profiles](PUBLISHERS.md) include 143 in-game selections, 13 LAN
+profiles, 20 shared or split-screen options and two titles whose original
+services have closed. The latter require a separate community setup.
+175 profiles include a Steam launch ID. For World in Conflict, configure
+the installed executable. For Minecraft Java and Bedrock, configure the launcher
+and select the corresponding edition inside it. These profiles do not send direct Join commands.
+
 ## Steam edition review on December 20, 2026
 
 The [OpenASE 0.9.14 catalog](EDITIONS.md) now includes the 52 Steam titles

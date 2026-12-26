@@ -639,28 +639,44 @@ format before enabling live queries. Keep ambiguous directory tags separate.
 
 ### Client and directory checks, December 26, 2026
 
+- [x] Add [178 Windows profiles across six publisher groups](PUBLISHERS.md)
+  with embedded artwork and a separate local multiplayer hint.
+- [ ] Confirm working multiplayer options for the [nine remaining candidates](PUBLISHERS.md#service-availability-to-review).
 - [x] The Windows UT2003 and UT2004 demo servers each logged a new player.
   UT2003 loaded DM-Antalus. The UT2004 client log ended before it could
   confirm that DM-Rankin had finished loading.
   The Unreal II XMP demo joined a protected XMP-Garden session on game port
   30777. A query on 30778 returned the new player after 52 seconds.
   A second check with the same name correctly refused to launch another client.
-- [ ] Repeat the Windows retail Medal of Honor tests through map load.
+- [x] Repeat the Windows retail Medal of Honor tests through map load.
   Allied Assault and Spearhead reached `CS_PRIMED` and disconnected.
   Spearhead started without the earlier elevation error and its player briefly
   appeared in the list. Breakthrough resolved the address but its server
   recorded no connection.
-  These partial results leave the December 14 successes to be reproduced.
+  A later run with the original sound drivers, graphics extensions enabled
+  and a longer startup allowance succeeded for all three clients. Each
+  OpenMoHAA server logged `CS_ACTIVE` on mohdm6 and each client logged entry.
+  The game port was 25332. OpenASE resolved query port 25429 and reported
+  the player after 2 seconds for Allied Assault, 17 for Spearhead and 66
+  for Breakthrough. Password enforcement was not checked in this run.
 - [x] Recheck the 18 games in [issue #4](https://github.com/samhan-io/OpenASE/issues/4).
   Eleven directories returned entries. Battlezone II, Blood 2 and QFusion
   returned empty lists. KISS, original Neverwinter Nights, original IL-2
   Sturmovik and original Operation Flashpoint require a manual address.
   Three additional directories returned entries for Enhanced Edition,
   Forgotten Battles / 1946 and Resistance, bringing the wider sample to 14 of 17.
+- [x] Connect the four remaining profiles to their original 333networks
+  directories for [KISS](https://master.333networks.com/s/kiss),
+  [NWN](https://master.333networks.com/s/nwn),
+  [IL-2](https://master.333networks.com/s/il2sturmovik) and
+  [Operation Flashpoint](https://master.333networks.com/s/opflash).
+  All four returned zero entries. Keep manual addresses available.
+- [ ] Confirm live entries for all seven empty directories in issue #4.
 
 To repeat a local test, start a loopback server that reports player names.
 From `rust/`, run `cargo run --locked --example verify_join -- <game-id> <game-port> <exe> <unique-name> [extra-args]`.
-Use a disposable `OPENASE_TEST_PASSWORD` for protected sessions. Check the
+Use `OPENASE_TEST_QUERY_PORT` for a custom query socket and a disposable
+`OPENASE_TEST_PASSWORD` for protected sessions. Check the
 server log if the game hides player names, then close the test client and server.
 For a directory-only check, run `cargo run --locked --example scan -- <game-id> 0`.
 

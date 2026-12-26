@@ -14,6 +14,8 @@ fn configured_pc_clients_require_an_executable() {
         ("baseballmogul2010", Multiplayer::InGame),
         ("dawnofmagic2", Multiplayer::Retired),
         ("lionheart", Multiplayer::Lan),
+        ("mcjava", Multiplayer::InGame),
+        ("mcbedrock", Multiplayer::InGame),
         ("poriginpcjp", Multiplayer::InGame),
         ("scrabble", Multiplayer::InGame),
         ("actofwarhtd", Multiplayer::Lan),
@@ -49,7 +51,7 @@ fn configured_pc_clients_require_an_executable() {
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
     let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
-    assert_eq!(manual.len(), 164);
+    assert_eq!(manual.len(), 342);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
         ("codbo2", 202990),
@@ -122,6 +124,30 @@ fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
             .kind(),
         ErrorKind::NotFound
     );
+}
+
+#[test]
+fn publisher_editions_preserve_launch_ids_and_local_modes() {
+    let mut apps = std::collections::HashSet::new();
+    for game in games().iter().filter(|g| g.multiplayer.is_some()) {
+        if let Some(app) = game.steam_appid {
+            assert!(apps.insert(app), "duplicate launch ID for {}", game.name);
+        }
+    }
+    for (app, mode) in [
+        (1172470, Multiplayer::InGame),
+        (1551360, Multiplayer::InGame),
+        (310790, Multiplayer::Local),
+        (254760, Multiplayer::Lan),
+        (24960, Multiplayer::Retired),
+        (594650, Multiplayer::InGame),
+        (1151340, Multiplayer::InGame),
+        (2221490, Multiplayer::InGame),
+    ] {
+        let entry = game(&format!("steam{app}")).unwrap();
+        assert_eq!(entry.steam_appid, Some(app));
+        assert_eq!(entry.multiplayer, Some(mode));
+    }
 }
 
 #[test]

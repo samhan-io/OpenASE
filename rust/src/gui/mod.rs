@@ -2024,6 +2024,9 @@ impl OpenAseApp {
             Some(Multiplayer::Lan) => tr(
                 "Choose a LAN session in the game. Some editions require a patch or a compatible network provider.",
             ),
+            Some(Multiplayer::Local) => {
+                tr("Choose local multiplayer in the game to play on the same computer.")
+            }
             Some(Multiplayer::InGame) => tr(
                 "Choose multiplayer in the game. Online service availability depends on the edition.",
             ),

@@ -248,12 +248,10 @@ mod tests {
         assert_eq!((s.num_players, s.max_players), (3, Some(64)));
         assert_eq!(s.join_address(), "192.0.2.1:5121");
         assert!(directory("{}").is_err());
-        assert!(
-            crate::catalog::game("ase-neverwinter-nights")
-                .unwrap()
-                .masters
-                .is_empty()
-        );
+        assert!(matches!(
+            crate::catalog::game("ase-neverwinter-nights").unwrap().masters.as_slice(),
+            [crate::catalog::Master::Networks333 { gamename, .. }] if gamename == "nwn"
+        ));
     }
 
     const INFO: &[u8] = b"BNXR\x01\x14\xfd\x01\x01\x28\x05\x60\0\x01\0\0\0\0\x03\x04Test";

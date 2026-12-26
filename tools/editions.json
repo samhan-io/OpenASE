@@ -1,5 +1,8 @@
 {
   "series": {
+    "A Way Out": [
+      "steam1222700"
+    ],
     "Act of War": [
       "actofwarhtd"
     ],
@@ -17,7 +20,8 @@
       "aoeo",
       "aoeror",
       "ase-age-of-empires-ii",
-      "ase-age-of-empires-ii-the-conquerors"
+      "ase-age-of-empires-ii-the-conquerors",
+      "steam2783360"
     ],
     "Age of Mythology": [
       "aom",
@@ -48,14 +52,42 @@
     "Ankh": [
       "ankhreversethecurs"
     ],
+    "Anno": [
+      "steam3274580",
+      "steam916440",
+      "steam1281630",
+      "steam2820140",
+      "steam2820130",
+      "steam48240",
+      "steam2820110"
+    ],
+    "Apex Legends": [
+      "steam1172470"
+    ],
     "Aquanox": [
       "aquanox"
+    ],
+    "Ara History Untold: Anniversary Edition": [
+      "steam2021880"
     ],
     "Armored Fist": [
       "armoredfist3"
     ],
+    "As Dusk Falls": [
+      "steam1341820"
+    ],
+    "Assassin's Creed": [
+      "steam289650",
+      "steam242050"
+    ],
     "Assult": [
       "assultwii"
+    ],
+    "ATOMEGA": [
+      "steam619880"
+    ],
+    "Avatar: Frontiers of Pandora": [
+      "steam2840770"
     ],
     "Axis & Allies": [
       "axisallies"
@@ -86,10 +118,17 @@
       "bf5",
       "bf6",
       "bfv",
-      "stella"
+      "stella",
+      "steam1238860",
+      "steam1238820",
+      "steam1238880",
+      "steam24960"
     ],
     "Battlestations": [
       "bsmidwaypc"
+    ],
+    "Battletoads": [
+      "steam1244950"
     ],
     "Battlezone": [
       "ase-battlezone-ii",
@@ -102,8 +141,26 @@
     "BioShock": [
       "bioshock2mp"
     ],
+    "Bleeding Edge": [
+      "steam1189800"
+    ],
     "Blood": [
       "ase-blood-2"
+    ],
+    "Bloody Good Time": [
+      "steam2450"
+    ],
+    "Brain Spa": [
+      "steam15350"
+    ],
+    "Brawlhalla": [
+      "steam291550"
+    ],
+    "BRINK": [
+      "steam22350"
+    ],
+    "Burnout": [
+      "steam1238080"
     ],
     "Call of Duty": [
       "cod",
@@ -133,6 +190,9 @@
     "chess revolution mac": [
       "chessrevmac"
     ],
+    "Child of Light": [
+      "steam256290"
+    ],
     "Chrome": [
       "ase-chrome"
     ],
@@ -151,7 +211,9 @@
     "Command & Conquer": [
       "ase-renegade-demo",
       "cc3kwcdam",
-      "renegade"
+      "renegade",
+      "steam1213210",
+      "steam3106530"
     ],
     "Conflict": [
       "conflictsopc",
@@ -189,6 +251,9 @@
     "Daikatana": [
       "daikatana"
     ],
+    "Dark Messiah of Might & Magic": [
+      "steam2100"
+    ],
     "Darkness Within": [
       "dw2thedarklineage"
     ],
@@ -200,11 +265,21 @@
       "dod",
       "dods"
     ],
+    "Dead Space": [
+      "steam1238060"
+    ],
     "Death Track: Resurrection": [
       "dtrackres"
     ],
+    "DEATHLOOP": [
+      "steam1252330"
+    ],
     "Deathmatch Classic": [
       "dmc"
+    ],
+    "DeathSpank": [
+      "steam18040",
+      "steam18050"
     ],
     "Deca Sports": [
       "decsprt3euwii"
@@ -233,11 +308,24 @@
     "Digimon": [
       "digichampds"
     ],
+    "DiRT": [
+      "steam690790",
+      "steam1038250"
+    ],
     "Dirt Track Racing": [
       "dtr2"
     ],
+    "Disneyland Adventures": [
+      "steam630610"
+    ],
     "Doom": [
-      "doom3"
+      "doom3",
+      "steam782330",
+      "steam379720",
+      "steam2280"
+    ],
+    "Dragon Age Inquisition": [
+      "steam1222690"
     ],
     "Dragon Quest": [
       "dqmonjoker2ds"
@@ -248,6 +336,33 @@
     "DzWords": [
       "ase-dzwords"
     ],
+    "EA SPORTS College Football 27": [
+      "steam4032350"
+    ],
+    "EA SPORTS FC": [
+      "steam4080220",
+      "steam3405690",
+      "steam2669320"
+    ],
+    "EA SPORTS Madden NFL": [
+      "steam3940610",
+      "steam3230400",
+      "steam2582560"
+    ],
+    "EA SPORTS PGA TOUR": [
+      "steam1677350"
+    ],
+    "EA SPORTS WRC": [
+      "steam1849250"
+    ],
+    "Eagle Flight": [
+      "steam408250"
+    ],
+    "Empire Earth": [
+      "steam254760",
+      "steam254780",
+      "steam254800"
+    ],
     "F.E.A.R.": [
       "ase-fear-demo",
       "fear",
@@ -255,6 +370,10 @@
       "fear3",
       "fearxp2",
       "poriginpcjp"
+    ],
+    "F1": [
+      "steam3059520",
+      "steam2488620"
     ],
     "F1 1999-2000 Compilation": [
       "f1comp"
@@ -264,6 +383,10 @@
     ],
     "Fallen Earth": [
       "fallenearth"
+    ],
+    "Fallout": [
+      "steam1151340",
+      "steam38420"
     ],
     "Far Cry": [
       "ase-far-cry",
@@ -283,6 +406,15 @@
     "FlatOut": [
       "flatout2pc"
     ],
+    "FOR HONOR": [
+      "steam304390"
+    ],
+    "Forza": [
+      "steam2483190",
+      "steam1551360",
+      "steam2440510",
+      "steam1293830"
+    ],
     "Freelancer": [
       "ase-freelancer"
     ],
@@ -295,14 +427,25 @@
     "GameSpy Reversi": [
       "gsreversi"
     ],
+    "Gears": [
+      "steam3010850",
+      "steam2523720",
+      "steam1097840"
+    ],
     "Gem Shop": [
       "gemshop"
+    ],
+    "Geometry Wars 3: Dimensions Evolved": [
+      "steam310790"
     ],
     "Ghost Recon": [
       "ghostraw",
       "ghostrecon",
       "ghostrecond",
-      "greconawf2"
+      "greconawf2",
+      "steam2231380",
+      "steam460930",
+      "steam13620"
     ],
     "Giants: Citizen Kabuto": [
       "ase-giants-citizen-kabuto"
@@ -332,6 +475,17 @@
     "Greed: Black Border": [
       "greedblackborder"
     ],
+    "GRID Legends": [
+      "steam1307710"
+    ],
+    "Ground Control": [
+      "steam254820",
+      "steam254840"
+    ],
+    "Grounded": [
+      "steam2661300",
+      "steam962130"
+    ],
     "Gunman Chronicles": [
       "ase-gunman-chronicles"
     ],
@@ -350,7 +504,8 @@
       "haloce",
       "haloinfinite",
       "halomcc",
-      "halowarsde"
+      "halowarsde",
+      "steam2806050"
     ],
     "Hard Truck": [
       "hardtruckapocalyps"
@@ -359,10 +514,14 @@
       "racko"
     ],
     "Heretic": [
-      "heretic2"
+      "heretic2",
+      "steam3286930"
     ],
     "Hidden & Dangerous": [
       "ase-hidden-dangerous"
+    ],
+    "Hunt: Showdown 1896": [
+      "steam594650"
     ],
     "I.G.I.": [
       "ase-igi2",
@@ -372,14 +531,26 @@
       "ase-il-2-sturmovik",
       "ase-il-2-sturmovik-forgotten-battles"
     ],
+    "Insanely Twisted Shadow Planet": [
+      "steam205730"
+    ],
+    "It Takes Two": [
+      "steam1426210"
+    ],
     "James Bond": [
       "jbnightfire"
     ],
     "Juiced": [
       "juicedpc"
     ],
+    "Kalimba": [
+      "steam324140"
+    ],
     "Kane & Lynch": [
       "knelynch2ddolam"
+    ],
+    "Killer Instinct": [
+      "steam577940"
     ],
     "Kingpin": [
       "kingpin"
@@ -412,6 +583,10 @@
     "Marvel: Ultimate Alliance": [
       "marvlegpcam"
     ],
+    "Mass Effect": [
+      "steam1238000",
+      "steam1238020"
+    ],
     "Max Payne": [
       "maxpayne3ps3d"
     ],
@@ -428,12 +603,31 @@
     "Metal Max": [
       "metalmax3dsam"
     ],
+    "Microsoft Flight Simulator": [
+      "steam2537590",
+      "steam1250410",
+      "steam314160"
+    ],
     "Midnight Club": [
       "mclub3ps2",
       "mclub4ps3"
     ],
     "Midnight Outlaw Illegal Street Drag Nitro Edition": [
       "moutlawned"
+    ],
+    "Might and Magic": [
+      "steam3918850",
+      "steam4921760",
+      "steam445310",
+      "steam297000",
+      "steam321960"
+    ],
+    "Minecraft": [
+      "steam1912410",
+      "steam1672970",
+      "steam1928870",
+      "mcjava",
+      "mcbedrock"
     ],
     "Minna de Aruku! Mii Walk": [
       "mdamiiwalkds"
@@ -444,6 +638,10 @@
     "Monkey Island": [
       "talesofmonkeyep2"
     ],
+    "Monopoly": [
+      "steam3936610",
+      "steam2383760"
+    ],
     "Monster Madness": [
       "mmadexps3d"
     ],
@@ -453,6 +651,9 @@
     "MotoGP": [
       "ase-moto-gp-2",
       "motogp08d2d"
+    ],
+    "Ms. Splosion Man": [
+      "steam105420"
     ],
     "My Pocket World": [
       "pocketwrldds"
@@ -510,6 +711,9 @@
     "Novawar": [
       "ase-novawar"
     ],
+    "OddBallers": [
+      "steam1064070"
+    ],
     "OpenArena": [
       "oa"
     ],
@@ -519,6 +723,9 @@
     ],
     "OutRun": [
       "outrun06"
+    ],
+    "Overlord: Fellowship of Evil": [
+      "steam306670"
     ],
     "Painkiller": [
       "ase-painkiller",
@@ -534,12 +741,25 @@
     "Pipe Mania": [
       "pipemania"
     ],
+    "Plants vs. Zombies": [
+      "steam1922560",
+      "steam3654560",
+      "steam1262240"
+    ],
+    "Populous": [
+      "steam2616430",
+      "steam2203860",
+      "steam2616450"
+    ],
     "POSTAL": [
       "postal2"
     ],
     "Praetorians": [
       "ase-praetorians",
       "ase-praetorians-demo"
+    ],
+    "Prey: Typhon Hunter": [
+      "steam741820"
     ],
     "Purge": [
       "ase-purge-demo",
@@ -563,11 +783,19 @@
     "Radiohitz: Guess That Song!": [
       "radiohitzwii"
     ],
+    "RAGE": [
+      "steam9200"
+    ],
     "RalliSport Challenge": [
       "ase-rallisport-challenge"
     ],
     "Rally Masters": [
       "ase-rally-masters"
+    ],
+    "Rayman": [
+      "steam4084710",
+      "steam242550",
+      "steam207490"
     ],
     "Razor Unit": [
       "ase-razor-unit",
@@ -587,23 +815,45 @@
       "rfguerrilla",
       "rfremarstered"
     ],
+    "Redfall": [
+      "steam1294810"
+    ],
     "Ricochet": [
       "ricochet"
     ],
+    "Riders Republic": [
+      "steam2290180"
+    ],
     "Rise of Nations": [
-      "ase-rise-of-nations"
+      "ase-rise-of-nations",
+      "steam287450"
     ],
     "Risk": [
       "risk2"
     ],
+    "Road Rash: 30th Anniversary Edition": [
+      "steam2448570"
+    ],
+    "Rocksmith 2014 Edition REMASTERED LEARN & PLAY": [
+      "steam221680"
+    ],
     "Rocky Mountain Trophy Hunter": [
       "rmth2003"
+    ],
+    "Rogue Warrior": [
+      "steam22310"
+    ],
+    "Roller Champions": [
+      "steam2211280"
     ],
     "Runaway": [
       "runawaytdott"
     ],
     "Rune": [
       "rune"
+    ],
+    "RUSH: A Disney • PIXAR Adventure": [
+      "steam579490"
     ],
     "S.C.S. Dangerous Waters": [
       "scsdw"
@@ -632,6 +882,9 @@
     "Scorched3D": [
       "ase-scorched3d"
     ],
+    "Scott Pilgrim vs. The World: The Game – Complete Edition": [
+      "steam2215260"
+    ],
     "Scrabble": [
       "scrabble"
     ],
@@ -641,6 +894,9 @@
     ],
     "SDK test": [
       "ase-sdk-test"
+    ],
+    "Sea of Thieves": [
+      "steam1172620"
     ],
     "Sega Rally": [
       "srally2dmo"
@@ -658,8 +914,26 @@
     "Shogo: Mobile Armor Division": [
       "ase-shogo"
     ],
+    "ShootMania Storm": [
+      "steam229870"
+    ],
+    "Sid Meier's Alpha Centauri Planetary Pack": [
+      "steam2204130"
+    ],
+    "Silent Hunter": [
+      "steam15210",
+      "steam15240",
+      "steam15200",
+      "steam48110"
+    ],
     "SiN": [
       "sin"
+    ],
+    "skate.": [
+      "steam3354750"
+    ],
+    "Skull and Bones": [
+      "steam2853730"
     ],
     "Smokin' Guns": [
       "smokinguns"
@@ -687,6 +961,9 @@
     "SpellForce": [
       "spellforce"
     ],
+    "Split Fiction": [
+      "steam2001120"
+    ],
     "Star Trek": [
       "bcommander",
       "ef",
@@ -703,13 +980,27 @@
     ],
     "Star Wars: Battlefront": [
       "swbf",
-      "swbfespsp"
+      "swbfespsp",
+      "steam1237950",
+      "steam1237980"
     ],
     "Star Wars: Republic Commando": [
       "swrcommando"
     ],
+    "STAR WARS: Squadrons": [
+      "steam1222730"
+    ],
+    "STAR WARS: The Old Republic": [
+      "steam1286830"
+    ],
     "StarCraft": [
       "starcraft"
+    ],
+    "Starlink: Battle for Atlas": [
+      "steam950050"
+    ],
+    "Steep": [
+      "steam460920"
     ],
     "Street Fighter": [
       "sf3remixps3mb",
@@ -718,11 +1009,17 @@
     "Stronghold": [
       "strongholdl"
     ],
+    "Super Mega Baseball": [
+      "steam1487210",
+      "steam314070",
+      "steam988910"
+    ],
     "Supersonic Acrobatic Rocket-Powered Battle-Cars": [
       "bballarenaps3"
     ],
     "SWAT": [
-      "swat4"
+      "swat4",
+      "steam560370"
     ],
     "Table Game Stadium": [
       "tablegamestds"
@@ -746,11 +1043,24 @@
     "Tesseract": [
       "tesseract"
     ],
+    "The Crew": [
+      "steam2698940",
+      "steam646910"
+    ],
+    "The Elder Scrolls Online": [
+      "steam306130"
+    ],
     "The Lord of the Rings Online": [
       "lotro"
     ],
     "The Movies": [
       "themovies"
+    ],
+    "The Settlers": [
+      "steam2750080",
+      "steam965300",
+      "steam965310",
+      "steam965320"
     ],
     "The Sims": [
       "sims3outdoorliving"
@@ -758,6 +1068,15 @@
     "The Sum of All Fears": [
       "soaf",
       "soafd"
+    ],
+    "Theme Hospital": [
+      "steam2229820"
+    ],
+    "Titanfall 2": [
+      "steam1237970"
+    ],
+    "Tom Clancy's EndWar": [
+      "steam21800"
     ],
     "Tom Clancy's Rainbow Six": [
       "ase-rogue-spear",
@@ -774,15 +1093,38 @@
     "Tom Clancy's Splinter Cell": [
       "ase-splinter-cell-chaos-theory-coop",
       "ase-splinter-cell-chaos-theory-versus",
-      "ase-splinter-cell-pandora-tomorrow"
+      "ase-splinter-cell-pandora-tomorrow",
+      "steam33220"
+    ],
+    "Tom Clancy's The Division": [
+      "steam2221490",
+      "steam365590",
+      "steam3749720"
     ],
     "Tony Hawk": [
       "thawpc",
       "thps4pc",
       "thugpro"
     ],
+    "Towerborne": [
+      "steam2458830"
+    ],
+    "Trackmania": [
+      "steam2225070",
+      "steam7200",
+      "steam232910",
+      "steam375900",
+      "steam228760",
+      "steam243360",
+      "steam600720",
+      "steam11020"
+    ],
     "Tremulous": [
       "tremulous"
+    ],
+    "Trials": [
+      "steam245490",
+      "steam641080"
     ],
     "Tribes": [
       "ase-tribes-vengeance-demo",
@@ -802,7 +1144,11 @@
       "universalcombatsem"
     ],
     "UNO": [
-      "unowii"
+      "unowii",
+      "steam470220"
+    ],
+    "Unravel Two": [
+      "steam1225570"
     ],
     "Unreal": [
       "ase-unreal-2-xmp",
@@ -839,8 +1185,22 @@
     "Warsow": [
       "warsow"
     ],
+    "Wasteland 3": [
+      "steam719040"
+    ],
+    "Watch Dogs": [
+      "steam447040",
+      "steam243470",
+      "steam2239550"
+    ],
+    "Werewolves Within": [
+      "steam488950"
+    ],
     "Wheel of Time": [
       "wot"
+    ],
+    "WILD HEARTS": [
+      "steam1938010"
     ],
     "Wild Wings": [
       "ase-wild-wings"
@@ -856,6 +1216,9 @@
     ],
     "Woody Two-Legs: Attack of the Zombie Pirates": [
       "woodytwolegs"
+    ],
+    "World in Conflict": [
+      "wiccomplete"
     ],
     "World Series of Poker": [
       "wsoppc"
@@ -876,6 +1239,9 @@
     "Xpand Rally": [
       "ase-xpand-rally",
       "ase-xpand-rally-demo"
+    ],
+    "Zoo Tycoon: Ultimate Animal Collection": [
+      "steam613880"
     ]
   },
   "review": {}

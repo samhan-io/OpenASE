@@ -211,6 +211,36 @@ fn paged_masters_are_the_333networks_ones() {
 }
 
 #[test]
+fn original_editions_use_their_own_directory_and_refresh_port() {
+    for (id, tag, query, host, refresh) in [
+        ("ase-kiss-psycho-circus", "kiss", 42973, 42972, 42973),
+        ("ase-operation-flashpoint", "opflash", 2235, 2234, 2234),
+        ("ase-il-2-sturmovik", "il2sturmovik", 21000, 21000, 21000),
+        ("ase-neverwinter-nights", "nwn", 5122, 5121, 5121),
+    ] {
+        let game = catalog::game(id).unwrap();
+        assert!(
+            matches!(game.masters.as_slice(), [Master::Networks333 {gamename, ..}] if gamename == tag)
+        );
+        let body = serde_json::json!([[{
+            "ip":"192.0.2.1", "gamename":tag, "queryport":query, "hostport":host
+        }], {"total":1}]);
+        let page = parse_page(body.to_string().as_bytes()).unwrap();
+        let mut rows = page.servers;
+        rows.push(Listed {
+            address: format!("192.0.2.1:{refresh}"),
+            preview: None,
+        });
+        let merged = merge_listed(game, rows);
+        assert_eq!(merged.len(), 1);
+        let server = merged[0].preview.as_ref().unwrap();
+        assert_eq!(server.port, refresh);
+        assert_eq!(server.join_port, host);
+        assert!(server.listed && !server.online);
+    }
+}
+
+#[test]
 fn allied_assault_family_uses_only_the_333networks_master() {
     for id in ["mohaa", "mohaas", "mohaab"] {
         let game = catalog::game(id).unwrap();

@@ -1,6 +1,7 @@
 # Game artwork
 
-Steam image IDs and filenames are recorded in [steam.json](../../src/game_icons/steam.json).
+Steam image IDs and store image URLs are recorded in [steam.json](../../src/game_icons/steam.json).
+Nine entries use the store header because the Steam community icon was unavailable.
 [projects.json](../../src/game_icons/projects.json) records the source for each
 other image, including cover art, logos and screenshots of DzWords and Scrabble v2.0.
 Related editions may share artwork. Images identify games in the browser

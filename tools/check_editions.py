@@ -18,7 +18,7 @@ def support(game):
         return "direct launch"
     if game["id"] == "ase-rise-of-nations":
         return "in game"
-    return {"lan": "LAN", "in_game": "in game", "retired": "retired service",
+    return {"lan": "LAN", "local": "local play", "in_game": "in game", "retired": "retired service",
             None: "catalog only"}[game.get("multiplayer")]
 
 

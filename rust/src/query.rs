@@ -297,6 +297,30 @@ pub fn merge_listed(game: &Game, entries: impl IntoIterator<Item = Listed>) -> V
             true
         });
     }
+    // These profiles take game addresses as input. Flashpoint adds one for
+    // status and NWN uses the game socket directly. Do this before deduplication
+    // so a directory preview and a manual address refer to the same server.
+    if matches!(
+        game.id.as_str(),
+        "ase-operation-flashpoint" | "ase-neverwinter-nights"
+    ) {
+        previews.retain_mut(|entry| {
+            let Some(server) = &mut entry.preview else {
+                return false;
+            };
+            if server.join_port == 0
+                || server
+                    .join_port
+                    .checked_add(game.query_port_offset)
+                    .is_none()
+            {
+                return false;
+            }
+            server.port = server.join_port;
+            entry.address = server.address();
+            true
+        });
+    }
     previews.retain(|entry| seen.insert(entry.address.clone()));
     for entry in &mut previews {
         if let Some(server) = &mut entry.preview {

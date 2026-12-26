@@ -212,6 +212,9 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Choose a LAN session in the game. Some editions require a patch or a compatible network provider." => {
             "Choisissez une partie en réseau local dans le jeu. Certaines éditions nécessitent un correctif ou un protocole réseau compatible."
         }
+        "Choose local multiplayer in the game to play on the same computer." => {
+            "Choisissez le multijoueur local dans le jeu pour jouer sur le même ordinateur."
+        }
         "Choose multiplayer in the game. Online service availability depends on the edition." => {
             "Sélectionnez le multijoueur dans le jeu. La disponibilité des services en ligne dépend de l’édition."
         }
