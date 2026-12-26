@@ -3,7 +3,25 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
-## Unreleased
+## 0.9.17 — 2026-12-26
+
+OpenASE now covers [625 entries across 309 series](https://github.com/samhan-io/OpenASE/blob/v0.9.17/EDITIONS.md).
+Browse the [178 new profiles by publisher](https://github.com/samhan-io/OpenASE/blob/v0.9.17/PUBLISHERS.md)
+to see which games offer LAN, shared-screen or in-game multiplayer.
+
+- Launch 175 new Steam profiles or configure a local executable. Minecraft
+  Java and Bedrock use a configured launcher. World in Conflict and
+  Battlefield: Bad Company 2 require separate community services.
+- Bundle artwork for every entry and explain shared-screen play in English
+  and French. The game browser uses 562 offline images.
+- Check the usual GameSpy query port for Allied Assault, Spearhead and
+  Breakthrough when adding a game address. Pass the configured player name
+  to the client. All three original Windows clients joined local servers.
+- Check 333networks for the original editions of IL-2 Sturmovik, KISS,
+  Neverwinter Nights and Operation Flashpoint. Manual addresses remain
+  available when a directory is empty.
+- Ask before reinstalling the same version in interactive Windows setup.
+- Update the Rust cookie dependency to 0.18.4.
 
 - Distinguish empty directories, failed master requests and unanswered
   server queries. Explain missing client paths and launch errors in English

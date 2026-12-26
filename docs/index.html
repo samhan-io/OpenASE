@@ -16,7 +16,7 @@
   </script>
   <meta property="og:url" content="https://openase.org/">
   <meta property="og:type" content="website">
-  <meta name="description" content="Find multiplayer servers for Quake, Unreal Tournament, Half-Life and more. Download OpenASE, an open-source game server browser for Windows, Linux and macOS.">
+  <meta name="description" content="Download OpenASE, an open-source server browser for Windows, Linux and macOS. Explore 625 game and edition profiles, including 210 with server lists or queries.">
   <meta property="og:title" content="OpenASE | Server browser for classic multiplayer games">
   <meta property="og:description" content="Browse classic game servers, check the ping, spot your friends and double-click to join.">
   <meta property="og:image" content="https://openase.org/screenshot.png">
@@ -411,15 +411,15 @@
       <h1 class="lead">OpenASE is an open-source server browser for classic multiplayer games.</h1>
       <p class="lead">Find Quake&nbsp;3, Call of Duty, Unreal Tournament, Battlefield and Counter-Strike servers. Check the ping, spot your friends and double-click to join.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.16">
+        <a class="btn primary" href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.17">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
           Download · Windows · Linux · macOS
         </a>
         <a class="btn" href="#manual">Read the manual</a>
       </div>
-      <div class="sub-cta">OpenASE 0.9.16 · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.16">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
+      <div class="sub-cta">OpenASE 0.9.17 · <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.17">Release notes</a> · <a href="#downloads">Downloads by platform</a> · <a href="#install">Build from source</a></div>
       <div class="stats">
-        <div class="stat"><b data-count="447">447</b><span>catalog entries</span></div>
+        <div class="stat"><b data-count="625">625</b><span>catalog entries</span></div>
         <div class="stat"><b data-count="210">210</b><span>games and editions with server lists or queries</span></div>
       </div>
     </div>
@@ -457,8 +457,8 @@
       <h2>Supported <em>games.</em></h2>
       <p class="sub">Find servers through community masters, web directories, Steam and your LAN. Some games require a server address. The game sidebar, pickers and setup wizard list games A–Z within their groups.</p>
       <details class="catalog">
-        <summary>OpenASE 0.9.16 · All 210 games and editions with server lists or queries (A–Z)</summary>
-        <p>These entries have a protocol in the game catalog. Discovery and joining vary by game. Some require a server address or a community client. See the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.16/EDITIONS.md">editions audit</a> for details.</p>
+        <summary>OpenASE 0.9.17 · All 210 games and editions with server lists or queries (A–Z)</summary>
+        <p>These entries have a protocol in the game catalog. Discovery and joining vary by game. Some require a server address or a community client. See the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.17/EDITIONS.md">editions audit</a> for details.</p>
         <!-- Generated from all four game catalog JSON files. -->
         <ul class="catalog-list">
           <li>Age of Empires II</li>
@@ -673,21 +673,16 @@
           <li>Xpand Rally demo</li>
         </ul>
       </details>
-      <details>
-        <summary>In development · 178 more multiplayer games and editions</summary>
-        <p>The development build has 625 entries, including new games from Electronic Arts, Microsoft, Sierra, Crytek, Bethesda and Ubisoft. Browse the <a href="https://github.com/samhan-io/OpenASE/blob/main/PUBLISHERS.md">list by publisher</a> for LAN, shared-screen and in-game options. These additions are not included in 0.9.16.</p>
-        <p>Allied Assault, Spearhead and Breakthrough joined local servers with the original Windows clients. Four more classic games can check 333networks for listings. A directory can be empty, so you can still add a server by address.</p>
-      </details>
-      <details id="development">
-        <summary>OpenASE 0.9.16 · release highlights</summary>
-        <p>All 447 entries have built-in icons that work offline from the first launch. 428 use game artwork and 19 use thematic symbols. Local images take priority.</p>
-        <p>Browse Tesseract servers and see live player counts, maps and game modes. Double-click a refreshed server to see its address for manual connection.</p>
-        <p>Find full-game Unreal II XMP servers in the <a href="https://xmpcommunity.com/ms/">community directory</a>. The demo still uses LAN or a manual address.</p>
-        <p>Launch 17 more clients, including Age of Empires II Trial, Axis &amp; Allies, Baseball Mogul 2010 and Marvel: Ultimate Alliance (2006). Online service availability varies. The <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.16/CATALOG.md">game catalog</a> explains the limits of each edition.</p>
-      </details>
-      <details id="release-notes">
-        <summary>OpenASE 0.9.16 release notes</summary>
-        <p>Read the <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.16">full release notes</a> and the <a href="https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md">editions audit</a> for compatibility details.</p>
+      <details id="release-notes" open>
+        <summary>OpenASE 0.9.17 release notes</summary>
+        <ul>
+          <li>Explore 178 additional game and edition profiles for in-game multiplayer, LAN and shared-screen play. Check the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.17/PUBLISHERS.md">titles and multiplayer modes by publisher</a>.</li>
+          <li>Check 333networks for the original IL-2 Sturmovik, KISS: Psycho Circus, Neverwinter Nights and Operation Flashpoint. You can also add a server by address.</li>
+          <li>Add a server using its game address for Medal of Honor: Allied Assault, Spearhead and Breakthrough. OpenASE checks the usual GameSpy query port and uses it when the server reports the requested game port.</li>
+          <li>See separate messages for an empty directory, a failed directory request or an unanswered server query.</li>
+          <li>Confirm before reinstalling the same version with the interactive Windows installer.</li>
+        </ul>
+        <p>All 625 catalog entries have built-in icons that work offline. Read the <a href="https://github.com/samhan-io/OpenASE/releases/tag/v0.9.17">full release notes</a> and the <a href="https://github.com/samhan-io/OpenASE/blob/v0.9.17/EDITIONS.md">editions audit</a> for more details.</p>
       </details>
       <h3 class="fam">Featured games by protocol</h3>
       <h4 class="fam">Doom 3 engine</h4>
@@ -898,9 +893,9 @@
           <ol>
             <li>Download the package for your system, then run OpenASE to start the setup wizard.
               <ul>
-                <li>Windows x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-windows-x64-setup.exe">Installer</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-windows-x64.zip">portable ZIP</a></li>
-                <li>Linux x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-linux-x64.tar.gz">tar.gz archive</a></li>
-                <li>macOS · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-macos-universal.zip">Universal ZIP</a></li>
+                <li>Windows x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-windows-x64-setup.exe">Installer</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-windows-x64.zip">portable ZIP</a></li>
+                <li>Linux x64 · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-linux-x86_64.AppImage">AppImage</a> or <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-linux-x64.tar.gz">tar.gz archive</a></li>
+                <li>macOS · <a href="https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-macos-universal.zip">Universal ZIP</a></li>
               </ul>
             </li>
             <li>Click a game in the tree to load its server list. Select a server to query it for details.</li>

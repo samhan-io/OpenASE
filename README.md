@@ -240,17 +240,17 @@ press **F5** in the game's server list. **Cancel** discards your edits.
 
 ## Download
 
-Download [OpenASE v0.9.16](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.16)
+Download [OpenASE v0.9.17](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.17)
 for Windows, Linux or macOS. The release page includes installation packages,
 release notes and the checksums in `SHA256SUMS.txt`.
 
 | System | Package | How to run |
 | --- | --- | --- |
-| Windows 10/11 (x64) | [Installer](https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-windows-x64-setup.exe) or [portable ZIP](https://github.com/samhan-io/OpenASE/releases/download/v0.9.16/OpenASE-v0.9.16-windows-x64.zip) | Run the installer, or extract the portable ZIP and run `OpenASE.exe`. |
+| Windows 10/11 (x64) | [Installer](https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-windows-x64-setup.exe) or [portable ZIP](https://github.com/samhan-io/OpenASE/releases/download/v0.9.17/OpenASE-v0.9.17-windows-x64.zip) | Run the installer, or extract the portable ZIP and run `OpenASE.exe`. |
 | Linux (x64) | `OpenASE-<tag>-linux-x86_64.AppImage` or `OpenASE-<tag>-linux-x64.tar.gz` | Make the AppImage executable with `chmod +x` and run it, or extract the archive and run `./openase`. The archive includes an `openase.desktop` file and icon. |
 | macOS 11+ (Apple Silicon and Intel) | `OpenASE-<tag>-macos-universal.zip` | Unzip and move `OpenASE.app` to Applications. If macOS blocks the first launch because the app lacks notarization, see [Apple's instructions](https://support.apple.com/en-us/102445). |
 
-The tag in each filename includes the leading `v`, for example `v0.9.16`.
+The tag in each filename includes the leading `v`, for example `v0.9.17`.
 
 The games themselves still need to run on your system: native Linux and macOS
 builds exist for ioquake3, Urban Terror, OpenArena, ET: Legacy, Jedi Outcast
