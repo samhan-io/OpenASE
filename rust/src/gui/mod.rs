@@ -2101,7 +2101,7 @@ impl OpenAseApp {
                         .games
                         .get(&game.id)
                         .and_then(|s| s.master_servers.as_ref())
-                        .map_or_else(|| game.masters.is_empty(), Vec::is_empty) =>
+                        .map_or(game.masters.is_empty(), Vec::is_empty) =>
                 {
                     fill(
                         tr("{} has no automatic server list. Add a server by address."),
