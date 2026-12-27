@@ -365,8 +365,26 @@ pub(crate) fn tactical_mode(mode: &str) -> bool {
         .any(|name| name.eq_ignore_ascii_case(mode.trim()))
 }
 
+// These classic clients can answer manual queries without a game tag. A LAN
+// broadcast has no selected game, so require a matching tag for discovery.
+pub(crate) fn classic_gamespy_tag(id: &str) -> Option<&'static str> {
+    match id {
+        "ase-blood-2" => Some("blood2"),
+        "ase-battlezone-ii" => Some("bz2"),
+        _ => None,
+    }
+}
+
 /// Shared GameSpy tags need a second check in both direct and LAN queries.
 pub(crate) fn matches_mode<'a>(id: &str, rule: impl Fn(&str) -> &'a str) -> bool {
+    if let Some(expected) = classic_gamespy_tag(id) {
+        // A known address may be untagged, but neither advertised identity
+        // may contradict the requested game, even on a fallback socket.
+        return ["gamename", "gsgamename"].iter().all(|key| {
+            let tag = rule(key).trim();
+            tag.is_empty() || tag.eq_ignore_ascii_case(expected)
+        });
+    }
     match id {
         // Some editions omit gamename. Use their own wire fields and reject
         // a conflicting explicit tag, including replies on reused query ports.

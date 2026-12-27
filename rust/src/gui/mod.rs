@@ -2438,6 +2438,14 @@ impl OpenAseApp {
                                 }
                             }
                         });
+                        // Longweep sessions are selected by name in the community client.
+                        if key.game == "farcry2"
+                            && !server.name.is_empty()
+                            && ui.button(tr("Copy session name")).clicked()
+                        {
+                            actions.push(Action::Copy(server.name.clone()));
+                            ui.close();
+                        }
                         if ui.button(tr("Copy address")).clicked() {
                             actions.push(Action::Copy(address.clone()));
                             ui.close();

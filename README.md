@@ -150,7 +150,10 @@ instructions on using the corresponding community client.
 For Unreal Tournament 3, refresh the server first. OpenASE passes the reported
 game port to `UT3.exe`. Without a configured executable, Join shows the
 [console command](https://ut3.sk/en/play). For Far Cry 2, find the listed
-session by name in the community client. The directory provides session
+session by name in the [community client](https://github.com/halvors/FC2MPPatcher).
+Right-click a row and choose **Copy session name**. On Windows, OpenASE
+recognizes GOG Fortune's Edition without changing the game files.
+The directory provides session
 details without a direct launch command or a measured ping.
 
 The game tree, server list and favorites share 16 × 16 icons. OpenASE

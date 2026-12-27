@@ -23,6 +23,8 @@
   {"id": "crysis3", "name": "Crysis 3", "short": "C3", "multiplayer": "retired", "steam_appid": 1282690},
   {"id": "crysiswars", "name": "Crysis Wars", "short": "CW", "protocol": "community", "default_port": 64100, "masters": [{"kind": "community", "feed": "crysis_wars", "url": "https://api.crysiswarsmp.com/servers"}]},
   {"id": "farcry2", "name": "Far Cry 2", "short": "F2", "steam_appid": 19900,
+    "exe_names": ["farcry2.exe"],
+    "registry": [{"key": "HKEY_LOCAL_MACHINE\\SOFTWARE\\GOG.com\\Games\\1207659042", "value": "path", "exe": "bin\\farcry2.exe"}],
     "protocol": "community", "default_port": 9000,
     "masters": [{"kind": "community", "feed": "far_cry2", "url": "https://farcry2-online-default-rtdb.europe-west1.firebasedatabase.app/pc/servers.json"}]},
   {"id": "farcry3", "name": "Far Cry 3", "short": "F3", "multiplayer": "retired", "steam_appid": 220240},

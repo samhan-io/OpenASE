@@ -101,16 +101,6 @@ pub fn guess_doom3_game(packet: &[u8]) -> Option<&'static str> {
     })
 }
 
-// These classic clients can answer manual queries without a game tag. A LAN
-// broadcast has no selected game, so require a matching tag for discovery.
-fn classic_gamespy_tag(id: &str) -> Option<&'static str> {
-    match id {
-        "ase-blood-2" => Some("blood2"),
-        "ase-battlezone-ii" => Some("bz2"),
-        _ => None,
-    }
-}
-
 fn gamespy_lan_server(packet: &[u8], query_port: u16) -> Option<(&'static str, u16)> {
     let pairs = crate::gamespy::parse_kv(&latin1(packet));
     let rule = |key: &str| {
@@ -129,7 +119,8 @@ fn gamespy_lan_server(packet: &[u8], query_port: u16) -> Option<(&'static str, u
     }
     if let Some(game) = crate::catalog::games().iter().find(|g| {
         g.protocol == crate::catalog::Protocol::Gamespy
-            && (g.matches_gamespy_name(&tag) || classic_gamespy_tag(&g.id) == Some(tag.as_str()))
+            && (g.matches_gamespy_name(&tag)
+                || crate::gamespy::classic_gamespy_tag(&g.id) == Some(tag.as_str()))
             && crate::gamespy::matches_mode(&g.id, |key| rule(key).unwrap_or_default())
     }) {
         // Flashpoint rows store the game port, unlike UT99.
@@ -194,7 +185,7 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     gamespy_ports.extend(SOF_PORTS);
     for game in crate::catalog::games().iter().filter(|g| {
         g.protocol == crate::catalog::Protocol::Gamespy
-            && (!g.gamespy_name.is_empty() || classic_gamespy_tag(&g.id).is_some())
+            && (!g.gamespy_name.is_empty() || crate::gamespy::classic_gamespy_tag(&g.id).is_some())
     }) {
         if let Some(port) = game
             .fixed_query_port
@@ -701,6 +692,8 @@ mod tests {
                 2235,
                 Some(("ase-operation-flashpoint", 2234)),
             ),
+            (r"\gamename\bz2\gsgamename\bzcc\final\", 17771, None),
+            (r"\gamename\blood2\gsgamename\shogo\final\", 27888, None),
             (r"\gamename\bzcc\final\", 7778, None),
             (
                 r"\hostname\Legacy UT Server\final\",

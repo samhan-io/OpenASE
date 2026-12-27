@@ -750,6 +750,37 @@ fn classic_gamespy_clients_use_advertised_or_supplied_ports() {
 }
 
 #[test]
+fn classic_gamespy_direct_queries_allow_missing_but_not_conflicting_tags() {
+    let options = QueryOptions {
+        pings: 1,
+        retries: 0,
+        timeout: Duration::from_millis(300),
+    };
+    for (id, tag) in [("ase-battlezone-ii", "BZ2"), ("ase-blood-2", "Blood2")] {
+        for (fields, valid) in [
+            (String::new(), true),
+            (format!(r"\gsgamename\{tag}"), true),
+            (r"\gamename\shogo".into(), false),
+            (format!(r"\gamename\{tag}\gsgamename\shogo"), false),
+        ] {
+            let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+            let port = socket.local_addr().unwrap().port();
+            let fixture = std::thread::spawn(move || {
+                socket
+                    .set_read_timeout(Some(Duration::from_secs(3)))
+                    .unwrap();
+                let (_, peer) = socket.recv_from(&mut [0; 32]).unwrap();
+                let reply = format!(r"\hostname\Test{fields}\final\");
+                socket.send_to(reply.as_bytes(), peer).unwrap();
+            });
+            let server = query_server(game(id).unwrap(), "127.0.0.1", port, &options);
+            fixture.join().unwrap();
+            assert_eq!(server.online, valid, "{id}: {server:?}");
+        }
+    }
+}
+
+#[test]
 fn lithtech_fallback_uses_only_the_matching_game_port() {
     for (id, offset, matches) in [
         ("ase-blood-2", 166, true),

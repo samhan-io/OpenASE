@@ -283,6 +283,7 @@ pub fn french(text: &str) -> Option<&'static str> {
         "{} of {} servers · Recorded {} · Offline view" => {
             "{} serveurs sur {} · Relevé du {} · Consultation hors ligne"
         }
+        "Copy session name" => "Copier le nom de la session",
         "Copy address" => "Copier l’adresse",
         "Add server..." => "Ajouter un serveur…",
         "Find LAN servers" => "Chercher des serveurs LAN",

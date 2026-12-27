@@ -235,6 +235,28 @@ mod tests {
     use std::sync::atomic::{AtomicBool, Ordering};
 
     #[test]
+    fn far_cry_2_uses_the_game_client_for_gog_and_disk_search() {
+        let fc2 = game("farcry2").unwrap();
+        assert_eq!(disk_search_names(fc2), ["farcry2.exe"]);
+        let install = &fc2.registry[0];
+        assert_eq!(
+            install.key,
+            r"HKEY_LOCAL_MACHINE\SOFTWARE\GOG.com\Games\1207659042"
+        );
+        assert_eq!(install.value, "path");
+        assert_eq!(install.exe, r"bin\farcry2.exe");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "requires Far Cry 2 Fortune's Edition installed through GOG"]
+    fn installed_far_cry_2_gog() {
+        let path = super::detect_from_registry(game("farcry2").unwrap()).unwrap();
+        assert!(path.ends_with(r"bin\farcry2.exe"));
+        assert!(path.is_file());
+    }
+
+    #[test]
     fn battlefield_demo_search_does_not_offer_retail_by_filename() {
         let demo = game("ase-battlefield-1942-secret-weapons-demo").unwrap();
         assert!(disk_search_names(demo).is_empty());

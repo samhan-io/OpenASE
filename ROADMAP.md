@@ -799,6 +799,25 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
 - [ ] Verify travel into a match with the installed UT3 client and confirm
   that a listed Far Cry 2 session can be found and joined in the community client.
 
+### Directory and client retests, December 27, 2026
+
+- [x] Reject conflicting GameSpy identities for Battlezone II and Blood 2
+  on direct and LAN queries. Loopback tests also cover old direct replies
+  without an identity and mixed-case game names.
+- [ ] All nine requests for the seven remaining games in [#4](https://github.com/samhan-io/OpenASE/issues/4)
+  returned empty lists. All 22 addresses from [OFP Is Not Dead](https://master.ofpisnotdead.com/servers.txt)
+  answered with `opflashr` (Resistance). Forgotten Battles / 1946 returned
+  15 entries and Neverwinter Nights: Enhanced Edition returned 335.
+- [x] Repeat local joins on mohdm6 with the original Windows clients.
+  Allied Assault, Spearhead and Breakthrough each reached `CS_ACTIVE`
+  and confirmed entry in the client log. The UT2003 and UT2004 demo
+  servers logged both players on their respective maps, DM-Antalus and
+  DM-Rankin. Client logs ended before full map load could be confirmed.
+  These runs used open sessions.
+- [x] Detect the GOG Far Cry 2 client on Windows and copy a Longweep
+  session name from the context menu. GOG detection was tested against
+  Fortune's Edition. Joining a community session remains unverified.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases
