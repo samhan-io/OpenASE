@@ -774,6 +774,11 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   OpenMoHAA servers. Each expected player was listed and reached
   `CS_ACTIVE` on mohdm6. Breakthrough required a choice in the recovery
   window after the Spearhead test process failed to exit normally.
+- [x] Repeat with the tagged 0.9.20 source. All three Windows clients
+  started and closed normally. Allied Assault (31532), Spearhead (31332)
+  and Breakthrough (31132) reached active play. The UT2003 and UT2004
+  demos joined password-protected local UCC servers. Their logs confirmed
+  DM-Antalus and DM-Rankin. Retail UT clients remain unverified.
 - [x] Check all 205 active profiles for unique IDs and decodable bundled
   artwork. Expand the 187 configured Join commands with a test address.
   This checks arguments only. See [#1](https://github.com/samhan-io/OpenASE/issues/1)
@@ -782,6 +787,15 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   returned listings. All nine requests across the other seven games returned
   empty lists. Resistance (22), Forgotten Battles / 1946 (15) and Enhanced
   Edition (325) are separate editions.
+
+### Edition follow-up after 0.9.20
+
+- [ ] Recheck Unreal Tournament 3 (PC). [UT3.sk](https://ut3.sk/en/master-server)
+  publishes a community server list. Verify public game endpoints and
+  the required client version before restoring the profile.
+- [ ] Check whether [Far Cry 2 community multiplayer](https://fc2mp.com/)
+  exposes a server list or a direct connection supported outside the game.
+  The community patch alone does not establish either capability.
 
 ## v1.0 — Polished release
 
