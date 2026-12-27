@@ -746,6 +746,28 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   Forgotten Battles / 1946 and NWN Enhanced Edition listed 22, 15 and
   319 servers respectively.
 
+### Join verification and edition checks, December 27, 2026
+
+- [x] Run the original Windows clients against separate local OpenMoHAA
+  servers on mohdm6. Allied Assault (29532), Spearhead (29332) and
+  Breakthrough (29132) each appeared in the player list and reached
+  `CS_ACTIVE` under the expected player name. Set `OPENASE_TEST_MOH_LOG`
+  to the running server's `qconsole.log` before using `verify_join` to
+  require both checks. Only complete lines added after starting the test
+  count. Allied Assault needed confirmation in its recovery window.
+- [x] Check GameSpy LAN replies for IL-2, Forgotten Battles, KISS and
+  Operation Flashpoint with simulated packets. Prefer the same game tag
+  as direct queries and avoid treating unrelated games as UT99 on shared
+  ports. Keep the KISS query port and use the Flashpoint game port.
+- [x] Reject known edition mismatches in Neverwinter Nights status replies.
+  The [Beamdog feed](https://api.nwn.beamdog.net/v1/servers) listed 322
+  sessions on build 8193 and two on 8186. Neither build counts as classic.
+  Missing build information still permits a status response.
+- [ ] All nine built-in requests across the seven remaining games in
+  [#4](https://github.com/samhan-io/OpenASE/issues/4) returned zero listings.
+  The separate Resistance and Forgotten Battles / 1946 lists returned
+  22 and 15 entries respectively.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

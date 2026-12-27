@@ -1,7 +1,7 @@
 //! Neverwinter Nights UDP status, following [Skywing's master server](https://github.com/SkywingvL/nwn2dev-public/blob/b3bd8afd9a9f6c5e29b62654ff72257701240d14/NWNMasterServer/NWMasterServer.cs).
 //! The 0xfd info marker distinguishes NWN1 from NWN2 (0xfc). Some servers
-//! supporting Enhanced Edition also answer this protocol. Preserve the build
-//! reported by BNDR without inferring which clients can join.
+//! supporting Enhanced Edition also answer this protocol. Exclude only
+//! explicit edition mismatches. Missing build data is common on old servers.
 
 use std::io;
 use std::net::UdpSocket;
@@ -220,6 +220,18 @@ fn query(mut server: Server, timeout: Duration, details: bool) -> io::Result<(Se
     }
     let ping =
         ping.ok_or_else(|| io::Error::new(io::ErrorKind::TimedOut, "no NWN1 server info"))?;
+    // Beamdog's Enhanced Edition directory listed builds 8186 and 8193 on
+    // 2026-12-27. Classic 1.69 reports 8109 (see the LAN discovery check).
+    // Wait for the complete exchange: BNDR can arrive before BNXR.
+    if matches!(
+        (server.game.as_str(), server.rule("build")),
+        ("ase-neverwinter-nights", Some("8186" | "8193")) | ("nwnee", Some("8109"))
+    ) {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "server reports a different Neverwinter Nights edition",
+        ));
+    }
     if server.name.is_empty() {
         server.name.clone_from(&server.map);
     }
@@ -309,7 +321,15 @@ mod tests {
 
     #[test]
     fn reads_reordered_replies_and_tolerates_missing_metadata() {
-        for complete in [true, false] {
+        for (id, build, compatible) in [
+            ("nwnee", Some("8186"), true),
+            ("nwnee", Some("8109"), false),
+            ("ase-neverwinter-nights", Some("8109"), true),
+            ("ase-neverwinter-nights", Some("8186"), false),
+            ("ase-neverwinter-nights", Some("8193"), false),
+            ("ase-neverwinter-nights", None, true),
+            ("nwnee", None, true),
+        ] {
             let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
             socket
                 .set_read_timeout(Some(Duration::from_secs(2)))
@@ -323,8 +343,10 @@ mod tests {
                     assert_eq!(&buf[4..6], &peer.port().to_le_bytes());
                     assert_eq!(&buf[6..n], if command == b"BNES" { &[0][..] } else { &[] });
                     if command == b"BNDS" {
-                        if complete {
-                            socket.send_to(DESC, peer).unwrap();
+                        if let Some(build) = build {
+                            let mut desc = DESC.to_vec();
+                            desc[18..22].copy_from_slice(build.as_bytes());
+                            socket.send_to(&desc, peer).unwrap();
                             socket.send_to(b"BNERU\x01\x14\0\x04Caf\xe9", peer).unwrap();
                         }
                         socket.send_to(INFO, peer).unwrap();
@@ -332,19 +354,23 @@ mod tests {
                 }
             });
             let result = query(
-                Server::new("nwn", "127.0.0.1", port),
+                Server::new(id, "127.0.0.1", port),
                 Duration::from_millis(500),
                 true,
             );
             worker.join().unwrap();
+            if !compatible {
+                assert_eq!(result.unwrap_err().kind(), io::ErrorKind::InvalidData);
+                continue;
+            }
             let (s, _) = result.unwrap();
             assert!(s.online && s.password);
             assert_eq!(s.join_port, port);
             assert_eq!((s.num_players, s.max_players), (5, Some(96)));
             assert_eq!(s.map, "Test");
-            if complete {
+            if let Some(build) = build {
                 assert_eq!(s.name, "Café");
-                assert_eq!(s.rules["build"], "8186");
+                assert_eq!(s.rules["build"], build);
                 assert_eq!(s.game_type, "7");
             } else {
                 assert_eq!(s.name, "Test");

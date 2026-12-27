@@ -111,6 +111,44 @@ fn classic_gamespy_tag(id: &str) -> Option<&'static str> {
     }
 }
 
+fn gamespy_lan_server(packet: &[u8], query_port: u16) -> Option<(&'static str, u16)> {
+    let pairs = crate::gamespy::parse_kv(&latin1(packet));
+    let rule = |key: &str| {
+        pairs
+            .iter()
+            .find(|(k, _)| k.eq_ignore_ascii_case(key))
+            .map(|(_, v)| v.as_str())
+    };
+    // Match the direct query's precedence when both names are present.
+    let tag = rule("gamename")
+        .or_else(|| rule("gsgamename"))
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    if tag == "sofretail" {
+        return Some(("sof", query_port));
+    }
+    if let Some(game) = crate::catalog::games().iter().find(|g| {
+        g.protocol == crate::catalog::Protocol::Gamespy
+            && (g.matches_gamespy_name(&tag) || classic_gamespy_tag(&g.id) == Some(tag.as_str()))
+            && crate::gamespy::matches_mode(&g.id, |key| rule(key).unwrap_or_default())
+    }) {
+        // Flashpoint rows store the game port, unlike UT99.
+        let port = query_port
+            .checked_sub(game.query_port_offset)
+            .filter(|&p| p != 0)?;
+        // Blood II can reply on the game socket or on its dedicated
+        // status port. Merge only when hostport confirms that offset.
+        let port = rule("hostport")
+            .and_then(|value| value.parse::<u16>().ok())
+            .filter(|&p| p != 0 && crate::lithtech::alternate_port(&game.id, p) == Some(port))
+            .unwrap_or(port);
+        return Some((game.id.as_str(), port));
+    }
+    // The port-based UT99 fallback applies only to replies without a game tag.
+    (tag == "ut" || (tag.is_empty() && UT_PORTS.contains(&query_port)))
+        .then_some(("ut99", query_port))
+}
+
 /// The Devastation beacon announces the GameSpy port (game port + 10).
 /// <https://lancommander.app/GameServers/Devastation/>
 fn devastation_port(packet: &[u8]) -> Option<u16> {
@@ -443,52 +481,10 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         } else if let Ok(info) = parse_info_response(packet) {
             Some(guess_quake3_game(&info, from.port()))
         } else if packet.starts_with(b"\\") || latin1(packet).contains("\\final\\") {
-            let pairs = crate::gamespy::parse_kv(&latin1(packet));
-            let tag = pairs
-                .iter()
-                .find(|(k, _)| {
-                    k.eq_ignore_ascii_case("gamename") || k.eq_ignore_ascii_case("gsgamename")
-                })
-                .map(|(_, v)| v.to_ascii_lowercase())
-                .unwrap_or_default();
-            if tag == "sofretail" {
-                Some("sof")
-            } else if let Some(game) = crate::catalog::games().iter().find(|g| {
-                g.protocol == crate::catalog::Protocol::Gamespy
-                    && (g.matches_gamespy_name(&tag)
-                        || classic_gamespy_tag(&g.id) == Some(tag.as_str()))
-                    && crate::gamespy::matches_mode(&g.id, |key| {
-                        pairs
-                            .iter()
-                            .find(|(k, _)| k.eq_ignore_ascii_case(key))
-                            .map_or("", |(_, v)| v.as_str())
-                    })
-            }) {
-                // Flashpoint rows store the game port, unlike UT99.
-                let Some(port) = from
-                    .port()
-                    .checked_sub(game.query_port_offset)
-                    .filter(|p| *p != 0)
-                else {
-                    continue;
-                };
-                // Blood II can reply on the game socket or on its dedicated
-                // status port. Merge only when hostport confirms that offset.
-                let port = pairs
-                    .iter()
-                    .find(|(k, _)| k.eq_ignore_ascii_case("hostport"))
-                    .and_then(|(_, value)| value.parse::<u16>().ok())
-                    .filter(|&p| {
-                        p != 0 && crate::lithtech::alternate_port(&game.id, p) == Some(port)
-                    })
-                    .unwrap_or(port);
+            gamespy_lan_server(packet, from.port()).map(|(game, port)| {
                 address = format!("{}:{}", from.ip(), port);
-                Some(game.id.as_str())
-            } else if UT_PORTS.contains(&from.port()) || tag == "ut" {
-                Some("ut99")
-            } else {
-                None
-            }
+                game
+            })
         } else if packet.starts_with(b"\xff\xff\xff\xffprint\n") {
             Some(if (31500..32000).contains(&from.port()) {
                 "kingpin"
@@ -679,6 +675,40 @@ mod tests {
                 game: game.into(),
                 address: format!("127.0.0.1:{port}"),
             }));
+        }
+    }
+
+    #[test]
+    fn gamespy_lan_distinguishes_classic_editions_and_checks_shared_ports() {
+        for (packet, query_port, expected) in [
+            (
+                r"\gsgamename\il2sturmovikfb\gamename\IL2Sturmovik\final\",
+                21000,
+                Some(("ase-il-2-sturmovik", 21000)),
+            ),
+            (
+                r"\gsgamename\il2sturmovikfb\final\",
+                21000,
+                Some(("ase-il-2-sturmovik-forgotten-battles", 21000)),
+            ),
+            (
+                r"\gamename\kiss\hostport\42972\final\",
+                42973,
+                Some(("ase-kiss-psycho-circus", 42973)),
+            ),
+            (
+                r"\gamename\opflash\hostport\2234\final\",
+                2235,
+                Some(("ase-operation-flashpoint", 2234)),
+            ),
+            (r"\gamename\bzcc\final\", 7778, None),
+            (
+                r"\hostname\Legacy UT Server\final\",
+                7778,
+                Some(("ut99", 7778)),
+            ),
+        ] {
+            assert_eq!(gamespy_lan_server(packet.as_bytes(), query_port), expected);
         }
     }
 
