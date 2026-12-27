@@ -1,6 +1,6 @@
 # PC multiplayer editions
 
-205 entries in 117 series. 0 Steam titles to review.
+207 entries in 117 series. 0 Steam titles to review.
 A directory may be empty or require an API key. Join by address may require
 a successful query first. LAN discovery identifies servers on the local network.
 These labels describe configured capabilities, not live connection results.
@@ -46,7 +46,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | DzWords | DzWords (Join by address) |  |
 | F.E.A.R. | F.E.A.R. (directory + Join)<br>FEAR demo (Join by address)<br>FEAR Perseus Mandate (PC) (LAN discovery) |  |
 | F1 1999-2000 Compilation | F1 1999-2000 Compilation (LAN discovery) |  |
-| Far Cry | [Far Cry](https://store.steampowered.com/app/13520/) (directory) |  |
+| Far Cry | [Far Cry](https://store.steampowered.com/app/13520/) (directory)<br>[Far Cry 2](https://store.steampowered.com/app/19900/) (directory) |  |
 | Freelancer | Freelancer (directory + Join) |  |
 | Ghost Recon | Ghost Recon (Join by address)<br>Ghost Recon Demo (Join by address) |  |
 | Giants: Citizen Kabuto | Giants: Citizen Kabuto (directory + Join) |  |
@@ -121,7 +121,7 @@ column does not imply complete coverage. See [how to update](CONTRIBUTING.md).
 | Trophy Hunter | Trophy Hunter 3 (Join by address) |  |
 | Turok | Turok 2: Seeds of Evil (directory + Join) |  |
 | Universal Combat | Universal Combat (Join by address) |  |
-| Unreal | Unreal (directory + Join)<br>Unreal 2 XMP (directory + Join)<br>Unreal 2 XMP demo (Join by address)<br>Unreal Tournament (directory + Join)<br>Unreal Tournament 2003 (directory + Join)<br>Unreal Tournament 2003 demo (Join by address)<br>Unreal Tournament 2004 (directory + Join)<br>Unreal Tournament 2004 demo (Join by address)<br>Unreal Tournament 2004 old (directory + Join) |  |
+| Unreal | Unreal (directory + Join)<br>Unreal 2 XMP (directory + Join)<br>Unreal 2 XMP demo (Join by address)<br>Unreal Tournament (directory + Join)<br>Unreal Tournament 2003 (directory + Join)<br>Unreal Tournament 2003 demo (Join by address)<br>Unreal Tournament 2004 (directory + Join)<br>Unreal Tournament 2004 demo (Join by address)<br>Unreal Tournament 2004 old (directory + Join)<br>[Unreal Tournament 3 (PC)](https://store.steampowered.com/app/13210/) (directory + Join) |  |
 | Unvanquished | Unvanquished (Join by address) |  |
 | Urban Terror | Urban Terror (directory + Join) |  |
 | Vietcong | Vietcong (directory + Join) |  |

@@ -60,6 +60,7 @@ from the original Yahoo program.
 | America's Army 2.8.5 | GameSpy, community directory | [AAO285.gg](https://aao285.gg/) (listed without ping) |
 | KISS: Psycho Circus | GameSpy | [333networks](https://master.333networks.com/s/kiss) or a manual address using the game or query port |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
+| Far Cry 2 | Community directory | [Longweep PC sessions](https://longweep.net/live) |
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
 | Battlezone II (classic GameSpy version) | GameSpy | 333networks, LAN, Add server |
 | Blood 2 | GameSpy | 333networks, [Maraakate](https://maraakate.org/gamespy/blood2.txt), LAN, Add server |
@@ -76,6 +77,7 @@ from the original Yahoo program.
 | Battlefield Vietnam ASE SDK Test | ASE | LAN or game port 15567. Queries use UDP 15690 by default. |
 | Savage demo | Savage | LAN or direct, port 11235. The advertised name must contain “demo”. Join passes only the server address. |
 | Unreal Tournament 2004 old | GameSpy | UT2004 directory, LAN or direct. Refresh to check GameSpy support on the game port + 10. |
+| Unreal Tournament 3 (PC) | GameSpy 3 | [UT3.sk](https://ut3.sk/en/master-server), u3.opnheat.net |
 | Wolfenstein: Enemy Territory test | Quake 3 | LAN or direct, port 27960. Requires an ET signature and protocol 71–80. |
 | Tactical Ops | GameSpy | TO340, TO350 and s_SwatGame from the first 1,000 UT entries on 333networks, LAN or Add server |
 | Medal of Honor: Pacific Assault and demo | GameSpy | Add server by game or query port (13203 or 13300 by default). The demo filter expects d1.00. |
@@ -106,7 +108,8 @@ from the original Yahoo program.
 
 ### Server browser coverage
 
-OpenASE 0.9.20 lists [205 profiles across 117 series](EDITIONS.md).
+The development build lists [207 profiles across 117 series](EDITIONS.md).
+[OpenASE 0.9.20](https://github.com/samhan-io/OpenASE/tree/v0.9.20) includes 205 profiles.
 Each profile has a built-in server directory, a Join command that passes
 a server address to the client, or native LAN discovery. Some directories
 require an API key or return no servers. Some clients need a successful
@@ -114,8 +117,8 @@ status query before joining.
 
 | Configured capability | Profiles |
 | --- | ---: |
-| Directory and Join | 111 |
-| Directory without a Join command | 8 |
+| Directory and Join | 112 |
+| Directory without a Join command | 9 |
 | Join without a built-in directory | 76 |
 | LAN discovery without either of the above | 10 |
 
@@ -144,8 +147,14 @@ For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
+For Unreal Tournament 3, refresh the server first. OpenASE passes the reported
+game port to `UT3.exe`. Without a configured executable, Join shows the
+[console command](https://ut3.sk/en/play). For Far Cry 2, find the listed
+session by name in the community client. The directory provides session
+details without a direct launch command or a measured ping.
+
 The game tree, server list and favorites share 16 × 16 icons. OpenASE
-includes [164 bundled images](rust/assets/game-icons) for all 205 active profiles.
+includes [166 bundled images](rust/assets/game-icons) for all 207 active profiles.
 Related editions may share artwork. No icon downloads are required.
 
 Set a game path in **Options → Games**. OpenASE checks the executable or

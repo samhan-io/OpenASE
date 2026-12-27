@@ -391,8 +391,15 @@
     "id": "ut3pc",
     "name": "Unreal Tournament 3 (PC)",
     "short": "UT3PC",
+    "steam_appid": 13210,
+    "exe_names": ["UT3.exe"],
+    "join": "unreal://{address}",
     "directory_ids": [
       "ut3pc"
+    ],
+    "masters": [
+      {"kind": "gamespy_sb", "address": "ut3.sk:28910", "gamename": "ut3pc", "key": "nT2Mtz"},
+      {"kind": "gamespy_sb", "address": "u3.opnheat.net:28910", "gamename": "ut3pc", "key": "nT2Mtz"}
     ],
     "protocol": "gamespy3",
     "default_port": 6500,

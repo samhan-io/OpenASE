@@ -1202,7 +1202,12 @@ impl OpenAseApp {
         let Some(server) = self.find(key) else { return };
         if catalog::active_game(&key.game).is_some_and(|game| game.protocol == Protocol::Community)
         {
-            self.status = if key.game == "nfsworld" {
+            self.status = if key.game == "farcry2" {
+                fill(
+                    tr("Select {} in the Far Cry 2 community server browser."),
+                    &[&server.name],
+                )
+            } else if key.game == "nfsworld" {
                 fill(
                     tr("Select {} in the Soapbox Race World launcher."),
                     &[&server.name],
@@ -1241,19 +1246,32 @@ impl OpenAseApp {
         // Show the verified game address for manual connection. Tesseract
         // replies directly on that port, including for non-default ports.
         if catalog::active_game(&key.game).is_some_and(|g| {
-            (g.require_hostport || g.protocol == Protocol::Tesseract) && g.join.is_empty()
+            ((g.require_hostport || g.protocol == Protocol::Tesseract) && g.join.is_empty())
+                || (g.id == "ut3pc"
+                    && self
+                        .settings
+                        .game(&key.game)
+                        .program_location
+                        .trim()
+                        .is_empty())
         }) {
-            self.status = if server.online && server.join_port != 0 {
+            self.status = if !server.online || server.join_port == 0 {
+                tr("Refresh this server to get its game port before joining.").to_owned()
+            } else if key.game == "ut3pc" {
+                fill(
+                    tr("In the Unreal Tournament 3 console, enter open {}"),
+                    &[&server.join_address()],
+                )
+            } else {
                 fill(
                     tr("Enter {} in the game's multiplayer browser."),
                     &[&server.join_address()],
                 )
-            } else {
-                tr("Refresh this server to get its game port before joining.").to_owned()
             };
             return;
         }
-        if server.password {
+        // UT3 handles protected sessions in the game. Its travel URL has no password field.
+        if server.password && key.game != "ut3pc" {
             self.dialogs.password = Some((key.clone(), String::new()));
         } else {
             self.join_with_password(key, "");

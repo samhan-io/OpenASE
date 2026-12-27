@@ -206,6 +206,12 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Select {} in the Soapbox Race World launcher." => {
             "Sélectionnez {} dans le lanceur Soapbox Race World."
         }
+        "Select {} in the Far Cry 2 community server browser." => {
+            "Sélectionnez {} dans la liste des serveurs communautaires de Far Cry 2."
+        }
+        "In the Unreal Tournament 3 console, enter open {}" => {
+            "Dans la console d’Unreal Tournament 3, saisissez open {}"
+        }
         "Use {} in the matching community client." => {
             "Utilisez {} dans le client communautaire correspondant."
         }

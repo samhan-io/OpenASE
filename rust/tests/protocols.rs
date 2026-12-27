@@ -36,7 +36,7 @@ fn display_order_is_alphabetical_without_changing_the_default_game() {
 #[test]
 fn active_catalog_keeps_directory_launch_and_native_lan_profiles() {
     let active = games();
-    assert_eq!(active.len(), 205);
+    assert_eq!(active.len(), 207);
     let without_active_reason: Vec<_> = active
         .iter()
         .filter(|game| {

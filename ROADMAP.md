@@ -790,12 +790,14 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
 
 ### Edition follow-up after 0.9.20
 
-- [ ] Recheck Unreal Tournament 3 (PC). [UT3.sk](https://ut3.sk/en/master-server)
-  publishes a community server list. Verify public game endpoints and
-  the required client version before restoring the profile.
-- [ ] Check whether [Far Cry 2 community multiplayer](https://fc2mp.com/)
-  exposes a server list or a direct connection supported outside the game.
-  The community patch alone does not establish either capability.
+- [x] Query [UT3.sk](https://ut3.sk/en/master-server) and u3.opnheat.net.
+  On December 27, 2026, 12 of 16 listed endpoints answered status queries.
+  Pass the reported game port to UT3.exe and show the console command
+  when the game path is missing.
+- [x] List [Longweep PC sessions](https://longweep.net/live) for Far Cry 2.
+  The directory returned 26 sessions on December 27, 2026.
+- [ ] Verify travel into a match with the installed UT3 client and confirm
+  that a listed Far Cry 2 session can be found and joined in the community client.
 
 ## v1.0 — Polished release
 

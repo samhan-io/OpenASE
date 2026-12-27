@@ -61,10 +61,9 @@ fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
         player_name: "Test Player".into(),
         ..Default::default()
     };
-    for game in openase::catalog::all_profiles()
-        .iter()
-        .filter(|g| g.allows_direct_join() || g.manual_lan || g.multiplayer.is_some())
-    {
+    for game in openase::catalog::all_profiles().iter().filter(|g| {
+        g.allows_direct_join() || g.manual_lan || g.multiplayer.is_some() || g.id == "ut3pc"
+    }) {
         let expected = if game.manual_lan || game.multiplayer.is_some() {
             if game.manual_lan {
                 launch_lan(game, &settings).unwrap();
@@ -72,6 +71,19 @@ fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
                 launch_multiplayer(game, &settings).unwrap();
             }
             vec!["-profile".to_owned(), "My profile".to_owned()]
+        } else if game.id == "ut3pc" {
+            // Only a verified GameSpy hostport belongs in the travel URL.
+            let mut target = openase::model::Server::new("ut3pc", "192.0.2.1", 6500);
+            assert!(join(game, &settings, &target, "").is_err());
+            target.online = true;
+            target.join_port = 7792;
+            target.rules.insert("hostport".into(), "7792".into());
+            join(game, &settings, &target, "not forwarded").unwrap();
+            vec![
+                "unreal://192.0.2.1:7792".into(),
+                "-profile".into(),
+                "My profile".into(),
+            ]
         } else {
             let address = if game.join_needs_port() {
                 "192.0.2.1:2346"

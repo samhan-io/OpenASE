@@ -26,8 +26,10 @@ For status by address, use the query port. Ports observed on December 17,
 2026 include 29900 for Battlefield 2142, 27897 for Contract Jack, 34567 for
 Deer Hunter 2004, 27890 for Perseus Mandate, 6500 for UT3 and 19967 for
 Vietcong 2. Individual servers can use different ports. For Battlefield 2142,
-Deer Hunter 2004, UT3 and Vietcong 2, Join shows the reported game address
-for manual connection. Contract Jack and Perseus Mandate support status only.
+Deer Hunter 2004 and Vietcong 2, Join shows the reported game address
+for manual connection. For UT3, refresh the server to obtain its game port,
+then use Join with `UT3.exe` or enter the displayed `open IP:port` command
+in the console. Contract Jack and Perseus Mandate support status only.
 
 ## Tesseract
 
@@ -280,7 +282,7 @@ See the [game definitions](rust/src/additional_games.json) for exact settings.
 | Tremulous | `tremulous` | Status by address |
 | Universal Combat: Special Edition Multiplayer | `UniversalCombatSEM` | In game |
 | UNO (WiiWare) | `unowii` | Catalog only |
-| Unreal Tournament 3 (PC) | `ut3pc` | Status by address |
+| Unreal Tournament 3 (PC) | `ut3pc` | [UT3.sk](https://ut3.sk/en/master-server) and u3.opnheat.net, Join after status |
 | Unreal Tournament: Dreamcast | `utdc` | Catalog only |
 | Unvanquished | `unvanquished` | Status by address |
 | Vietcong 2 | `vietcong2` | Status by address |

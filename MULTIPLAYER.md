@@ -2,6 +2,9 @@
 
 Historical record through 0.9.18. See the [active catalog](EDITIONS.md) for current server browser support.
 
+Far Cry 2 now has a [community PC directory](https://longweep.net/live) in
+the development build. The table below describes the original service.
+
 ## Second publisher review on December 26, 2026
 
 The [134 additional profiles](PUBLISHERS-REVIEW.md) include 59 local, 22 LAN and

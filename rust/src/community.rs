@@ -18,6 +18,7 @@ pub enum Feed {
     Crymp,
     CrysisWars,
     NfsWorld,
+    FarCry2,
 }
 
 struct Snapshot {
@@ -30,7 +31,7 @@ impl Feed {
     /// A favorites refresh can request several rows from the same directory.
     /// Share a single download within a short window, separately for each feed.
     pub(crate) fn list(self, url: &str, timeout: Duration) -> io::Result<Vec<Listed>> {
-        static CACHE: [Mutex<Option<Snapshot>>; 3] = [const { Mutex::new(None) }; 3];
+        static CACHE: [Mutex<Option<Snapshot>>; 4] = [const { Mutex::new(None) }; 4];
         let mut cache = CACHE[self as usize]
             .lock()
             .unwrap_or_else(|e| e.into_inner());
@@ -67,6 +68,10 @@ impl Feed {
     }
 
     fn parse(self, body: &str) -> io::Result<Vec<Listed>> {
+        // Longweep indexes sessions by ID instead of returning an array.
+        if self == Self::FarCry2 {
+            return crate::farcry2::parse(body);
+        }
         let rows: Vec<Value> = serde_json::from_str(body)?;
         let mut seen = HashSet::new();
         Ok(rows

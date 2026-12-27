@@ -121,12 +121,13 @@ pub fn join_args(
     let join = split_args(&template)
         .into_iter()
         .map(|arg| substitute(&arg, &vars).0);
-    // UE2 clients and Nerf expect a travel URL first. IL-2's documented
+    // Unreal clients and Nerf expect a travel URL first. IL-2's documented
     // client command also starts with the game endpoint before switches.
     if game.protocol == Protocol::Unreal2
         || matches!(
             game.id.as_str(),
             "ase-il-2-sturmovik"
+                | "ut3pc"
                 | "ase-il-2-sturmovik-forgotten-battles"
                 | "ase-tribes-vengeance-demo"
                 | "swat4"
@@ -302,6 +303,14 @@ pub fn join(
             "Refresh this server to get its game port before joining.",
         )));
     }
+    // UT3's Steam client expects a numeric host in its travel URL.
+    // Never pass a hostname or extra URL parameters from a saved address.
+    if game.id == "ut3pc" && server.host.parse::<std::net::Ipv4Addr>().is_err() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            tr("Enter a valid IPv4 address and the requested game port."),
+        ));
+    }
     let program = settings.program_location.trim();
     if !program.is_empty() {
         let path = Path::new(program);
@@ -326,7 +335,8 @@ pub fn join(
         };
         return start_program(game, path, join_args(game, settings, server, password));
     }
-    if game.steam_appid.is_some() {
+    // UT3's App ID supports installation discovery, not steam://connect.
+    if game.steam_appid.is_some() && game.id != "ut3pc" {
         let mut url = format!("steam://connect/{}", server.join_address());
         if !password.is_empty() {
             url.push('/');

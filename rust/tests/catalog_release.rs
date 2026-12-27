@@ -5,7 +5,7 @@ use std::collections::HashSet;
 #[test]
 fn active_profiles_have_unique_ids_and_decodable_bundled_artwork() {
     let games = catalog::games();
-    assert_eq!(games.len(), 205);
+    assert_eq!(games.len(), 207);
     let mut ids = HashSet::new();
     for game in games {
         assert!(ids.insert(&game.id), "duplicate profile: {}", game.id);

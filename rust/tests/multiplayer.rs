@@ -62,7 +62,7 @@ fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
         .iter()
         .filter(|g| g.multiplayer.is_some())
         .collect();
-    assert_eq!(manual.len(), 476);
+    assert_eq!(manual.len(), 475);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
         ("codbo2", 202990),
@@ -171,7 +171,7 @@ fn publisher_editions_preserve_launch_ids_and_local_modes() {
 
 #[test]
 fn community_lobbies_and_red_faction_have_distinct_launch_paths() {
-    for id in ["crysis", "crysiswars", "nfsworld"] {
+    for id in ["crysis", "crysiswars", "nfsworld", "farcry2"] {
         let entry = game(id).unwrap();
         assert_eq!(entry.protocol, Protocol::Community);
         assert!(entry.join.is_empty());

@@ -15,6 +15,7 @@ pub mod detect;
 mod directories;
 pub mod directplay;
 pub mod doom3;
+mod farcry2;
 pub mod freelancer;
 pub mod game_icons;
 pub mod gamespy;
