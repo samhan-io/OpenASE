@@ -4,7 +4,7 @@
 //!        cargo run --example scan -- list
 //! Uses the profile's per-game master selection. Set STEAM_API_KEY for Steam games (cs16).
 
-use openase::catalog::{game, games_by_name};
+use openase::catalog::{active_game, games_by_name};
 use openase::colors::strip_quake_colors;
 use openase::quake3::parse_address;
 use openase::query::{QueryOptions, fetch_all_masters, query_server};
@@ -19,7 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Ok(());
     }
     let limit: usize = args.next().map_or(Ok(8), |raw| raw.parse())?;
-    let game = game(&id).ok_or_else(|| format!("unknown game {id}; try `list`"))?;
+    let game = active_game(&id).ok_or_else(|| format!("unknown game {id}; try `list`"))?;
     let game =
         &openase::masters::configured_game(game, &openase::settings::Settings::load().game(&id));
     if !game.supports_queries() {

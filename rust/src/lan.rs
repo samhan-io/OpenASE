@@ -538,6 +538,41 @@ mod tests {
     }
 
     #[test]
+    fn discovery_only_games_are_identified_by_lan_replies() {
+        let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = socket.local_addr().unwrap();
+        let games: Vec<_> = crate::catalog::games()
+            .iter()
+            .filter(|game| game.supports_lan_discovery_only())
+            .collect();
+        assert_eq!(games.len(), 10);
+        for game in &games {
+            let tag = &game.gamespy_name;
+            let key = match tag.as_str() {
+                "contractjack" | "fearxp2" => "gsgamename",
+                _ => "gamename",
+            };
+            let packet = match game.protocol {
+                crate::catalog::Protocol::Gamespy => format!(r"\{key}\{tag}\final\").into_bytes(),
+                crate::catalog::Protocol::Gamespy2 => {
+                    let mut data = vec![0];
+                    data.extend(crate::gamespy2::REQUEST_ID);
+                    data.extend(format!("{key}\0{tag}\0hostport\0{}\0\0", 27888).bytes());
+                    data
+                }
+                _ if game.id == "ase-devastation" => b"devastation 7787".to_vec(),
+                _ => panic!("missing LAN fixture for {}", game.id),
+            };
+            sender.send_to(&packet, target).unwrap();
+        }
+        let rows = collect_replies(&socket, Duration::from_millis(200)).unwrap();
+        for game in games {
+            assert!(rows.iter().any(|row| row.game == game.id), "{}", game.id);
+        }
+    }
+
+    #[test]
     fn gamespy_lan_uses_the_same_edition_checks_as_manual_queries() {
         let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
         let sender = UdpSocket::bind("127.0.0.1:0").unwrap();

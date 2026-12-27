@@ -38,7 +38,7 @@ fn installed_client_receives_arguments_and_starts_in_its_own_directory() {
         player_name: "Test Player".into(),
         ..Default::default()
     };
-    for game in games()
+    for game in openase::catalog::all_profiles()
         .iter()
         .filter(|g| g.allows_direct_join() || g.manual_lan || g.multiplayer.is_some())
     {

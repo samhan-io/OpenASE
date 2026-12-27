@@ -37,6 +37,14 @@ static CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
     games
 });
 
+static ACTIVE_CATALOG: LazyLock<Vec<Game>> = LazyLock::new(|| {
+    all_profiles()
+        .iter()
+        .filter(|game| game.is_active())
+        .cloned()
+        .collect()
+});
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Protocol {
@@ -473,6 +481,23 @@ impl Game {
         self.protocol != Protocol::Unverified
     }
 
+    fn has_directory_or_join(&self) -> bool {
+        (self.supports_queries() && !self.masters.is_empty()) || !self.join.is_empty()
+    }
+
+    /// Identify profiles exposed for native LAN discovery alone.
+    pub fn supports_lan_discovery_only(&self) -> bool {
+        !self.has_directory_or_join()
+            && (self.id == "ase-devastation"
+                || (matches!(self.protocol, Protocol::Gamespy | Protocol::Gamespy2)
+                    && !self.gamespy_name.is_empty()))
+    }
+
+    /// Show profiles with a directory, a client join command, or native LAN discovery.
+    pub fn is_active(&self) -> bool {
+        self.has_directory_or_join() || self.supports_lan_discovery_only()
+    }
+
     /// Display name for a raw game type value.
     pub fn game_type_name(&self, value: &str) -> String {
         self.game_types
@@ -502,8 +527,13 @@ impl Game {
     }
 }
 
-/// Catalog order determines defaults and the first match for shared mods.
+/// Active profiles in catalog order. The order determines defaults and the first match for shared mods.
 pub fn games() -> &'static [Game] {
+    &ACTIVE_CATALOG
+}
+
+/// All embedded profiles, including historical definitions used by protocol and compatibility tests.
+pub fn all_profiles() -> &'static [Game] {
     &CATALOG
 }
 
@@ -518,6 +548,51 @@ pub fn games_by_name() -> impl Iterator<Item = &'static Game> {
     SORTED.iter().copied()
 }
 
+/// Find an embedded profile by ID, even if it is outside the active catalog.
 pub fn game(id: &str) -> Option<&'static Game> {
-    CATALOG.iter().find(|game| game.id == id)
+    all_profiles().iter().find(|game| game.id == id)
+}
+
+/// Find a profile that the application offers for browsing or joining servers.
+pub fn active_game(id: &str) -> Option<&'static Game> {
+    games().iter().find(|game| game.id == id)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{active_game, all_profiles, game, games, games_by_name};
+
+    #[test]
+    fn active_catalog_requires_directory_join_command_or_lan_discovery() {
+        assert!(active_game("q3").is_some());
+        assert!(active_game("tesseract").is_some());
+        assert!(active_game("ase-moto-gp-2").is_some());
+
+        for id in ["ase-devastation", "aquanox"] {
+            assert!(active_game(id).unwrap().supports_lan_discovery_only());
+        }
+        assert!(
+            !active_game("renegade")
+                .unwrap()
+                .supports_lan_discovery_only()
+        );
+
+        for id in [
+            "ase-rise-of-nations",
+            "ase-age-of-empires-ii",
+            "ase-battlefield-2-demo",
+        ] {
+            assert!(game(id).is_some(), "{id} should remain available by ID");
+            assert!(active_game(id).is_none(), "{id} should not be active");
+        }
+
+        assert_eq!(
+            games().len(),
+            all_profiles()
+                .iter()
+                .filter(|game| game.is_active())
+                .count()
+        );
+        assert_eq!(games_by_name().count(), games().len());
+    }
 }

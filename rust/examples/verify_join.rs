@@ -4,9 +4,10 @@
 //! Usage: cargo run --example verify_join -- <game-id> <game-port> <exe> <name> [extra-args]
 //! OPENASE_TEST_PASSWORD is for disposable local passwords only. Games can log them.
 //! Set OPENASE_TEST_QUERY_PORT when the server uses a separate custom query port.
+//! OPENASE_TEST_WAIT_SECS overrides the 120-second player observation window.
 
 use openase::{
-    catalog::game,
+    catalog::active_game,
     launch::join,
     model::Server,
     query::{QueryOptions, query_server, resolve_query_port},
@@ -22,8 +23,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if !(4..=5).contains(&args.len()) || args[3].trim().is_empty() {
         return Err("usage: verify_join <game-id> <game-port> <exe> <name> [extra-args]".into());
     }
-    let game = game(&args[0]).ok_or("unknown game")?;
+    let game = active_game(&args[0]).ok_or("unknown game")?;
     let port = args[1].parse::<std::num::NonZeroU16>()?.get();
+    let wait = match env::var("OPENASE_TEST_WAIT_SECS") {
+        Ok(value) => value.parse::<std::num::NonZeroU16>()?.get(),
+        Err(env::VarError::NotPresent) => 120,
+        Err(error) => return Err(error.into()),
+    };
     let options = QueryOptions::default();
     let host = "127.0.0.1";
     let query_port = match env::var("OPENASE_TEST_QUERY_PORT") {
@@ -56,8 +62,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     );
     join(game, &settings, &server, &password)?;
     let start = Instant::now();
-    while start.elapsed() < Duration::from_secs(120) {
-        thread::sleep(Duration::from_secs(2));
+    let timeout = Duration::from_secs(wait.into());
+    while start.elapsed() < timeout {
+        thread::sleep(Duration::from_secs(2).min(timeout.saturating_sub(start.elapsed())));
         let current = query();
         if current.online && current.join_port == port && present(&current) {
             println!(
@@ -69,5 +76,5 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             return Ok(());
         }
     }
-    Err("player not observed within two minutes, check the client and server logs".into())
+    Err(format!("player not observed within {wait}s, check the client and server logs").into())
 }

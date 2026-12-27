@@ -221,7 +221,7 @@ pub fn french(text: &str) -> Option<&'static str> {
         "The original online service has closed. Launching the game does not restore matchmaking." => {
             "Le service en ligne d’origine a fermé. Le lancement du jeu ne rétablit pas la recherche de parties."
         }
-        "Legacy games" => "Jeux classiques",
+        "Join by address" => "Connexion par adresse",
         "This console edition is listed for reference. Open a snapshot to see saved servers." => {
             "Cette édition console est répertoriée pour référence. Ouvrez un instantané pour voir les serveurs enregistrés."
         }

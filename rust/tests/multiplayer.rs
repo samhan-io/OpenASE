@@ -1,6 +1,6 @@
 //! Keep manual client launches separate from directory listings and UDP servers.
 use openase::{
-    catalog::{Multiplayer, Protocol, game, games},
+    catalog::{Multiplayer, Protocol, all_profiles, game},
     launch::{join_args, launch_multiplayer},
     model::Server,
     settings::GameSettings,
@@ -58,7 +58,10 @@ fn configured_pc_clients_require_an_executable() {
 
 #[test]
 fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
-    let manual: Vec<_> = games().iter().filter(|g| g.multiplayer.is_some()).collect();
+    let manual: Vec<_> = all_profiles()
+        .iter()
+        .filter(|g| g.multiplayer.is_some())
+        .collect();
     assert_eq!(manual.len(), 476);
     // Store products and their playable multiplayer clients can have different IDs.
     for (id, app) in [
@@ -137,7 +140,7 @@ fn multiplayer_editions_do_not_invent_servers_or_connection_flags() {
 #[test]
 fn publisher_editions_preserve_launch_ids_and_local_modes() {
     let mut apps = std::collections::HashSet::new();
-    for game in games().iter().filter(|g| g.multiplayer.is_some()) {
+    for game in all_profiles().iter().filter(|g| g.multiplayer.is_some()) {
         if let Some(app) = game.steam_appid {
             assert!(apps.insert(app), "duplicate launch ID for {}", game.name);
         }

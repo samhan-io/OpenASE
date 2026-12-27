@@ -75,6 +75,13 @@ Keep pull requests small and focused, and say what you tested.
 
 ## Adding a game
 
+A new game or edition must provide a server directory, native LAN discovery or
+support joining a specific server directly from OpenASE. Document the
+source, edition and test results. A store multiplayer tag, a Steam launch
+link or a menu inside the game alone does not qualify. Historical launch-only
+profiles stay outside the active catalog. The edition check uses the [0.9.18 snapshot](CATALOG-AUDIT-0.9.18.csv)
+to distinguish these profiles from new ones. Keep that historical snapshot unchanged.
+
 Most games are one new entry in [`rust/src/games.json`](rust/src/games.json),
 a JSON array of games in display order. No Rust code is needed if the game uses
 one of the supported protocols.

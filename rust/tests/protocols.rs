@@ -34,6 +34,28 @@ fn display_order_is_alphabetical_without_changing_the_default_game() {
 }
 
 #[test]
+fn active_catalog_keeps_directory_launch_and_native_lan_profiles() {
+    let active = games();
+    assert_eq!(active.len(), 205);
+    let without_active_reason: Vec<_> = active
+        .iter()
+        .filter(|game| {
+            game.masters.is_empty()
+                && game.join.is_empty()
+                && game.id != "ase-devastation"
+                && !(matches!(game.protocol, Protocol::Gamespy | Protocol::Gamespy2)
+                    && !game.gamespy_name.is_empty())
+        })
+        .map(|game| game.id.as_str())
+        .collect();
+    assert!(
+        without_active_reason.is_empty(),
+        "{without_active_reason:?}"
+    );
+    assert!(active.iter().any(|game| game.id == "ase-devastation"));
+}
+
+#[test]
 fn catalog_has_every_game_with_masters_and_join_template() {
     let active = games().iter().filter(|game| {
         !game.id.starts_with("ase-")
@@ -163,12 +185,13 @@ fn catalog_has_every_game_with_masters_and_join_template() {
 fn legacy_catalog_preserves_editions_and_does_not_assume_query_support() {
     use std::collections::HashSet;
 
-    let imported: Vec<_> = games()
+    let profiles = openase::catalog::all_profiles();
+    let imported: Vec<_> = profiles
         .iter()
         .filter(|game| game.id.starts_with("ase-"))
         .collect();
-    let all_ids: HashSet<_> = games().iter().map(|game| game.id.as_str()).collect();
-    assert_eq!(all_ids.len(), games().len());
+    let all_ids: HashSet<_> = profiles.iter().map(|game| game.id.as_str()).collect();
+    assert_eq!(all_ids.len(), profiles.len());
     assert_eq!(imported.len(), 105);
     assert!(imported.iter().all(|game| game.default_port > 0));
     let retail = game("ase-half-life").unwrap();
@@ -1243,7 +1266,7 @@ fn game_to_query_port_offsets() {
         "swat4",
         "tribesv",
     ];
-    for game in openase::catalog::games() {
+    for game in openase::catalog::all_profiles() {
         let offset = if expected.contains(&game.id.as_str()) {
             1
         } else if matches!(

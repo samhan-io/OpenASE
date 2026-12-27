@@ -673,6 +673,26 @@ format before enabling live queries. Keep ambiguous directory tags separate.
   All four returned zero entries. Keep manual addresses available.
 - [ ] Confirm live entries for all seven empty directories in issue #4.
 
+### Windows client and directory retest, December 26, 2026
+
+- [x] Run Allied Assault, Spearhead and Breakthrough against local OpenMoHAA
+  sessions on mohdm6. Each reached `CS_ACTIVE`. OpenASE listed the players
+  after 4.3, 19.1 and 15 seconds respectively. The first Allied Assault
+  attempt exceeded two minutes. A delayed connection reached the wrong
+  edition during the first Breakthrough test. Both passed on separate retries.
+- [x] Repeat Join with the UT2003 and UT2004 demos. Both local UCC servers
+  logged the new player and OpenASE listed them on DM-Antalus and DM-Rankin.
+  The UT2004 client confirmed map load. The UT2003 client log ended during
+  precaching. These results do not cover retail editions.
+- [ ] The seven remaining directories in [#4](https://github.com/samhan-io/OpenASE/issues/4)
+  returned no entries. Separate checks returned 22 entries for Operation
+  Flashpoint: Resistance, 338 for Neverwinter Nights: Enhanced Edition and
+  15 for IL-2 Forgotten Battles / 1946 after retrying a timeout. These are
+  different editions.
+
+Set `OPENASE_TEST_WAIT_SECS` to a positive number of seconds for clients
+that start slowly. The default observation window is 120 seconds.
+
 To repeat a local test, start a loopback server that reports player names.
 From `rust/`, run `cargo run --locked --example verify_join -- <game-id> <game-port> <exe> <unique-name> [extra-args]`.
 Use `OPENASE_TEST_QUERY_PORT` for a custom query socket and a disposable

@@ -318,7 +318,7 @@ impl OpenAseApp {
                 .open_nav
                 .extend(["Modifiers".to_string(), "Modifiers/Players".to_string()]);
         }
-        let first_game = catalog::game(&settings.last_game)
+        let first_game = catalog::active_game(&settings.last_game)
             .map(|game| game.id.clone())
             .unwrap_or_else(|| catalog::games()[0].id.clone());
 
@@ -411,7 +411,7 @@ impl OpenAseApp {
         if self.find(key).is_some() {
             return;
         }
-        let Some(game) = catalog::game(&key.game) else {
+        let Some(game) = catalog::active_game(&key.game) else {
             return;
         };
         if let Ok((host, port)) = parse_address(&key.address, game.default_port) {
@@ -473,10 +473,23 @@ impl OpenAseApp {
             Nav::Recent => self.settings.recent.clone(),
             Nav::Special(Special::Added) => self.settings.recently_added.clone(),
             Nav::Special(Special::Imported) => self.settings.recently_imported.clone(),
-            Nav::Special(Special::Lan) => return Some(self.lan_servers.clone()),
+            Nav::Special(Special::Lan) => {
+                return Some(
+                    self.lan_servers
+                        .iter()
+                        .filter(|key| catalog::active_game(&key.game).is_some())
+                        .cloned()
+                        .collect(),
+                );
+            }
             _ => return None,
         };
-        Some(refs.iter().map(ServerKey::from_ref).collect())
+        Some(
+            refs.iter()
+                .map(ServerKey::from_ref)
+                .filter(|key| catalog::active_game(&key.game).is_some())
+                .collect(),
+        )
     }
 
     fn known_servers(&self) -> Vec<ServerKey> {
@@ -621,7 +634,7 @@ impl OpenAseApp {
     }
 
     fn scan_game(&mut self, ctx: &egui::Context, game_id: &str) {
-        let Some(game) = catalog::game(game_id) else {
+        let Some(game) = catalog::active_game(game_id) else {
             return;
         };
         if !game.supports_queries() {
@@ -698,7 +711,7 @@ impl OpenAseApp {
         if self.more_in_flight.is_some() {
             return;
         }
-        let Some(game) = catalog::game(game_id) else {
+        let Some(game) = catalog::active_game(game_id) else {
             return;
         };
         let Some(paging) = self.paging.get(game_id).filter(|paging| paging.has_more()) else {
@@ -748,7 +761,7 @@ impl OpenAseApp {
         let games: HashMap<_, _> = ids
             .iter()
             .filter_map(|id| {
-                let game = catalog::game(id)?;
+                let game = catalog::active_game(id)?;
                 Some((
                     id.clone(),
                     Arc::new(masters::configured_game(game, &self.settings.game(id))),
@@ -773,7 +786,7 @@ impl OpenAseApp {
     }
 
     pub(crate) fn query_single(&mut self, ctx: &egui::Context, key: &ServerKey) {
-        let Some(game) = catalog::game(&key.game) else {
+        let Some(game) = catalog::active_game(&key.game) else {
             return;
         };
         let Ok((host, port)) = parse_address(&key.address, game.default_port) else {
@@ -814,7 +827,7 @@ impl OpenAseApp {
                         .into_iter()
                         .map(|server| (server.address(), server))
                         .collect();
-                    let definition = catalog::game(&game);
+                    let definition = catalog::active_game(&game);
                     let mut queried = 0;
                     for entry in servers {
                         let existing = old.remove(&entry.address);
@@ -1026,7 +1039,7 @@ impl OpenAseApp {
         if let Some(keys) = self.nav_list(&self.nav) {
             return keys.iter().filter_map(|key| self.find(key)).collect();
         }
-        match &self.nav {
+        let candidates: Vec<&Server> = match &self.nav {
             Nav::Game(game) | Nav::GameType(game, _) => self
                 .store
                 .get(game)
@@ -1063,7 +1076,11 @@ impl OpenAseApp {
                 None => Vec::new(),
             },
             _ => Vec::new(),
-        }
+        };
+        candidates
+            .into_iter()
+            .filter(|server| catalog::active_game(&server.game).is_some())
+            .collect()
     }
 
     /// Highlight color of the first color filter matching a server.
@@ -1099,7 +1116,7 @@ impl OpenAseApp {
     fn visible_rows(&self) -> Vec<&Server> {
         let filters = &self.settings.filters;
         let candidates = self.candidates();
-        let game = self.nav.game().and_then(catalog::game);
+        let game = self.nav.game().and_then(catalog::active_game);
 
         let mut rows: Vec<&Server> = candidates
             .into_iter()
@@ -1161,7 +1178,8 @@ impl OpenAseApp {
 
     pub(crate) fn join(&mut self, key: &ServerKey) {
         let Some(server) = self.find(key) else { return };
-        if catalog::game(&key.game).is_some_and(|game| game.protocol == Protocol::Community) {
+        if catalog::active_game(&key.game).is_some_and(|game| game.protocol == Protocol::Community)
+        {
             self.status = if key.game == "nfsworld" {
                 fill(
                     tr("Select {} in the Soapbox Race World launcher."),
@@ -1176,7 +1194,7 @@ impl OpenAseApp {
             return;
         }
         // DirectPlay sessions are selected in the client's own multiplayer UI.
-        if catalog::game(&key.game).is_some_and(|game| {
+        if catalog::active_game(&key.game).is_some_and(|game| {
             matches!(game.protocol, Protocol::Directplay | Protocol::Directplay8)
         }) {
             self.status = fill(
@@ -1200,7 +1218,7 @@ impl OpenAseApp {
         }
         // Show the verified game address for manual connection. Tesseract
         // replies directly on that port, including for non-default ports.
-        if catalog::game(&key.game).is_some_and(|g| {
+        if catalog::active_game(&key.game).is_some_and(|g| {
             (g.require_hostport || g.protocol == Protocol::Tesseract) && g.join.is_empty()
         }) {
             self.status = if server.online && server.join_port != 0 {
@@ -1221,7 +1239,8 @@ impl OpenAseApp {
     }
 
     pub(crate) fn join_with_password(&mut self, key: &ServerKey, password: &str) {
-        let (Some(server), Some(game)) = (self.find(key).cloned(), catalog::game(&key.game)) else {
+        let (Some(server), Some(game)) = (self.find(key).cloned(), catalog::active_game(&key.game))
+        else {
             return;
         };
         let settings = self.settings.game(&key.game);
@@ -1288,7 +1307,7 @@ impl OpenAseApp {
         game_id: &str,
         address: &str,
     ) -> Result<(), String> {
-        let game = catalog::game(game_id).ok_or_else(|| tr("Unknown game").to_string())?;
+        let game = catalog::active_game(game_id).ok_or_else(|| tr("Unknown game").to_string())?;
         if !game.supports_queries() {
             return Err(fill(
                 tr("Server queries are not available for {}."),
@@ -1375,7 +1394,8 @@ impl OpenAseApp {
                     ui.close();
                 }
                 if let Some(key) = &selected
-                    && catalog::game(&key.game).is_some_and(|game| game.join.contains("{password}"))
+                    && catalog::active_game(&key.game)
+                        .is_some_and(|game| game.join.contains("{password}"))
                     && ui.button(tr("Join with password...")).clicked()
                 {
                     self.apply(ui.ctx(), Action::JoinWithPassword(key.clone()));
@@ -1597,7 +1617,12 @@ impl OpenAseApp {
         }
         if self.settings.open_nav.contains("Favorites") {
             for group in FAVORITE_GROUPS {
-                let count = self.settings.favorites_in(group).len();
+                let count = self
+                    .settings
+                    .favorites_in(group)
+                    .iter()
+                    .filter(|server| catalog::active_game(&server.game).is_some())
+                    .count();
                 let label = if count > 0 {
                     format!("{} ({count})", group_name(group))
                 } else {
@@ -1694,6 +1719,9 @@ impl OpenAseApp {
                     None => filter.name.clone(),
                 };
                 for (index, filter) in self.settings.custom_filters.iter().enumerate() {
+                    if !filter.game.is_empty() && catalog::active_game(&filter.game).is_none() {
+                        continue;
+                    }
                     if filter.legacy.is_some() {
                         imported
                             .entry(&filter.game)
@@ -1715,7 +1743,7 @@ impl OpenAseApp {
                 }
                 for (id, entries) in imported {
                     let path = format!("ase:{id}");
-                    let label = catalog::game(id)
+                    let label = catalog::active_game(id)
                         .map_or_else(|| tr("Imported modifiers"), |game| &game.name);
                     row(ui, 1, Some(&path), TreeIcon::Folder, label, false);
                     if self.settings.open_nav.contains(&path) {
@@ -1737,35 +1765,30 @@ impl OpenAseApp {
             }
         }
 
-        for (folder, title) in [
-            ("ASE catalog", tr("Legacy games")),
-            ("multiplayer", tr("In-game multiplayer")),
-            ("reference-games", tr("Catalog only")),
-        ] {
-            row(ui, 0, Some(folder), TreeIcon::Folder, title, false);
-            if self.settings.open_nav.contains(folder) {
-                for game in catalog::games_by_name().filter(|game| {
-                    !game.supports_queries()
-                        && match folder {
-                            "multiplayer" => game.multiplayer.is_some(),
-                            "reference-games" => {
-                                game.multiplayer.is_none() && !game.directory_ids.is_empty()
-                            }
-                            _ => game.multiplayer.is_none() && game.directory_ids.is_empty(),
-                        }
-                        && self.settings.game(&game.id).visible
-                }) {
-                    let nav = Nav::Game(game.id.clone());
-                    if row(
-                        ui,
-                        1,
-                        None,
-                        TreeIcon::Game(game),
-                        &game.name,
-                        self.nav == nav,
-                    ) {
-                        new_nav = Some(nav);
-                    }
+        // Preserve the saved expansion key for clients joined by address.
+        let folder = "ASE catalog";
+        row(
+            ui,
+            0,
+            Some(folder),
+            TreeIcon::Folder,
+            tr("Join by address"),
+            false,
+        );
+        if self.settings.open_nav.contains(folder) {
+            for game in catalog::games_by_name()
+                .filter(|game| game.direct_join_only() && self.settings.game(&game.id).visible)
+            {
+                let nav = Nav::Game(game.id.clone());
+                if row(
+                    ui,
+                    1,
+                    None,
+                    TreeIcon::Game(game),
+                    &game.name,
+                    self.nav == nav,
+                ) {
+                    new_nav = Some(nav);
                 }
             }
         }
@@ -2083,7 +2106,7 @@ impl OpenAseApp {
 
         if rows.is_empty() && self.scan.is_none() && more.is_none() {
             self.on_screen.clear();
-            let game = self.nav.game().and_then(catalog::game);
+            let game = self.nav.game().and_then(catalog::active_game);
             let message = match game {
                 Some(game) if game.manual_lan || game.multiplayer.is_some() => {
                     Self::multiplayer_hint(game).to_owned()
@@ -2230,7 +2253,7 @@ impl OpenAseApp {
                     on_screen.push(key.clone());
                     let is_selected = selected.as_ref() == Some(&key);
                     row.set_selected(is_selected);
-                    let game = catalog::game(&server.game);
+                    let game = catalog::active_game(&server.game);
                     let favorite = self.settings.is_favorite(&key.to_ref());
                     let friend = self.server_has_friend(server);
                     let highlight = if friend {
@@ -2473,7 +2496,8 @@ impl OpenAseApp {
             .unwrap_or(&[]);
         let colored = self.palette.quake_colors
             && server.is_some_and(|server| {
-                catalog::game(&server.game).is_some_and(|game| game.protocol == Protocol::Quake3)
+                catalog::active_game(&server.game)
+                    .is_some_and(|game| game.protocol == Protocol::Quake3)
                     && self
                         .settings
                         .game(&server.game)
@@ -3171,8 +3195,8 @@ fn compare(col: Col, a: &Server, b: &Server) -> std::cmp::Ordering {
             parse(a).cmp(&parse(b)).then(a.port.cmp(&b.port))
         }
         _ => {
-            let game_a = catalog::game(&a.game);
-            let game_b = catalog::game(&b.game);
+            let game_a = catalog::active_game(&a.game);
+            let game_b = catalog::active_game(&b.game);
             cell_text(col, a, game_a)
                 .to_lowercase()
                 .cmp(&cell_text(col, b, game_b).to_lowercase())
@@ -3548,7 +3572,7 @@ mod tests {
     #[test]
     fn join_distinguishes_an_unconfigured_client_from_a_missing_executable() {
         let mut app = OpenAseApp::from_settings(Settings::default());
-        let game = catalog::game("q2").unwrap();
+        let game = catalog::active_game("q2").unwrap();
         let server = Server::new("q2", "127.0.0.1", 27910);
         let key = ServerKey::of(&server);
         app.upsert(server);

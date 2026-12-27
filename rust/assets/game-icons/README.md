@@ -5,8 +5,8 @@ Eleven entries use the store header because the Steam community icon was unavail
 [projects.json](../../src/game_icons/projects.json) records the source for each
 other image, including cover art, logos and screenshots of DzWords and Scrabble v2.0.
 Related editions may share artwork. Images identify games in the browser
-and do not indicate support for joining a server. All files are embedded at
-compile time. Local artwork takes priority.
+and do not indicate support for joining a server. The build embeds only the
+164 images used by active profiles. Local artwork takes priority.
 
 ## Thematic icons
 

@@ -1,5 +1,7 @@
 # Multiplayer additions by publisher
 
+Historical record through 0.9.18. See the [active catalog](EDITIONS.md) for current server browser support.
+
 OpenASE added 178 Windows games and editions on December 26, 2026. The links below open Steam, GOG or publisher records for each edition.
 
 Use **In-game multiplayer → Launch game** and choose a session in the client. A store multiplayer tag does not establish server availability or direct IP support. Shared or split screen means that local play is listed. Some games also support other modes.

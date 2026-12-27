@@ -1,0 +1,760 @@
+id,game,first_seen,directory,join,query_protocol,other_mode,after_review
+steam1222700,A Way Out,v0.9.17,no,no,,in_game,removed
+actofwarhtd,Act of War: High Treason Demo,v0.9.13,no,no,,lan,removed
+aoe,Age of Empires,v0.9.13,no,no,,lan,removed
+ase-age-of-empires-ii,Age of Empires II,v0.9.9 or earlier,no,no,directplay,,removed
+aoe2demo,Age of Empires II Trial,v0.9.13,no,no,,in_game,removed
+aoe2de,Age of Empires II: Definitive Edition,v0.9.13,no,no,,lan,removed
+aoe2hd,Age of Empires II: HD Edition,v0.9.13,no,no,,in_game,removed
+ase-age-of-empires-ii-the-conquerors,Age of Empires II: The Conquerors,v0.9.9 or earlier,no,no,directplay,,removed
+aoe3,Age of Empires III (2005),v0.9.13,no,no,,lan,removed
+aoe3de,Age of Empires III: Definitive Edition,v0.9.13,no,no,,lan,removed
+aoe3ad,Age of Empires III: The Asian Dynasties,v0.9.13,no,no,,lan,removed
+aoe3wc,Age of Empires III: The WarChiefs,v0.9.13,no,no,,lan,removed
+aoe4,Age of Empires IV: Anniversary Edition,v0.9.13,no,no,,in_game,removed
+steam2783360,Age of Empires Mobile: PC Edition,v0.9.17,no,no,,in_game,removed
+aoeo,Age of Empires Online,v0.9.13,no,no,,retired,removed
+aoede,Age of Empires: Definitive Edition,v0.9.13,no,no,,lan,removed
+aoeror,Age of Empires: The Rise of Rome,v0.9.13,no,no,,lan,removed
+aom,Age of Mythology,v0.9.13,no,no,,lan,removed
+aomee,Age of Mythology: Extended Edition,v0.9.13,no,no,,in_game,removed
+aomretold,Age of Mythology: Retold,v0.9.13,no,no,,in_game,removed
+aomtt,Age of Mythology: The Titans,v0.9.13,no,no,,lan,removed
+aow,Age of Wonders,v0.9.14,no,no,,lan,removed
+aow4,Age of Wonders 4,v0.9.14,no,no,,in_game,removed
+aow2,Age of Wonders II: The Wizard's Throne,v0.9.14,no,no,,lan,removed
+aow3,Age of Wonders III,v0.9.14,no,no,,in_game,removed
+aowplanetfall,Age of Wonders: Planetfall,v0.9.14,no,no,,in_game,removed
+ase-age-of-wonders-shadow-magic,Age of Wonders: Shadow Magic,v0.9.9 or earlier,no,no,directplay8,,removed
+alienarena,Alien Arena,v0.9.13,yes,yes,quake2,,directory + Join
+avp2010,Aliens vs. Predator (2010),v0.9.14,no,no,,in_game,removed
+ase-aliens-vs-predator-2,Aliens vs. Predator 2,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-aliens-vs-predator-2-demo,Aliens vs. Predator 2 demo,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-america-s-army,America's Army,v0.9.9 or earlier,yes,no,gamespy,,directory
+aapg,America's Army: Proving Grounds,v0.9.14,no,no,,retired,removed
+ankhreversethecurs,Ankh: Reverse the Curse,v0.9.13,no,no,,catalog_only,removed
+steam3274580,Anno 117: Pax Romana,v0.9.17,no,no,,in_game,removed
+steam1281630,Anno 1404 - History Edition,v0.9.17,no,no,,in_game,removed
+steam2820110,Anno 1503 History Edition,v0.9.17,no,no,,in_game,removed
+steam2820130,Anno 1602 History Edition,v0.9.17,no,no,,in_game,removed
+steam2820140,Anno 1701 History Edition,v0.9.17,no,no,,in_game,removed
+steam916440,Anno 1800,v0.9.17,no,no,,in_game,removed
+steam48240,Anno 2070,v0.9.17,no,no,,in_game,removed
+steam1172470,Apex Legends,v0.9.17,no,no,,in_game,removed
+aquanox,Aquanox,v0.9.13,no,no,gamespy,,LAN discovery
+steam2021880,Ara History Untold: Anniversary Edition,v0.9.17,no,no,,in_game,removed
+armoredfist3,Armored Fist 3,v0.9.13,no,no,,in_game,removed
+steam1341820,As Dusk Falls,v0.9.17,no,no,,in_game,removed
+steam242050,Assassin's Creed IV Black Flag,v0.9.17,no,no,,in_game,removed
+steam289650,Assassin's Creed Unity,v0.9.17,no,no,,in_game,removed
+assultwii,Assult (Wii),v0.9.13,no,no,,catalog_only,removed
+asterixobelix96,"Astérix & Obélix (PC, 1996)",v0.9.18,no,no,,local,removed
+asterixmaxi,Astérix : Maxi-Delirium,v0.9.18,no,no,,local,removed
+steam619880,ATOMEGA,v0.9.17,no,no,,in_game,removed
+steam2840770,Avatar: Frontiers of Pandora,v0.9.17,no,no,,in_game,removed
+axisallies,Axis & Allies,v0.9.13,no,no,,lan,removed
+steam924970,Back 4 Blood,v0.9.18,no,no,,in_game,removed
+ase-baldur-s-gate,Baldur's Gate,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-baldur-s-gate-2,Baldur's Gate 2,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-baldur-s-gate-2-throne-of-bhaal,Baldur's Gate 2: Throne of Bhaal,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+bg3,Baldur's Gate 3,v0.9.14,no,no,,in_game,removed
+bg2ee,Baldur's Gate II: Enhanced Edition,v0.9.14,no,no,,in_game,removed
+bgee,Baldur's Gate: Enhanced Edition,v0.9.14,no,no,,in_game,removed
+baseballmogul2010,Baseball Mogul 2010,v0.9.13,no,no,,in_game,removed
+ase-battlecruiser-millennium-gold,Battlecruiser Millennium Gold,v0.9.9 or earlier,no,yes,ase,,Join by address
+bf1,Battlefield 1,v0.9.14,no,no,,in_game,removed
+bf1942,Battlefield 1942,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-battlefield-1942-demo,Battlefield 1942 demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-battlefield-1942-secret-weapons-demo,Battlefield 1942 Secret Weapons demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+bf2,Battlefield 2,v0.9.9 or earlier,yes,yes,gamespy3,,directory + Join
+ase-battlefield-2-demo,Battlefield 2 Demo,v0.9.9 or earlier,no,no,gamespy3,,removed
+bf2042,Battlefield 2042,v0.9.14,no,no,,in_game,removed
+stella,Battlefield 2142,v0.9.13,no,no,gamespy3,,removed
+steam1238820,Battlefield 3,v0.9.17,no,no,,in_game,removed
+steam1238860,Battlefield 4,v0.9.17,no,no,,in_game,removed
+bf6,Battlefield 6,v0.9.14,no,no,,in_game,removed
+steam1238880,Battlefield Hardline,v0.9.17,no,no,,in_game,removed
+bf5,Battlefield V,v0.9.14,no,no,,in_game,removed
+bfv,Battlefield Vietnam,v0.9.9 or earlier,yes,yes,gamespy2,,directory + Join
+ase-battlefield-vietnam-ase-sdk-test,Battlefield Vietnam ASE SDK Test,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam24960,Battlefield: Bad Company 2,v0.9.17,no,no,,retired,removed
+bsmidwaypc,Battlestations Midway PC,v0.9.13,no,no,,lan,removed
+steam1244950,Battletoads,v0.9.17,no,no,,local,removed
+bz98redux,Battlezone 98 Redux,v0.9.14,no,no,,in_game,removed
+ase-battlezone-ii,Battlezone II,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+bzcc,Battlezone: Combat Commander,v0.9.14,no,no,,in_game,removed
+betonsoldier,Bet on Soldier,v0.9.13,no,no,,lan,removed
+bioshock2mp,BioShock 2 Multiplayer,v0.9.13,no,no,,in_game,removed
+blackmesa,Black Mesa,v0.9.13,yes,yes,a2s,,directory + Join
+steam1982340,Blanc,v0.9.18,no,no,,in_game,removed
+steam1189800,Bleeding Edge,v0.9.17,no,no,,in_game,removed
+ase-blood-2,Blood 2,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam3884520,Blood: Refreshed Supply,v0.9.18,no,no,,lan,removed
+steam2450,Bloody Good Time,v0.9.17,no,no,,in_game,removed
+steam49520,Borderlands 2,v0.9.18,no,no,,in_game,removed
+steam397540,Borderlands 3,v0.9.18,no,no,,lan,removed
+steam1285190,Borderlands 4,v0.9.18,no,no,,in_game,removed
+steam8980,Borderlands Game of the Year,v0.9.18,no,no,,in_game,removed
+steam729040,Borderlands Game of the Year Enhanced,v0.9.18,no,no,,in_game,removed
+steam261640,Borderlands: The Pre-Sequel,v0.9.18,no,no,,in_game,removed
+steam15350,Brain Spa,v0.9.17,no,no,,in_game,removed
+steam291550,Brawlhalla,v0.9.17,no,no,,in_game,removed
+steam1607680,Bread & Fred,v0.9.18,no,no,,in_game,removed
+steam22350,BRINK,v0.9.17,no,no,,in_game,removed
+steam501590,Bulletstorm: Full Clip Edition,v0.9.18,no,no,,in_game,removed
+steam1238080,Burnout Paradise Remastered,v0.9.17,no,no,,in_game,removed
+cod,Call of Duty,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+cod2,Call of Duty 2,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+codbigredps2,Call of Duty 2: Big Red One (PS2),v0.9.13,no,no,,catalog_only,removed
+cod4,Call of Duty 4: Modern Warfare,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+codbo2,Call of Duty: Black Ops II,v0.9.14,no,no,,in_game,removed
+codbo3,Call of Duty: Black Ops III,v0.9.14,no,no,,in_game,removed
+s-blackopsmultipla,Call of Duty: Black Ops Multiplayer,v0.9.13,no,no,,in_game,removed
+coduo,Call of Duty: United Offensive,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+codwarzone,Call of Duty: Warzone,v0.9.14,no,no,,in_game,removed
+carmageddon,Carmageddon,v0.9.13,no,no,,lan,removed
+carmageddon2,Carmageddon II: Carpocalypse Now,v0.9.13,no,no,,lan,removed
+carma3,Carmageddon TDR 2000,v0.9.13,no,no,,in_game,removed
+carmamax,Carmageddon: Max Damage,v0.9.13,no,no,,in_game,removed
+carmareincarnation,Carmageddon: Reincarnation,v0.9.13,no,no,,lan,removed
+steam1249740,Carnival Games,v0.9.18,no,no,,local,removed
+casinotourwiiam,Casino Tournament (Wii),v0.9.13,no,no,,catalog_only,removed
+ase-chaser,Chaser,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-chaser-demo,Chaser demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+chessrevmac,chess revolution mac,v0.9.13,no,no,,catalog_only,removed
+steam256290,Child of Light,v0.9.17,no,no,,local,removed
+ase-chrome,Chrome,v0.9.9 or earlier,no,yes,ase,,Join by address
+civrevasiaps3,Civilization Revolution (Asia) (PS3),v0.9.13,no,no,,catalog_only,removed
+undying,Clive Barker's Undying,v0.9.13,yes,yes,gamespy,,directory + Join
+ase-codename-eagle,Codename Eagle,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-codename-outbreak,Codename: Outbreak,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+cc3kwcdam,Command & Conquer 3: Kane’s Wrath,v0.9.13,no,no,,in_game,removed
+steam1213210,Command & Conquer Remastered Collection,v0.9.17,no,no,,in_game,removed
+steam3106530,Command & Conquer Tiberium Alliances,v0.9.17,no,no,,in_game,removed
+renegade,Command & Conquer: Renegade,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+conflictsops2,Conflict: Global Storm PS2,v0.9.13,no,no,,catalog_only,removed
+conflictsopc,Conflict: Special Ops PC,v0.9.13,no,no,,catalog_only,removed
+contractjack,Contract Jack,v0.9.13,no,no,gamespy,,LAN discovery
+ase-cossacks,Cossacks,v0.9.9 or earlier,no,no,directplay,,removed
+cossacks3,Cossacks 3,v0.9.14,no,no,,in_game,removed
+cossacks2bfe,Cossacks II: Battle for Europe,v0.9.14,no,no,,lan,removed
+cossacks2,Cossacks II: Napoleonic Wars,v0.9.14,no,no,,lan,removed
+cossacksbtw,Cossacks: Back to War,v0.9.14,no,no,,lan,removed
+cs16,Counter-Strike 1.6,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+cs2,Counter-Strike 2,v0.9.13,yes,yes,a2s,,directory + Join
+csnexon,Counter-Strike Nexon,v0.9.13,no,no,,in_game,removed
+ase-counter-strike-retail,Counter-Strike retail,v0.9.9 or earlier,yes,yes,won,,directory + Join
+cz,Counter-Strike: Condition Zero,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+csgo,Counter-Strike: Global Offensive,v0.9.13,yes,yes,a2s,,directory + Join
+css,Counter-Strike: Source,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+ase-cross-racing-championship-2005,Cross Racing Championship 2005,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-cross-racing-championship-2005-demo,Cross Racing Championship 2005 DEMO,v0.9.9 or earlier,no,yes,ase,,Join by address
+crysis,Crysis (PC),v0.9.13,yes,no,community,,directory
+crysis2,Crysis 2,v0.9.13,no,no,,retired,removed
+crysis3,Crysis 3,v0.9.13,no,no,,retired,removed
+crysiswars,Crysis Wars,v0.9.13,yes,no,community,,directory
+ddayxp1,D-Day: 1944 Battle of the Bulge,v0.9.13,no,no,,catalog_only,removed
+daikatana,Daikatana,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam12790,Damnation,v0.9.18,no,no,,lan,removed
+steam2100,Dark Messiah of Might & Magic,v0.9.17,no,no,,in_game,removed
+dw2thedarklineage,Darkness Within 2: The Dark Lineage,v0.9.13,no,no,,catalog_only,removed
+dawnofmagic2,Dawn Of Magic 2,v0.9.13,no,no,,retired,removed
+dod,Day of Defeat,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+ase-day-of-defeat-retail,Day of Defeat retail,v0.9.9 or earlier,yes,yes,won,,directory + Join
+dods,Day of Defeat: Source,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+steam1238060,Dead Space 3,v0.9.17,no,no,,in_game,removed
+dtrackres,Death Track: Resurrection,v0.9.13,no,no,,catalog_only,removed
+steam1252330,DEATHLOOP,v0.9.17,no,no,,in_game,removed
+dmc,Deathmatch Classic,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+steam18040,DeathSpank,v0.9.17,no,no,,local,removed
+steam18050,DeathSpank: Thongs of Virtue,v0.9.17,no,no,,local,removed
+decsprt3euwii,Deca Sports 3 (Europe) (Wii),v0.9.13,no,no,,catalog_only,removed
+dh2004,Deer Hunter 2004,v0.9.13,no,no,gamespy,,removed
+dh2005,Deer Hunter 2005,v0.9.13,no,no,,lan,removed
+ase-deer-hunter-3,Deer Hunter 3,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-deer-hunter-4,Deer Hunter 4,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-deer-hunter-5,Deer Hunter 5,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+blkhwkdnps2,Delta Force: Black Hawk Down (PS2),v0.9.13,no,no,,catalog_only,removed
+descent,Descent,v0.9.14,no,no,,lan,removed
+descent2,Descent 2,v0.9.14,no,no,,lan,removed
+descent3,Descent 3,v0.9.9 or earlier,yes,yes,descent3,,directory + Join
+deusex,Deus Ex,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-devastation,Devastation,v0.9.9 or earlier,no,no,ase,,LAN discovery
+digichampds,Digimon Championship (DS),v0.9.13,no,no,,catalog_only,removed
+steam421020,DiRT 4,v0.9.18,no,no,,in_game,removed
+steam1038250,DIRT 5,v0.9.17,no,no,,in_game,removed
+steam310560,DiRT Rally,v0.9.18,no,no,,in_game,removed
+steam690790,DiRT Rally 2.0,v0.9.17,no,no,,in_game,removed
+dtr2,Dirt Track Racing II,v0.9.13,no,no,gamespy,,LAN discovery
+steam630610,Disneyland Adventures,v0.9.17,no,no,,local,removed
+steam379720,DOOM (2016),v0.9.17,no,no,,in_game,removed
+steam2280,DOOM + DOOM II,v0.9.17,no,no,,in_game,removed
+doom3,DOOM 3,v0.9.9 or earlier,yes,yes,doom3,,directory + Join
+steam782330,DOOM Eternal,v0.9.17,no,no,,in_game,removed
+steam1222690,Dragon Age Inquisition,v0.9.17,no,no,,in_game,removed
+dqmonjoker2ds,Dragon Quest Monsters: Joker 2 (DS),v0.9.13,no,no,,catalog_only,removed
+drakan,Drakan: Order of the Flame,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam434050,Duke Nukem 3D: 20th Anniversary World Tour,v0.9.18,no,no,,in_game,removed
+steam57900,Duke Nukem Forever,v0.9.18,no,no,,in_game,removed
+ase-dzwords,DzWords,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam4032350,EA SPORTS College Football 27,v0.9.17,no,no,,in_game,removed
+steam2669320,EA SPORTS FC 25,v0.9.17,no,no,,in_game,removed
+steam3405690,EA SPORTS FC 26,v0.9.17,no,no,,in_game,removed
+steam4080220,EA SPORTS FC 27,v0.9.17,no,no,,in_game,removed
+steam2582560,EA SPORTS Madden NFL 25,v0.9.17,no,no,,in_game,removed
+steam3230400,EA SPORTS Madden NFL 26,v0.9.17,no,no,,in_game,removed
+steam3940610,EA SPORTS Madden NFL 27,v0.9.17,no,no,,in_game,removed
+steam1677350,EA SPORTS PGA TOUR,v0.9.17,no,no,,in_game,removed
+steam1849250,EA SPORTS WRC,v0.9.17,no,no,,in_game,removed
+steam408250,Eagle Flight,v0.9.17,no,no,,in_game,removed
+steam254780,Empire Earth II: Gold Edition,v0.9.17,no,no,,lan,removed
+steam254800,Empire Earth III,v0.9.17,no,no,,lan,removed
+steam254760,Empire Earth: Gold Edition,v0.9.17,no,no,,lan,removed
+fear,F.E.A.R.,v0.9.9 or earlier,yes,yes,gamespy2,,directory + Join
+fear2,F.E.A.R. 2: Project Origin,v0.9.14,no,no,,lan,removed
+poriginpcjp,"F.E.A.R. 2: Project Origin (PC, Japan)",v0.9.13,no,no,,in_game,removed
+fear3,F.E.A.R. 3,v0.9.14,no,no,,in_game,removed
+f1comp,F1 1999-2000 Compilation,v0.9.13,no,no,gamespy,,LAN discovery
+steam44360,F1 2011,v0.9.18,no,no,,local,removed
+steam226580,F1 2014,v0.9.18,no,no,,local,removed
+steam286570,F1 2015,v0.9.18,no,no,,lan,removed
+steam515220,F1 2017,v0.9.18,no,no,,lan,removed
+steam737800,F1 2018,v0.9.18,no,no,,lan,removed
+steam1080110,F1 2020,v0.9.18,no,no,,local,removed
+steam1134570,F1 2021,v0.9.18,no,no,,local,removed
+steam1692250,F1 22,v0.9.18,no,no,,local,removed
+steam2108330,F1 23,v0.9.18,no,no,,local,removed
+steam2488620,F1 24,v0.9.17,no,no,,in_game,removed
+steam3059520,F1 25,v0.9.17,no,no,,in_game,removed
+steam203680,F1 RACE STARS,v0.9.18,no,no,,local,removed
+facesofwar,Faces of War,v0.9.13,no,no,,lan,removed
+fallenearth,Fallen Earth,v0.9.13,no,no,,in_game,removed
+steam1151340,Fallout 76,v0.9.17,no,no,,in_game,removed
+steam38420,Fallout Tactics: Brotherhood of Steel,v0.9.17,no,no,,in_game,removed
+ase-far-cry,Far Cry,v0.9.9 or earlier,yes,no,ase,,directory
+farcry2,Far Cry 2,v0.9.13,no,no,,retired,removed
+farcry3,Far Cry 3,v0.9.13,no,no,,retired,removed
+farcry4,Far Cry 4,v0.9.13,no,no,,in_game,removed
+farcry5,Far Cry 5,v0.9.13,no,no,,in_game,removed
+farcry6,Far Cry 6,v0.9.13,no,no,,in_game,removed
+farcrynd,Far Cry New Dawn,v0.9.13,no,no,,in_game,removed
+ase-fear-demo,FEAR demo,v0.9.9 or earlier,no,yes,gamespy2,,Join by address
+fearxp2,FEAR Perseus Mandate (PC),v0.9.13,no,no,gamespy2,,LAN discovery
+fifaman10,FIFA Manager 10,v0.9.13,no,no,,retired,removed
+ffantasy3ds,Final Fantasy III (DS),v0.9.13,no,no,,catalog_only,removed
+fivem,FiveM,v0.9.13,no,no,,in_game,removed
+flatout2pc,FlatOut 2 (PC),v0.9.13,no,no,,lan,removed
+steam304390,FOR HONOR,v0.9.17,no,no,,in_game,removed
+steam1293830,Forza Horizon 4,v0.9.17,no,no,,in_game,removed
+steam1551360,Forza Horizon 5,v0.9.17,no,no,,in_game,removed
+steam2483190,Forza Horizon 6,v0.9.17,no,no,,in_game,removed
+steam2440510,Forza Motorsport,v0.9.17,no,no,,in_game,removed
+steam8880,Freedom Force,v0.9.18,no,no,,in_game,removed
+steam8890,Freedom Force vs. the Third Reich,v0.9.18,no,no,,in_game,removed
+ase-freelancer,Freelancer,v0.9.9 or earlier,yes,yes,freelancer,,directory + Join
+fxtrainingds,FX Training DS (DS),v0.9.13,no,no,,catalog_only,removed
+gspoker,GameSpy Poker,v0.9.13,no,no,,catalog_only,removed
+gsreversi,GameSpy Reversi,v0.9.13,no,no,,catalog_only,removed
+steam258970,Gauntlet Slayer Edition,v0.9.18,no,no,,local,removed
+steam1097840,Gears 5,v0.9.17,no,no,,in_game,removed
+steam3010850,Gears of War: E-Day,v0.9.17,no,no,,in_game,removed
+steam2523720,Gears of War: Reloaded,v0.9.17,no,no,,in_game,removed
+gemshop,Gem Shop,v0.9.13,no,no,,catalog_only,removed
+steam310790,Geometry Wars 3: Dimensions Evolved,v0.9.17,no,no,,local,removed
+ghostrecon,Ghost Recon,v0.9.9 or earlier,no,yes,ghostrecon,,Join by address
+ghostraw,Ghost Recon Advanced Warfighter,v0.9.13,no,no,,in_game,removed
+ghostrecond,Ghost Recon Demo,v0.9.9 or earlier,no,yes,ghostrecon,,Join by address
+greconawf2,Ghost Recon: Advanced Warfighter 2,v0.9.13,no,no,,in_game,removed
+ase-giants-citizen-kabuto,Giants: Citizen Kabuto,v0.9.9 or earlier,yes,yes,giants,,directory + Join
+globalops,Global Operations,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam928960,Godfall Ultimate Edition,v0.9.18,no,no,,in_game,removed
+gore,Gore,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+gorese,Gore Special Edition,v0.9.13,no,no,,in_game,removed
+steam206210,Gotham City Impostors Free to Play,v0.9.18,no,no,,in_game,removed
+steam1496790,Gotham Knights,v0.9.18,no,no,,in_game,removed
+gp4,Grand Prix 4,v0.9.18,no,no,,lan,removed
+gta1,Grand Theft Auto,v0.9.13,no,no,,lan,removed
+gta2,Grand Theft Auto 2,v0.9.13,no,no,,lan,removed
+gtaiv,Grand Theft Auto IV (original),v0.9.13,no,no,,retired,removed
+gtavenhanced,Grand Theft Auto V Enhanced,v0.9.13,no,no,,in_game,removed
+gtavlegacy,Grand Theft Auto V Legacy,v0.9.13,no,no,,in_game,removed
+gtaeflc,Grand Theft Auto: Episodes from Liberty City (original),v0.9.13,no,no,,retired,removed
+samp,Grand Theft Auto: San Andreas (SA-MP / open.mp),v0.9.13,yes,no,samp,,directory
+vcmp,Grand Theft Auto: Vice City (VC:MP),v0.9.13,yes,no,vcmp,,directory
+greedblackborder,Greed: Black Border,v0.9.13,no,no,,in_game,removed
+steam44350,GRID 2,v0.9.18,no,no,,local,removed
+steam255220,GRID Autosport,v0.9.18,no,no,,local,removed
+steam1307710,GRID Legends,v0.9.17,no,no,,in_game,removed
+steam254820,Ground Control Anthology,v0.9.17,no,no,,lan,removed
+steam254840,Ground Control II: Operation Exodus,v0.9.17,no,no,,lan,removed
+steam962130,Grounded,v0.9.17,no,no,,in_game,removed
+steam2661300,Grounded 2,v0.9.17,no,no,,in_game,removed
+gtac,GTA Connected,v0.9.13,no,no,,in_game,removed
+ase-gta3-mta,GTA3:MTA,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-gunman-chronicles,Gunman Chronicles,v0.9.9 or earlier,yes,yes,won,,directory + Join
+hl,Half-Life,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+ase-half-life,Half-Life (retail),v0.9.9 or earlier,yes,yes,won,,directory + Join
+hl2dm,Half-Life 2: Deathmatch,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+ase-half-life-2-source-mods,Half-Life 2: Source Mods,v0.9.9 or earlier,no,yes,a2s,,Join by address
+hldms,Half-Life Deathmatch: Source,v0.9.13,yes,yes,a2s,,directory + Join
+opfor,Half-Life: Opposing Force,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+haloinfinite,Halo Infinite,v0.9.14,no,no,,in_game,removed
+halowarsde,Halo Wars: Definitive Edition,v0.9.14,no,no,,in_game,removed
+steam2806050,Halo: Campaign Evolved,v0.9.17,no,no,,in_game,removed
+halo,Halo: Combat Evolved,v0.9.9 or earlier,yes,yes,gamespy2,,directory + Join
+haloce,Halo: Custom Edition,v0.9.9 or earlier,yes,yes,gamespy2,,directory + Join
+halomcc,Halo: The Master Chief Collection,v0.9.14,no,no,,in_game,removed
+hardtruckapocalyps,Hard Truck Apocalypse: Rise of Clans,v0.9.13,no,no,,in_game,removed
+steam2878600,Harry Potter: Quidditch Champions,v0.9.18,no,no,,in_game,removed
+racko,Hasbro's Rack-O,v0.9.13,no,no,,catalog_only,removed
+steam3286930,Heretic + Hexen,v0.9.17,no,no,,in_game,removed
+heretic2,Heretic II,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam297000,Heroes of Might & Magic III - HD Edition,v0.9.17,no,no,,in_game,removed
+steam4921760,Heroes Of Might And Magic III,v0.9.17,no,no,,local,removed
+ase-hidden-dangerous,Hidden & Dangerous,v0.9.9 or earlier,no,yes,,,Join by address
+steam389900,Hogs of War,v0.9.18,no,no,,local,removed
+steam1840080,Homeworld 3,v0.9.18,no,no,,in_game,removed
+steam244160,Homeworld Remastered Collection,v0.9.18,no,no,,in_game,removed
+steam281610,Homeworld: Deserts of Kharak,v0.9.18,no,no,,in_game,removed
+steam594650,Hunt: Showdown 1896,v0.9.17,no,no,,in_game,removed
+ase-igi2,IGI2,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-igi2-demo,IGI2 demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-il-2-sturmovik,IL-2 Sturmovik,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-il-2-sturmovik-forgotten-battles,IL-2 Sturmovik: Forgotten Battles / 1946,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam359630,Independence War 2: Edge of Chaos,v0.9.18,no,no,,lan,removed
+steam627270,Injustice 2,v0.9.18,no,no,,in_game,removed
+steam242700,Injustice: Gods Among Us Ultimate Edition,v0.9.18,no,no,,in_game,removed
+steam205730,Insanely Twisted Shadow Planet,v0.9.17,no,no,,local,removed
+steam1426210,It Takes Two,v0.9.17,no,no,,in_game,removed
+jbnightfire,James Bond 007: Nightfire,v0.9.13,no,no,gamespy,,LAN discovery
+juicedpc,Juiced (PC),v0.9.13,no,no,,retired,removed
+steam324140,Kalimba,v0.9.17,no,no,,local,removed
+knelynch2ddolam,Kane & Lynch 2: Dog Days (OnLive),v0.9.13,no,no,,catalog_only,removed
+steam577940,Killer Instinct,v0.9.17,no,no,,in_game,removed
+kingpin,Kingpin,v0.9.9 or earlier,yes,yes,quake2,,directory + Join
+ase-kiss-psycho-circus,KISS: Psycho Circus,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+kohan,Kohan: Immortal Sovereigns,v0.9.13,no,no,,lan,removed
+ase-laser-arena,Laser Arena,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+leadfoot,Leadfoot,v0.9.13,no,no,,lan,removed
+legendsmm,Legends of Might and Magic,v0.9.13,no,no,gamespy,,LAN discovery
+steam1451810,LEGO 2K Drive,v0.9.18,no,no,,in_game,removed
+steam213330,LEGO Batman 2: DC Super Heroes,v0.9.18,no,no,,local,removed
+steam313690,LEGO Batman 3: Beyond Gotham,v0.9.18,no,no,,local,removed
+steam2215200,LEGO Batman: Legacy of the Dark Knight,v0.9.18,no,no,,local,removed
+steam21000,LEGO Batman: The Videogame,v0.9.18,no,no,,local,removed
+steam829110,LEGO DC Super-Villains,v0.9.18,no,no,,local,removed
+steam2950340,LEGO Harry Potter Collection,v0.9.18,no,no,,local,removed
+steam21130,LEGO Harry Potter: Years 1-4,v0.9.18,no,no,,local,removed
+steam204120,LEGO Harry Potter: Years 5-7,v0.9.18,no,no,,local,removed
+steam352400,LEGO Jurassic World,v0.9.18,no,no,,local,removed
+steam249130,LEGO Marvel Super Heroes,v0.9.18,no,no,,local,removed
+steam405310,LEGO MARVEL's Avengers,v0.9.18,no,no,,local,removed
+steam438640,LEGO STAR WARS: The Force Awakens,v0.9.18,no,no,,local,removed
+steam920210,LEGO Star Wars: The Skywalker Saga,v0.9.18,no,no,,local,removed
+steam285160,LEGO The Hobbit,v0.9.18,no,no,,local,removed
+steam214510,LEGO The Lord of the Rings,v0.9.18,no,no,,local,removed
+steam332310,LEGO Worlds,v0.9.18,no,no,,in_game,removed
+vietnamso,Line of Sight: Vietnam,v0.9.13,no,no,gamespy,,LAN discovery
+vietnamsod,Line of Sight: Vietnam Demo,v0.9.13,no,no,,in_game,removed
+lionheart,Lionheart,v0.9.13,no,no,,lan,removed
+makebouncybouncy,Make Bouncy Bouncy,v0.9.13,no,no,,catalog_only,removed
+marvlegpcam,"Marvel: Ultimate Alliance (PC, 2006)",v0.9.13,no,no,,retired,removed
+steam1238020,Mass Effect 3 N7 Digital Deluxe Edition (2012),v0.9.17,no,no,,in_game,removed
+steam1238000,Mass Effect: Andromeda Deluxe Edition,v0.9.17,no,no,,in_game,removed
+steam410990,Master of Orion III,v0.9.18,no,no,,lan,removed
+steam204100,Max Payne 3,v0.9.18,no,no,,in_game,removed
+maxpayne3ps3d,Max Payne 3 Demo (PS3),v0.9.13,no,no,,catalog_only,removed
+moh2010,Medal of Honor (2010),v0.9.14,no,no,,retired,removed
+ase-medal-of-honor-breakthrough-demo,Medal Of Honor Breakthrough demo,v0.9.9 or earlier,no,yes,moh_demo,,Join by address
+ase-medal-of-honor-demo,Medal Of Honor demo,v0.9.9 or earlier,no,yes,moh_demo,,Join by address
+mohaa,Medal of Honor: Allied Assault,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+mohaab,Medal of Honor: Allied Assault Breakthrough,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+mohaas,Medal of Honor: Allied Assault Spearhead,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-medal-of-honor-pacific-assault,Medal of Honor: Pacific Assault,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-medal-of-honor-pacific-assault-demo,Medal of Honor: Pacific Assault demo,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+metalmax3dsam,Metal Max 3 (DS),v0.9.13,no,no,,catalog_only,removed
+steam1250410,Microsoft Flight Simulator (2020) 40th Anniversary Edition,v0.9.17,no,no,,in_game,removed
+steam2537590,Microsoft Flight Simulator 2024,v0.9.17,no,no,,in_game,removed
+steam314160,Microsoft Flight Simulator X: Steam Edition,v0.9.17,no,no,,in_game,removed
+steam12160,Midnight Club 2,v0.9.18,no,no,,lan,removed
+mclub3ps2,Midnight Club 3 DUB Edition (PS2),v0.9.13,no,no,,catalog_only,removed
+mclub4ps3,Midnight Club 4 (PS3),v0.9.13,no,no,,catalog_only,removed
+moutlawned,Midnight Outlaw Illegal Street Drag Nitro Edition Demo,v0.9.13,no,no,,catalog_only,removed
+steam321960,Might & Magic Heroes VII,v0.9.17,no,no,,in_game,removed
+steam3918850,Might and Magic The Card Game,v0.9.17,no,no,,in_game,removed
+steam445310,Might and Magic: Heroes VII – Trial by Fire,v0.9.17,no,no,,in_game,removed
+steam1672970,Minecraft Dungeons,v0.9.17,no,no,,in_game,removed
+steam1912410,Minecraft Dungeons II,v0.9.17,no,no,,in_game,removed
+steam1928870,Minecraft Legends,v0.9.17,no,no,,in_game,removed
+mcbedrock,Minecraft: Bedrock Edition,v0.9.17,no,no,,in_game,removed
+mcjava,Minecraft: Java Edition,v0.9.17,no,no,,in_game,removed
+mdamiiwalkds,Minna de Aruku! Mii Walk (DS),v0.9.13,no,no,,catalog_only,removed
+mobileforces,Mobile Forces,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam2383760,Monopoly Madness,v0.9.17,no,no,,in_game,removed
+monopolytycoon,Monopoly Tycoon,v0.9.18,no,no,,lan,removed
+steam3936610,Monopoly: Star Wars Heroes vs. Villains,v0.9.17,no,no,,in_game,removed
+mmadexps3d,Monster Madness EX Demo (PS3),v0.9.13,no,no,,catalog_only,removed
+steam1971870,Mortal Kombat 1,v0.9.18,no,no,,in_game,removed
+steam976310,Mortal Kombat 11,v0.9.18,no,no,,in_game,removed
+mkdeceppalps2,Mortal Kombat Deception PAL (PS2),v0.9.13,no,no,,catalog_only,removed
+steam307780,Mortal Kombat X,v0.9.18,no,no,,local,removed
+ase-moto-gp-2,Moto GP 2,v0.9.9 or earlier,no,yes,,,Join by address
+motogp08d2d,MotoGP 08,v0.9.13,no,no,,retired,removed
+steam105420,Ms. Splosion Man,v0.9.17,no,no,,local,removed
+ase-multi-theft-auto,Multi Theft Auto,v0.9.9 or earlier,no,yes,ase,,Join by address
+mta,Multi Theft Auto: San Andreas,v0.9.9 or earlier,yes,yes,ase,,directory + Join
+pocketwrldds,My Pocket World (DS),v0.9.13,no,no,,catalog_only,removed
+steam781240,Mystical,v0.9.18,no,no,,local,removed
+nancydrewrtd,Nancy Drew Dossier Resorting To Danger,v0.9.13,no,no,,catalog_only,removed
+steam370240,NBA 2K16,v0.9.18,no,no,,local,removed
+steam385760,NBA 2K17,v0.9.18,no,no,,local,removed
+steam577800,NBA 2K18,v0.9.18,no,no,,local,removed
+steam841370,NBA 2K19,v0.9.18,no,no,,local,removed
+steam1089350,NBA 2K20,v0.9.18,no,no,,local,removed
+steam1225330,NBA 2K21,v0.9.18,no,no,,local,removed
+steam1644960,NBA 2K22,v0.9.18,no,no,,local,removed
+steam1919590,NBA 2K23,v0.9.18,no,no,,local,removed
+steam2338770,NBA 2K24,v0.9.18,no,no,,local,removed
+steam2878980,NBA 2K25,v0.9.18,no,no,,local,removed
+steam3472040,NBA 2K26,v0.9.18,no,no,,in_game,removed
+steam4356430,NBA 2K27,v0.9.18,no,no,,in_game,removed
+steam519490,NBA 2KVR Experience,v0.9.18,no,no,,local,removed
+nfs2015,Need for Speed (2015),v0.9.13,no,no,,in_game,removed
+nfsheat,Need for Speed Heat,v0.9.13,no,no,,in_game,removed
+nfs2,Need for Speed II,v0.9.13,no,no,,lan,removed
+nfs2se,Need for Speed II: Special Edition,v0.9.13,no,no,,lan,removed
+nfs3,Need for Speed III: Hot Pursuit,v0.9.13,no,no,,lan,removed
+nfspayback,Need for Speed Payback,v0.9.13,no,no,,in_game,removed
+nfsunbound,Need for Speed Unbound,v0.9.13,no,no,,in_game,removed
+nfsc,Need for Speed: Carbon,v0.9.13,no,no,,retired,removed
+nfs4,Need for Speed: High Stakes,v0.9.13,no,no,,lan,removed
+nfshp,Need for Speed: Hot Pursuit (2010),v0.9.13,no,no,,in_game,removed
+nfs6,Need for Speed: Hot Pursuit 2,v0.9.13,no,no,,lan,removed
+nfshpr,Need for Speed: Hot Pursuit Remastered,v0.9.13,no,no,,in_game,removed
+nfsmw,Need for Speed: Most Wanted (2005),v0.9.13,no,no,,lan,removed
+nfsmw12,Need for Speed: Most Wanted (2012),v0.9.13,no,no,,in_game,removed
+nfs5,Need for Speed: Porsche Unleashed,v0.9.13,no,no,,lan,removed
+nfsps,Need for Speed: ProStreet,v0.9.13,no,no,,lan,removed
+nfsrivals,Need for Speed: Rivals,v0.9.13,no,no,,retired,removed
+nfsshift,Need for Speed: Shift,v0.9.13,no,no,,lan,removed
+nfstr,Need for Speed: The Run,v0.9.13,no,no,,retired,removed
+nfsuc,Need for Speed: Undercover,v0.9.13,no,no,,retired,removed
+nfsu,Need for Speed: Underground,v0.9.13,no,no,,retired,removed
+nfsu2,Need for Speed: Underground 2,v0.9.13,no,no,,lan,removed
+nfsworld,Need for Speed: World,v0.9.13,yes,no,community,,directory
+ase-nerf-arenablast,Nerf ArenaBlast,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-neverwinter-nights,Neverwinter Nights,v0.9.9 or earlier,yes,yes,nwn,,directory + Join
+nwnee,Neverwinter Nights: Enhanced Edition,v0.9.11,yes,yes,nwn,,directory + Join
+ase-new-world-order,New World Order,v0.9.9 or earlier,no,yes,ase,,Join by address
+nexuiz,Nexuiz (classic),v0.9.13,yes,yes,darkplaces,,directory + Join
+nolf,No One Lives Forever,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+nolf2,No One Lives Forever 2,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-no-one-lives-forever-2-demo,No One Lives Forever 2 demo,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-novawar,Novawar,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam1064070,OddBallers,v0.9.17,no,no,,in_game,removed
+oa,OpenArena,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+ase-operation-flashpoint,Operation Flashpoint,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam12830,Operation Flashpoint: Dragon Rising,v0.9.18,no,no,,lan,removed
+steam44340,Operation Flashpoint: Red River,v0.9.18,no,no,,lan,removed
+ase-operation-flashpoint-resistance,Operation Flashpoint: Resistance,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+outrun06,OutRun2006 Coast 2 Coast,v0.9.13,no,no,,lan,removed
+steam306670,Overlord: Fellowship of Evil,v0.9.17,no,no,,in_game,removed
+ase-painkiller,Painkiller,v0.9.9 or earlier,no,yes,ase,,Join by address
+poverdose,Painkiller Overdose,v0.9.13,no,no,,in_game,removed
+pkodgermand,Painkiller Overdose Demo (German),v0.9.13,no,no,,catalog_only,removed
+ptacticsds,Panzer Tactics (DS),v0.9.13,no,no,,catalog_only,removed
+steam1588010,PGA TOUR 2K23,v0.9.18,no,no,,in_game,removed
+steam2385530,PGA TOUR 2K25,v0.9.18,no,no,,in_game,removed
+picrossds,Picross (DS),v0.9.13,no,no,,catalog_only,removed
+pipemania,Pipe Mania,v0.9.13,no,no,,catalog_only,removed
+steam1922560,Plants vs. Zombies Garden Warfare 2: Deluxe Edition,v0.9.17,no,no,,in_game,removed
+steam1262240,Plants vs. Zombies: Battle for Neighborville,v0.9.17,no,no,,in_game,removed
+steam3654560,Plants vs. Zombies: Replanted,v0.9.17,no,no,,local,removed
+steam2203860,Populous,v0.9.17,no,no,,lan,removed
+steam2616450,Populous II: Trials of the Olympian Gods,v0.9.17,no,no,,lan,removed
+steam2616430,Populous: The Beginning,v0.9.17,no,no,,lan,removed
+postal2,POSTAL 2,v0.9.13,yes,yes,gamespy,,directory + Join
+ase-praetorians,Praetorians,v0.9.9 or earlier,no,no,directplay,,removed
+ase-praetorians-demo,Praetorians demo,v0.9.9 or earlier,no,no,directplay,,removed
+steam741820,Prey: Typhon Hunter,v0.9.17,no,no,,in_game,removed
+ase-purge-demo,Purge demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-purge-jihad,Purge Jihad,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-qfusion,QFusion,v0.9.9 or earlier,yes,yes,quake2,,directory + Join
+quake,Quake (Enhanced),v0.9.14,no,no,,in_game,removed
+q2,Quake 2,v0.9.9 or earlier,yes,yes,quake2,,directory + Join
+q3,Quake 3: Arena,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+quake4,Quake 4,v0.9.9 or earlier,yes,yes,doom3,,directory + Join
+quakechampions,Quake Champions,v0.9.14,no,no,,in_game,removed
+quakelive,Quake Live,v0.9.14,yes,yes,a2s,,directory + Join
+qw,QuakeWorld,v0.9.9 or earlier,yes,yes,quakeworld,,directory + Join
+rdriver3ps2,Race Driver 3 (PS2),v0.9.13,no,no,,catalog_only,removed
+radiohitzwii,Radiohitz: Guess That Song! (WiiWare),v0.9.13,no,no,,catalog_only,removed
+steam9200,RAGE,v0.9.17,no,no,,in_game,removed
+steam7610,Railroad Tycoon 3,v0.9.18,no,no,,in_game,removed
+ravenshield,Rainbow Six 3: Raven Shield,v0.9.9 or earlier,yes,yes,ravenshield,,directory + Join
+rscovertops,Rainbow Six: Covert Ops Essentials,v0.9.13,no,no,,lan,removed
+ase-rallisport-challenge,RalliSport Challenge,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+ase-rally-masters,Rally Masters,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+steam242550,Rayman Legends,v0.9.17,no,no,,local,removed
+steam4084710,Rayman Legends Retold,v0.9.17,no,no,,local,removed
+steam207490,Rayman Origins,v0.9.17,no,no,,local,removed
+ase-razor-unit,Razor Unit,v0.9.9 or earlier,no,yes,,,Join by address
+ase-razor-unit-demo,Razor Unit demo,v0.9.9 or earlier,no,yes,,,Join by address
+ase-real-war,Real War,v0.9.9 or earlier,no,yes,,,Join by address
+ase-real-war-rogue-states,Real War: Rogue States,v0.9.9 or earlier,no,yes,,,Join by address
+ase-red-ace-squadron,Red Ace Squadron,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+steam1174180,Red Dead Redemption 2,v0.9.18,no,no,,in_game,removed
+redfaction,Red Faction,v0.9.13,yes,yes,redfaction,,directory + Join
+rfgrlaonliveam,Red Faction Guerrilla ONLIVE,v0.9.13,no,no,,catalog_only,removed
+rfremarstered,Red Faction Guerrilla Re-Mars-tered,v0.9.13,no,no,,in_game,removed
+rfguerrilla,Red Faction Guerrilla Steam Edition,v0.9.13,no,no,,in_game,removed
+rfarmageddon,Red Faction: Armageddon,v0.9.13,no,no,,in_game,removed
+steam1294810,Redfall,v0.9.17,no,no,,in_game,removed
+ase-renegade-demo,Renegade demo,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+rtcw,Return to Castle Wolfenstein,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+ricochet,Ricochet,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+steam2290180,Riders Republic,v0.9.17,no,no,,in_game,removed
+ase-rise-of-nations,Rise of Nations,v0.9.9 or earlier,no,no,,manual_lan,removed
+steam287450,Rise of Nations: Extended Edition,v0.9.17,no,no,,in_game,removed
+risk2,Risk II,v0.9.13,no,no,,lan,removed
+steam248820,Risk of Rain (2013),v0.9.18,no,no,,local,removed
+steam632360,Risk of Rain 2,v0.9.18,no,no,,in_game,removed
+steam1337520,Risk of Rain Returns,v0.9.18,no,no,,in_game,removed
+steam2448570,Road Rash: 30th Anniversary Edition,v0.9.17,no,no,,lan,removed
+robotarena,Robot Arena,v0.9.18,no,no,,lan,removed
+robotarena2,Robot Arena: Design & Destroy,v0.9.18,no,no,,lan,removed
+steam221680,Rocksmith 2014 Edition REMASTERED LEARN & PLAY,v0.9.17,no,no,,local,removed
+rmth2003,Rocky Mountain Trophy Hunter 2003,v0.9.13,no,no,gamespy,,LAN discovery
+ase-rogue-spear,Rogue Spear,v0.9.9 or earlier,no,yes,,,Join by address
+ase-rogue-spear-black-thorn,Rogue Spear: Black Thorn,v0.9.9 or earlier,no,yes,,,Join by address
+ase-rogue-spear-urban-ops,Rogue Spear: Urban Ops,v0.9.9 or earlier,no,yes,,,Join by address
+steam22310,Rogue Warrior,v0.9.17,no,no,,in_game,removed
+steam2211280,Roller Champions,v0.9.17,no,no,,in_game,removed
+runawaytdott,Runaway: The Dream of the Turtle,v0.9.13,no,no,,catalog_only,removed
+rune,Rune,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam579490,RUSH: A Disney • PIXAR Adventure,v0.9.17,no,no,,local,removed
+scsdw,S.C.S. Dangerous Waters,v0.9.13,no,no,,in_game,removed
+ase-sacred-underworld,Sacred Underworld,v0.9.9 or earlier,no,yes,ase,,Join by address
+safecracker,Safecracker,v0.9.13,no,no,,catalog_only,removed
+srow2pc,Saints Row 2 (PC),v0.9.13,no,no,,lan,removed
+saturdayns,Saturday Night Speedway,v0.9.13,no,no,,lan,removed
+ase-savage-demo,Savage demo,v0.9.9 or earlier,no,yes,savage,,Join by address
+savage,Savage: The Battle for Newerth,v0.9.9 or earlier,yes,yes,savage,,directory + Join
+sbk09pcam,SBK '09 (PC),v0.9.13,no,no,,in_game,removed
+ase-scorched3d,Scorched3D,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam2215260,Scott Pilgrim vs. The World: The Game – Complete Edition,v0.9.17,no,no,,in_game,removed
+scrabble,Scrabble v2.0,v0.9.13,no,no,,in_game,removed
+ase-scrapland,Scrapland,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-scrapland-demo,Scrapland demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-sdk-test,SDK test,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam1172620,Sea of Thieves,v0.9.17,no,no,,in_game,removed
+srally2dmo,Sega Rally 2 PC Demo,v0.9.13,no,no,,catalog_only,removed
+ss3bfe,Serious Sam 3: BFE,v0.9.14,no,no,,in_game,removed
+ss4,Serious Sam 4,v0.9.14,no,no,,in_game,removed
+ssfusion,Serious Sam Fusion,v0.9.14,no,no,,in_game,removed
+sstfehd,Serious Sam HD: The First Encounter,v0.9.14,no,no,,in_game,removed
+ss2,Serious Sam II,v0.9.14,no,no,,in_game,removed
+sstfe,Serious Sam: The First Encounter,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+sstse,Serious Sam: The Second Encounter,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-serious-sam-the-second-encounter-demo,Serious Sam: The Second Encounter demo,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+steam3960,Shattered Union,v0.9.18,no,no,,in_game,removed
+nfsshift2,Shift 2: Unleashed,v0.9.13,no,no,,retired,removed
+ase-shogo,Shogo,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam229870,ShootMania Storm,v0.9.17,no,no,,in_game,removed
+steam244070,Sid Meier's Ace Patrol,v0.9.18,no,no,,in_game,removed
+steam244090,Sid Meier's Ace Patrol: Pacific Skies,v0.9.18,no,no,,in_game,removed
+steam2204130,Sid Meier's Alpha Centauri Planetary Pack,v0.9.17,no,no,,lan,removed
+steam3910,Sid Meier's Civilization III Complete,v0.9.18,no,no,,in_game,removed
+steam3900,Sid Meier's Civilization IV,v0.9.18,no,no,,in_game,removed
+steam16810,Sid Meier's Civilization IV: Colonization,v0.9.18,no,no,,in_game,removed
+steam8930,Sid Meier's Civilization V,v0.9.18,no,no,,lan,removed
+steam289070,Sid Meier's Civilization VI,v0.9.18,no,no,,lan,removed
+steam1295660,Sid Meier's Civilization VII,v0.9.18,no,no,,lan,removed
+steam65980,Sid Meier's Civilization: Beyond Earth,v0.9.18,no,no,,in_game,removed
+steam7600,Sid Meier's Railroads!,v0.9.18,no,no,,in_game,removed
+steam48110,Silent Hunter 5: Battle of the Atlantic,v0.9.17,no,no,,in_game,removed
+steam15210,Silent Hunter III,v0.9.17,no,no,,in_game,removed
+steam15200,Silent Hunter: Wolves of the Pacific,v0.9.17,no,no,,in_game,removed
+steam15240,Silent Hunter: Wolves of the Pacific U-Boat Missions,v0.9.17,no,no,,in_game,removed
+sin,SiN,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam3354750,skate.,v0.9.17,no,no,,in_game,removed
+steam2853730,Skull and Bones,v0.9.17,no,no,,in_game,removed
+smokinguns,Smokin' Guns,v0.9.13,yes,yes,quake3,,directory + Join
+sniperelpc,Sniper Elite (PC),v0.9.13,no,no,,lan,removed
+soccerjamds,Soccer Jam (DS),v0.9.13,no,no,,catalog_only,removed
+ase-soldat,Soldat,v0.9.9 or earlier,yes,yes,soldat,,directory + Join
+sof,Soldier of Fortune,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-soldier-of-fortune-2-mp-test,Soldier of Fortune 2 MP Test,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+sof2,Soldier of Fortune II: Double Helix,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+ase-soldiers-heroes-of-wwii,Soldiers: Heroes of WWII,v0.9.9 or earlier,no,yes,ase,,Join by address
+sonicrushads,Sonic Rush Adventure (DS),v0.9.13,no,no,,catalog_only,removed
+spellforce,Spellforce: The Order of Dawn,v0.9.13,no,no,,lan,removed
+ase-splinter-cell-chaos-theory-coop,Splinter Cell Chaos Theory COOP,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-splinter-cell-chaos-theory-versus,Splinter Cell Chaos Theory Versus,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-splinter-cell-pandora-tomorrow,Splinter Cell: Pandora Tomorrow,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam2001120,Split Fiction,v0.9.17,no,no,,in_game,removed
+startrekonline,Star Trek Online,v0.9.14,no,no,,in_game,removed
+bcommander,Star Trek: Bridge Commander,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ef2,Star Trek: Elite Force II,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+starfleetacademy,Star Trek: Starfleet Academy,v0.9.14,no,no,,lan,removed
+starfleetcommand,Star Trek: Starfleet Command Gold Edition,v0.9.14,no,no,,lan,removed
+ef,Star Trek: Voyager Elite Force,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+jk2,Star Wars Jedi Knight II: Jedi Outcast,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+jkdf2,Star Wars Jedi Knight: Dark Forces II,v0.9.14,no,no,,lan,removed
+jka,Star Wars Jedi Knight: Jedi Academy,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+jkmots,Star Wars Jedi Knight: Mysteries of the Sith,v0.9.14,no,no,,lan,removed
+swbf,Star Wars: Battlefront,v0.9.9 or earlier,yes,yes,gamespy2,,directory + Join
+steam1237980,Star Wars: Battlefront (2015),v0.9.17,no,no,,in_game,removed
+swbfespsp,Star Wars: Battlefront - Elite Squadron (PSP),v0.9.13,no,no,,catalog_only,removed
+steam1237950,Star Wars: Battlefront II (2017),v0.9.17,no,no,,in_game,removed
+swrcommando,Star Wars: Republic Commando,v0.9.13,no,no,gamespy,,removed
+steam1222730,STAR WARS: Squadrons,v0.9.17,no,no,,in_game,removed
+steam1286830,STAR WARS: The Old Republic,v0.9.17,no,no,,in_game,removed
+starcraft,StarCraft,v0.9.13,no,no,,lan,removed
+steam950050,Starlink: Battle for Atlas,v0.9.17,no,no,,local,removed
+tribes,Starsiege: Tribes,v0.9.9 or earlier,yes,yes,tribes,,directory + Join
+steam460920,Steep,v0.9.17,no,no,,in_game,removed
+sf3remixps3mb,Street Fighter 3 Remix (PS3),v0.9.13,no,no,,catalog_only,removed
+sf3remixxboxam,Street Fighter 3 Remix (Xbox360),v0.9.13,no,no,,catalog_only,removed
+strongholdl,Stronghold Legends,v0.9.13,no,no,,in_game,removed
+steam315210,Suicide Squad: Kill the Justice League,v0.9.18,no,no,,in_game,removed
+steam988910,Super Mega Baseball 3,v0.9.17,no,no,,in_game,removed
+steam1487210,Super Mega Baseball 4,v0.9.17,no,no,,in_game,removed
+steam314070,Super Mega Baseball: Extra Innings,v0.9.17,no,no,,local,removed
+bballarenaps3,Supersonic Acrobatic Rocket-Powered Battle-Cars (PS3),v0.9.13,no,no,,catalog_only,removed
+svencoop,Sven Co-op,v0.9.13,yes,yes,a2s,,directory + Join
+steam560370,SWAT 3: Tactical Game of the Year Edition,v0.9.17,no,no,,lan,removed
+swat4,SWAT 4,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+tablegamestds,Table Game Stadium (D3-Yuki) (Wii),v0.9.13,no,no,,catalog_only,removed
+ase-tactical-ops,Tactical Ops,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+talesofmonkeyep2,Tales of Monkey Island: Chapter 2 - The Siege of Spin,v0.9.13,no,no,,catalog_only,removed
+tf2,Team Fortress 2,v0.9.14,yes,yes,a2s,,directory + Join
+tfc,Team Fortress Classic,v0.9.9 or earlier,yes,yes,a2s,,directory + Join
+tecmoblkickds,Tecmo Bowl Kickoff (DS),v0.9.13,no,no,,catalog_only,removed
+terminator3,Terminator 3: The War of the Machines,v0.9.13,no,no,gamespy,,removed
+ase-terminus,Terminus,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+tesseract,Tesseract,v0.9.13,yes,no,tesseract,,directory
+testdrive2002,Test Drive (2002),v0.9.18,no,no,,local,removed
+steam646910,The Crew 2,v0.9.17,no,no,,in_game,removed
+steam2698940,The Crew Motorfest,v0.9.17,no,no,,in_game,removed
+steam67370,The Darkness II,v0.9.18,no,no,,in_game,removed
+steam3749720,The Division Resurgence,v0.9.17,no,no,,in_game,removed
+steam306130,The Elder Scrolls Online,v0.9.17,no,no,,in_game,removed
+steam267530,The LEGO Movie - Videogame,v0.9.18,no,no,,local,removed
+steam881320,The LEGO Movie 2 Videogame,v0.9.18,no,no,,local,removed
+steam640590,The LEGO NINJAGO Movie Video Game,v0.9.18,no,no,,local,removed
+lotro,The Lord of the Rings Online,v0.9.13,no,no,,in_game,removed
+themovies,The Movies,v0.9.13,no,no,,catalog_only,removed
+nfs1,The Need for Speed (PC),v0.9.13,no,no,,in_game,removed
+nfsse,The Need for Speed: Special Edition,v0.9.13,no,no,,lan,removed
+steam1577120,The Quarry,v0.9.18,no,no,,local,removed
+steam965320,The Settlers 7 : History Edition,v0.9.17,no,no,,in_game,removed
+steam965300,The Settlers : Heritage of Kings - History Edition,v0.9.17,no,no,,in_game,removed
+steam965310,The Settlers : Rise of an Empire - History Edition,v0.9.17,no,no,,in_game,removed
+steam2750080,The Settlers: New Allies,v0.9.17,no,no,,in_game,removed
+sims3outdoorliving,The Sims 3: Outdoor Living Stuff,v0.9.13,no,no,,catalog_only,removed
+soaf,The Sum of All Fears,v0.9.9 or earlier,no,yes,ghostrecon,,Join by address
+soafd,The Sum of All Fears Demo,v0.9.9 or earlier,no,yes,ghostrecon,,Join by address
+steam2229820,Theme Hospital,v0.9.17,no,no,,lan,removed
+thugpro,THUG Pro,v0.9.13,no,no,gamespy,,removed
+steam1712840,Tiny Tina's Assault on Dragon Keep: A Wonderlands One-shot Adventure,v0.9.18,no,no,,lan,removed
+steam1286680,Tiny Tina's Wonderlands,v0.9.18,no,no,,lan,removed
+steam1237970,Titanfall 2,v0.9.17,no,no,,in_game,removed
+steam21800,Tom Clancy's EndWar,v0.9.17,no,no,,in_game,removed
+steam2231380,Tom Clancy's Ghost Recon Breakpoint,v0.9.17,no,no,,in_game,removed
+steam13620,Tom Clancy's Ghost Recon Desert Siege,v0.9.17,no,no,,in_game,removed
+steam460930,Tom Clancy's Ghost Recon Wildlands,v0.9.17,no,no,,in_game,removed
+r6extraction,Tom Clancy's Rainbow Six Extraction,v0.9.14,no,no,,in_game,removed
+r6siege,Tom Clancy's Rainbow Six Siege,v0.9.14,no,no,,in_game,removed
+r6lockdown,Tom Clancy's Rainbow Six: Lockdown,v0.9.14,no,no,,lan,removed
+r6vegas,Tom Clancy's Rainbow Six: Vegas,v0.9.14,no,no,,lan,removed
+r6vegas2,Tom Clancy's Rainbow Six: Vegas 2,v0.9.14,no,no,,lan,removed
+steam33220,Tom Clancy's Splinter Cell Conviction,v0.9.17,no,no,,in_game,removed
+steam365590,Tom Clancy's The Division,v0.9.17,no,no,,in_game,removed
+steam2221490,Tom Clancy's The Division 2,v0.9.17,no,no,,in_game,removed
+thawpc,Tony Hawk's American Wasteland (PC),v0.9.13,no,no,,in_game,removed
+thps4pc,Tony Hawk's Pro Skater 4 (PC),v0.9.13,no,no,,in_game,removed
+steam1785650,TopSpin 2K25,v0.9.18,no,no,,in_game,removed
+steam1011670,Totally Reliable Delivery Service,v0.9.18,no,no,,in_game,removed
+steam2458830,Towerborne,v0.9.17,no,no,,in_game,removed
+steam2225070,Trackmania,v0.9.17,no,no,,lan,removed
+steam11020,TrackMania Nations Forever,v0.9.17,no,no,,in_game,removed
+steam375900,Trackmania Turbo,v0.9.17,no,no,,local,removed
+steam7200,Trackmania United Forever,v0.9.17,no,no,,in_game,removed
+steam228760,TrackMania² Canyon,v0.9.17,no,no,,in_game,removed
+steam600720,Trackmania² Lagoon,v0.9.17,no,no,,in_game,removed
+steam232910,TrackMania² Stadium,v0.9.17,no,no,,in_game,removed
+steam243360,TrackMania² Valley,v0.9.17,no,no,,in_game,removed
+tremulous,Tremulous,v0.9.13,no,yes,quake3,,Join by address
+steam245490,Trials Fusion,v0.9.17,no,no,,in_game,removed
+steam641080,Trials Rising,v0.9.17,no,no,,in_game,removed
+tribes2,Tribes 2,v0.9.9 or earlier,yes,yes,tribes2,,directory + Join
+tribes3,Tribes 3: Rivals,v0.9.14,no,no,,in_game,removed
+steam858820,Tribes of Midgard,v0.9.18,no,no,,in_game,removed
+tribesv,Tribes: Vengeance,v0.9.9 or earlier,yes,yes,gamespy2,,directory + Join
+ase-tribes-vengeance-demo,Tribes: Vengeance demo,v0.9.9 or earlier,no,yes,gamespy2,,Join by address
+ase-trophy-hunter-3,Trophy Hunter 3,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+turok2,Turok 2: Seeds of Evil,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-universal-combat,Universal Combat,v0.9.9 or earlier,no,yes,ase,,Join by address
+universalcombatsem,Universal Combat: Special Edition Multiplayer,v0.9.13,no,no,,in_game,removed
+steam470220,UNO,v0.9.17,no,no,,in_game,removed
+unowii,UNO (WiiWare),v0.9.13,no,no,,catalog_only,removed
+steam1225570,Unravel Two,v0.9.17,no,no,,local,removed
+unreal,Unreal,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ase-unreal-2-xmp,Unreal 2 XMP,v0.9.9 or earlier,yes,yes,unreal2,,directory + Join
+ase-unreal-2-xmp-demo,Unreal 2 XMP demo,v0.9.9 or earlier,no,yes,unreal2,,Join by address
+ut99,Unreal Tournament,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ut2003,Unreal Tournament 2003,v0.9.9 or earlier,yes,yes,unreal2,,directory + Join
+ase-unreal-tournament-2003-demo,Unreal Tournament 2003 demo,v0.9.9 or earlier,no,yes,unreal2,,Join by address
+ut2004,Unreal Tournament 2004,v0.9.9 or earlier,yes,yes,unreal2,,directory + Join
+ase-unreal-tournament-2004-demo,Unreal Tournament 2004 demo,v0.9.9 or earlier,no,yes,unreal2,,Join by address
+ase-unreal-tournament-2004-old,Unreal Tournament 2004 old,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+ut3pc,Unreal Tournament 3 (PC),v0.9.13,no,no,gamespy3,,removed
+utdc,Unreal Tournament: Dreamcast,v0.9.13,no,no,,catalog_only,removed
+unvanquished,Unvanquished,v0.9.13,no,yes,quake3,,Join by address
+urt,Urban Terror,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+vrally99,V-Rally: Multiplayer Championship Edition,v0.9.18,no,no,,local,removed
+vietcong,Vietcong,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+vietcong2,Vietcong 2,v0.9.13,no,no,gamespy2,,removed
+virtuatennis4,Virtua Tennis 4,v0.9.13,no,no,,in_game,removed
+dow-dc,"Warhammer 40,000: Dawn of War – Dark Crusade",v0.9.13,no,no,,in_game,removed
+warmonger,Warmonger,v0.9.13,no,no,,lan,removed
+warsow,Warsow,v0.9.13,yes,yes,quake3,,directory + Join
+steam719040,Wasteland 3,v0.9.17,no,no,,in_game,removed
+steam243470,Watch Dogs,v0.9.17,no,no,,in_game,removed
+steam447040,Watch Dogs 2,v0.9.17,no,no,,in_game,removed
+steam2239550,Watch Dogs: Legion,v0.9.17,no,no,,in_game,removed
+steam21010,Watchmen: The End is Nigh,v0.9.18,no,no,,local,removed
+steam21030,Watchmen: The End is Nigh Part 2,v0.9.18,no,no,,local,removed
+steam488950,Werewolves Within,v0.9.17,no,no,,in_game,removed
+wot,Wheel of Time,v0.9.9 or earlier,yes,yes,gamespy,,directory + Join
+steam1938010,WILD HEARTS,v0.9.17,no,no,,in_game,removed
+ase-wild-wings,Wild Wings,v0.9.9 or earlier,no,yes,gamespy,,Join by address
+wingsofpreyd,Wings of Prey Demo,v0.9.13,no,no,,catalog_only,removed
+et,Wolfenstein: Enemy Territory,v0.9.9 or earlier,yes,yes,quake3,,directory + Join
+ase-wolfenstein-enemy-territory-test,Wolfenstein: Enemy Territory test,v0.9.9 or earlier,no,yes,quake3,,Join by address
+wolfyoungblood,Wolfenstein: Youngblood,v0.9.14,no,no,,in_game,removed
+woodytwolegs,Woody Two-Legs: Attack of the Zombie Pirates,v0.9.13,no,no,,catalog_only,removed
+wiccomplete,World in Conflict: Complete Edition,v0.9.17,no,no,,retired,removed
+wsoppc,World Series of Poker (PC),v0.9.13,no,no,,catalog_only,removed
+wormswiiware,Worms (WiiWare),v0.9.13,no,no,,catalog_only,removed
+steam385730,WWE 2K16,v0.9.18,no,no,,local,removed
+steam510510,WWE 2K17,v0.9.18,no,no,,local,removed
+steam664430,WWE 2K18,v0.9.18,no,no,,local,removed
+steam817130,WWE 2K19,v0.9.18,no,no,,local,removed
+steam1015500,WWE 2K20,v0.9.18,no,no,,local,removed
+steam1255630,WWE 2K22,v0.9.18,no,no,,local,removed
+steam1942660,WWE 2K23,v0.9.18,no,no,,local,removed
+steam2315690,WWE 2K24,v0.9.18,no,no,,local,removed
+steam2878960,WWE 2K25,v0.9.18,no,no,,in_game,removed
+steam3717070,WWE 2K26,v0.9.18,no,no,,in_game,removed
+smackdnps2r,WWE Smackdown vs RAW (PS2) Retail,v0.9.13,no,no,,catalog_only,removed
+steam7770,X-COM: Enforcer,v0.9.18,no,no,,lan,removed
+steam7730,X-COM: Interceptor,v0.9.18,no,no,,lan,removed
+xmenlegps2pals,"X-Men Legends (PS2, PAL Spanish)",v0.9.13,no,no,,catalog_only,removed
+xmenlegpc,X-Men Legends PC,v0.9.13,no,no,,catalog_only,removed
+steam200510,XCOM: Enemy Unknown,v0.9.18,no,no,,in_game,removed
+xonotic,Xonotic,v0.9.13,yes,yes,darkplaces,,directory + Join
+ase-xpand-rally,Xpand Rally,v0.9.9 or earlier,no,yes,ase,,Join by address
+ase-xpand-rally-demo,Xpand Rally demo,v0.9.9 or earlier,no,yes,ase,,Join by address
+steam613880,Zoo Tycoon: Ultimate Animal Collection,v0.9.17,no,no,,in_game,removed

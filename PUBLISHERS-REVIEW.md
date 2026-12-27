@@ -1,6 +1,8 @@
 # Multiplayer profiles by publisher, second review
 
-Reviewed on December 26, 2026. The 98 candidates and 36 of the 39 additional cases add 134 launch profiles and 134 bundled images. Three cases remain open.
+Historical record through 0.9.18. See the [active catalog](EDITIONS.md) for current server browser support.
+
+Reviewed on December 26, 2026. The 98 candidates and 36 of the 39 additional cases add 134 launch profiles and 134 bundled images. Three cases are excluded under the [catalog criteria](CONTRIBUTING.md#adding-a-game). None of the three Windows clients was installed for live testing.
 
 Use **In-game multiplayer → Launch game**. Select a session inside the client. A Steam link identifies the edition OpenASE launches. For the other eight games, set the executable in **Options → Games**.
 
@@ -143,14 +145,14 @@ The selected mode describes one documented way to play. Local includes shared sc
 | [F1 2011](https://store.steampowered.com/app/44360/) | [Steam 44360](https://store.steampowered.com/app/44360/) | Local | The Windows manual documents two-player split-screen and a separate LAN mode. [Source](https://cdn.akamai.steamstatic.com/steam/apps/44360/manuals/F1_2011_Digital_Man_G4W_US_v2.pdf?t=1447354438#page=5) |
 | [F1 2014](https://store.steampowered.com/app/226580/) | [Steam 226580](https://store.steampowered.com/app/226580/) | Local | The PC review documents local two-player split-screen and a separate LAN option. [Source](https://expansivedlc.com/f1-2014-pc-play/) |
 | [F1 2015](https://store.steampowered.com/app/286570/) | [Steam 286570](https://store.steampowered.com/app/286570/) | LAN | PCGamingWiki lists native LAN multiplayer for up to 16 players. [Source](https://www.pcgamingwiki.com/wiki/List_of_games_with_LAN_multiplayer_for_16_or_more_players) |
-| [F1 2016](https://store.steampowered.com/app/391040/) | — | Pending | The reference describes online sessions. Windows matchmaking and offline alternatives remain unverified. [Source](https://www.feralinteractive.com/en/faqs/f12016/1.0.1/steam/) |
+| [F1 2016](https://store.steampowered.com/app/391040/) | — | Excluded | [Steam](https://store.steampowered.com/api/appdetails?appids=391040&l=english) lists multiplayer. The [Feral FAQ](https://www.feralinteractive.com/en/faqs/f12016/1.0.1/steam/) describes in-game sessions on Mac. No external Windows server list or direct join was verified. |
 | [F1 2017](https://store.steampowered.com/app/515220/) | [Steam 515220](https://store.steampowered.com/app/515220/) | LAN | Codemasters added LAN mode to the PC edition in patch 1.9. Use the LAN option in the installed game. [Source](https://steamcommunity.com/app/515220/announcements/) |
 | [F1 2018](https://store.steampowered.com/app/737800/) | [Steam 737800](https://store.steampowered.com/app/737800/) | LAN | F1 2018 includes an in-game LAN option for racing with friends. Use the LAN menu in the installed game. [Source](https://level-1.fr/f1-2018/) |
 | [F1 2020](https://store.steampowered.com/app/1080110/) | [Steam 1080110](https://store.steampowered.com/app/1080110/) | Local | The PC edition supports same-screen split-screen racing and a separate LAN option. [Source](https://primagames.com/gaming/f1-2020-technical-review-graphics-performance-benchmark) |
 | [F1 2021](https://store.steampowered.com/app/1134570/) | [Steam 1134570](https://store.steampowered.com/app/1134570/) | Local | EA documents two-player split-screen and a separate LAN mode. [Source](https://www.ea.com/en-au/news/f1-2021-f2-2021-update) |
 | [F1 22](https://store.steampowered.com/app/1692250/) | [Steam 1692250](https://store.steampowered.com/app/1692250/) | Local | EA documents two-player split-screen. The original Steam metadata also lists LAN PvP and LAN co-op. [Source](https://www.ea.com/ea-studios/ea-sports/news/f1-22-announce) |
 | [F1 23](https://store.steampowered.com/app/2108330/) | [Steam 2108330](https://store.steampowered.com/app/2108330/) | Local | The PC edition supports two-player split-screen and a separate LAN option. [Source](https://www.racingforever.com/Jeux-videos-Test-de-F1-23_a3599.html) |
-| [GRID (2019)](https://store.steampowered.com/app/703860/) | — | Pending | Reports about online play after the service closure differ. Windows matchmaking remains unverified. [Source](https://www.ea.com/legal/service-updates/a-h) |
+| [GRID (2019)](https://store.steampowered.com/app/703860/) | — | Excluded | [EA](https://www.ea.com/legal/service-updates/a-h) retired the Steam service on December 19, 2025. Player reports in [January](https://steamcommunity.com/app/703860/discussions/0/679608903390026685/) and [February 2026](https://steamcommunity.com/app/703860/discussions/0/756177131776694939/) differ. Neither establishes an external server list or direct join. |
 | [Operation Flashpoint: Dragon Rising](https://store.steampowered.com/app/12830/) | [Steam 12830](https://store.steampowered.com/app/12830/) | LAN | The Windows edition supports LAN for co-op and versus play. Steam players also documented hosting and joining through the LAN menu after official multiplayer support ended. [Source](https://steamcommunity.com/app/12830/discussions/0/1736588252375603633/?ctp=1) |
 | [Operation Flashpoint: Red River](https://store.steampowered.com/app/44340/) | [Steam 44340](https://store.steampowered.com/app/44340/) | LAN | The Windows manual explicitly lists LAN play alongside its historical Games for Windows Live online service. The campaign supports co-op. [Source](https://epix.xbox.com/shaxam/0201/a3/6b/a36b94ac-7793-4911-ae56-8e0742be2b7d.pdf?v=1#page=13) |
 
@@ -158,7 +160,7 @@ The selected mode describes one documented way to play. Local includes shared sc
 
 | Game and source | Launch | Mode | Evidence |
 |---|---|---|---|
-| [Adibou et les voleurs d’énergie](https://www.fnac.com/a1588913/Adibou-et-Les-Voleurs-D-Energie-Jeu-video-PC) | — | Pending | The Windows release has a two-player mode. The PC listings do not identify whether the players share a screen, alternate turns or connect over a network. [Source](https://www.gamekult.com/jeux/adibou-et-les-voleurs-d-energie-3050050684.html) |
+| [Adibou et les voleurs d’énergie](https://www.fnac.com/a1588913/Adibou-et-Les-Voleurs-D-Energie-Jeu-video-PC) | — | Excluded | The PC CD-ROM listings from Fnac and [Cdiscount](https://www.cdiscount.com/jeux-pc-video-console/pc/adibou-les-voleurs-d-energie/f-1030915-5390102509293.html) advertise two players. Neither documents a server list or direct join. |
 
 ### Take-Two / 2K
 

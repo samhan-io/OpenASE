@@ -6,12 +6,12 @@
 
 - [Latest stable release](https://github.com/samhan-io/OpenASE/releases/latest): Packages and release notes.
 - [User manual](https://openase.org/#manual): Installation, server lists, filters and keyboard shortcuts.
-- [Supported games](https://openase.org/#games): Games and editions in the published release. Some need a server address or a LAN host.
+- [Supported games](https://openase.org/#games) lists active profiles in development. Some need a server address or a LAN host.
 - [Frequently asked questions](https://openase.org/#faq): Requirements and troubleshooting.
 
 ## Development
 
-- [Multiplayer editions](https://github.com/samhan-io/OpenASE/blob/main/MULTIPLAYER.md) covers the new game directories, launcher requirements and closed services.
+- [Active profiles](https://github.com/samhan-io/OpenASE/blob/main/EDITIONS.md) lists server directories, Join commands and native LAN discovery in development.
 - [Latest changes](https://openase.org/#release-notes): New games and connection instructions in the stable release.
 - [Source code and build instructions](https://github.com/samhan-io/OpenASE): Project repository and README.
 - [Roadmap](https://github.com/samhan-io/OpenASE/blob/main/ROADMAP.md): Protocol coverage and client testing.

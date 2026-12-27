@@ -20,7 +20,7 @@ pub(crate) struct View {
 // Directory tags may describe multiple editions. Use a display label only;
 // never choose a client or protocol from a snapshot.
 fn label(tag: &str) -> String {
-    let game = catalog::game(tag).or_else(|| {
+    let game = catalog::active_game(tag).or_else(|| {
         catalog::games().iter().find(|g| {
             g.directory_ids
                 .iter()

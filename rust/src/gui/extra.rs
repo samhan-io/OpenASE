@@ -96,7 +96,7 @@ fn op_label(op: Op) -> &'static str {
 }
 
 fn game_combo(ui: &mut egui::Ui, id: &str, game: &mut String, allow_any: bool) {
-    let label = catalog::game(game).map_or(tr("Any game").to_string(), |g| g.name.clone());
+    let label = catalog::active_game(game).map_or(tr("Any game").to_string(), |g| g.name.clone());
     egui::ComboBox::from_id_salt(id)
         .width(230.0)
         .selected_text(label)
@@ -147,7 +147,7 @@ impl OpenAseApp {
             &self.settings.recently_imported,
         ] {
             for server in list {
-                let unreal = catalog::game(&server.game)
+                let unreal = catalog::active_game(&server.game)
                     .is_some_and(|game| game.game_port_query_offset != 0);
                 if unreal && !saved.contains(server) {
                     saved.push(server.clone());
@@ -655,7 +655,7 @@ impl OpenAseApp {
                         ui.label(tr("Games shown in the filter tree:"));
                         egui::ScrollArea::vertical().max_height(150.0).show(ui, |ui| {
                             for (id, visible) in &mut wizard.visible {
-                                let Some(game) = catalog::game(id) else { continue };
+                                let Some(game) = catalog::active_game(id) else { continue };
                                 let installed = !self.settings.game(id).program_location.is_empty();
                                 let label = if installed { fill(tr("{}  (installed)"), &[&game.name]) } else { game.name.clone() };
                                 ui.checkbox(visible, label);
@@ -806,7 +806,8 @@ impl OpenAseApp {
             });
         });
         if ok {
-            if let Some(game) = catalog::game(&import.game).filter(|game| !game.supports_queries())
+            if let Some(game) =
+                catalog::active_game(&import.game).filter(|game| !game.supports_queries())
             {
                 self.dialogs.error = Some(fill(
                     tr("Server queries are not available for {}."),
@@ -1040,7 +1041,8 @@ pub(super) fn resolve_query_ports(
     addresses: Vec<String>,
     timeout: Duration,
 ) -> Vec<String> {
-    let Some(game) = catalog::game(game_id).filter(|game| game.game_port_query_offset != 0) else {
+    let Some(game) = catalog::active_game(game_id).filter(|game| game.game_port_query_offset != 0)
+    else {
         return addresses;
     };
     let resolve =

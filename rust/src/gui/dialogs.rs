@@ -296,7 +296,7 @@ impl OpenAseApp {
                     ui.label(tr("Game"));
                     egui::ComboBox::from_id_salt("add-game")
                         .width(240.0)
-                        .selected_text(catalog::game(&game).map_or("", |g| g.name.as_str()))
+                        .selected_text(catalog::active_game(&game).map_or("", |g| g.name.as_str()))
                         .show_ui(ui, |ui| {
                             for entry in catalog::games_by_name() {
                                 if ui
@@ -308,12 +308,12 @@ impl OpenAseApp {
                             }
                         });
                     ui.end_row();
-                    manual_game =
-                        catalog::game(&game).filter(|g| g.manual_lan || g.multiplayer.is_some());
+                    manual_game = catalog::active_game(&game)
+                        .filter(|g| g.manual_lan || g.multiplayer.is_some());
                     if manual_game.is_some() {
                         return;
                     }
-                    direct = catalog::game(&game).filter(|g| g.allows_direct_join());
+                    direct = catalog::active_game(&game).filter(|g| g.allows_direct_join());
                     let hint = match direct {
                         Some(g) if g.supports_queries() => "IPv4:12203",
                         Some(g) if g.join_needs_port() => "IPv4:port",
@@ -565,7 +565,7 @@ impl OpenAseApp {
                         for player in &server.players {
                             let name = strip_quake_colors(&player.name);
                             if name.to_lowercase().contains(&needle) {
-                                let game = catalog::game(&server.game)
+                                let game = catalog::active_game(&server.game)
                                     .map_or(String::new(), |game| game.short.clone());
                                 results.push((
                                     name,
@@ -703,7 +703,7 @@ impl OpenAseApp {
     }
 
     fn start_auto_search(&mut self, ctx: &egui::Context, game_id: &str) {
-        let Some(game) = catalog::game(game_id) else {
+        let Some(game) = catalog::active_game(game_id) else {
             return;
         };
         if let Some(search) = &self.dialogs.search {
@@ -1057,7 +1057,7 @@ fn games_tab(ui: &mut egui::Ui, draft: &mut OptionsDraft) -> Option<String> {
         });
         ui.add_space(8.0);
         ui.allocate_ui_with_layout(vec2(320.0, 320.0), top_down, |ui| {
-            let Some(game) = draft.selected_game.as_deref().and_then(catalog::game) else {
+            let Some(game) = draft.selected_game.as_deref().and_then(catalog::active_game) else {
                 ui.label(tr("Select a game on the left."));
                 return;
             };

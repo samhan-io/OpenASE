@@ -80,15 +80,12 @@ from the original Yahoo program.
 | Medal of Honor: Pacific Assault and demo | GameSpy | Add server by game or query port (13203 or 13300 by default). The demo filter expects d1.00. |
 | Sacred Underworld and Splinter Cell: Pandora Tomorrow | ASE | LAN or query port (2004 and 2346 respectively). Join requires a reported game port. |
 | Soldier of Fortune 2 MP Test | Quake 3 | 1fx master, protocol 2001, LAN or Add server |
-| Battlefield 2 Demo | GameSpy v3 | Add the query address (29900 by default). Copy the reported game address and enter it manually in the demo. |
 | F.E.A.R. and Tribes: Vengeance demos | GameSpy v2 | LAN or query address (27888 and 7778 respectively) |
 | No One Lives Forever 2 and Serious Sam: The Second Encounter demos | GameSpy | LAN or Add server by game or query address |
 | Battlefield 2 | GameSpy v3 | OpenSpy, battlefield2.ms.playbf2.ru |
 | Battlefield Vietnam, F.E.A.R., Star Wars: Battlefront, Tribes: Vengeance | GameSpy v2 | OpenSpy |
 | Halo: Combat Evolved, Halo: Custom Edition | GameSpy v2 | s1.master.hosthpc.com |
 | SWAT 4 | GameSpy | master.swat4stats.com, OpenSpy |
-| Age of Empires II, The Conquerors, Cossacks, Praetorians and its demo | DirectPlay 4 | Add the host on UDP 47624. Replies need a TCP callback on a local port in 2300–2400. Join manually in the game. |
-| Age of Wonders: Shadow Magic | DirectPlay 8 | Add the host's session port (try UDP 2302 first). Join manually in the game. |
 | SDK test | EYE1 | Enter the game port (default 500). OpenASE queries UDP at that port + 123. Configure the executable manually. No LAN broadcasts. |
 | Freelancer | DirectPlay | [FLServer daily list](https://flserver.de/topservers.php?timeframe=day), LAN or UDP 2302. After launch select the server in Multiplayer → LAN. |
 | Half-Life 2: Source Mods | A2S | LAN or direct, port 27015. Limited to custom folders on Steam app 320. Configure the matching client and install the mod before joining. |
@@ -106,12 +103,27 @@ from the original Yahoo program.
 | Counter-Strike 1.6, Condition Zero, Team Fortress Classic, Day of Defeat, Half-Life, Opposing Force, Deathmatch Classic, Ricochet | Valve A2S | Steam Web API (needs your own key) |
 | Counter-Strike: Source, Day of Defeat: Source, Half-Life 2: Deathmatch | Valve A2S | Steam Web API (needs your own key) |
 
-OpenASE has [759 entries across 353 series](EDITIONS.md).
-Of these, 210 have server queries or listings, nine support direct launch, one uses the
-in-game LAN browser, 476 appear under **In-game multiplayer** and 63 under
-**Catalog only**. See [directory entries](CATALOG.md) and
-[multiplayer editions](MULTIPLAYER.md) for availability and connection details.
-See the [first 178 additions](PUBLISHERS.md) and [134 further profiles by publisher](PUBLISHERS-REVIEW.md) for individual launch modes.
+### Server browser coverage
+
+The development build lists [205 profiles across 117 series](EDITIONS.md).
+Each profile has a built-in server directory, a Join command that passes
+a server address to the client, or native LAN discovery. Some directories
+require an API key or return no servers. Some clients need a successful
+status query before joining.
+
+| Configured capability | Profiles |
+| --- | ---: |
+| Directory and Join | 111 |
+| Directory without a Join command | 8 |
+| Join without a built-in directory | 76 |
+| LAN discovery without either of the above | 10 |
+
+The [0.9.18 audit](CATALOG-AUDIT-0.9.18.csv) records the first release seen
+from v0.9.9 through v0.9.18 and the outcome for each ID. Of 759 profiles,
+554 left the active catalog. They include 476 launcher profiles, one manual
+LAN menu, 63 reference entries and 14 query-only profiles without discovery.
+The 178 additions in 0.9.17 and 134 in 0.9.18 were all launcher profiles.
+Saved settings and favorites for archived games remain on disk.
 
 For the original Windows versions of Allied Assault, Spearhead and Breakthrough,
 Add server checks the usual GameSpy port (game port + 97) and switches only
@@ -121,17 +133,13 @@ the installation's sound drivers and remove any `+set r_allowExtensions 0`
 override. The [Windows retest](ROADMAP.md#client-and-directory-checks-december-26-2026)
 used `+set r_allowExtensions 1` and allowed over a minute for Breakthrough.
 
-Choose **In-game multiplayer → Launch game** to start a configured executable
-or a linked Steam edition. Check the message for LAN and retired services.
 For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
 
 The game tree, server list and favorites share 16 × 16 icons. OpenASE
-includes [696 images](rust/assets/game-icons) for all 759 entries.
-740 entries use game or series artwork, including covers. The other 19 use
-[thematic symbols](rust/assets/game-icons/README.md#thematic-icons). All work
-offline from the first launch. OpenASE never downloads game icons.
+includes [164 bundled images](rust/assets/game-icons) for all 205 active profiles.
+Related editions may share artwork. No icon downloads are required.
 
 Set a game path in **Options → Games**. OpenASE checks the executable or
 matching image, local Steam artwork, then the **Custom icon** (PNG, ICO or
@@ -162,9 +170,6 @@ the game and click **Join**. This starts the client without saving a favorite.
   demo, and the Medal of Honor demo. The latter three accept an optional password.
 
 Windows argument tests cover all ten entries. In-game verification is pending.
-For Rise of Nations, select **Legacy games → Rise of Nations → Launch game**, then choose a LAN
-session or enter the host address with **Join IP** in the game. OpenASE
-does not query the host or join automatically. See the [roadmap](ROADMAP.md).
 
 See [tested game clients](https://github.com/samhan-io/OpenASE/issues/1) for
 confirmed connections and [server directories](https://github.com/samhan-io/OpenASE/issues/4)

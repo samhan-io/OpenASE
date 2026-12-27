@@ -2,7 +2,7 @@
 //!
 //! Usage: cargo run --example query -- <game-id> <host:port>
 
-use openase::catalog::game;
+use openase::catalog::active_game;
 use openase::colors::strip_quake_colors;
 use openase::quake3::parse_address;
 use openase::query::{QueryOptions, query_server, resolve_query_port};
@@ -12,7 +12,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (Some(id), Some(address)) = (args.next(), args.next()) else {
         return Err("usage: query <game-id> <host:port>".into());
     };
-    let game = game(&id).ok_or_else(|| format!("unknown game {id}"))?;
+    let game = active_game(&id).ok_or_else(|| format!("unknown game {id}"))?;
     let game =
         &openase::masters::configured_game(game, &openase::settings::Settings::load().game(&id));
     let (host, port) = parse_address(&address, game.default_port)?;

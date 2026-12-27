@@ -1,6 +1,6 @@
 //! Additional catalog entries and protocol separation.
 use openase::{
-    catalog::{game, games},
+    catalog::game,
     query::{QueryOptions, query_server},
 };
 use std::{collections::HashSet, net::UdpSocket, thread, time::Duration};
@@ -16,7 +16,10 @@ fn catalog_notes_only_describe_entries_without_launch_or_query_support() {
     ] {
         assert_eq!(game(id).unwrap().catalog_note, Some(note));
     }
-    for g in games().iter().filter(|g| g.catalog_note.is_some()) {
+    for g in openase::catalog::all_profiles()
+        .iter()
+        .filter(|g| g.catalog_note.is_some())
+    {
         assert!(!g.directory_ids.is_empty());
         assert!(
             !g.supports_queries() && !g.manual_lan && !g.direct_join_only(),
@@ -35,7 +38,10 @@ fn catalog_notes_only_describe_entries_without_launch_or_query_support() {
 fn additional_titles_preserve_platforms_and_aliases() {
     let mut seen = HashSet::new();
     let mut active = 0;
-    for g in games().iter().filter(|g| !g.directory_ids.is_empty()) {
+    for g in openase::catalog::all_profiles()
+        .iter()
+        .filter(|g| !g.directory_ids.is_empty())
+    {
         for tag in &g.directory_ids {
             assert!(seen.insert(tag.to_ascii_lowercase()));
         }

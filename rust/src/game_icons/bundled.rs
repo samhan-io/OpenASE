@@ -23,6 +23,27 @@ pub fn bundled(game: &crate::catalog::Game) -> Option<&'static [u8]> {
 mod tests {
     use super::*;
     #[test]
+    fn only_active_artwork_is_embedded() {
+        let apps: std::collections::BTreeSet<_> = crate::catalog::games()
+            .iter()
+            .filter_map(artwork_app)
+            .collect();
+        let sources: BTreeMap<u32, String> =
+            serde_json::from_str(include_str!("steam.json")).unwrap();
+        for app in sources.keys() {
+            assert_eq!(steam(*app).is_some(), apps.contains(app), "{app}");
+        }
+        for game in crate::catalog::all_profiles() {
+            assert_eq!(
+                project(&game.id).is_some(),
+                game.is_active() && artwork_app(game).is_none(),
+                "{}",
+                game.id
+            );
+        }
+    }
+
+    #[test]
     fn catalog_images_decode_offline() {
         let sources: BTreeMap<String, String> =
             serde_json::from_str(include_str!("projects.json")).unwrap();
