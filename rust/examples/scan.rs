@@ -2,16 +2,59 @@
 //!
 //! Usage: cargo run --example scan -- <game-id> [limit]
 //!        cargo run --example scan -- list
+//!        cargo run --example scan -- directories <game-id> [game-id ...]
+//! The directories command checks each built-in source independently, without
+//! custom settings or individual server queries. An empty reply is a success.
 //! Uses the profile's per-game master selection. Set STEAM_API_KEY for Steam games (cs16).
 
-use openase::catalog::{active_game, games_by_name};
+use openase::catalog::{Master, active_game, games_by_name};
 use openase::colors::strip_quake_colors;
 use openase::quake3::parse_address;
-use openase::query::{QueryOptions, fetch_all_masters, query_server};
+use openase::query::{QueryOptions, fetch_all_masters, fetch_master, query_server};
+
+fn directories(ids: Vec<String>) -> Result<(), Box<dyn std::error::Error>> {
+    if ids.is_empty() {
+        return Err("usage: scan directories <game-id> [game-id ...]".into());
+    }
+    let timeout = QueryOptions::default().timeout;
+    let key = std::env::var("STEAM_API_KEY").unwrap_or_default();
+    let mut failed = false;
+    for id in ids {
+        let game = active_game(&id).ok_or_else(|| format!("unknown game {id}"))?;
+        if game.masters.is_empty() {
+            println!("{id}\tno built-in directory");
+        }
+        for master in &game.masters {
+            // Different editions and protocol versions can share an endpoint.
+            let source = match master {
+                Master::Quake3 { address, query } => format!("{address} {query}"),
+                Master::Networks333 { gamename, .. } => format!("{} {gamename}", master.label()),
+                _ => master.label(),
+            };
+            match fetch_master(master, timeout, &key, 500) {
+                Ok(list) => println!(
+                    "{id}\t{source}\t{} listed",
+                    list.total.unwrap_or(list.servers.len())
+                ),
+                Err(error) => {
+                    failed = true;
+                    eprintln!("{id}\t{source}\tfailed: {error}");
+                }
+            }
+        }
+    }
+    if failed {
+        return Err("one or more directory requests failed".into());
+    }
+    Ok(())
+}
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
     let id = args.next().unwrap_or_else(|| "q3".to_string());
+    if id == "directories" {
+        return directories(args.collect());
+    }
     if id == "list" {
         for game in games_by_name() {
             println!("{:<6} {}", game.id, game.name);

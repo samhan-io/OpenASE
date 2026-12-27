@@ -724,7 +724,14 @@ fn classic_gamespy_clients_use_advertised_or_supplied_ports() {
             [Master::Shogo { url }] if tag == "shogo" => {
                 assert_eq!(url, "https://www.shogoservers.com/")
             }
-            [Master::Networks333 { gamename, .. }] => assert_eq!(gamename, tag),
+            [
+                Master::Networks333 { gamename, .. },
+                Master::HttpList { url },
+            ] if tag == "blood2" => {
+                assert_eq!(gamename, tag);
+                assert_eq!(url, "https://maraakate.org/gamespy/blood2.txt");
+            }
+            [Master::Networks333 { gamename, .. }] if tag == "bz2" => assert_eq!(gamename, tag),
             _ => panic!("missing directory for {id}"),
         }
         let mut server = server_from_status(id, "192.0.2.1", 27888, vec![]);

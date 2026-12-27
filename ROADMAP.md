@@ -700,6 +700,32 @@ Use `OPENASE_TEST_QUERY_PORT` for a custom query socket and a disposable
 server log if the game hides player names, then close the test client and server.
 For a directory-only check, run `cargo run --locked --example scan -- <game-id> 0`.
 
+### Client and directory checks, December 27, 2026
+
+- [x] Confirm Allied Assault reached `CS_ACTIVE` on mohdm6 and both
+  UT2003 and UT2004 demo servers logged a new player after Join.
+  The retail editions in [#1](https://github.com/samhan-io/OpenASE/issues/1)
+  still need separate tests.
+
+- [x] Add LAN probes for classic Battlezone II and Blood 2. Loopback tests
+  cover the GameSpy tags and Blood 2's separate status port. A live LAN
+  server for each game is still needed for end-to-end verification.
+- [x] Add [Maraakate's Blood 2 directory](https://maraakate.org/gamespy/blood2.txt)
+  alongside 333networks. The live text file was empty. Local tests cover
+  duplicate entries, an empty reply and an HTML landing page.
+- [ ] Find live listings for the seven remaining games in [#4](https://github.com/samhan-io/OpenASE/issues/4).
+  All nine requests returned zero entries, including QFusion protocols
+  42 and 43 and both Blood 2 sources. Separate checks found 20 listings
+  for Operation Flashpoint: Resistance, 15 for IL-2 Forgotten Battles / 1946
+  and 320 for Neverwinter Nights: Enhanced Edition.
+
+Run this from `rust/` to check each built-in directory independently.
+The command reports request failures separately from empty results.
+
+```sh
+cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 ase-qfusion ase-il-2-sturmovik ase-kiss-psycho-circus ase-neverwinter-nights ase-operation-flashpoint
+```
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

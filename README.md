@@ -61,7 +61,8 @@ from the original Yahoo program.
 | KISS: Psycho Circus | GameSpy | [333networks](https://master.333networks.com/s/kiss) or a manual address using the game or query port |
 | Far Cry | ASE | [JoinGameServers](https://joingameservers.com/far-cry-server), LAN |
 | Devastation | ASE, LAN beacon | Add server by game address or use LAN |
-| Battlezone II (classic GameSpy version), Blood 2 | GameSpy | 333networks, Add server |
+| Battlezone II (classic GameSpy version) | GameSpy | 333networks, LAN, Add server |
+| Blood 2 | GameSpy | 333networks, [Maraakate](https://maraakate.org/gamespy/blood2.txt), LAN, Add server |
 | Shogo | GameSpy | [ShogoServers](https://www.shogoservers.com/), Add server |
 | Unreal II XMP and its demo | Unreal Engine 2 | [XMP Community directory](https://xmpcommunity.com/ms/) for the full game. Both editions support LAN and manual game or query addresses. |
 | Unreal Tournament 2003 and 2004 demos | Unreal Engine 2 | Add a compatible demo server by address |

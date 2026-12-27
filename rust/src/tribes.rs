@@ -653,5 +653,17 @@ pub fn http_master_list(url: &str, timeout: Duration) -> io::Result<Vec<String>>
         .limit(4 * 1024 * 1024)
         .read_to_string()
         .map_err(io::Error::other)?;
+    // A retired directory can redirect to a landing page with HTTP 200.
+    // Never collect unrelated addresses from its markup. An empty text
+    // file, on the other hand, is a valid response from Maraakate.
+    if text
+        .trim_start_matches('\u{feff}')
+        .trim_start()
+        .starts_with('<')
+    {
+        return Err(invalid(
+            "expected a plain-text server list, received markup",
+        ));
+    }
     Ok(crate::settings::parse_address_list(&text))
 }

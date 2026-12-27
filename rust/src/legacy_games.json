@@ -123,7 +123,10 @@
     "join": "+connect {address}"},
   {"id": "ase-blood-2", "name": "Blood 2",
     "short": "B2", "default_port": 27888, "exe_names": ["Blood2.EXE"], "protocol": "gamespy",
-    "masters": [{"kind": "networks333", "gamename": "blood2"}],
+    "masters": [
+      {"kind": "networks333", "gamename": "blood2"},
+      {"kind": "http_list", "url": "https://maraakate.org/gamespy/blood2.txt"}
+    ],
     "join": "+Connect {address}"},
   {"id": "ase-chaser", "name": "Chaser",
     "short": "C",

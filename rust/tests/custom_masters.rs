@@ -294,6 +294,40 @@ fn local_directory(
 }
 
 #[test]
+fn blood2_merges_directory_results_and_distinguishes_empty_from_html() {
+    let mut game = game("ase-blood-2").unwrap().clone();
+    let (api, first) = local_directory(&[r#"[[],{"total":0}]"#]);
+    let (text, second) = local_directory(&[
+        "192.0.2.3:28054\r\n192.0.2.3:28054\r\n",
+        "",
+        "<html>Directory moved to 192.0.2.4:28054</html>",
+    ]);
+    let [
+        Master::Networks333 { api: base, .. },
+        Master::HttpList { url },
+    ] = game.masters.as_mut_slice()
+    else {
+        panic!("missing Blood II directories");
+    };
+    *base = format!("{api}/");
+    *url = format!("{text}/blood2.txt");
+    let scan = || fetch_all_masters(&game, Duration::from_secs(1), "", 100);
+    let result = scan();
+    assert!(result.errors.is_empty());
+    assert_eq!(result.paged_total, Some(0));
+    assert_eq!(result.servers.len(), 1);
+    assert_eq!(result.servers[0].address, "192.0.2.3:28054");
+    let empty = scan();
+    assert!(empty.errors.is_empty() && empty.servers.is_empty());
+    let bad = scan();
+    assert!(bad.servers.is_empty());
+    assert_eq!(bad.errors.len(), 1);
+    assert!(bad.errors[0].contains("received markup"));
+    assert!(first.join().unwrap()[0][0].starts_with("GET /blood2?"));
+    assert_eq!(second.join().unwrap().len(), 3);
+}
+
+#[test]
 fn xmp_custom_xml_uses_query_ports_and_keeps_plain_lists() {
     let game = game("ase-unreal-2-xmp").unwrap();
     let (base, server) = local_directory(&[

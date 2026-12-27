@@ -98,6 +98,16 @@ pub fn guess_doom3_game(packet: &[u8]) -> Option<&'static str> {
     })
 }
 
+// These classic clients can answer manual queries without a game tag. A LAN
+// broadcast has no selected game, so require a matching tag for discovery.
+fn classic_gamespy_tag(id: &str) -> Option<&'static str> {
+    match id {
+        "ase-blood-2" => Some("blood2"),
+        "ase-battlezone-ii" => Some("bz2"),
+        _ => None,
+    }
+}
+
 /// The Devastation beacon announces the GameSpy port (game port + 10).
 /// <https://lancommander.app/GameServers/Devastation/>
 fn devastation_port(packet: &[u8]) -> Option<u16> {
@@ -137,15 +147,18 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     // gamename in the reply select the client.
     let mut gamespy_ports = HashSet::from(UT_PORTS);
     gamespy_ports.extend(SOF_PORTS);
-    for game in crate::catalog::games()
-        .iter()
-        .filter(|g| g.protocol == crate::catalog::Protocol::Gamespy && !g.gamespy_name.is_empty())
-    {
+    for game in crate::catalog::games().iter().filter(|g| {
+        g.protocol == crate::catalog::Protocol::Gamespy
+            && (!g.gamespy_name.is_empty() || classic_gamespy_tag(&g.id).is_some())
+    }) {
         if let Some(port) = game
             .fixed_query_port
             .or_else(|| game.default_port.checked_add(game.query_port_offset))
         {
             gamespy_ports.insert(port);
+            if let Some(alternate) = crate::lithtech::alternate_port(&game.id, port) {
+                gamespy_ports.insert(alternate);
+            }
         }
     }
     for port in gamespy_ports {
@@ -406,7 +419,8 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                 Some("sof")
             } else if let Some(game) = crate::catalog::games().iter().find(|g| {
                 g.protocol == crate::catalog::Protocol::Gamespy
-                    && g.matches_gamespy_name(&tag)
+                    && (g.matches_gamespy_name(&tag)
+                        || classic_gamespy_tag(&g.id) == Some(tag.as_str()))
                     && crate::gamespy::matches_mode(&g.id, |key| {
                         pairs
                             .iter()
@@ -422,6 +436,16 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
                 else {
                     continue;
                 };
+                // Blood II can reply on the game socket or on its dedicated
+                // status port. Merge only when hostport confirms that offset.
+                let port = pairs
+                    .iter()
+                    .find(|(k, _)| k.eq_ignore_ascii_case("hostport"))
+                    .and_then(|(_, value)| value.parse::<u16>().ok())
+                    .filter(|&p| {
+                        p != 0 && crate::lithtech::alternate_port(&game.id, p) == Some(port)
+                    })
+                    .unwrap_or(port);
                 address = format!("{}:{}", from.ip(), port);
                 Some(game.id.as_str())
             } else if UT_PORTS.contains(&from.port()) || tag == "ut" {
@@ -534,6 +558,34 @@ mod tests {
         assert_eq!(rows.len(), 3, "{rows:?}");
         for id in ["ase-fear-demo", "ase-soldier-of-fortune-2-mp-test", "sof2"] {
             assert!(rows.iter().any(|row| row.game == id));
+        }
+    }
+
+    #[test]
+    fn classic_gamespy_discovery_recognizes_tags_and_blood2_status_socket() {
+        let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let sender = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = socket.local_addr().unwrap();
+        let source = sender.local_addr().unwrap();
+        let game_port = source.port() - 166;
+        for reply in [
+            format!(r"\gamename\Blood2\hostport\{game_port}\final\"),
+            format!(r"\gsgamename\blood2\hostport\{game_port}\final\"),
+            r"\gamename\bz2\final\".into(),
+            r"\gamename\bzcc\final\".into(),
+        ] {
+            sender.send_to(reply.as_bytes(), target).unwrap();
+        }
+        let rows = collect_replies(&socket, Duration::from_millis(150)).unwrap();
+        assert_eq!(rows.len(), 2, "{rows:?}");
+        for (game, port) in [
+            ("ase-blood-2", game_port),
+            ("ase-battlezone-ii", source.port()),
+        ] {
+            assert!(rows.contains(&LanServer {
+                game: game.into(),
+                address: format!("127.0.0.1:{port}"),
+            }));
         }
     }
 
