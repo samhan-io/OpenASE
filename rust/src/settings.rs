@@ -248,6 +248,10 @@ pub struct Settings {
     pub games: BTreeMap<String, GameSettings>,
     pub favorites: Vec<ServerRef>,
     pub recent: Vec<ServerRef>,
+    /// Direct launches use game ports (sometimes just an IP), never query
+    /// ports. Keep these out of the list refreshed by the server browser.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub recent_addresses: BTreeMap<String, Vec<String>>,
     pub friends: Vec<String>,
     pub steam_api_key: String,
     pub network: NetworkSettings,
@@ -388,6 +392,23 @@ impl Settings {
         self.recent.retain(|entry| *entry != server);
         self.recent.insert(0, server);
         self.recent.truncate(RECENT_LIMIT);
+    }
+
+    /// Called only after the client starts. Store the validated endpoint,
+    /// never the command line, password or an unparsed text field.
+    pub fn remember_direct(&mut self, game: &crate::catalog::Game, target: &crate::model::Server) {
+        let address = if game.join_needs_port() {
+            target.join_address()
+        } else {
+            target.host.clone()
+        };
+        if target.game != game.id || crate::launch::direct_target(game, &address).is_err() {
+            return;
+        }
+        let entries = self.recent_addresses.entry(game.id.clone()).or_default();
+        entries.retain(|entry| entry != &address);
+        entries.insert(0, address);
+        entries.truncate(RECENT_LIMIT);
     }
 
     pub fn favorite_group(&self, server: &ServerRef) -> String {

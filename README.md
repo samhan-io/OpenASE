@@ -106,7 +106,7 @@ from the original Yahoo program.
 
 ### Server browser coverage
 
-OpenASE 0.9.19 lists [205 profiles across 117 series](EDITIONS.md).
+OpenASE 0.9.20 lists [205 profiles across 117 series](EDITIONS.md).
 Each profile has a built-in server directory, a Join command that passes
 a server address to the client, or native LAN discovery. Some directories
 require an API key or return no servers. Some clients need a successful
@@ -166,10 +166,25 @@ See the [roadmap](ROADMAP.md) for client tests.
 (<https://github.com/openspy>), "333networks" the 333networks masters.
 Ghost Recon and The Sum of All Fears support **Add server** and LAN discovery.
 
+### Searching and refreshing
+
+OpenASE checks the Windows registry and installed Steam applications,
+including configured secondary libraries. Existing game paths are preserved.
+Use **Options → Games → Auto-Search** to look for another installation.
+
+While a directory is responding, the status bar shows an activity indicator.
+Once the list arrives, it shows the number of server queries processed.
+If the table is empty, check the message for an unavailable directory, an
+empty response or filters that hide the results.
+
 ### Direct launch without server status
 
 Configure the executable in **Options → Games**, choose **Add Server**, select
 the game and click **Join**. This starts the client without saving a favorite.
+After a successful launch, **Recent addresses** keeps up to 20 destinations
+for that game. Choose an entry to fill the address, then click **Join**.
+Passwords are never stored in this history. **Clear** removes the list for
+the selected game. The history records launches even if the server is offline.
 
 - Enter an IPv4 address for Moto GP 2, Real War and Real War: Rogue States.
 - Enter IPv4 and the actual game port (for example `192.0.2.1:2346`) for

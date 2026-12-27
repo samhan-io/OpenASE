@@ -768,6 +768,21 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   The separate Resistance and Forgotten Battles / 1946 lists returned
   22 and 15 entries respectively.
 
+### 0.9.20 checks, December 27, 2026
+
+- [x] Run Allied Assault, Spearhead and Breakthrough with separate local
+  OpenMoHAA servers. Each expected player was listed and reached
+  `CS_ACTIVE` on mohdm6. Breakthrough required a choice in the recovery
+  window after the Spearhead test process failed to exit normally.
+- [x] Check all 205 active profiles for unique IDs and decodable bundled
+  artwork. Expand the 187 configured Join commands with a test address.
+  This checks arguments only. See [#1](https://github.com/samhan-io/OpenASE/issues/1)
+  for the remaining client tests.
+- [ ] Eleven of the 18 games in [#4](https://github.com/samhan-io/OpenASE/issues/4)
+  returned listings. All nine requests across the other seven games returned
+  empty lists. Resistance (22), Forgotten Battles / 1946 (15) and Enhanced
+  Edition (325) are separate editions.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

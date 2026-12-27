@@ -314,6 +314,40 @@ impl OpenAseApp {
                         return;
                     }
                     direct = catalog::active_game(&game).filter(|g| g.allows_direct_join());
+                    if direct.is_some()
+                        && let Some(entries) = self.settings.recent_addresses.get(&game)
+                        && !entries.is_empty()
+                    {
+                        ui.label(tr("Recent addresses"));
+                        let clear = ui
+                            .horizontal(|ui| {
+                                egui::ComboBox::from_id_salt(("recent-direct", &game))
+                                    .width(170.0)
+                                    .selected_text(if entries.contains(&address) {
+                                        &address
+                                    } else {
+                                        tr("Recent addresses")
+                                    })
+                                    .show_ui(ui, |ui| {
+                                        for endpoint in entries {
+                                            if ui
+                                                .selectable_label(address == *endpoint, endpoint)
+                                                .clicked()
+                                            {
+                                                address.clone_from(endpoint);
+                                                password.clear();
+                                            }
+                                        }
+                                    });
+                                ui.button(tr("Clear")).clicked()
+                            })
+                            .inner;
+                        if clear {
+                            self.settings.recent_addresses.remove(&game);
+                            self.settings_dirty = true;
+                        }
+                        ui.end_row();
+                    }
                     let hint = match direct {
                         Some(g) if g.supports_queries() => "IPv4:12203",
                         Some(g) if g.join_needs_port() => "IPv4:port",
@@ -382,6 +416,10 @@ impl OpenAseApp {
                     .map_err(|error| error.to_string())
                     .and_then(|target| {
                         openase::launch::join(entry, &settings, &target, &password)
+                            .map(|_| {
+                                self.settings.remember_direct(entry, &target);
+                                self.settings_dirty = true;
+                            })
                             .map_err(|error| super::client_launch_error(entry, &settings, error))
                     })
                     .map(|_| self.status = fill(tr("Launched {}"), &[&entry.name]))
@@ -722,7 +760,7 @@ impl OpenAseApp {
         let tx = self.tx.clone();
         let ctx = ctx.clone();
         std::thread::spawn(move || {
-            if let Some(path) = detect::detect_from_registry(game) {
+            if let Some(path) = detect::InstallLookup::scan().find(game) {
                 let _ = tx.send(Msg::SearchFound(path.display().to_string()));
             }
             let mut last = Instant::now();

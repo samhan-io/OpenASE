@@ -197,6 +197,17 @@ struct Scan {
 }
 
 impl Scan {
+    /// Directory discovery has no known denominator. The worker can finish
+    /// queries before the UI drains the master list, so check the total first.
+    fn progress(&self) -> Option<(usize, usize)> {
+        (self.total > 0).then(|| {
+            (
+                self.done.load(Ordering::Relaxed).min(self.total),
+                self.total,
+            )
+        })
+    }
+
     fn completion_message(self) -> String {
         if self.stop.load(Ordering::Relaxed) {
             return tr("Scan stopped").to_owned();
@@ -280,6 +291,8 @@ pub struct OpenAseApp {
     scroll_to_selected: bool,
     /// Paging state of games listed by 333networks.
     paging: HashMap<String, Paging>,
+    /// Keep discovery outcomes separate from transient status-bar messages.
+    empty_directories: HashMap<String, String>,
     /// Game whose next page is being downloaded (one request at a time).
     more_in_flight: Option<(String, u64)>,
     /// Rows drawn in the server list on the last frame.
@@ -299,11 +312,12 @@ impl OpenAseApp {
         i18n::set_language(settings.language);
         apply_palette(&cc.egui_ctx, &settings.colors);
 
-        // Quick registry detection for games without a program location.
+        // Share installation discovery across all games at startup.
+        let installations = detect::InstallLookup::scan();
         for game in catalog::games() {
             let entry = settings.games.entry(game.id.clone()).or_default();
             if entry.program_location.is_empty()
-                && let Some(path) = detect::detect_from_registry(game)
+                && let Some(path) = installations.find(game)
             {
                 entry.program_location = path.display().to_string();
             }
@@ -347,6 +361,7 @@ impl OpenAseApp {
             lan_servers: Vec::new(),
             scroll_to_selected: false,
             paging: HashMap::new(),
+            empty_directories: HashMap::new(),
             more_in_flight: None,
             on_screen: Vec::new(),
             list_offset: 0.0,
@@ -576,6 +591,7 @@ impl OpenAseApp {
                 self.status = tr("Scan stopped").to_string();
             }
             self.paging.remove(id);
+            self.empty_directories.remove(id);
             if self
                 .more_in_flight
                 .as_ref()
@@ -671,10 +687,9 @@ impl OpenAseApp {
             return;
         }
         let (generation, stop, done) = self.start_scan(
-            fill(tr("Scanning {}"), &[&game.name]),
+            fill(tr("Querying {} master servers..."), &[&game.name]),
             BTreeSet::from([game.id.clone()]),
         );
-        self.status = fill(tr("Querying {} master servers..."), &[&game.name]);
         let tx = self.tx.clone();
         let ctx = ctx.clone();
         let network = self.settings.network.clone();
@@ -867,6 +882,9 @@ impl OpenAseApp {
                     }
                     if let Some(scan) = &mut self.scan {
                         scan.total = queried;
+                        if let Some(game) = definition {
+                            scan.label = fill(tr("Scanning {}"), &[&game.name]);
+                        }
                     }
                     // The details pane of a selected listed server needs a query.
                     if let Some(key) = self.selected.clone().filter(|key| key.game == game) {
@@ -894,6 +912,10 @@ impl OpenAseApp {
                     } else {
                         None
                     };
+                    self.empty_directories.remove(&game);
+                    if empty && let Some(message) = &directory_status {
+                        self.empty_directories.insert(game, message.clone());
+                    }
                     if let Some(scan) = &mut self.scan {
                         scan.directory_status = directory_status;
                     }
@@ -2134,6 +2156,12 @@ impl OpenAseApp {
                         &[&game.name],
                     )
                 }
+                Some(game) if self.store.get(&game.id).is_some_and(|rows| !rows.is_empty()) => {
+                    tr("No servers match the current filters.").to_owned()
+                }
+                Some(game) if self.empty_directories.contains_key(&game.id) => {
+                    self.empty_directories[&game.id].clone()
+                }
                 _ => tr("<- select a game and click Refresh, or add a server").to_string(),
             };
             ui.add_space(30.0);
@@ -2606,18 +2634,17 @@ impl OpenAseApp {
         let slots: usize = rows.iter().filter_map(|server| server.max_players).sum();
         ui.horizontal(|ui| {
             if let Some(scan) = &self.scan {
-                let done = scan.done.load(Ordering::Relaxed);
-                let fraction = if scan.total > 0 {
-                    done as f32 / scan.total as f32
+                if let Some((done, total)) = scan.progress() {
+                    ui.add(
+                        egui::ProgressBar::new(done as f32 / total as f32)
+                            .desired_width(140.0)
+                            .desired_height(12.0),
+                    );
+                    ui.label(format!("{} {done}/{total}", scan.label));
                 } else {
-                    0.0
-                };
-                ui.add(
-                    egui::ProgressBar::new(fraction)
-                        .desired_width(140.0)
-                        .desired_height(12.0),
-                );
-                ui.label(format!("{} {}/{}", scan.label, done, scan.total));
+                    ui.spinner();
+                    ui.label(scan.directory_status.as_deref().unwrap_or(&scan.label));
+                }
             } else {
                 ui.label(&self.status);
             }
@@ -2812,9 +2839,10 @@ fn run_queries(
                     if let Ok((host, port)) = parse_address(&address, game.default_port) {
                         let server = query_server(&game, &host, port, &options);
                         let _ = tx.send(Msg::Server { generation, server });
+                        // Invalid directory entries are excluded from the UI total.
+                        done.fetch_add(1, Ordering::Relaxed);
+                        ctx.request_repaint_after(Duration::from_millis(100));
                     }
-                    done.fetch_add(1, Ordering::Relaxed);
-                    ctx.request_repaint_after(Duration::from_millis(100));
                 }
             });
         }
@@ -3440,6 +3468,8 @@ mod tests {
             },
         );
         app.more_in_flight = Some(("ut99".into(), generation));
+        app.empty_directories
+            .insert("ut99".into(), "unavailable".into());
 
         let previous = app.settings.games.clone();
         app.settings
@@ -3460,6 +3490,7 @@ mod tests {
         assert!(stop.load(Ordering::Relaxed));
         assert!(app.scan.is_none() && app.selected.is_none());
         assert!(app.paging.is_empty() && app.more_in_flight.is_none());
+        assert!(app.empty_directories.is_empty());
 
         // A worker might already have sent these messages when Options closed.
         app.tx
@@ -3495,6 +3526,17 @@ mod tests {
         app.scan_game(&egui::Context::default(), "q2");
         assert!(app.scan.is_none());
         assert_eq!(app.generation, 0);
+    }
+
+    #[test]
+    fn progress_waits_for_the_master_list_before_showing_counts() {
+        let mut app = OpenAseApp::from_settings(Settings::default());
+        let (_, _, done) = app.start_scan("Q2".into(), BTreeSet::from(["q2".into()]));
+        let scan = app.scan.as_mut().unwrap();
+        done.store(1, Ordering::Relaxed);
+        assert_eq!(scan.progress(), None);
+        scan.total = 3;
+        assert_eq!(scan.progress(), Some((1, 3)));
     }
 
     #[test]
@@ -3541,6 +3583,8 @@ mod tests {
             app.tx.send(Msg::ScanDone { generation }).unwrap();
             app.drain_messages(&ctx);
             assert_eq!(app.status, expected);
+            assert_eq!(app.empty_directories.get("q2"), Some(&expected));
+            assert!(!app.empty_directories.contains_key("q3"));
             assert_eq!(app.dialogs.error.take().is_some(), has_error_dialog);
         }
     }

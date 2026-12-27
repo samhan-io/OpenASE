@@ -3,6 +3,28 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
+## 0.9.20 — 2026-12-27
+
+- See when OpenASE is contacting a directory and how many server queries
+  have finished. The server list explains whether the directory is empty,
+  unavailable or the current filters hide all results.
+- Reuse or clear the last 20 direct addresses for each game. Address history
+  stores no passwords. A launch does not confirm that the server accepted it.
+- Find installations in additional Steam libraries and check both Windows
+  registry views. Existing program locations are preserved.
+- Prevent a second Windows retail launch while Spearhead, Breakthrough or
+  either setup window is open. Complete setup to continue the pending Join.
+- Discover classic Battlezone II, Blood 2 and Neverwinter Nights 1.69
+  (build 8109) on LAN. Probe both historical QFusion ports, improve GameSpy
+  identification and reject known Neverwinter Nights edition mismatches.
+- Check [Maraakate's Blood 2 list](https://maraakate.org/gamespy/blood2.txt)
+  alongside 333networks. Both lists were empty during testing.
+
+The [catalog](https://github.com/samhan-io/OpenASE/blob/v0.9.20/EDITIONS.md)
+contains 205 profiles in 117 series with bundled artwork.
+See the [test history](https://github.com/samhan-io/OpenASE/blob/v0.9.20/ROADMAP.md)
+for client and directory checks.
+
 ## 0.9.19 — 2026-12-27
 
 OpenASE now lists [205 profiles across 117 series](https://github.com/samhan-io/OpenASE/blob/v0.9.19/EDITIONS.md).

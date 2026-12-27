@@ -5,6 +5,29 @@ use openase::{
     settings::GameSettings,
 };
 
+#[test]
+fn direct_history_keeps_game_addresses_separate_from_query_ports() {
+    use openase::settings::{RECENT_LIMIT, Settings};
+    let mut settings: Settings = serde_json::from_str("{}").unwrap();
+    let rogue = game("ase-rogue-spear").unwrap();
+    let war = game("ase-real-war").unwrap();
+    for port in 1..=RECENT_LIMIT + 1 {
+        let target = direct_target(rogue, &format!("192.0.2.1:{port}")).unwrap();
+        settings.remember_direct(rogue, &target);
+    }
+    let target = direct_target(rogue, "192.0.2.1:2").unwrap();
+    settings.remember_direct(rogue, &target);
+    settings.remember_direct(war, &direct_target(war, "192.0.2.2").unwrap());
+    let restored: Settings =
+        serde_json::from_str(&serde_json::to_string(&settings).unwrap()).unwrap();
+    let entries = &restored.recent_addresses[&rogue.id];
+    assert_eq!(entries.len(), RECENT_LIMIT);
+    assert_eq!(entries[0], "192.0.2.1:2");
+    assert!(!entries.iter().any(|entry| entry == "192.0.2.1:1"));
+    assert_eq!(restored.recent_addresses[&war.id], ["192.0.2.2"]);
+    assert!(restored.recent.is_empty() && restored.favorites.is_empty());
+}
+
 /// Check the OS process boundary and working directory independently of a
 /// game installation. The recorder never contacts a server.
 #[test]

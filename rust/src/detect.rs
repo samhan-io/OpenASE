@@ -1,16 +1,38 @@
-//! Finding installed games: Windows registry first, then a disk search
-//! (ASE's "Auto-Search").
+//! Finding installed games through the Windows registry, Steam and disk search.
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use crate::catalog::Game;
 
+mod steam;
+
+/// Local sources for quick detection, reusable across the game catalog.
+pub struct InstallLookup {
+    steam: steam::Installations,
+}
+
+impl InstallLookup {
+    pub fn scan() -> Self {
+        Self {
+            steam: steam::Installations::scan(&steam::libraries()),
+        }
+    }
+
+    /// Prefer a registered executable, then look inside this game's Steam installations.
+    pub fn find(&self, game: &Game) -> Option<PathBuf> {
+        detect_from_registry(game)
+            .or_else(|| self.steam.find(game.steam_appid?, disk_search_names(game)))
+    }
+}
+
 /// Return the first executable found through the game's registry entries.
 pub fn detect_from_registry(game: &Game) -> Option<PathBuf> {
     game.registry.iter().find_map(|entry| {
-        let value = registry_value(&entry.key, &entry.value)?;
-        registered_executable(&value, &entry.exe)
+        registry_values(&entry.key, &entry.value)
+            .into_iter()
+            .find_map(|value| registered_executable(&value, &entry.exe))
     })
 }
 
@@ -28,43 +50,54 @@ fn registered_executable(value: &str, relative_exe: &str) -> Option<PathBuf> {
 }
 
 #[cfg(windows)]
-fn registry_value(key: &str, value: &str) -> Option<String> {
+fn registry_values(key: &str, value: &str) -> Vec<String> {
     use winreg::RegKey;
-    use winreg::enums::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+    use winreg::enums::{
+        HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, KEY_READ, KEY_WOW64_32KEY, KEY_WOW64_64KEY,
+    };
 
-    let (root_name, subkey) = key.split_once('\\')?;
+    let Some((root_name, subkey)) = key.split_once('\\') else {
+        return Vec::new();
+    };
     let root = match root_name {
         "HKEY_LOCAL_MACHINE" => RegKey::predef(HKEY_LOCAL_MACHINE),
         "HKEY_CURRENT_USER" => RegKey::predef(HKEY_CURRENT_USER),
-        _ => return None,
+        _ => return Vec::new(),
     };
-    // 32-bit games on 64-bit Windows register under WOW6432Node.
-    let wow = subkey
-        .strip_prefix("SOFTWARE\\")
-        .or_else(|| subkey.strip_prefix("Software\\"))
-        .map(|rest| format!("SOFTWARE\\WOW6432Node\\{rest}"));
-    std::iter::once(subkey.to_string())
-        .chain(wow)
-        .find_map(|path| {
-            root.open_subkey(path)
-                .ok()?
-                .get_value::<String, _>(value)
-                .ok()
-        })
+    // The launcher can reside in a different registry view from OpenASE.
+    [
+        KEY_READ,
+        KEY_READ | KEY_WOW64_32KEY,
+        KEY_READ | KEY_WOW64_64KEY,
+    ]
+    .into_iter()
+    .filter_map(|flags| {
+        root.open_subkey_with_flags(subkey, flags)
+            .ok()?
+            .get_value::<String, _>(value)
+            .ok()
+    })
+    .collect()
 }
 
 #[cfg(not(windows))]
-fn registry_value(_key: &str, _value: &str) -> Option<String> {
-    None
+fn registry_values(_key: &str, _value: &str) -> Vec<String> {
+    Vec::new()
 }
 
 /// Folders searched by Auto-Search, most likely first.
 pub fn search_roots() -> Vec<PathBuf> {
-    let mut roots: Vec<PathBuf> = ["ProgramFiles(x86)", "ProgramFiles", "ProgramW6432"]
-        .iter()
-        .filter_map(std::env::var_os)
-        .map(PathBuf::from)
+    let mut roots: Vec<PathBuf> = steam::libraries()
+        .into_iter()
+        .map(|library| library.join("steamapps/common"))
+        .filter(|root| root.is_dir())
         .collect();
+    roots.extend(
+        ["ProgramFiles(x86)", "ProgramFiles", "ProgramW6432"]
+            .iter()
+            .filter_map(std::env::var_os)
+            .map(PathBuf::from),
+    );
     if cfg!(windows) {
         for letter in b'C'..=b'Z' {
             let drive = PathBuf::from(format!("{}:\\", letter as char));
@@ -74,20 +107,6 @@ pub fn search_roots() -> Vec<PathBuf> {
         }
     } else {
         let home = std::env::var_os("HOME").map(PathBuf::from);
-        if let Some(home) = &home {
-            // Steam libraries first: that is where most games live.
-            for steam in [
-                ".steam/steam/steamapps/common",
-                ".local/share/Steam/steamapps/common",
-                ".var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common",
-                "Library/Application Support/Steam/steamapps/common",
-            ] {
-                let dir = home.join(steam);
-                if dir.is_dir() {
-                    roots.push(dir);
-                }
-            }
-        }
         for system in ["/Applications", "/usr/games", "/usr/local/games", "/opt"] {
             let dir = PathBuf::from(system);
             if dir.is_dir() {
@@ -98,8 +117,8 @@ pub fn search_roots() -> Vec<PathBuf> {
             roots.push(home);
         }
     }
-    let mut seen = std::collections::HashSet::new();
-    roots.retain(|root| seen.insert(root.to_string_lossy().to_lowercase()));
+    let mut seen = HashSet::new();
+    roots.retain(|root| seen.insert(path_identity(root)));
     roots
 }
 
@@ -134,7 +153,7 @@ pub fn search(
     if exe_names.is_empty() {
         return;
     }
-    let mut visited = std::collections::HashSet::new();
+    let mut visited = HashSet::new();
     for root in roots {
         walk(root, exe_names, cancel, progress, found, &mut visited);
     }
@@ -146,9 +165,9 @@ fn walk(
     cancel: &AtomicBool,
     progress: &mut dyn FnMut(&Path),
     found: &mut dyn FnMut(&Path),
-    visited: &mut std::collections::HashSet<String>,
+    visited: &mut HashSet<PathBuf>,
 ) {
-    if cancel.load(Ordering::Relaxed) || !visited.insert(dir.to_string_lossy().to_lowercase()) {
+    if cancel.load(Ordering::Relaxed) || !visited.insert(path_identity(dir)) {
         return;
     }
     let skip = dir
@@ -177,6 +196,9 @@ fn walk(
     };
     let mut subdirs = Vec::new();
     for entry in entries.flatten() {
+        if cancel.load(Ordering::Relaxed) {
+            return;
+        }
         let Ok(file_type) = entry.file_type() else {
             continue;
         };
@@ -194,6 +216,10 @@ fn walk(
     }
 }
 
+fn path_identity(path: &Path) -> PathBuf {
+    path.canonicalize().unwrap_or_else(|_| path.to_owned())
+}
+
 fn names_match(a: &str, b: &str) -> bool {
     if cfg!(windows) {
         a.eq_ignore_ascii_case(b)
@@ -204,8 +230,9 @@ fn names_match(a: &str, b: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{disk_search_names, registered_executable};
+    use super::{disk_search_names, registered_executable, search};
     use crate::catalog::game;
+    use std::sync::atomic::{AtomicBool, Ordering};
 
     #[test]
     fn battlefield_demo_search_does_not_offer_retail_by_filename() {
@@ -233,5 +260,26 @@ mod tests {
         );
         assert_eq!(registered_executable(game_dir.to_str().unwrap(), ""), None);
         assert_eq!(registered_executable("\"\"", "Game.exe"), None);
+    }
+
+    #[test]
+    fn disk_search_stops_after_a_match_requests_cancellation() {
+        let folder = tempfile::tempdir().unwrap();
+        for name in ["First.exe", "Second.exe"] {
+            std::fs::write(folder.path().join(name), []).unwrap();
+        }
+        let cancel = AtomicBool::new(false);
+        let mut matches = Vec::new();
+        search(
+            &[folder.path().to_owned()],
+            &["First.exe".to_owned(), "Second.exe".to_owned()],
+            &cancel,
+            &mut |_| {},
+            &mut |path| {
+                matches.push(path.to_owned());
+                cancel.store(true, Ordering::Relaxed);
+            },
+        );
+        assert_eq!(matches.len(), 1);
     }
 }
