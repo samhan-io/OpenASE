@@ -192,7 +192,12 @@ fn missing_program(game: &Game) -> io::Error {
     )
 }
 
+#[cfg(windows)]
+mod moh;
+
 fn start_program(game: &Game, path: &Path, args: Vec<String>) -> io::Result<Launched> {
+    #[cfg(windows)]
+    moh::check_launch(game, path)?;
     let mut command = Command::new(path);
     command.args(args);
     if let Some(dir) = path.parent().filter(|dir| dir.is_dir()) {

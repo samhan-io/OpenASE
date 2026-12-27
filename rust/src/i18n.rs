@@ -422,6 +422,12 @@ pub fn french(text: &str) -> Option<&'static str> {
         }
         "Imported {} servers into {}" => "{} serveurs importés dans {}",
         "Cannot read {}: {}" => "Impossible de lire {} : {}",
+        "Select {} in Options > Games for this edition." => {
+            "Sélectionnez {} dans Options > Jeux pour cette édition."
+        }
+        "Spearhead or Breakthrough is already open. Finish or cancel the game's setup and close the game before joining another server." => {
+            "Spearhead ou Breakthrough est déjà ouvert. Terminez ou annulez la configuration et fermez le jeu avant de rejoindre un autre serveur."
+        }
         "Set the program location of {} in Options > Games first." => {
             "Indiquez d’abord l’emplacement du programme de {} dans Options > Jeux."
         }

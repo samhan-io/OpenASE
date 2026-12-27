@@ -38,7 +38,7 @@ from the original Yahoo program.
 | Codename Eagle | GameSpy | [CEServers](https://ceservers.net/), Add server by game address |
 | IL-2 Sturmovik: Forgotten Battles / 1946 | GameSpy | [JoinGameServers](https://joingameservers.com/il2-sturmovik-server), check the server version before joining |
 | Neverwinter Nights: Enhanced Edition | NWN1 | [Beamdog](https://nwn.beamdog.net/), Add server by game address |
-| Neverwinter Nights | NWN1 | [333networks](https://master.333networks.com/s/nwn) or game address, default port 5121 |
+| Neverwinter Nights | NWN1 | [333networks](https://master.333networks.com/s/nwn), LAN (1.69 build 8109), Add server (5121) |
 | IL-2 Sturmovik (original) | GameSpy | [333networks](https://master.333networks.com/s/il2sturmovik), LAN or query address |
 | Renegade demo, Terminus | GameSpy | LAN or query address. Both require a reported game port. |
 | IGI2, Xpand Rally, Scrapland, Cross Racing Championship 2005 and their demos | ASE | LAN or game address. Xpand Rally launches by IP only. |
@@ -133,6 +133,12 @@ the query address. If the game disconnects while loading the map, check
 the installation's sound drivers and remove any `+set r_allowExtensions 0`
 override. The [Windows retest](ROADMAP.md#client-and-directory-checks-december-26-2026)
 used `+set r_allowExtensions 1` and allowed over a minute for Breakthrough.
+
+For Spearhead select `moh_spearhead.exe`. For Breakthrough select
+`moh_breakthrough.exe`. If a setup window opens, complete it to continue
+the current Join. Close the game normally before switching servers or
+expansions. On Windows, OpenASE blocks another retail launch while either
+expansion or its setup window is open.
 
 For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for

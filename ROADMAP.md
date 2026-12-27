@@ -726,6 +726,26 @@ The command reports request failures separately from empty results.
 cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 ase-qfusion ase-il-2-sturmovik ase-kiss-psycho-circus ase-neverwinter-nights ase-operation-flashpoint
 ```
 
+### Windows Join and LAN discovery, December 27, 2026
+
+- [x] Reproduce a pending Breakthrough setup followed by a connection to
+  the previous test port. Check for both expansion clients and their setup
+  programs before launching either retail executable on Windows. The game
+  may exit successfully while setup still holds the original Join request.
+- [x] Retest the original Windows clients with separate local OpenMoHAA
+  servers on mohdm6. Breakthrough joined port 28132 and Spearhead joined
+  port 28332. Both logs showed the expected player reaching `CS_ACTIVE`.
+  A second Join was blocked during each game. Close each client normally
+  and check fresh logs when repeating the test.
+- [x] Add LAN discovery for [Neverwinter Nights 1.69](https://www.nwnlexicon.com/User:Squatting_Monk#Hosting_Your_First_Game)
+  on UDP 5121. Loopback tests check the [NWN packets](https://github.com/niv/neverwinter.nim/blob/4fa6274e0bb472abbf104ac6d5b331cc6ebe7cb1/private/packets.nim)
+  and require build 8109. Send QFusion's legacy status request on both
+  27910 and 27911. Live LAN validation is still pending for both games.
+- [ ] All nine requests for the seven remaining games in [#4](https://github.com/samhan-io/OpenASE/issues/4)
+  returned empty lists again. The separate directories for Resistance,
+  Forgotten Battles / 1946 and NWN Enhanced Edition listed 22, 15 and
+  319 servers respectively.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

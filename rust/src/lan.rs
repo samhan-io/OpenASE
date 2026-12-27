@@ -1,6 +1,6 @@
 //! LAN server discovery by UDP broadcast, like ASE's "LAN servers".
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet, hash_map::Entry};
 use std::io;
 use std::net::{Ipv4Addr, SocketAddrV4, UdpSocket};
 use std::time::{Duration, Instant};
@@ -15,8 +15,11 @@ const UT_PORTS: [u16; 3] = [7778, 7788, 7798];
 const SOF_PORTS: [u16; 2] = [28910, 28911];
 // Quake Live answers Steam queries on its game port.
 const A2S_PORTS: [u16; 5] = [27015, 27016, 27017, 27018, 27960];
-const QUAKE2_PORTS: [u16; 3] = [27910, 31510, 31511];
+const QFUSION_PORTS: [u16; 2] = [27910, 27911];
+const KINGPIN_PORTS: [u16; 2] = [31510, 31511];
 const QUAKEWORLD_PORTS: [u16; 2] = [27500, 27501];
+/// Default NWN game port. The classic client and EE share the search protocol.
+const NWN_PORT: u16 = 5121;
 /// Unreal Engine 2 query ports (game port + 1).
 const UNREAL2_PORTS: [u16; 3] = [7778, 7788, 7798];
 /// id Tech 4 default ports (Doom 3, Quake 4).
@@ -130,6 +133,10 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         crate::freelancer::STATUS_REQUEST,
         SocketAddrV4::new(broadcast, 2302),
     );
+    let _ = socket.send_to(
+        &crate::nwn::search_request(socket.local_addr()?.port()),
+        SocketAddrV4::new(broadcast, NWN_PORT),
+    );
     for request in [crate::quake3::AA_REQUEST, crate::quake3::BT_REQUEST] {
         let moh = [OUT_OF_BAND_PREFIX, request.as_bytes()].concat();
         let _ = socket.send_to(&moh, SocketAddrV4::new(broadcast, 12203));
@@ -180,11 +187,15 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
 
     let mut status = OUT_OF_BAND_PREFIX.to_vec();
     status.extend_from_slice(b"status\n");
-    for port in QUAKE2_PORTS.into_iter().chain(QUAKEWORLD_PORTS) {
+    for port in QFUSION_PORTS
+        .into_iter()
+        .chain(KINGPIN_PORTS)
+        .chain(QUAKEWORLD_PORTS)
+    {
         let _ = socket.send_to(&status, SocketAddrV4::new(broadcast, port));
     }
-    // QFusion R5 and later use getinfo on the two historical ports.
-    for port in [27910, 27911] {
+    // The status probes above cover QFusion R1–4 too. R5 and later use getinfo.
+    for port in QFUSION_PORTS {
         let _ = socket.send_to(
             b"\xff\xff\xff\xffgetinfo openase\n",
             SocketAddrV4::new(broadcast, port),
@@ -255,6 +266,8 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
 
 fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServer>> {
     let deadline = Instant::now() + wait;
+    let local_port = socket.local_addr()?.port();
+    let mut nwn_candidates = HashMap::new();
     let mut challenged = HashSet::new();
     let mut seen = HashSet::new();
     let mut found = Vec::new();
@@ -279,6 +292,29 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             )
             .ok()
             .map(|_| "ase-freelancer")
+        } else if packet.starts_with(b"BNER") {
+            if crate::nwn::name(packet).is_some()
+                && let Entry::Vacant(entry) = nwn_candidates.entry(from)
+            {
+                entry.insert(crate::model::Server::default());
+                for command in [b"BNXI", b"BNDS"] {
+                    let _ = socket.send_to(&crate::nwn::request(command, local_port), from);
+                }
+            }
+            None
+        } else if packet.starts_with(b"BNXR") || packet.starts_with(b"BNDR") {
+            let Some(candidate) = nwn_candidates.get_mut(&from) else {
+                continue;
+            };
+            if packet.starts_with(b"BNXR") {
+                crate::nwn::info(packet, candidate);
+            } else {
+                crate::nwn::description(packet, candidate);
+            }
+            // BNXR identifies NWN1; the 1.69 build identifies the classic client.
+            // <https://www.nwnlexicon.com/User:Squatting_Monk#Hosting_Your_First_Game>
+            (candidate.online && candidate.rule("build") == Some("8109"))
+                .then_some("ase-neverwinter-nights")
         } else if packet.starts_with(b"\xff\xff\xff\xff\x01statusResponse") {
             crate::quake3::parse_moh_demo(packet)
                 .ok()
@@ -398,7 +434,7 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
             Some("tribes2")
         } else if crate::quake2::parse_alien_arena(packet).is_ok() {
             Some("alienarena")
-        } else if (27910..=27911).contains(&from.port())
+        } else if QFUSION_PORTS.contains(&from.port())
             && crate::quake2::parse_qfusion(packet).is_ok()
         {
             Some("ase-qfusion")
@@ -496,6 +532,63 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nwn_lan_confirms_the_classic_build_and_protocol() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let target = client.local_addr().unwrap();
+        let classic_info = b"BNXR\x01\x14\xfd\x01\x01\x28\x05\x60\0\x01\0\0\0\0\x03\x04Test";
+        let classic_description = b"BNDR\x01\x14\0\0\0\0\0\0\0\0\x04\0\0\x008109\x07\0";
+        let mut enhanced_description = *classic_description;
+        enhanced_description[18..22].copy_from_slice(b"8193");
+        let mut nwn2_info = *classic_info;
+        nwn2_info[6] = 0xfc;
+
+        let collector =
+            std::thread::spawn(move || collect_replies(&client, Duration::from_secs(1)));
+        let mut expected = Vec::new();
+        let mut servers = Vec::new();
+        for (info, description, reverse, recognized) in [
+            (classic_info, classic_description, false, true),
+            (classic_info, classic_description, true, true),
+            (classic_info, &enhanced_description, false, false),
+            (&nwn2_info, classic_description, true, false),
+        ] {
+            let server = UdpSocket::bind("127.0.0.1:0").unwrap();
+            server
+                .set_read_timeout(Some(Duration::from_secs(1)))
+                .unwrap();
+            server.send_to(b"BNERU\x01\x14\0\x04Test", target).unwrap();
+            let [lo, hi] = target.port().to_le_bytes();
+            for command in [b"BNXI", b"BNDS"] {
+                let mut request = [0; 7];
+                assert_eq!(server.recv_from(&mut request).unwrap(), (6, target));
+                assert_eq!(&request[..4], command);
+                assert_eq!(&request[4..6], &[lo, hi]);
+            }
+            let (first, second): (&[u8], &[u8]) = if reverse {
+                (description, info)
+            } else {
+                (info, description)
+            };
+            for reply in [first, second, second] {
+                server.send_to(reply, target).unwrap();
+            }
+            if recognized {
+                expected.push(LanServer {
+                    game: "ase-neverwinter-nights".into(),
+                    address: server.local_addr().unwrap().to_string(),
+                });
+            }
+            servers.push(server);
+        }
+        let unsolicited = UdpSocket::bind("127.0.0.1:0").unwrap();
+        unsolicited.send_to(classic_info, target).unwrap();
+        unsolicited.send_to(classic_description, target).unwrap();
+        let rows = collector.join().unwrap().unwrap();
+        assert_eq!(rows.len(), expected.len());
+        assert!(expected.iter().all(|row| rows.contains(row)));
+    }
 
     #[test]
     fn savage_lan_uses_the_visible_server_name() {

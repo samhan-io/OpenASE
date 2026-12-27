@@ -88,7 +88,7 @@ fn short_string(bytes: &[u8]) -> Option<String> {
     Some(decode(data.get(..usize::from(len))?))
 }
 
-fn info(packet: &[u8], server: &mut Server) -> Option<()> {
+pub(crate) fn info(packet: &[u8], server: &mut Server) -> Option<()> {
     let data = packet.strip_prefix(b"BNXR")?;
     if *data.get(2)? != 0xfd {
         return None;
@@ -115,7 +115,7 @@ fn info(packet: &[u8], server: &mut Server) -> Option<()> {
     Some(())
 }
 
-fn description(packet: &[u8], server: &mut Server) -> Option<()> {
+pub(crate) fn description(packet: &[u8], server: &mut Server) -> Option<()> {
     // BNDR uses 32-bit byte lengths instead of the single byte in BNER/BNXR.
     let mut data = packet.strip_prefix(b"BNDR")?.get(2..)?;
     let mut field = || {
@@ -138,6 +138,26 @@ fn description(packet: &[u8], server: &mut Server) -> Option<()> {
     Some(())
 }
 
+pub(crate) fn name(packet: &[u8]) -> Option<String> {
+    let data = packet.strip_prefix(b"BNERU")?;
+    if *data.get(2)? != 0 {
+        return None;
+    }
+    short_string(data.get(3..)?)
+}
+
+pub(crate) fn request(command: &[u8; 4], port: u16) -> [u8; 6] {
+    let [lo, hi] = port.to_le_bytes();
+    let [a, b, c, d] = *command;
+    [a, b, c, d, lo, hi]
+}
+
+pub(crate) fn search_request(port: u16) -> [u8; 7] {
+    let [a, b, c, d, lo, hi] = request(b"BNES", port);
+    // Enum type 0 is echoed in the BNER response.
+    [a, b, c, d, lo, hi, 0]
+}
+
 /// Request the three independent replies under one timeout. Only BNXR is
 /// required for status and its round trip alone contributes to the ping.
 pub fn status(
@@ -157,15 +177,12 @@ pub(crate) fn ping(game: &Game, host: &str, port: u16, timeout: Duration) -> io:
 fn query(mut server: Server, timeout: Duration, details: bool) -> io::Result<(Server, Duration)> {
     let socket = UdpSocket::bind("0.0.0.0:0")?;
     socket.connect((server.host.as_str(), server.port))?;
-    let [lo, hi] = socket.local_addr()?.port().to_le_bytes();
+    let local_port = socket.local_addr()?.port();
     let start = Instant::now();
-    let commands = [b"BNXI", b"BNES", b"BNDS"];
-    for &command in &commands[..if details { 3 } else { 1 }] {
-        let mut request = [0; 7];
-        request[..4].copy_from_slice(command);
-        request[4..6].copy_from_slice(&[lo, hi]);
-        // BNES includes a one-byte correlation cookie, echoed in BNER.
-        socket.send(&request[..if command == b"BNES" { 7 } else { 6 }])?;
+    socket.send(&request(b"BNXI", local_port))?;
+    if details {
+        socket.send(&search_request(local_port))?;
+        socket.send(&request(b"BNDS", local_port))?;
     }
     let mut ping = None;
     let mut described = false;
@@ -192,10 +209,8 @@ fn query(mut server: Server, timeout: Duration, details: bool) -> io::Result<(Se
         let packet = &buf[..len];
         if ping.is_none() && info(packet, &mut server).is_some() {
             ping = Some(start.elapsed());
-        } else if packet.starts_with(b"BNERU") && packet.get(7) == Some(&0) {
-            if let Some(name) = short_string(&packet[8..]) {
-                server.name = name;
-            }
+        } else if let Some(name) = name(packet) {
+            server.name = name;
         } else if !described {
             described = description(packet, &mut server).is_some();
         }
