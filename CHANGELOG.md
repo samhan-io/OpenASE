@@ -3,6 +3,23 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
+## 0.9.19 — 2026-12-27
+
+OpenASE now lists [205 profiles across 117 series](https://github.com/samhan-io/OpenASE/blob/v0.9.19/EDITIONS.md).
+Each one offers a server directory, a Join command that passes a server
+address to the game, or native LAN discovery.
+
+- 111 profiles offer both a directory and Join, 8 offer a directory without
+  Join, 76 support Join without a built-in directory and 10 rely on LAN
+  discovery alone. Directory availability varies by game.
+- Find clients that accept a server address without a status query under
+  **Join by address**. The **In-game multiplayer** and **Catalog only**
+  folders have been removed.
+- Keep saved settings and favorites for the 554 archived profiles on disk.
+  The [catalog audit](https://github.com/samhan-io/OpenASE/blob/v0.9.19/CATALOG-AUDIT-0.9.18.csv)
+  records the decision for each profile.
+- Bundle the 164 images used by active profiles for offline browsing.
+
 ## 0.9.18 — 2026-12-26
 
 OpenASE now covers [759 entries across 353 series](https://github.com/samhan-io/OpenASE/blob/v0.9.18/EDITIONS.md).
