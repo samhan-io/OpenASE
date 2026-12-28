@@ -387,6 +387,10 @@ pub struct Game {
     /// Zero for catalog-only titles without a verified endpoint.
     #[serde(default)]
     pub default_port: u16,
+    /// An operator-published game address for Add Server. Never used as a
+    /// directory or contacted automatically when refreshing the catalog.
+    #[serde(default)]
+    pub example_server: Option<String>,
     #[serde(default)]
     pub steam_appid: Option<u32>,
     #[serde(default)]

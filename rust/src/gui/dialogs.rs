@@ -367,6 +367,19 @@ impl OpenAseApp {
                         submit = true;
                     }
                     ui.end_row();
+                    // Only fill the field on request. The normal Add action
+                    // still controls when the server is saved and queried.
+                    if address.is_empty()
+                        && let Some(example) =
+                            catalog::active_game(&game).and_then(|g| g.example_server.as_deref())
+                    {
+                        ui.label(tr("Example server"));
+                        if ui.link(example).clicked() {
+                            address = example.to_owned();
+                            password.clear();
+                        }
+                        ui.end_row();
+                    }
                     if direct.is_some_and(|g| g.join.contains("{password}")) {
                         ui.label(tr("Optional password"));
                         ui.add(

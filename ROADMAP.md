@@ -818,6 +818,25 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   session name from the context menu. GOG detection was tested against
   Fortune's Edition. Joining a community session remains unverified.
 
+### 0.9.21 preparation, December 28, 2026
+
+- [x] Repeat Windows joins with the original Medal of Honor clients against
+  separate open OpenMoHAA servers on mohdm6. Allied Assault (36132),
+  Spearhead (36232) and Breakthrough (36332) were listed after 4.3, 16.9
+  and 6.4 seconds. Server logs confirmed new `CS_ACTIVE` transitions and
+  each client logged entry into the game.
+- [x] Test missing GameSpy identifiers over loopback for LAN discovery
+  and direct game queries. Preserve the primary identifier when present.
+- [x] Verify [Victorian Nordock](https://victoriannordock.com/2022/02/06/victorian-nordock-enhanced-edition/)
+  by address. The classic port 5121 reported build 8109 and module
+  Epic-Nordock. Port 5122 reported Enhanced Edition build 8193.
+- [ ] Find public listings for the seven remaining games in [#4](https://github.com/samhan-io/OpenASE/issues/4).
+  All nine requests returned empty lists. A manual server address does
+  not count as a directory. The other eleven games returned listings.
+- [ ] Confirm a client join for the original Far Cry. One of two listed
+  servers returned status on am_industry. A status reply only verifies
+  that OpenASE can query the server.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

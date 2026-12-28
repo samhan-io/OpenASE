@@ -2203,7 +2203,13 @@ impl OpenAseApp {
                     {
                         self.open_snapshot(ui.ctx(), &game.directory_ids);
                     }
-                    if game.direct_join_only() && ui.button(tr("Add Server")).clicked() {
+                    if (game.direct_join_only()
+                        || (game.supports_queries()
+                            && game.protocol != Protocol::Community
+                            && self.empty_directories.contains_key(&game.id)
+                            && self.store.get(&game.id).is_none_or(|rows| rows.is_empty())))
+                        && ui.button(tr("Add Server")).clicked()
+                    {
                         self.dialogs.open_add(Some(&game.id));
                     }
                 }

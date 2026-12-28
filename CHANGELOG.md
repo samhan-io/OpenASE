@@ -3,6 +3,21 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
+## 0.9.21 — Unreleased
+
+- Browse Unreal Tournament 3 servers from UT3.sk and OpnHeat. Refresh
+  before joining so the client gets the game port. Without a configured
+  executable, OpenASE displays the console command.
+- Browse Far Cry 2 PC sessions from Longweep. Copy a session name to find
+  it in the community client. Both new profiles include offline artwork,
+  bringing the catalog to 207 profiles and 166 distinct images.
+- Detect the GOG installations of Far Cry and Far Cry 2 on Windows.
+- Use Add Server from an empty directory. Neverwinter Nights 1.69 offers
+  Victorian Nordock as an optional example. It is queried only after Add.
+- Use the secondary GameSpy identifier when the primary field is blank
+  during LAN discovery and direct queries. Reject mismatched Battlezone II
+  and Blood 2 responses without requiring a tag on legacy direct replies.
+
 ## 0.9.20 — 2026-12-27
 
 - See when OpenASE is contacting a directory and how many server queries

@@ -108,7 +108,7 @@ from the original Yahoo program.
 
 ### Server browser coverage
 
-The development build lists [207 profiles across 117 series](EDITIONS.md).
+The 0.9.21 development build lists [207 profiles across 117 series](EDITIONS.md).
 [OpenASE 0.9.20](https://github.com/samhan-io/OpenASE/tree/v0.9.20) includes 205 profiles.
 Each profile has a built-in server directory, a Join command that passes
 a server address to the client, or native LAN discovery. Some directories
@@ -146,6 +146,11 @@ expansion or its setup window is open.
 For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
+
+For Neverwinter Nights 1.69, open **Add Server** and select the suggested
+[Victorian Nordock](https://victoriannordock.com/2022/02/06/victorian-nordock-enhanced-edition/)
+address (`victoriannordock.com:5121`). Click **Add** to save and query it.
+The operator uses port 5122 for Enhanced Edition.
 
 For Unreal Tournament 3, refresh the server first. OpenASE passes the reported
 game port to `UT3.exe`. Without a configured executable, Join shows the

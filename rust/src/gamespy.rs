@@ -365,6 +365,16 @@ pub(crate) fn tactical_mode(mode: &str) -> bool {
         .any(|name| name.eq_ignore_ascii_case(mode.trim()))
 }
 
+/// GameSpy clients may send a blank primary tag before the actual game ID.
+/// Keep nonempty gamename authoritative for both direct and LAN queries.
+pub(crate) fn identity<'a>(rule: impl Fn(&str) -> Option<&'a str>) -> Option<&'a str> {
+    ["gamename", "gsgamename"]
+        .into_iter()
+        .filter_map(rule)
+        .map(str::trim)
+        .find(|tag| !tag.is_empty())
+}
+
 // These classic clients can answer manual queries without a game tag. A LAN
 // broadcast has no selected game, so require a matching tag for discovery.
 pub(crate) fn classic_gamespy_tag(id: &str) -> Option<&'static str> {

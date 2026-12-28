@@ -508,8 +508,9 @@ fn check_gamespy_identity(game: &Game, server: &Server) -> io::Result<()> {
         "sstse" => Some("serioussamsed"),
         _ => None,
     };
+    let identity = gamespy::identity(|key| server.rule(key));
     if demo
-        .zip(server.rule("gamename"))
+        .zip(identity)
         .is_some_and(|(demo, tag)| tag.eq_ignore_ascii_case(demo))
     {
         return Err(io::Error::new(
@@ -523,12 +524,7 @@ fn check_gamespy_identity(game: &Game, server: &Server) -> io::Result<()> {
             "wrong GameSpy mode or edition",
         ));
     }
-    if !game.gamespy_name.is_empty()
-        && !server
-            .rule("gamename")
-            .or_else(|| server.rule("gsgamename"))
-            .is_some_and(|id| game.matches_gamespy_name(id))
-    {
+    if !game.gamespy_name.is_empty() && !identity.is_some_and(|id| game.matches_gamespy_name(id)) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
             format!("expected {} status", game.gamespy_name),

@@ -234,6 +234,15 @@ mod tests {
     use crate::catalog::game;
     use std::sync::atomic::{AtomicBool, Ordering};
 
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "requires the original Far Cry installed through GOG"]
+    fn installed_far_cry_gog_client() {
+        let path = super::detect_from_registry(game("ase-far-cry").unwrap()).unwrap();
+        assert!(path.ends_with(r"Bin32\FarCry.exe"));
+        assert!(path.is_file());
+    }
+
     #[test]
     fn far_cry_2_uses_the_game_client_for_gog_and_disk_search() {
         let fc2 = game("farcry2").unwrap();

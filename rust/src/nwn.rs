@@ -281,6 +281,23 @@ mod tests {
         ));
     }
 
+    #[test]
+    fn nordock_example_uses_the_classic_game_port_only() {
+        // https://victoriannordock.com/2022/02/06/victorian-nordock-enhanced-edition/
+        // Live BNDR on 2026-12-28: 5121 reports 8109, 5122 reports 8193.
+        let classic = crate::catalog::game("ase-neverwinter-nights").unwrap();
+        let address = classic.example_server.as_deref().unwrap();
+        let (host, port) = crate::quake3::parse_address(address, classic.default_port).unwrap();
+        assert_eq!((host.as_str(), port), ("victoriannordock.com", 5121));
+        assert!(
+            crate::catalog::game("nwnee")
+                .unwrap()
+                .example_server
+                .is_none()
+        );
+        assert_eq!(classic.masters.len(), 1);
+    }
+
     const INFO: &[u8] = b"BNXR\x01\x14\xfd\x01\x01\x28\x05\x60\0\x01\0\0\0\0\x03\x04Test";
     const DESC: &[u8] = b"BNDR\x01\x14\0\0\0\0\0\0\0\0\x04\0\0\x008186\x07\0";
 

@@ -846,7 +846,18 @@ fn check_flashpoint(game: &openase::catalog::Game, expected: &str) {
         retries: 0,
     };
     assert!(!query_server(game, "127.0.0.1", u16::MAX, &options).online);
-    for tag in ["opflash", "opflashr", "other"] {
+    for (fields, valid) in [
+        (r"\gamename\opflash", expected == "opflash"),
+        (r"\gamename\opflashr", expected == "opflashr"),
+        (r"\gamename\other", false),
+        (r"\gamename\\gsgamename\ OpFlash ", expected == "opflash"),
+        (r"\gamename\  \gsgamename\opflashr", expected == "opflashr"),
+        (
+            r"\gamename\opflash\gsgamename\opflashr",
+            expected == "opflash",
+        ),
+        (r"\gamename\other\gsgamename\opflash", false),
+    ] {
         let listener = UdpSocket::bind("127.0.0.1:0").unwrap();
         listener.set_read_timeout(Some(options.timeout)).unwrap();
         let port = listener.local_addr().unwrap().port() - 1;
@@ -854,13 +865,12 @@ fn check_flashpoint(game: &openase::catalog::Game, expected: &str) {
             let mut buf = [0; 32];
             let (len, peer) = listener.recv_from(&mut buf).unwrap();
             assert_eq!(&buf[..len], b"\\status\\");
-            let status =
-                format!("\\gamename\\{tag}\\hostport\\{port}\\mod\\RES\\password\\1\\final\\");
+            let status = format!("{fields}\\hostport\\{port}\\mod\\RES\\password\\1\\final\\");
             listener.send_to(status.as_bytes(), peer).unwrap();
         });
         let server = query_server(game, "127.0.0.1", port, &options);
         fixture.join().unwrap();
-        assert_eq!(server.online, tag == expected);
+        assert_eq!(server.online, valid, "{fields} for {expected}");
         if server.online {
             assert_eq!((server.port, server.join_port), (port, port));
             assert_eq!(server.mod_name, "RES");

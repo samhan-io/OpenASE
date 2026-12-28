@@ -388,6 +388,7 @@ pub fn french(text: &str) -> Option<&'static str> {
         }
         "{} of {} server queries failed." => "{} requêtes de serveur sur {} ont échoué.",
         "Scan stopped" => "Analyse arrêtée",
+        "Example server" => "Exemple de serveur",
         "Recent addresses" => "Adresses récentes",
         "No servers match the current filters." => {
             "Aucun serveur ne correspond aux filtres actuels."

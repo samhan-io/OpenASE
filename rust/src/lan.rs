@@ -109,9 +109,7 @@ fn gamespy_lan_server(packet: &[u8], query_port: u16) -> Option<(&'static str, u
             .find(|(k, _)| k.eq_ignore_ascii_case(key))
             .map(|(_, v)| v.as_str())
     };
-    // Match the direct query's precedence when both names are present.
-    let tag = rule("gamename")
-        .or_else(|| rule("gsgamename"))
+    let tag = crate::gamespy::identity(rule)
         .unwrap_or_default()
         .to_ascii_lowercase();
     if tag == "sofretail" {
@@ -691,6 +689,36 @@ mod tests {
                 r"\gamename\opflash\hostport\2234\final\",
                 2235,
                 Some(("ase-operation-flashpoint", 2234)),
+            ),
+            (
+                r"\gamename\\gsgamename\BZ2\final\",
+                17771,
+                Some(("ase-battlezone-ii", 17771)),
+            ),
+            (
+                r"\gamename\\gsgamename\Blood2\hostport\27888\final\",
+                28054,
+                Some(("ase-blood-2", 27888)),
+            ),
+            (
+                r"\gamename\\gsgamename\IL2Sturmovik\final\",
+                21000,
+                Some(("ase-il-2-sturmovik", 21000)),
+            ),
+            (
+                r"\gamename\  \gsgamename\il2sturmovikfb\final\",
+                21000,
+                Some(("ase-il-2-sturmovik-forgotten-battles", 21000)),
+            ),
+            (
+                r"\gamename\\gsgamename\kiss\hostport\42972\final\",
+                42973,
+                Some(("ase-kiss-psycho-circus", 42973)),
+            ),
+            (
+                r"\gamename\\gsgamename\opflashr\hostport\2234\final\",
+                2235,
+                Some(("ase-operation-flashpoint-resistance", 2234)),
             ),
             (r"\gamename\bz2\gsgamename\bzcc\final\", 17771, None),
             (r"\gamename\blood2\gsgamename\shogo\final\", 27888, None),
