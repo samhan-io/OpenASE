@@ -3,7 +3,7 @@
 All notable changes to OpenASE. Downloads for every version are on the
 [releases page](https://github.com/samhan-io/OpenASE/releases).
 
-## 0.9.21 — Unreleased
+## 0.9.21 — 2026-12-28
 
 - Show player names when selecting a SA-MP, open.mp or VC:MP server.
   Keep the population and ping visible when the server omits its player
