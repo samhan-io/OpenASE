@@ -95,6 +95,8 @@ from the original Yahoo program.
 | Medal of Honor: Allied Assault multiplayer demo | MOH | LAN or direct on UDP 12203. Add queries the Windows demo from December 12, 2001. Join launches the client directly. |
 | Medal of Honor: Breakthrough Demo | MOH | LAN or direct, game port 12203. Protocol 16 with a demo signature. |
 | Multi Theft Auto (classic) | ASE | LAN or game port 2003. The status query uses port 2126 by default. |
+| Grand Theft Auto: San Andreas (SA-MP / open.mp) | SA-MP | [open.mp](https://api.open.mp/servers) |
+| Grand Theft Auto: Vice City (VC:MP) | VC:MP | [VC:MP](https://master.vc-mp.org/servers/) |
 | Multi Theft Auto: San Andreas | ASE (MTA) | master.multitheftauto.com |
 | Starsiege: Tribes | Tribes | t1m1.tribes1.co, t1m1.pu.net |
 | Tribes 2 | Tribes 2 | TribesNext (master.tribesnext.com) |
@@ -146,6 +148,10 @@ expansion or its setup window is open.
 For Red Faction, configure Dash Faction 1.5+ or Alpine Faction. For Crysis,
 Crysis Wars and Need for Speed World, double-click a listed session for
 instructions on using the corresponding community client.
+
+Select a SA-MP or VC:MP server to request the player list. The server may
+report a population without sharing names. SA-MP can return scores and
+optionally ping. VC:MP supplies names only. Click the row again to retry.
 
 For Neverwinter Nights 1.69, open **Add Server** and select the suggested
 [Victorian Nordock](https://victoriannordock.com/2022/02/06/victorian-nordock-enhanced-edition/)

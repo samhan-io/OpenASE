@@ -820,6 +820,11 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
 
 ### 0.9.21 preparation, December 28, 2026
 
+- [x] Request [SA-MP / open.mp](https://open.mp/docs/tutorials/QueryMechanism)
+  and [VC:MP](https://wiki.vc-mp.org/wiki/Query_Mechanism) players on selection.
+  Four public SA-MP servers returned 19, 4, 17 and 4 names. Three VC:MP
+  servers returned 9, 10 and 4. Each list matched its live player count.
+
 - [x] Repeat Windows joins with the original Medal of Honor clients against
   separate open OpenMoHAA servers on mohdm6. Allied Assault (36132),
   Spearhead (36232) and Breakthrough (36332) were listed after 4.3, 16.9

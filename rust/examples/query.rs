@@ -5,7 +5,7 @@
 use openase::catalog::active_game;
 use openase::colors::strip_quake_colors;
 use openase::quake3::parse_address;
-use openase::query::{QueryOptions, query_server, resolve_query_port};
+use openase::query::{QueryOptions, query_details, resolve_query_port};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args().skip(1);
@@ -22,7 +22,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if query_port != port {
         println!("game port {port} -> query port {query_port}");
     }
-    let server = query_server(game, &host, query_port, &options);
+    let server = query_details(game, &host, query_port, &options);
     if !server.has_info() {
         return Err(format!("offline: {}", server.error.unwrap_or_default()).into());
     }
@@ -48,11 +48,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             server.join_address()
         );
     }
+    if matches!(
+        game.protocol,
+        openase::catalog::Protocol::Samp | openase::catalog::Protocol::Vcmp
+    ) {
+        println!("{} player names returned", server.players.len());
+    }
     for player in server.players.iter().take(8) {
         println!(
             "  {:<28} score {:>4}  ping {:>4}  time {:>5}s",
             strip_quake_colors(&player.name),
-            player.score,
+            if game.protocol == openase::catalog::Protocol::Vcmp {
+                "-".to_owned()
+            } else {
+                player.score.to_string()
+            },
             player.ping.map_or("-".into(), |p| p.to_string()),
             player.time_secs.map_or("-".into(), |t| t.to_string())
         );

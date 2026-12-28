@@ -344,6 +344,10 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Add to favorites group" => "Ajouter au groupe de favoris",
         "Friend - on" => "Amis - en ligne",
         "Friend - off" => "Amis - hors ligne",
+        "Requesting player list..." => "Demande de la liste des joueurs...",
+        "No player names received. Refresh to try again." => {
+            "Aucun nom reçu. Actualisez pour réessayer."
+        }
         "Player Name" => "Nom du joueur",
         "Time" => "Temps",
         "Key" => "Clé",

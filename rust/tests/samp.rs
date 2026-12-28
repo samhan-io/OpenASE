@@ -102,3 +102,61 @@ fn query_fixture(
         status("samp", "127.0.0.1", port, timeout)
     })
 }
+
+/// A missing payload simulates a server that ignores the detailed request.
+fn player_fixture(replies: &[Option<&[u8]>]) -> std::io::Result<Vec<openase::model::Player>> {
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    socket
+        .set_read_timeout(Some(Duration::from_secs(2)))
+        .unwrap();
+    let port = socket.local_addr().unwrap().port();
+    std::thread::scope(|scope| {
+        scope.spawn(move || {
+            for (&opcode, payload) in b"dc".iter().zip(replies) {
+                let mut packet = [0; 32];
+                let (len, peer) = socket.recv_from(&mut packet).unwrap();
+                let [lo, hi] = port.to_le_bytes();
+                assert_eq!(&packet[..4], b"SAMP");
+                assert_eq!(packet[4..len], [127, 0, 0, 1, lo, hi, opcode]);
+                if let Some(bytes) = payload {
+                    let mut response = packet[..len].to_vec();
+                    response.extend_from_slice(bytes);
+                    socket.send_to(&response, peer).unwrap();
+                }
+            }
+        });
+        openase::samp::players("127.0.0.1", port, Duration::from_secs(1))
+    })
+}
+
+#[test]
+fn detailed_players_include_scores_and_ping() {
+    let rows = player_fixture(&[Some(
+        b"\x02\0\x07\x03Ada\xff\xff\xff\xff\x2c\x01\0\0\x09\x02Jo\x08\0\0\0\x02\0\0\0",
+    )])
+    .unwrap();
+    assert_eq!(rows.len(), 2);
+    assert_eq!(rows[0].name, "Ada");
+    assert_eq!(rows[0].score, -1);
+    assert_eq!(rows[0].ping, Some(300));
+    assert_eq!(rows[1].name, "Jo");
+    assert_eq!(rows[1].score, 8);
+    assert!(player_fixture(&[Some(&[0, 0])]).unwrap().is_empty());
+}
+
+#[test]
+fn basic_players_after_detailed_timeout_have_no_ping() {
+    let rows = player_fixture(&[None, Some(b"\x01\0\x03Ada\x03\0\0\0")]).unwrap();
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].name, "Ada");
+    assert_eq!(rows[0].score, 3);
+    assert_eq!(rows[0].ping, None);
+}
+
+#[test]
+fn rejects_partial_or_inconsistent_player_lists() {
+    for basic in [&[1, 0, 9][..], &[0, 0, 7], &[255, 255], b"\x01\0\x01A\0"] {
+        let err = player_fixture(&[Some(b"\x01\0\x01\x01A\0\0\0\0"), Some(basic)]).unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::InvalidData);
+    }
+}

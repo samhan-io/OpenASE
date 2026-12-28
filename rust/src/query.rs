@@ -356,6 +356,24 @@ pub fn resolve_query_port(game: &Game, host: &str, port: u16, timeout: Duration)
 /// Wait before retrying a ping that a rate-limiting server may have dropped.
 const THROTTLE_PAUSE: Duration = Duration::from_millis(1100);
 
+/// Only request optional player lists for an individual server. Directory
+/// scans and repeated ping samples must not fan out into roster requests.
+/// Servers can report a population while declining to publish player names.
+pub fn query_details(game: &Game, host: &str, port: u16, options: &QueryOptions) -> Server {
+    let mut server = query_server(game, host, port, options);
+    if server.online && server.num_players > 0 {
+        let players = match game.protocol {
+            Protocol::Samp => crate::samp::players(host, port, options.timeout),
+            Protocol::Vcmp => crate::vcmp::players(host, port, options.timeout),
+            _ => return server,
+        };
+        if let Ok(players) = players {
+            server.players = players;
+        }
+    }
+    server
+}
+
 /// Query one server: full status, then extra pings for ping/flux/loss.
 pub fn query_server(game: &Game, host: &str, port: u16, options: &QueryOptions) -> Server {
     if !game.supports_queries() {

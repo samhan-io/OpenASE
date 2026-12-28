@@ -38,6 +38,10 @@ use openase::settings::{
 use dialogs::Dialogs;
 use icons::{Tool, TreeIcon};
 
+fn gta_players(game: &str) -> bool {
+    matches!(game, "samp" | "vcmp")
+}
+
 const ROW_HEIGHT: f32 = 18.0;
 const PING_LIMITS: [u32; 4] = [50, 100, 150, 250];
 /// Most servers "Ping visible servers" queries at once.
@@ -279,7 +283,7 @@ pub struct OpenAseApp {
     generation: u64,
     pub(crate) status: String,
     friend_seen: HashMap<String, ServerKey>,
-    single_in_flight: bool,
+    single_in_flight: BTreeSet<ServerKey>,
     last_auto_refresh: Instant,
     show_toolbar: bool,
     /// Colors currently applied (Options > Colors previews them live).
@@ -351,7 +355,7 @@ impl OpenAseApp {
             generation: 0,
             status: tr("Ready").to_string(),
             friend_seen: HashMap::new(),
-            single_in_flight: false,
+            single_in_flight: BTreeSet::new(),
             last_auto_refresh: Instant::now(),
             show_toolbar: true,
             palette,
@@ -414,9 +418,13 @@ impl OpenAseApp {
         }
     }
 
-    /// Query a server listed with details (333networks) and not queried yet.
-    fn query_if_listed(&mut self, ctx: &egui::Context, key: &ServerKey) {
-        if self.find(key).is_some_and(|server| server.listed) {
+    /// A scan gets counts only for the GTA clients. Request names on selection
+    /// even if the row already has a ping (in particular VC:MP).
+    fn query_selection(&mut self, ctx: &egui::Context, key: &ServerKey) {
+        if self
+            .find(key)
+            .is_some_and(|server| server.listed || gta_players(&key.game))
+        {
             self.query_single(ctx, key);
         }
     }
@@ -808,7 +816,9 @@ impl OpenAseApp {
             self.dialogs.error = Some(fill(tr("Invalid address {}"), &[&key.address]));
             return;
         };
-        self.single_in_flight = true;
+        if !self.single_in_flight.insert(key.clone()) {
+            return;
+        }
         let settings = self.settings.game(&key.game);
         let game = masters::configured_game(game, &settings);
         let tx = self.tx.clone();
@@ -816,7 +826,7 @@ impl OpenAseApp {
         let options = self.settings.network.query_options();
         std::thread::spawn(move || {
             let _ = tx.send(Msg::Single(
-                query_server(&game, &host, port, &options),
+                openase::query::query_details(&game, &host, port, &options),
                 settings.master_servers,
             ));
             ctx.request_repaint();
@@ -888,7 +898,7 @@ impl OpenAseApp {
                     }
                     // The details pane of a selected listed server needs a query.
                     if let Some(key) = self.selected.clone().filter(|key| key.game == game) {
-                        self.query_if_listed(ctx, &key);
+                        self.query_selection(ctx, &key);
                     }
                     let directory_status = if errors.len() == master_count && master_count > 0 {
                         self.dialogs.error = Some(fill(
@@ -927,7 +937,16 @@ impl OpenAseApp {
                             scan.failed_queries += 1;
                         }
                     }
-                    self.upsert(server)
+                    // A count-only scan can finish after a click. Refresh the
+                    // selected roster instead of leaving the pane blank.
+                    let selected = gta_players(&server.game)
+                        && server.online
+                        && server.num_players > 0
+                        && self.selected.as_ref() == Some(&ServerKey::of(&server));
+                    self.upsert(server);
+                    if selected && let Some(key) = self.selected.clone() {
+                        self.query_single(ctx, &key);
+                    }
                 }
                 Msg::MorePage {
                     generation,
@@ -976,7 +995,7 @@ impl OpenAseApp {
                     }
                 }
                 Msg::Single(server, sources) => {
-                    self.single_in_flight = false;
+                    self.single_in_flight.remove(&ServerKey::of(&server));
                     if self.settings.game(&server.game).master_servers != sources {
                         continue;
                     }
@@ -1302,15 +1321,15 @@ impl OpenAseApp {
     fn apply(&mut self, ctx: &egui::Context, action: Action) {
         match action {
             Action::Select(key) => {
-                if self.selected.as_ref() != Some(&key) {
-                    self.query_if_listed(ctx, &key);
+                if self.selected.as_ref() != Some(&key) || gta_players(&key.game) {
+                    self.query_selection(ctx, &key);
                 }
                 self.selected = Some(key);
             }
             Action::Join(key) => {
                 // A double click selected (and so queried) the row first.
                 if self.selected.as_ref() != Some(&key) {
-                    self.query_if_listed(ctx, &key);
+                    self.query_selection(ctx, &key);
                 }
                 self.selected = Some(key.clone());
                 self.join(&key);
@@ -1541,7 +1560,9 @@ impl OpenAseApp {
                             ui,
                             Tool::Ping,
                             tr("Refresh selected server"),
-                            has && !self.single_in_flight,
+                            has && selected
+                                .as_ref()
+                                .is_none_or(|key| !self.single_in_flight.contains(key)),
                         )
                         .clicked()
                             && let Some(key) = &selected
@@ -2554,6 +2575,13 @@ impl OpenAseApp {
         let players = server
             .map(|server| server.players.as_slice())
             .unwrap_or(&[]);
+        if let Some(server) = server.filter(|s| gta_players(&s.game)) {
+            if self.single_in_flight.contains(&ServerKey::of(server)) {
+                ui.label(tr("Requesting player list..."));
+            } else if players.is_empty() && server.num_players > 0 {
+                ui.label(tr("No player names received. Refresh to try again."));
+            }
+        }
         let colored = self.palette.quake_colors
             && server.is_some_and(|server| {
                 catalog::active_game(&server.game)
@@ -2612,7 +2640,11 @@ impl OpenAseApp {
                         }
                     });
                     for value in [
-                        player.score.to_string(),
+                        if server.is_some_and(|s| s.game == "vcmp") {
+                            String::new()
+                        } else {
+                            player.score.to_string()
+                        },
                         player.ping.map(|ping| ping.to_string()).unwrap_or_default(),
                         player.time_secs.map(format_duration).unwrap_or_default(),
                     ] {
@@ -2740,7 +2772,7 @@ impl eframe::App for OpenAseApp {
         }
 
         if self.settings.events.auto_refresh_selected
-            && !self.single_in_flight
+            && self.single_in_flight.is_empty()
             && self.last_auto_refresh.elapsed()
                 >= Duration::from_secs(u64::from(self.settings.events.auto_refresh_seconds.max(5)))
         {
@@ -3431,6 +3463,75 @@ fn country_label(code: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn selecting_gta_rows_fetches_names_and_preserves_the_server_count() {
+        for (id, opcode) in [("samp", b'd'), ("vcmp", b'c')] {
+            let socket = std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
+            let timeout = Duration::from_secs(5);
+            socket.set_read_timeout(Some(timeout)).unwrap();
+            let port = socket.local_addr().unwrap().port();
+            let mut app = OpenAseApp::from_settings(Settings::default());
+            app.settings.network.pings = 1;
+            app.settings.network.retries = 0;
+            let mut row = Server::new(id, "127.0.0.1", port);
+            // SA-MP starts with a directory preview, VC:MP with a scanned row.
+            row.listed = id == "samp";
+            row.online = !row.listed;
+            row.num_players = 11;
+            row.max_players = Some(500);
+            let key = ServerKey::of(&row);
+            app.upsert(row);
+            let ctx = egui::Context::default();
+            app.apply(&ctx, Action::Select(key.clone()));
+            app.apply(&ctx, Action::Select(key.clone()));
+            assert_eq!(app.single_in_flight.len(), 1);
+            for query in [b'i', opcode] {
+                let mut buf = [0; 128];
+                let (size, peer) = socket.recv_from(&mut buf).unwrap();
+                assert_eq!((size, buf[10]), (11, query));
+                let mut packet = buf[..size].to_vec();
+                if id == "vcmp" {
+                    packet[..4].copy_from_slice(b"MP04");
+                }
+                if query == b'i' {
+                    if id == "vcmp" {
+                        packet.extend_from_slice(&[0; 12]);
+                    }
+                    packet.extend_from_slice(&[0, 11, 0, 244, 1]);
+                    for field in ["Test", "DM", "Local"] {
+                        packet.extend_from_slice(&(field.len() as u32).to_le_bytes());
+                        packet.extend_from_slice(field.as_bytes());
+                    }
+                } else {
+                    // The list can be shorter than the announced population.
+                    packet.extend_from_slice(&1u16.to_le_bytes());
+                    if id == "samp" {
+                        packet.push(7);
+                    }
+                    packet.extend_from_slice(b"\x03Sam");
+                    if id == "samp" {
+                        packet.extend_from_slice(&42i32.to_le_bytes());
+                        packet.extend_from_slice(&12u32.to_le_bytes());
+                    }
+                }
+                socket.send_to(&packet, peer).unwrap();
+            }
+            let start = Instant::now();
+            while !app.single_in_flight.is_empty() {
+                assert!(start.elapsed() < timeout);
+                app.drain_messages(&ctx);
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            let selected = app.find(app.selected.as_ref().unwrap()).unwrap();
+            assert_eq!(
+                (selected.num_players, selected.max_players),
+                (11, Some(500))
+            );
+            assert_eq!(selected.players.len(), 1);
+            assert_eq!(selected.players[0].name, "Sam");
+        }
+    }
 
     #[test]
     fn refresh_shows_a_quake2_server_from_a_custom_master() {

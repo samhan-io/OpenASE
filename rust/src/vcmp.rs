@@ -121,6 +121,19 @@ pub fn status(
     port: u16,
     timeout: Duration,
 ) -> io::Result<(Server, Duration)> {
+    let mut packet = [0; 4096];
+    let (len, elapsed) = query(host, port, b'i', timeout, &mut packet)?;
+    Ok((parse_status(game, host, port, &packet[..len])?, elapsed))
+}
+
+/// Use the same endpoint and query header for information and player lists.
+fn query(
+    host: &str,
+    port: u16,
+    opcode: u8,
+    timeout: Duration,
+    packet: &mut [u8],
+) -> io::Result<(usize, Duration)> {
     let target: SocketAddr = (host, port)
         .to_socket_addrs()?
         .find(|a| a.is_ipv4())
@@ -133,15 +146,49 @@ pub fn status(
     request.extend_from_slice(b"VCMP");
     request.extend_from_slice(&ip);
     request.extend_from_slice(&port.to_le_bytes());
-    request.push(b'i');
+    request.push(opcode);
     let socket = UdpSocket::bind("0.0.0.0:0")?;
     socket.set_read_timeout(Some(timeout))?;
     socket.set_write_timeout(Some(timeout))?;
     socket.connect(target)?;
     let start = Instant::now();
     socket.send(&request)?;
-    let mut buf = [0u8; 4096];
-    let len = socket.recv(&mut buf)?;
-    let elapsed = start.elapsed();
-    Ok((parse_status(game, host, port, &buf[..len])?, elapsed))
+    let len = socket.recv(packet)?;
+    if len < 11
+        || &packet[..4] != b"MP04"
+        || packet[10] != opcode
+        || (opcode == b'c' && packet[4..10] != request[4..10])
+    {
+        return Err(invalid("invalid VC:MP response header"));
+    }
+    Ok((len, start.elapsed()))
+}
+
+/// Request the names listed by a VC:MP server. Scores and pings are not
+/// included in the documented `c` response.
+pub fn players(host: &str, port: u16, timeout: Duration) -> io::Result<Vec<crate::model::Player>> {
+    let mut buf = vec![0; 65535];
+    let (len, _) = query(host, port, b'c', timeout, &mut buf)?;
+    let packet = &buf[..len];
+    if len < 13 {
+        return Err(invalid("truncated VC:MP player count"));
+    }
+    let count = u16::from_le_bytes([packet[11], packet[12]]) as usize;
+    let mut at = 13;
+    let mut players = Vec::new();
+    for _ in 0..count {
+        let size = *packet
+            .get(at)
+            .ok_or_else(|| invalid("truncated VC:MP player length"))? as usize;
+        at += 1;
+        let name = packet
+            .get(at..at + size)
+            .ok_or_else(|| invalid("truncated VC:MP player name"))?;
+        at += size;
+        players.push(crate::model::Player {
+            name: crate::text::decode(name),
+            ..Default::default()
+        });
+    }
+    Ok(players)
 }

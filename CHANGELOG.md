@@ -5,6 +5,9 @@ All notable changes to OpenASE. Downloads for every version are on the
 
 ## 0.9.21 — Unreleased
 
+- Show player names when selecting a SA-MP, open.mp or VC:MP server.
+  Keep the population and ping visible when the server omits its player
+  list. Click the row again to retry.
 - Browse Unreal Tournament 3 servers from UT3.sk and OpnHeat. Refresh
   before joining so the client gets the game port. Without a configured
   executable, OpenASE displays the console command.

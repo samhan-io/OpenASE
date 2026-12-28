@@ -3,7 +3,7 @@
 //! The directory is published at <https://api.open.mp/servers>. The SA-MP
 //! information query is specified by <https://open.mp/docs/tutorials/QueryMechanism>.
 
-use crate::model::{Listed, Server};
+use crate::model::{Listed, Player, Server};
 use serde::Deserialize;
 use std::collections::HashSet;
 use std::io;
@@ -94,7 +94,63 @@ pub fn status(
     port: u16,
     timeout: Duration,
 ) -> io::Result<(Server, Duration)> {
-    let address = (host, port)
+    let address = resolve(host, port)?;
+    let mut packet = [0; 4096];
+    let (payload, elapsed) = query(address, b'i', timeout, &mut packet)?;
+    Ok((parse_status(game, host, port, payload)?, elapsed))
+}
+
+/// Fetch players on demand. Some servers only answer the basic client query.
+/// Reserve half the timeout for that fallback and keep both queries out of pings.
+pub fn players(host: &str, port: u16, timeout: Duration) -> io::Result<Vec<Player>> {
+    let address = resolve(host, port)?;
+    let mut packet = vec![0; 65535];
+    let started = Instant::now();
+    query(address, b'd', timeout / 2, &mut packet)
+        .and_then(|(payload, _)| parse_players(payload, true))
+        .or_else(|err| {
+            let remaining = timeout.saturating_sub(started.elapsed());
+            if remaining.is_zero() {
+                return Err(err);
+            }
+            let (payload, _) = query(address, b'c', remaining, &mut packet)?;
+            parse_players(payload, false)
+        })
+}
+
+fn parse_players(mut payload: &[u8], detailed: bool) -> io::Result<Vec<Player>> {
+    let count = u16::from_le_bytes(read_bytes(&mut payload)?);
+    let mut players = Vec::new();
+    for _ in 0..count {
+        if detailed {
+            let [_id] = read_bytes(&mut payload)?;
+        }
+        let [len] = read_bytes(&mut payload)?;
+        let (name, rest) = payload
+            .split_at_checked(len.into())
+            .ok_or_else(|| invalid("truncated SA-MP player name"))?;
+        payload = rest;
+        let score = i32::from_le_bytes(read_bytes(&mut payload)?);
+        let ping = if detailed {
+            Some(u32::from_le_bytes(read_bytes(&mut payload)?))
+        } else {
+            None
+        };
+        players.push(Player {
+            name: crate::text::decode(name),
+            score,
+            ping,
+            time_secs: None,
+        });
+    }
+    if !payload.is_empty() {
+        return Err(invalid("unexpected trailing SA-MP player data"));
+    }
+    Ok(players)
+}
+
+fn resolve(host: &str, port: u16) -> io::Result<SocketAddrV4> {
+    (host, port)
         .to_socket_addrs()?
         .find_map(|address| match address {
             SocketAddr::V4(address) => Some(address),
@@ -105,11 +161,19 @@ pub fn status(
                 io::ErrorKind::AddrNotAvailable,
                 "SA-MP requires an IPv4 address",
             )
-        })?;
+        })
+}
 
-    let mut request = *b"SAMP\0\0\0\0\0\0i";
+fn query(
+    address: SocketAddrV4,
+    opcode: u8,
+    timeout: Duration,
+    packet: &mut [u8],
+) -> io::Result<(&[u8], Duration)> {
+    let mut request = *b"SAMP\0\0\0\0\0\0\0";
     request[4..8].copy_from_slice(&address.ip().octets());
-    request[8..10].copy_from_slice(&port.to_le_bytes());
+    request[8..10].copy_from_slice(&address.port().to_le_bytes());
+    request[10] = opcode;
     let socket = UdpSocket::bind("0.0.0.0:0")?;
     socket.set_read_timeout(Some(timeout))?;
     socket.set_write_timeout(Some(timeout))?;
@@ -117,13 +181,12 @@ pub fn status(
     let started = Instant::now();
     socket.send(&request)?;
 
-    let mut packet = [0; 4096];
-    let size = socket.recv(&mut packet)?;
+    let size = socket.recv(packet)?;
     let elapsed = started.elapsed();
     let payload = packet[..size]
         .strip_prefix(&request)
-        .ok_or_else(|| invalid("invalid SA-MP information response header"))?;
-    Ok((parse_status(game, host, port, payload)?, elapsed))
+        .ok_or_else(|| invalid("invalid SA-MP response header"))?;
+    Ok((payload, elapsed))
 }
 
 fn parse_status(game: &str, host: &str, port: u16, mut payload: &[u8]) -> io::Result<Server> {
@@ -147,7 +210,7 @@ fn parse_status(game: &str, host: &str, port: u16, mut payload: &[u8]) -> io::Re
 fn read_bytes<const N: usize>(payload: &mut &[u8]) -> io::Result<[u8; N]> {
     let (bytes, rest) = payload
         .split_first_chunk::<N>()
-        .ok_or_else(|| invalid("truncated SA-MP information response"))?;
+        .ok_or_else(|| invalid("truncated SA-MP response"))?;
     *payload = rest;
     Ok(*bytes)
 }
