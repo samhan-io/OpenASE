@@ -818,7 +818,11 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   session name from the context menu. GOG detection was tested against
   Fortune's Edition. Joining a community session remains unverified.
 
-### 0.9.21 preparation, December 28, 2026
+### 0.9.21 release, December 28, 2026
+
+- [x] Publish [OpenASE 0.9.21](https://github.com/samhan-io/OpenASE/releases/tag/v0.9.21).
+  The [release workflow](https://github.com/samhan-io/OpenASE/actions/runs/52387085361)
+  built and scanned all five packages. The downloaded files matched SHA256SUMS.txt.
 
 - [x] Request [SA-MP / open.mp](https://open.mp/docs/tutorials/QueryMechanism)
   and [VC:MP](https://wiki.vc-mp.org/wiki/Query_Mechanism) players on selection.
