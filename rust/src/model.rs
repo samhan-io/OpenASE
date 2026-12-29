@@ -71,6 +71,17 @@ impl Server {
                 .is_some_and(|v| v == "0" || v.eq_ignore_ascii_case("false"))
     }
 
+    /// Stable diagnostic labels shared by the query and join tools.
+    pub fn password_status(&self) -> &'static str {
+        if self.password_unknown() {
+            "unknown"
+        } else if self.password {
+            "true"
+        } else {
+            "false"
+        }
+    }
+
     pub fn new(game: &str, host: &str, port: u16) -> Self {
         Self {
             game: game.to_string(),

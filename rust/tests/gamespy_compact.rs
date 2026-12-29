@@ -62,9 +62,14 @@ fn medal_of_honor_distinguishes_an_omitted_password_flag_from_an_open_server() {
             )
         };
         assert_eq!(status("").password_unknown(), id != "renegade");
+        assert_eq!(
+            status("").password_status(),
+            if id == "renegade" { "false" } else { "unknown" }
+        );
         for flag in ["0", "false", "1", "true"] {
             let server = status(&format!("\\password\\{flag}"));
             assert!(!server.password_unknown());
+            assert_eq!(server.password_status(), server.password.to_string());
             assert_eq!(server.password, matches!(flag, "1" | "true"));
         }
     }

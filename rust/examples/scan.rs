@@ -1,6 +1,7 @@
 //! Command-line scan of one catalog game, without the GUI.
 //!
 //! Usage: cargo run --example scan -- <game-id> [limit]
+//!        cargo run --example scan -- community <game-id> <list-url> [limit]
 //!        cargo run --example scan -- list
 //!        cargo run --example scan -- directories <game-id> [game-id ...]
 //! The directories command checks each built-in source independently, without
@@ -61,10 +62,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         return Ok(());
     }
+    // Check a candidate independently. Never mix in saved sources or write
+    // profile changes, otherwise an unrelated master could mask an empty list.
+    let community = id == "community";
+    let (id, candidate_url) = if community {
+        let usage = "usage: scan community <game-id> <list-url> [limit]";
+        let id = args.next().ok_or(usage)?;
+        let url = args.next().ok_or(usage)?;
+        (id, Some(url))
+    } else {
+        (id, None)
+    };
     let limit: usize = args.next().map_or(Ok(8), |raw| raw.parse())?;
+    if community && (args.next().is_some() || !(1..=32).contains(&limit)) {
+        return Err("community checks require a limit between 1 and 32".into());
+    }
     let game = active_game(&id).ok_or_else(|| format!("unknown game {id}; try `list`"))?;
-    let game =
-        &openase::masters::configured_game(game, &openase::settings::Settings::load().game(&id));
+    let game = &if let Some(url) = candidate_url {
+        let mut isolated = openase::settings::GameSettings {
+            master_servers: Some(Vec::new()),
+            ..Default::default()
+        };
+        openase::masters::add(game, &mut isolated, &url)?;
+        let candidate = openase::masters::configured_game(game, &isolated);
+        if !matches!(candidate.masters.as_slice(), [Master::HttpList { .. }]) {
+            return Err("expected a compatible plain text list URL (.txt)".into());
+        }
+        candidate
+    } else {
+        openase::masters::configured_game(game, &openase::settings::Settings::load().game(&id))
+    };
     if !game.supports_queries() {
         return Err(format!("server queries are not available for {}", game.name).into());
     }
@@ -81,6 +108,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let list = fetch_all_masters(game, options.timeout, &steam_key, 500);
     for error in &list.errors {
         eprintln!("master error: {error}");
+    }
+    if community && list.servers.is_empty() {
+        return Err("no server addresses retrieved from the candidate list".into());
     }
     match list.paged_total {
         Some(total) => println!(
@@ -135,11 +165,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .collect()
     });
 
+    let mut online = 0;
     for server in servers
         .into_iter()
         .filter(|server| !openase::gamespy::is_other_w3d_game(server))
     {
         if server.online {
+            online += 1;
             println!(
                 "{:<22} ping {:>4} ±{:<3} PL {:>3}%  {:>2}/{:<2} {:<18} {:<14} {}",
                 server.address(),
@@ -164,6 +196,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 server.error.unwrap_or_default()
             );
         }
+    }
+    if community && online == 0 {
+        return Err("no compatible server answered in the checked sample".into());
     }
     Ok(())
 }

@@ -330,9 +330,18 @@ Command-line tools, useful to test a master or a server:
 ```powershell
 cargo run --example scan -- list              # list game ids
 cargo run --example scan -- cod2 20           # scan 20 CoD2 servers
+cargo run --example scan -- community ase-neverwinter-nights https://openase.org/servers/nwn.txt 8
 cargo run --example query -- ut99 1.2.3.4:7778
 cargo test
 ```
+
+To check a proposed community list, use `scan community <game-id> <list-url> [limit]`
+with a trusted plain text source. This checks only that URL and leaves your
+profile untouched. Use one `host:port` per line. Lines starting with `#`,
+`;` or `//` and notes after `#` are ignored. The check queries the first
+8 distinct addresses by default (limit 1 to 32). It fails if the list is
+empty or no server in the sample answers with a compatible status. A reply
+does not verify that a game client can join.
 
 Settings are stored in `%APPDATA%\OpenASE\settings.json` on Windows
 (`~/.config/OpenASE` on Linux, `~/Library/Application Support/OpenASE` on macOS).

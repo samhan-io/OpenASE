@@ -35,7 +35,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         server.num_players,
         server.max_players.unwrap_or(0),
         server.bots,
-        server.password
+        server.password_status()
     );
     if server.listed {
         println!("listed without ping  join {}", server.join_address());

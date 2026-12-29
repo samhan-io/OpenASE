@@ -665,5 +665,15 @@ pub fn http_master_list(url: &str, timeout: Duration) -> io::Result<Vec<String>>
             "expected a plain-text server list, received markup",
         ));
     }
-    Ok(crate::settings::parse_address_list(&text))
+    // Maintainers often leave retired hosts in comments. Ignore those
+    // addresses here without changing the general clipboard importer.
+    let mut active = String::new();
+    for line in text.lines() {
+        let line = line.trim_start_matches('\u{feff}').trim_start();
+        if !line.starts_with(';') && !line.starts_with("//") {
+            active.push_str(line.split('#').next().unwrap_or_default());
+            active.push('\n');
+        }
+    }
+    Ok(crate::settings::parse_address_list(&active))
 }

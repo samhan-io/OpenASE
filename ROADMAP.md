@@ -859,10 +859,25 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   original Operation Flashpoint. The other 11 games still returned listings.
 - [x] Retest the original Allied Assault, Spearhead and Breakthrough clients
   on local OpenMoHAA servers (mohdm6). Both sides confirmed entry in each case.
-  Allied Assault also rejected an incorrect password and joined with the correct one.
+  All three clients also joined with a correct password and rejected an
+  incorrect one. Each success logged `CS_ACTIVE` and client entry. Each
+  rejection logged `Invalid password` without activation.
 - [x] Mark missing GameSpy password flags as unknown for the three clients.
   OpenMoHAA a72bc15 omitted the flag in both open and protected tests.
 - [ ] Verify manual password entry end to end through the desktop UI.
+
+### Community list checks (2026-12-29)
+
+- [x] Add `scan community` to check a single proposed list without changing
+  the saved profile. The [classic NWN list](docs/servers/nwn.txt) returned
+  Epic-Nordock. [Maraakate](https://maraakate.org/gamespy/blood2.txt) was empty.
+- [ ] Find compatible sources for the six other titles. Eight built-in
+  requests returned zero entries. All 19 addresses in the
+  [Resistance list](https://master.ofpisnotdead.com/servers.txt) failed
+  the original Operation Flashpoint identity check. The
+  [TYPHOON server](https://www.gs4u.net/en/s/409422) responded as RES 1.99.
+  Twelve of 15 Forgotten Battles / 1946 servers replied to that profile.
+  Neither list was added to the original edition.
 
 ## v1.0 — Polished release
 

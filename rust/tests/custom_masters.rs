@@ -357,7 +357,7 @@ fn blood2_merges_directory_results_and_distinguishes_empty_from_html() {
     let mut game = game("ase-blood-2").unwrap().clone();
     let (api, first) = local_directory(&[r#"[[],{"total":0}]"#]);
     let (text, second) = local_directory(&[
-        "192.0.2.3:28054\r\n192.0.2.3:28054\r\n",
+        "\u{feff}# 192.0.2.9:28054\r\n  ; 192.0.2.8:28054\n// 192.0.2.7:28054\n192.0.2.3:28054 # old 192.0.2.6:28054\r\n192.0.2.3:28054\r\n",
         "",
         "<html>Directory moved to 192.0.2.4:28054</html>",
     ]);
