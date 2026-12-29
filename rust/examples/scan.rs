@@ -2,6 +2,7 @@
 //!
 //! Usage: cargo run --example scan -- <game-id> [limit]
 //!        cargo run --example scan -- community <game-id> <list-url> [limit]
+//!        cargo run --example scan -- lan <game-id>
 //!        cargo run --example scan -- list
 //!        cargo run --example scan -- directories <game-id> [game-id ...]
 //! The directories command checks each built-in source independently, without
@@ -55,6 +56,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let id = args.next().unwrap_or_else(|| "q3".to_string());
     if id == "directories" {
         return directories(args.collect());
+    }
+    if id == "lan" {
+        let id = args.next().ok_or("usage: scan lan <game-id>")?;
+        let game = active_game(&id).ok_or("unknown game")?;
+        let rows = openase::lan::discover_game(game, std::time::Duration::from_millis(1500))?;
+        println!("{}: {} LAN servers", game.name, rows.len());
+        for row in rows {
+            println!("{}", row.address);
+        }
+        return Ok(());
     }
     if id == "list" {
         for game in games_by_name() {

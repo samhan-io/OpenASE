@@ -179,7 +179,7 @@ pub enum Msg {
     SearchFound(String),
     SearchDone,
     GeoIp(Result<Arc<GeoIp>, String>),
-    Lan(Result<Vec<openase::lan::LanServer>, String>),
+    Lan(u64, Result<Vec<openase::lan::LanServer>, String>),
     Update {
         result: Result<Option<String>, String>,
         manual: bool,
@@ -292,6 +292,8 @@ pub struct OpenAseApp {
     geoip: Option<Arc<GeoIp>>,
     pub(crate) geoip_status: String,
     lan_servers: Vec<ServerKey>,
+    lan_request: u64,
+    lan_target: Option<&'static catalog::Game>,
     scroll_to_selected: bool,
     /// Paging state of games listed by 333networks.
     paging: HashMap<String, Paging>,
@@ -363,6 +365,8 @@ impl OpenAseApp {
             geoip: None,
             geoip_status: tr("Loading...").to_string(),
             lan_servers: Vec::new(),
+            lan_request: 0,
+            lan_target: None,
             scroll_to_selected: false,
             paging: HashMap::new(),
             empty_directories: HashMap::new(),
@@ -558,13 +562,33 @@ impl OpenAseApp {
     }
 
     fn scan_lan(&mut self, ctx: &egui::Context) {
-        self.status = tr("Looking for servers on the local network...").to_string();
+        self.start_lan_search(ctx, self.lan_target);
+    }
+
+    fn start_lan_search(&mut self, ctx: &egui::Context, target: Option<&'static catalog::Game>) {
+        if self.lan_target.map(|g| &g.id) != target.map(|g| &g.id) {
+            self.lan_servers.clear();
+        }
+        self.lan_target = target;
+        self.lan_request = self.lan_request.wrapping_add(1);
+        let request = self.lan_request;
+        self.status = match target {
+            Some(game) => fill(
+                tr("Looking for {} servers on the local network..."),
+                &[&game.name],
+            ),
+            None => tr("Looking for servers on the local network...").to_string(),
+        };
         let tx = self.tx.clone();
         let ctx = ctx.clone();
         std::thread::spawn(move || {
-            let result = openase::lan::discover(Duration::from_millis(1500))
-                .map_err(|error| error.to_string());
-            let _ = tx.send(Msg::Lan(result));
+            let wait = Duration::from_millis(1500);
+            let result = match target {
+                Some(game) => openase::lan::discover_game(game, wait),
+                None => openase::lan::discover(wait),
+            }
+            .map_err(|error| error.to_string());
+            let _ = tx.send(Msg::Lan(request, result));
             ctx.request_repaint();
         });
     }
@@ -1029,7 +1053,9 @@ impl OpenAseApp {
                         self.status = fill(tr("GeoIP database not available: {}"), &[&error]);
                     }
                 },
-                Msg::Lan(result) => match result {
+                // A slower global search must not replace a newer game search.
+                Msg::Lan(request, _) if request != self.lan_request => continue,
+                Msg::Lan(_, result) => match result {
                     Ok(found) => {
                         self.lan_servers = found
                             .into_iter()
@@ -1039,7 +1065,13 @@ impl OpenAseApp {
                             })
                             .collect();
                         if self.lan_servers.is_empty() {
-                            self.status = tr("No server found on the local network").to_string();
+                            self.status = match self.lan_target {
+                                Some(game) => fill(
+                                    tr("No {} server found on the local network"),
+                                    &[&game.name],
+                                ),
+                                None => tr("No server found on the local network").to_string(),
+                            };
                         } else {
                             let keys = self.lan_servers.clone();
                             self.scan_list(ctx, keys, noop("LAN servers"));
@@ -1487,9 +1519,19 @@ impl OpenAseApp {
                     self.dialogs.open_add(self.nav.game());
                     ui.close();
                 }
+                if let Some(game) = self.nav.game().and_then(catalog::active_game)
+                    && openase::lan::supports_game_search(game)
+                    && ui
+                        .button(fill(tr("Find LAN servers for {}"), &[&game.name]))
+                        .clicked()
+                {
+                    self.nav = Nav::Special(Special::Lan);
+                    self.start_lan_search(ui.ctx(), Some(game));
+                    ui.close();
+                }
                 if ui.button(tr("Find LAN servers")).clicked() {
                     self.nav = Nav::Special(Special::Lan);
-                    self.scan_lan(ui.ctx());
+                    self.start_lan_search(ui.ctx(), None);
                     ui.close();
                 }
             });

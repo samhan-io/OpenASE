@@ -241,6 +241,10 @@ game types, filter groups, registry detection and the command line used to join.
   unsupported rules are skipped, and existing filters are preserved.
 - **Favorites1 to 8**, **Special** lists (recently added, imported, joined)
   and **LAN servers** found by broadcast.
+  In the development build, select Battlezone II, Blood II, IL-2 Sturmovik
+  (original), KISS: Psycho Circus, Operation Flashpoint (original) or QFusion
+  and use **Server > Find LAN servers for** followed by the game name.
+  Refresh keeps that scope. **Server > Find LAN servers** restores the full search.
 - **Join** with a double-click or Enter, with the right mod, player name, config
   and password. Steam games fall back to `steam://connect`.
   For games that accept passwords on the command line, use **Join with password**
@@ -329,6 +333,7 @@ Command-line tools, useful to test a master or a server:
 
 ```powershell
 cargo run --example scan -- list              # list game ids
+cargo run --example scan -- lan ase-blood-2  # local network only
 cargo run --example scan -- cod2 20           # scan 20 CoD2 servers
 cargo run --example scan -- community ase-neverwinter-nights https://openase.org/servers/nwn.txt 8
 cargo run --example query -- ut99 1.2.3.4:7778

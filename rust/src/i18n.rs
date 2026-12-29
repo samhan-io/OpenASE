@@ -289,6 +289,13 @@ pub fn french(text: &str) -> Option<&'static str> {
         "Copy session name" => "Copier le nom de la session",
         "Copy address" => "Copier l’adresse",
         "Add server..." => "Ajouter un serveur…",
+        "No {} server found on the local network" => {
+            "Aucun serveur {} trouv\u{e9} sur le r\u{e9}seau local"
+        }
+        "Find LAN servers for {}" => "Chercher des serveurs LAN pour {}",
+        "Looking for {} servers on the local network..." => {
+            "Recherche de serveurs {} sur le r\u{e9}seau local..."
+        }
         "Find LAN servers" => "Chercher des serveurs LAN",
         "Find player..." => "Rechercher un joueur…",
         "Options..." => "Options…",

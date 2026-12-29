@@ -879,6 +879,18 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   Twelve of 15 Forgotten Battles / 1946 servers replied to that profile.
   Neither list was added to the original edition.
 
+### Per-game LAN discovery (2026-12-29)
+
+- [x] Add a scoped LAN search for original Battlezone II, Blood II, IL-2
+  Sturmovik, KISS: Psycho Circus, Operation Flashpoint and QFusion. Reject
+  invalid QFusion challenges instead of showing a Quake III server.
+- [x] Verify the six searches with simulated UDP responders on the local
+  machine, including Blood II's alternate status socket and the Flashpoint
+  game port. No live hosts answered the separate LAN search.
+- [ ] Verify these six editions with actual game clients and public hosts.
+  Eight directory requests returned empty lists. The [Qtracker listings](https://www.qtracker.com/server_lists.php)
+  could not be retrieved during this check.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

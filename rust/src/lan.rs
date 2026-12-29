@@ -150,6 +150,83 @@ fn devastation_port(packet: &[u8]) -> Option<u16> {
     (fields.next().is_none() && port != 0 && port.checked_add(123).is_some()).then_some(port)
 }
 
+/// These profiles have known broadcast probes even when their public
+/// directories are empty. Do not infer LAN support from a direct-IP query.
+pub fn supports_game_search(game: &crate::catalog::Game) -> bool {
+    matches!(
+        game.id.as_str(),
+        "ase-battlezone-ii"
+            | "ase-blood-2"
+            | "ase-il-2-sturmovik"
+            | "ase-kiss-psycho-circus"
+            | "ase-operation-flashpoint"
+            | "ase-qfusion"
+    )
+}
+
+fn gamespy_query_ports(game: &crate::catalog::Game) -> impl Iterator<Item = u16> {
+    let primary = game
+        .fixed_query_port
+        .or_else(|| game.default_port.checked_add(game.query_port_offset));
+    primary
+        .into_iter()
+        .chain(primary.and_then(|port| crate::lithtech::alternate_port(&game.id, port)))
+}
+
+const QFUSION_INFO: &[u8] = b"\xff\xff\xff\xffgetinfo openase\n";
+const QUAKE_STATUS: &[u8] = b"\xff\xff\xff\xffstatus\n";
+
+fn game_probes(game: &crate::catalog::Game) -> Vec<(u16, &'static [u8])> {
+    if !supports_game_search(game) {
+        return Vec::new();
+    }
+    if game.id == "ase-qfusion" {
+        return QFUSION_PORTS
+            .into_iter()
+            .flat_map(|port| [(port, QUAKE_STATUS), (port, QFUSION_INFO)])
+            .collect();
+    }
+    gamespy_query_ports(game)
+        .map(|port| (port, &b"\\status\\"[..]))
+        .collect()
+}
+
+/// Search the selected edition only. Related editions may answer on the
+/// same socket, so filter by the detected catalog id before refreshing.
+pub fn discover_game(game: &crate::catalog::Game, wait: Duration) -> io::Result<Vec<LanServer>> {
+    let probes = game_probes(game);
+    if probes.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "no LAN probe for this game",
+        ));
+    }
+    let socket = UdpSocket::bind("0.0.0.0:0")?;
+    socket.set_broadcast(true)?;
+    let mut sent = false;
+    let mut failure = None;
+    for (port, request) in probes {
+        match socket.send_to(request, SocketAddrV4::new(Ipv4Addr::BROADCAST, port)) {
+            Ok(_) => sent = true,
+            Err(error) => failure = Some(error),
+        }
+    }
+    if !sent && let Some(error) = failure {
+        return Err(error);
+    }
+    collect_game_replies(&socket, wait, &game.id)
+}
+
+fn collect_game_replies(
+    socket: &UdpSocket,
+    wait: Duration,
+    id: &str,
+) -> io::Result<Vec<LanServer>> {
+    let mut rows = collect_replies(socket, wait)?;
+    rows.retain(|row| row.game == id);
+    Ok(rows)
+}
+
 /// Broadcast queries and collect the servers that answer within `wait`.
 pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     let socket = UdpSocket::bind("0.0.0.0:0")?;
@@ -185,15 +262,7 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         g.protocol == crate::catalog::Protocol::Gamespy
             && (!g.gamespy_name.is_empty() || crate::gamespy::classic_gamespy_tag(&g.id).is_some())
     }) {
-        if let Some(port) = game
-            .fixed_query_port
-            .or_else(|| game.default_port.checked_add(game.query_port_offset))
-        {
-            gamespy_ports.insert(port);
-            if let Some(alternate) = crate::lithtech::alternate_port(&game.id, port) {
-                gamespy_ports.insert(alternate);
-            }
-        }
+        gamespy_ports.extend(gamespy_query_ports(game));
     }
     for port in gamespy_ports {
         let _ = socket.send_to(b"\\status\\", SocketAddrV4::new(broadcast, port));
@@ -212,21 +281,16 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         let _ = socket.send_to(&a2s, SocketAddrV4::new(broadcast, port));
     }
 
-    let mut status = OUT_OF_BAND_PREFIX.to_vec();
-    status.extend_from_slice(b"status\n");
     for port in QFUSION_PORTS
         .into_iter()
         .chain(KINGPIN_PORTS)
         .chain(QUAKEWORLD_PORTS)
     {
-        let _ = socket.send_to(&status, SocketAddrV4::new(broadcast, port));
+        let _ = socket.send_to(QUAKE_STATUS, SocketAddrV4::new(broadcast, port));
     }
     // The status probes above cover QFusion R1–4 too. R5 and later use getinfo.
     for port in QFUSION_PORTS {
-        let _ = socket.send_to(
-            b"\xff\xff\xff\xffgetinfo openase\n",
-            SocketAddrV4::new(broadcast, port),
-        );
+        let _ = socket.send_to(QFUSION_INFO, SocketAddrV4::new(broadcast, port));
     }
     for port in UNREAL2_PORTS {
         let _ = socket.send_to(
@@ -289,6 +353,19 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
         SocketAddrV4::new(broadcast, DESCENT3_PORT),
     );
     collect_replies(&socket, wait)
+}
+
+/// Only QFusion getinfo was sent on these ports. A bad challenge
+/// must not fall through to Quake III's generic info parser.
+fn classify_info(packet: &[u8], port: u16) -> Option<&'static str> {
+    if QFUSION_PORTS.contains(&port) {
+        return crate::quake2::parse_qfusion(packet)
+            .ok()
+            .map(|_| "ase-qfusion");
+    }
+    parse_info_response(packet)
+        .ok()
+        .map(|info| guess_quake3_game(&info, port))
 }
 
 fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServer>> {
@@ -462,13 +539,14 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         } else if crate::quake2::parse_alien_arena(packet).is_ok() {
             Some("alienarena")
         } else if QFUSION_PORTS.contains(&from.port())
+            && packet.starts_with(b"\xff\xff\xff\xffprint\n")
             && crate::quake2::parse_qfusion(packet).is_ok()
         {
             Some("ase-qfusion")
         } else if let Some(game) = crate::darkplaces::lan_game(packet) {
             Some(game)
-        } else if let Ok(info) = parse_info_response(packet) {
-            Some(guess_quake3_game(&info, from.port()))
+        } else if packet.starts_with(b"\xff\xff\xff\xffinfoResponse") {
+            classify_info(packet, from.port())
         } else if packet.starts_with(b"\\") || latin1(packet).contains("\\final\\") {
             gamespy_lan_server(packet, from.port()).map(|(game, port)| {
                 address = format!("{}:{}", from.ip(), port);
@@ -517,6 +595,70 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn selected_lan_search_only_probes_the_selected_game() {
+        let probes = |id| game_probes(crate::catalog::game(id).unwrap());
+        for (id, ports) in [
+            ("ase-battlezone-ii", vec![17771]),
+            ("ase-blood-2", vec![27888, 28054]),
+            ("ase-il-2-sturmovik", vec![21000]),
+            ("ase-kiss-psycho-circus", vec![42973]),
+            ("ase-operation-flashpoint", vec![2235]),
+        ] {
+            let expected: Vec<_> = ports.into_iter().map(|p| (p, &b"\\status\\"[..])).collect();
+            assert_eq!(probes(id), expected, "{id}");
+        }
+        assert_eq!(
+            probes("ase-qfusion"),
+            vec![
+                (27910, QUAKE_STATUS),
+                (27910, QFUSION_INFO),
+                (27911, QUAKE_STATUS),
+                (27911, QFUSION_INFO)
+            ]
+        );
+        assert!(probes("q3").is_empty());
+    }
+
+    #[test]
+    fn invalid_qfusion_info_does_not_become_quake_three() {
+        let valid = b"\xff\xff\xff\xffinfoResponse\n\\protocol\\43\\gamename\\qfusion\n\\challenge\\openase";
+        let wrong =
+            b"\xff\xff\xff\xffinfoResponse\n\\protocol\\40\\gamename\\qfusion\n\\challenge\\wrong";
+        assert_eq!(classify_info(valid, 27910), Some("ase-qfusion"));
+        assert_eq!(classify_info(wrong, 27911), None);
+        assert_eq!(
+            classify_info(
+                b"\xff\xff\xff\xffinfoResponse\n\\protocol\\68\\hostname\\Arena",
+                27960
+            ),
+            Some("q3")
+        );
+    }
+
+    #[test]
+    fn selected_search_filters_shared_port_replies_and_duplicates() {
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        let server = UdpSocket::bind("127.0.0.1:0").unwrap();
+        for tag in ["il2sturmovikfb", "il2sturmovik", "il2sturmovik"] {
+            server
+                .send_to(
+                    format!(r"\gamename\{tag}\final\").as_bytes(),
+                    client.local_addr().unwrap(),
+                )
+                .unwrap();
+        }
+        let rows = collect_game_replies(&client, Duration::from_millis(150), "ase-il-2-sturmovik")
+            .unwrap();
+        assert_eq!(
+            rows,
+            vec![LanServer {
+                game: "ase-il-2-sturmovik".into(),
+                address: server.local_addr().unwrap().to_string()
+            }]
+        );
+    }
 
     #[test]
     fn nwn_lan_confirms_the_classic_build_and_protocol() {
