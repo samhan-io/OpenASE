@@ -277,7 +277,7 @@ mod tests {
         assert!(directory("{}").is_err());
         assert!(matches!(
             crate::catalog::game("ase-neverwinter-nights").unwrap().masters.as_slice(),
-            [crate::catalog::Master::Networks333 { gamename, .. }] if gamename == "nwn"
+            [crate::catalog::Master::Networks333 { gamename, .. }, crate::catalog::Master::HttpList { url }] if gamename == "nwn" && url == "https://openase.org/servers/nwn.txt"
         ));
     }
 
@@ -295,7 +295,11 @@ mod tests {
                 .example_server
                 .is_none()
         );
-        assert_eq!(classic.masters.len(), 1);
+        assert!(
+            include_str!("../../docs/servers/nwn.txt")
+                .lines()
+                .any(|entry| entry == address)
+        );
     }
 
     const INFO: &[u8] = b"BNXR\x01\x14\xfd\x01\x01\x28\x05\x60\0\x01\0\0\0\0\x03\x04Test";

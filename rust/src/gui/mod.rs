@@ -2386,6 +2386,11 @@ impl OpenAseApp {
                                             ui.painter(),
                                             rect.left_center() + vec2(28.0, 0.0),
                                         );
+                                    } else if server.password_unknown() {
+                                        let center = rect.left_center() + vec2(28.0, 0.0);
+                                        ui.painter().text(center, egui::Align2::CENTER_CENTER, "?", egui::FontId::proportional(12.0), ui.visuals().text_color());
+                                        ui.interact(egui::Rect::from_center_size(center, vec2(10.0, 14.0)), ui.scope_id().with("password-unknown"), Sense::hover())
+                                            .on_hover_text(tr("Password unknown. Right-click and choose Join with password... if needed."));
                                     }
                                     if favorite {
                                         icons::star(

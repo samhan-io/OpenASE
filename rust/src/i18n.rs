@@ -178,6 +178,9 @@ pub fn french(text: &str) -> Option<&'static str> {
             "Actualisez ce serveur pour obtenir son port de jeu avant de le rejoindre."
         }
         "New filter..." => "Nouveau filtre…",
+        "Password unknown. Right-click and choose Join with password... if needed." => {
+            "Protection inconnue. Si besoin, faites un clic droit et choisissez Rejoindre avec un mot de passe..."
+        }
         "Join with password..." => "Rejoindre avec un mot de passe…",
         "Edit filter..." => "Modifier le filtre…",
         "Import filters..." => "Importer des filtres…",
@@ -549,6 +552,9 @@ pub fn french(text: &str) -> Option<&'static str> {
         }
         "Steam Web API" => "API Web Steam",
         "host:port or {}" => "hôte:port ou {}",
+        "333networks API base URL or .txt address list" => {
+            "URL de base 333networks ou liste d\u{2019}adresses .txt"
+        }
         "333networks API base URL" => "URL de base de l’API 333networks",
         "Compatible directory URL" => "URL d’un annuaire compatible",
         "Plain text URL (one host:port per line)" => {

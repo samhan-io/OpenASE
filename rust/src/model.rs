@@ -59,6 +59,18 @@ pub struct Server {
 }
 
 impl Server {
+    /// OpenMoHAA can omit the GameSpy flag even when a password is enforced.
+    /// Keep manual password entry available without prompting on every join.
+    pub fn password_unknown(&self) -> bool {
+        self.online
+            && !self.password
+            && matches!(self.game.as_str(), "mohaa" | "mohaas" | "mohaab")
+            && !self
+                .rules
+                .get("password")
+                .is_some_and(|v| v == "0" || v.eq_ignore_ascii_case("false"))
+    }
+
     pub fn new(game: &str, host: &str, port: u16) -> Self {
         Self {
             game: game.to_string(),

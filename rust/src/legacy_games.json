@@ -387,7 +387,10 @@
   {"id": "ase-neverwinter-nights", "name": "Neverwinter Nights",
     "example_server": "victoriannordock.com:5121",
     "short": "NN", "default_port": 5121, "exe_names": ["NWMain.exe"], "protocol": "nwn",
-    "masters": [{"kind": "networks333", "gamename": "nwn"}],
+    "masters": [
+      {"kind": "networks333", "gamename": "nwn"},
+      {"kind": "http_list", "url": "https://openase.org/servers/nwn.txt"}
+    ],
     "join": "+connect {address}[ +password \"{password}\"]"},
   {"id": "ase-new-world-order",
     "name": "New World Order",

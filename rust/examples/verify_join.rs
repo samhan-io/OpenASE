@@ -106,7 +106,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let password = env::var("OPENASE_TEST_PASSWORD").unwrap_or_default();
     println!(
         "{} game {port}, query {query_port}, protected {}",
-        game.name, server.password
+        game.name,
+        if server.password_unknown() {
+            "unknown"
+        } else if server.password {
+            "true"
+        } else {
+            "false"
+        }
     );
     let mut activation = match env::var_os("OPENASE_TEST_MOH_LOG") {
         None => None,

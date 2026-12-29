@@ -294,6 +294,65 @@ fn local_directory(
 }
 
 #[test]
+fn community_text_lists_keep_the_path_and_query() {
+    for id in [
+        "ase-battlezone-ii",
+        "ase-blood-2",
+        "ase-qfusion",
+        "ase-kiss-psycho-circus",
+        "ase-il-2-sturmovik",
+        "ase-neverwinter-nights",
+        "ase-operation-flashpoint",
+    ] {
+        let original = game(id).unwrap();
+        let mut settings = GameSettings {
+            master_servers: Some(vec![]),
+            ..Default::default()
+        };
+        let list = "https://example.org/worlds.TXT?rev=1";
+        add(original, &mut settings, list).unwrap();
+        assert!(
+            matches!(configured_game(original,&settings).masters.as_slice(), [Master::HttpList {url}] if url == list),
+            "{id}"
+        );
+        if has_paged_master(original) {
+            assert!(
+                add(
+                    original,
+                    &mut settings,
+                    "https://example.org/api?file=x.txt"
+                )
+                .is_err()
+            );
+        }
+    }
+}
+
+#[test]
+fn classic_nwn_combines_empty_api_with_community_list() {
+    let original = game("ase-neverwinter-nights").unwrap();
+    let mut settings = GameSettings {
+        master_servers: Some(vec![]),
+        ..Default::default()
+    };
+    let (api, first) = local_directory(&[r#"[[],{"total":0}]"#]);
+    let (text, second) = local_directory(&[include_str!("../../docs/servers/nwn.txt")]);
+    add(original, &mut settings, &api).unwrap();
+    add(original, &mut settings, &format!("{text}/nwn.txt")).unwrap();
+    let configured = configured_game(original, &settings);
+    let result = fetch_all_masters(&configured, Duration::from_secs(2), "", 100);
+    assert!(result.errors.is_empty(), "{:?}", result.errors);
+    assert!(
+        result
+            .servers
+            .iter()
+            .any(|s| s.address == "victoriannordock.com:5121")
+    );
+    assert!(first.join().unwrap()[0][0].starts_with("GET /nwn?"));
+    assert!(second.join().unwrap()[0][0].starts_with("GET /nwn.txt "));
+}
+
+#[test]
 fn blood2_merges_directory_results_and_distinguishes_empty_from_html() {
     let mut game = game("ase-blood-2").unwrap().clone();
     let (api, first) = local_directory(&[r#"[[],{"total":0}]"#]);

@@ -220,7 +220,7 @@ fn original_editions_use_their_own_directory_and_refresh_port() {
     ] {
         let game = catalog::game(id).unwrap();
         assert!(
-            matches!(game.masters.as_slice(), [Master::Networks333 {gamename, ..}] if gamename == tag)
+            matches!(game.masters.first(), Some(Master::Networks333 {gamename, ..}) if gamename == tag)
         );
         let body = serde_json::json!([[{
             "ip":"192.0.2.1", "gamename":tag, "queryport":query, "hostport":host

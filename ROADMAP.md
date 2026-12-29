@@ -846,6 +846,24 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   servers returned status on am_industry. A status reply only verifies
   that OpenASE can query the server.
 
+## Server discovery and client checks (2026-12-29)
+
+- [x] Support supplementary `.txt` lists in 333networks profiles. Classic
+  Neverwinter Nights now checks a [maintained list](docs/servers/nwn.txt)
+  alongside the API. [Victorian Nordock](https://victoriannordock.com/2022/02/06/victorian-nordock-enhanced-edition/)
+  answered on 5121 with Epic-Nordock and 40 slots. This is the existing
+  example address, now available on refresh.
+- [ ] Find active external directories for the seven games in [#4](https://github.com/samhan-io/OpenASE/issues/4).
+  All nine external requests returned empty lists for Battlezone II,
+  Blood II, QFusion, IL-2 Sturmovik, KISS: Psycho Circus, classic NWN and
+  original Operation Flashpoint. The other 11 games still returned listings.
+- [x] Retest the original Allied Assault, Spearhead and Breakthrough clients
+  on local OpenMoHAA servers (mohdm6). Both sides confirmed entry in each case.
+  Allied Assault also rejected an incorrect password and joined with the correct one.
+- [x] Mark missing GameSpy password flags as unknown for the three clients.
+  OpenMoHAA a72bc15 omitted the flag in both open and protected tests.
+- [ ] Verify manual password entry end to end through the desktop UI.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases

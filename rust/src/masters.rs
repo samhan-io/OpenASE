@@ -38,9 +38,17 @@ pub fn accepts_address(game: &Game) -> bool {
     native(game, "").next().is_some()
 }
 
+/// Only the path selects the list format. API mirrors retain their base URL rules.
+fn text_list(game: &Game, url: &url::Url) -> bool {
+    crate::query::has_paged_master(game) && url.path().to_ascii_lowercase().ends_with(".txt")
+}
+
 /// Direct-IP games and games without a web directory can use a plain list.
 /// A custom URL can never become a Steam Web API request.
 fn web(game: &Game, url: String) -> Master {
+    if url::Url::parse(&url).is_ok_and(|parsed| text_list(game, &parsed)) {
+        return Master::HttpList { url };
+    }
     for template in &game.masters {
         return match template {
             Master::TacticalOps { .. } => Master::TacticalOps { api: url },
@@ -81,7 +89,8 @@ pub fn url_hint(game: &Game) -> &'static str {
         return "XMPMS .xml URL or plain text address list";
     }
     match web(game, String::new()) {
-        Master::TacticalOps { .. } | Master::Networks333 { .. } => "333networks API base URL",
+        Master::TacticalOps { .. } => "333networks API base URL",
+        Master::Networks333 { .. } => "333networks API base URL or .txt address list",
         Master::HttpList { .. } => "Plain text URL (one host:port per line)",
         _ => "Compatible directory URL",
     }
@@ -128,7 +137,7 @@ fn normalize(game: &Game, input: &str) -> Result<String, &'static str> {
         {
             return Err(invalid);
         }
-        if crate::query::has_paged_master(game)
+        if (crate::query::has_paged_master(game) && !text_list(game, &url))
             || game
                 .masters
                 .iter()

@@ -281,7 +281,11 @@ press **F5** in the game's server list. **Cancel** discards your edits.
   plain text list with one `host:port` per line, such as the
   [list published by Q2Servers](https://q2servers.com/?raw=1). Games using
   333networks take an API base URL such as `https://master.333networks.com/json/`.
-  Other web directories must match the game's built-in format.
+  In the development build, profiles using the 333networks directory also
+  accept URLs ending in `.txt` with one server address per line. Use the
+  port OpenASE queries for that game. The classic Neverwinter Nights profile
+  includes a [manually maintained list](https://openase.org/servers/nwn.txt)
+  alongside 333networks. Other web directories keep their built-in format.
 - Each game can have up to 32 sources. An empty list turns off automatic
   discovery. You can still add servers by address and refresh favorites.
 - A custom list is saved with the profile. **Restore defaults** makes that

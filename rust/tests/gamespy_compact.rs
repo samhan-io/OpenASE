@@ -51,6 +51,26 @@ fn compact_master_round_trip() {
 }
 
 #[test]
+fn medal_of_honor_distinguishes_an_omitted_password_flag_from_an_open_server() {
+    for id in ["mohaa", "mohaas", "mohaab", "renegade"] {
+        let status = |flag: &str| {
+            server_from_status(
+                id,
+                "127.0.0.1",
+                12300,
+                parse_kv(&format!("\\hostname\\Test{flag}\\final\\")),
+            )
+        };
+        assert_eq!(status("").password_unknown(), id != "renegade");
+        for flag in ["0", "false", "1", "true"] {
+            let server = status(&format!("\\password\\{flag}"));
+            assert!(!server.password_unknown());
+            assert_eq!(server.password, matches!(flag, "1" | "true"));
+        }
+    }
+}
+
+#[test]
 fn status_supports_sparse_player_ids_and_numeric_password() {
     let pairs = parse_kv(
         "\\hostname\\Test\\hostport\\18700\\password\\1\\player_1\\One\\score_1\\4\\player_3\\Three\\ping_3\\50\\final\\",
