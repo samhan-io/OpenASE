@@ -2,6 +2,7 @@
 //! Some servers list players during loading. Check logs for completed map loads.
 //! Run with a dedicated test client and a unique name. Close the game afterwards.
 //! Usage: cargo run --example verify_join -- <game-id> <game-port> <exe> <name> [extra-args]
+//! QFusion requires OPENASE_TEST_QF_LOG pointing to the running server qconsole.log.
 //! OPENASE_TEST_PASSWORD is for disposable local passwords only. Games can log them.
 //! Set OPENASE_TEST_QUERY_PORT when the server uses a separate custom query port.
 //! OPENASE_TEST_WAIT_SECS overrides the 120-second player observation window.
@@ -42,6 +43,17 @@ impl Activation {
     }
 
     fn observed(&mut self, player: &str) -> io::Result<bool> {
+        self.contains_line(
+            &format!("Going from CS_PRIMED to CS_ACTIVE for {player}"),
+            true,
+        )
+    }
+
+    fn entered_qfusion(&mut self, player: &str) -> io::Result<bool> {
+        self.contains_line(&format!("{player} ^7entered the game"), false)
+    }
+
+    fn contains_line(&mut self, expected: &str, timestamp: bool) -> io::Result<bool> {
         self.log
             .by_ref()
             .take(1024 * 1024)
@@ -49,21 +61,32 @@ impl Activation {
         let Some(end) = self.pending.iter().rposition(|b| *b == b'\n') else {
             return Ok(self.active);
         };
-        let expected = format!("Going from CS_PRIMED to CS_ACTIVE for {player}");
         for line in self.pending[..=end].split(|b| *b == b'\n') {
             let line = line.strip_suffix(b"\r").unwrap_or(line);
-            let message = line
-                .strip_prefix(b"[")
-                .and_then(|s| {
-                    let i = s.iter().position(|b| *b == b']')?;
-                    s[i + 1..].strip_prefix(b" ")
-                })
-                .unwrap_or(line);
+            let message = if timestamp {
+                line.strip_prefix(b"[")
+                    .and_then(|s| {
+                        let i = s.iter().position(|b| *b == b']')?;
+                        s[i + 1..].strip_prefix(b" ")
+                    })
+                    .unwrap_or(line)
+            } else {
+                line
+            };
             self.active |= message == expected.as_bytes();
         }
         self.pending.drain(..=end);
         Ok(self.active)
     }
+}
+
+// query_server applies the catalog offset internally. The override is
+// the actual UDP socket, so convert it to an address port exactly once.
+fn address_port(socket: u16, offset: u16) -> Result<u16, &'static str> {
+    socket
+        .checked_sub(offset)
+        .filter(|p| *p != 0)
+        .ok_or("invalid query port for game offset")
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -80,12 +103,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let options = QueryOptions::default();
     let host = "127.0.0.1";
-    let query_port = match env::var("OPENASE_TEST_QUERY_PORT") {
-        Ok(value) => value.parse::<std::num::NonZeroU16>()?.get(),
+    let address = match env::var("OPENASE_TEST_QUERY_PORT") {
+        Ok(value) => address_port(value.parse()?, game.query_port_offset)?,
         Err(env::VarError::NotPresent) => resolve_query_port(game, host, port, options.timeout),
         Err(error) => return Err(error.into()),
     };
-    let query = || query_server(game, host, query_port, &options);
+    let query_port = game
+        .fixed_query_port
+        .or_else(|| address.checked_add(game.query_port_offset))
+        .ok_or("query port overflow")?;
+    let query = || query_server(game, host, address, &options);
     let server = query();
     if !server.online || server.join_port != port {
         return Err(
@@ -116,6 +143,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Some(_) => return Err("OPENASE_TEST_MOH_LOG requires a Medal of Honor client".into()),
     };
+    // A QFusion client can appear in the roster before its assets load.
+    let mut qfusion = if game.id == "ase-qfusion" {
+        let path = env::var_os("OPENASE_TEST_QF_LOG")
+            .ok_or("set OPENASE_TEST_QF_LOG to the QFusion server qconsole.log")?;
+        Some(Activation::new(File::open(path)?)?)
+    } else {
+        None
+    };
+    if !game.join.contains("{name}") {
+        eprintln!("Configure the test player name in the game before joining.");
+    }
     join(game, &settings, &server, &password)?;
     let start = Instant::now();
     let timeout = Duration::from_secs(wait.into());
@@ -123,6 +161,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         thread::sleep(Duration::from_secs(2).min(timeout.saturating_sub(start.elapsed())));
         let current = query();
         if current.online && current.join_port == port && present(&current) {
+            if let Some(log) = &mut qfusion
+                && !log.entered_qfusion(&args[3])?
+            {
+                continue;
+            }
             if let Some(log) = &mut activation {
                 if !log.observed(&args[3])? {
                     continue;
@@ -139,6 +182,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
     Err(format!("join not confirmed within {wait}s, check the client and server logs").into())
+}
+
+#[test]
+fn explicit_query_socket_is_not_offset_twice() {
+    assert_eq!(address_port(2235, 1), Ok(2234));
+    assert_eq!(address_port(42973, 0), Ok(42973));
+    assert!(address_port(1, 1).is_err());
+}
+
+#[test]
+fn qfusion_requires_fresh_entry_after_connect() {
+    use std::io::Write;
+    let mut log = tempfile::NamedTempFile::new().unwrap();
+    writeln!(log, "Pilot ^7entered the game").unwrap();
+    let mut check = Activation::new(log.reopen().unwrap()).unwrap();
+    writeln!(
+        log,
+        "Pilot ^7connected\nPilot2 ^7entered the game\n[chat] Pilot ^7entered the game"
+    )
+    .unwrap();
+    assert!(!check.entered_qfusion("Pilot").unwrap());
+    write!(log, "Pilot ^7entered the game\r\n").unwrap();
+    assert!(check.entered_qfusion("Pilot").unwrap());
 }
 
 #[test]

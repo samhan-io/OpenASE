@@ -714,7 +714,8 @@ fn legacy_clients_get_their_join_options_and_game_port() {
 #[test]
 fn classic_gamespy_clients_use_advertised_or_supplied_ports() {
     for (id, tag, command) in [
-        ("ase-battlezone-ii", "bz2", "+connect"),
+        // Battlezone II 1.3, BZone.exe flags: https://matesfamily.org/bz2/Readme13.pdf#page=18
+        ("ase-battlezone-ii", "bz2", "-connect"),
         ("ase-blood-2", "blood2", "+Connect"),
         ("ase-shogo", "shogo", "+Connect"),
     ] {

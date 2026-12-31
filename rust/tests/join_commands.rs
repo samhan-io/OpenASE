@@ -256,15 +256,17 @@ fn documented_startup_options_use_the_game_port() {
 
 #[test]
 fn il2_sends_the_endpoint_before_switches() {
-    let il2 = game("ase-il-2-sturmovik-forgotten-battles").unwrap();
-    let settings = GameSettings {
-        player_name: "Pilot".into(),
-        extra_args: "-window".into(),
-        ..GameSettings::default()
-    };
-    let server = Server::new(&il2.id, "192.0.2.1", 21000);
-    assert_eq!(
-        join_args(il2, &settings, &server, ""),
-        ["192.0.2.1:21000", "-name", "Pilot", "-window"]
-    );
+    for id in ["ase-il-2-sturmovik", "ase-il-2-sturmovik-forgotten-battles"] {
+        let il2 = game(id).unwrap();
+        let settings = GameSettings {
+            player_name: "Pilot".into(),
+            extra_args: "-window".into(),
+            ..GameSettings::default()
+        };
+        let server = Server::new(&il2.id, "192.0.2.1", 21000);
+        assert_eq!(
+            join_args(il2, &settings, &server, ""),
+            ["192.0.2.1:21000", "-name", "Pilot", "-window"]
+        );
+    }
 }

@@ -251,6 +251,32 @@ pub(crate) fn parse_qfusion(
     Ok((info, players))
 }
 
+/// QFusion 3.10, server/sv_main.c SVC_Info. Unlike getinfo this
+/// versioned query works with sv_public 0. No individual names are sent.
+pub(crate) const QF_LOCAL: &[u8] = b"\xff\xff\xff\xffinfo 43 full empty\n";
+
+pub(crate) fn compact_qfusion(packet: &[u8]) -> Option<BTreeMap<String, String>> {
+    let line = latin1(packet.strip_prefix(b"\xff\xff\xff\xffinfo\n")?);
+    let line = line.trim();
+    if line.contains(['\r', '\n', '\0']) {
+        return None;
+    }
+    let (left, capacity) = line.rsplit_once('/')?;
+    let (left, count) = left.trim_end().rsplit_once(' ')?;
+    let (name, map) = left.trim_end().rsplit_once(' ')?;
+    let count = count.parse::<u16>().ok()?;
+    let capacity = capacity.trim().parse::<u16>().ok()?;
+    if capacity == 0 || count > capacity || name.trim().is_empty() || map.is_empty() {
+        return None;
+    }
+    Some(BTreeMap::from([
+        ("hostname".into(), name.trim().into()),
+        ("mapname".into(), map.into()),
+        ("clients".into(), count.to_string()),
+        ("maxclients".into(), capacity.to_string()),
+    ]))
+}
+
 /// Query a server's status. Returns the normalized server and the round-trip time.
 pub fn status(
     game: &Game,
@@ -268,7 +294,26 @@ pub fn status(
         socket.send(b"\xff\xff\xff\xffgetinfo openase\n")?;
     }
     let mut buffer = [0u8; 16384];
-    let size = socket.recv(&mut buffer)?;
+    let size = match socket.recv(&mut buffer) {
+        Err(err)
+            if game.id == "ase-qfusion"
+                && matches!(
+                    err.kind(),
+                    io::ErrorKind::TimedOut | io::ErrorKind::WouldBlock
+                ) =>
+        {
+            // Preserve full rosters on public servers. Only try the short
+            // format after silence, never after a malformed challenge.
+            let started = Instant::now();
+            socket.send(QF_LOCAL)?;
+            let n = socket.recv(&mut buffer)?;
+            let rtt = started.elapsed();
+            let info = compact_qfusion(&buffer[..n])
+                .ok_or_else(|| ParseError("invalid QFusion info".into()))?;
+            return Ok((server_from_status(game, host, port, info, Vec::new()), rtt));
+        }
+        result => result?,
+    };
     let rtt = started.elapsed();
     let packet = &buffer[..size];
     let (info, players) = match game.id.as_str() {

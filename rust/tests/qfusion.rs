@@ -24,6 +24,41 @@ fn query(reply: &'static [u8]) -> io::Result<Server> {
 }
 
 #[test]
+fn private_r10_server_reports_counts_without_a_roster() {
+    let socket = UdpSocket::bind("127.0.0.1:0").unwrap();
+    let port = socket.local_addr().unwrap().port();
+    socket
+        .set_read_timeout(Some(Duration::from_secs(3)))
+        .unwrap();
+    let responder = thread::spawn(move || {
+        let mut buf = [0; 128];
+        for _ in 0..2 {
+            socket.recv_from(&mut buf).unwrap();
+        }
+        let (size, peer) = socket.recv_from(&mut buf).unwrap();
+        assert_eq!(&buf[..size], b"\xff\xff\xff\xffinfo 43 full empty\n");
+        socket
+            .send_to(
+                b"\xff\xff\xff\xffinfo\n       LAN Arena ravendelux  2/ 8\n",
+                peer,
+            )
+            .unwrap();
+    });
+    let (server, _) = quake2::status(
+        catalog::game("ase-qfusion").unwrap(),
+        "127.0.0.1",
+        port,
+        Duration::from_millis(400),
+    )
+    .unwrap();
+    responder.join().unwrap();
+    assert_eq!(server.name, "LAN Arena");
+    assert_eq!(server.map, "ravendelux");
+    assert_eq!((server.num_players, server.max_players), (2, Some(8)));
+    assert!(server.players.is_empty());
+}
+
+#[test]
 fn early_status_supports_both_hostname_keys() {
     let first =
         query(b"\xff\xff\xff\xffprint\n\\protocol\\37\\gamename\\baseq3\\hostname\\Arena\\maxclients\\8\n").unwrap();

@@ -183,7 +183,13 @@ fn game_probes(game: &crate::catalog::Game) -> Vec<(u16, &'static [u8])> {
     if game.id == "ase-qfusion" {
         return QFUSION_PORTS
             .into_iter()
-            .flat_map(|port| [(port, QUAKE_STATUS), (port, QFUSION_INFO)])
+            .flat_map(|port| {
+                [
+                    (port, QUAKE_STATUS),
+                    (port, QFUSION_INFO),
+                    (port, crate::quake2::QF_LOCAL),
+                ]
+            })
             .collect();
     }
     gamespy_query_ports(game)
@@ -291,6 +297,7 @@ pub fn discover(wait: Duration) -> io::Result<Vec<LanServer>> {
     // The status probes above cover QFusion R1–4 too. R5 and later use getinfo.
     for port in QFUSION_PORTS {
         let _ = socket.send_to(QFUSION_INFO, SocketAddrV4::new(broadcast, port));
+        let _ = socket.send_to(crate::quake2::QF_LOCAL, SocketAddrV4::new(broadcast, port));
     }
     for port in UNREAL2_PORTS {
         let _ = socket.send_to(
@@ -539,8 +546,9 @@ fn collect_replies(socket: &UdpSocket, wait: Duration) -> io::Result<Vec<LanServ
         } else if crate::quake2::parse_alien_arena(packet).is_ok() {
             Some("alienarena")
         } else if QFUSION_PORTS.contains(&from.port())
-            && packet.starts_with(b"\xff\xff\xff\xffprint\n")
-            && crate::quake2::parse_qfusion(packet).is_ok()
+            && (crate::quake2::compact_qfusion(packet).is_some()
+                || (packet.starts_with(b"\xff\xff\xff\xffprint\n")
+                    && crate::quake2::parse_qfusion(packet).is_ok()))
         {
             Some("ase-qfusion")
         } else if let Some(game) = crate::darkplaces::lan_game(packet) {
@@ -614,8 +622,10 @@ mod tests {
             vec![
                 (27910, QUAKE_STATUS),
                 (27910, QFUSION_INFO),
+                (27910, crate::quake2::QF_LOCAL),
                 (27911, QUAKE_STATUS),
-                (27911, QFUSION_INFO)
+                (27911, QFUSION_INFO),
+                (27911, crate::quake2::QF_LOCAL)
             ]
         );
         assert!(probes("q3").is_empty());

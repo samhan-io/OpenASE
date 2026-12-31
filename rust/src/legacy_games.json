@@ -120,7 +120,7 @@
   {"id": "ase-battlezone-ii", "name": "Battlezone II",
     "short": "BI", "default_port": 17771, "exe_names": ["BZone.EXE"], "protocol": "gamespy",
     "masters": [{"kind": "networks333", "gamename": "bz2"}],
-    "join": "+connect {address}"},
+    "join": "-connect {address}"},
   {"id": "ase-blood-2", "name": "Blood 2",
     "short": "B2", "default_port": 27888, "exe_names": ["Blood2.EXE"], "protocol": "gamespy",
     "masters": [

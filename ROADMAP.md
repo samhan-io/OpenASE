@@ -891,6 +891,23 @@ cargo run --locked --example scan -- directories ase-battlezone-ii ase-blood-2 a
   Eight directory requests returned empty lists. The [Qtracker listings](https://www.qtracker.com/server_lists.php)
   could not be retrieved during this check.
 
+### QFusion and connection checks (2026-12-31)
+
+- [x] [QFusion 3.10 for Windows](https://sourceforge.net/projects/l33t/files/qfusion/release%2010/)
+  joined a local dedicated instance of the same executable on port 27911.
+  Both logs confirmed entry on ravendelux with Quake III Arena data in baseq3.
+  A roster entry alone was premature when the default player model was missing.
+  Set `OPENASE_TEST_QF_LOG` to the server's active baseqf/qconsole.log with
+  `+set logfile 2` and enable detailed replies on the isolated test server.
+- [x] Support [QFusion short replies](https://github.com/Warfork/qfusion_old/blob/d2fa7fcf/server/sv_main.c#L174-L207)
+  with sv_public 0. The local server returned the map and 0/8 players.
+- [x] Correct Operation Flashpoint's explicit query port in verify_join and
+  test the original IL-2 argument order. Use the [Battlezone II 1.3 documented
+  connection flag](https://matesfamily.org/bz2/Readme13.pdf#page=18).
+- [ ] Verify Battlezone II, Blood II, IL-2 Sturmovik, KISS and Operation
+  Flashpoint with installed clients. The six public directory searches
+  remain separate from local connection tests.
+
 ## v1.0 — Polished release
 
 - [x] Update check against GitHub Releases
